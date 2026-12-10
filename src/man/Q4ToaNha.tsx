@@ -116,6 +116,7 @@ function Q402Gop(props: {
       <h2 className="qt-muc__tieu-de">Gộp "{props.toa.ten}" vào tòa khác</h2>
       <fieldset className="qt-chon-toa">
         <legend className="qt-trong">Chọn tòa giữ lại</legend>
+        <div className="qt-chon-toa__ds">
         {khac.map((t) => (
           <label key={t.id} className="qt-chon-toa__dong">
             <input type="radio" name="toa-giu" value={t.id} checked={giu === t.id}
@@ -126,6 +127,7 @@ function Q402Gop(props: {
             </span>
           </label>
         ))}
+        </div>
       </fieldset>
       {toaGiu && (
         <p className="qt-trong" aria-live="polite">

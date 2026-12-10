@@ -68,6 +68,7 @@ Kịch bản test tay: tests/kb/US67-toa-nha-quan-tri.md.
 fn_quan_tri_ds_toa (mọi tòa kèm số căn, để Q4-02 nói rõ bao nhiêu căn chuyển), fn_quan_tri_luu_toa (thêm thì cờ home247_dat_san = true; sửa giữ cờ; tên trùng tòa khác báo "Đã có tòa tên này, hãy gộp"), fn_quan_tri_gop_toa một giao dịch chuyển căn rồi xóa tòa. Tab "Tòa nhà" đứng giữa "Ngày lễ" và "Quản trị viên". Nhánh dựa trên US66 (PR #95) vì cùng sửa QuanTri.tsx, dichVuQuanTri.ts.
 
 ## Nhật ký
+- 2026-12-10 · Claude · chụp 9 màn quản trị Q1 đến Q4-02 từ code (dịch vụ giả) vào docs/design/canvas/man/Q*.webp như YC13 "Màn hình" ghi; nút gộp đỏ, khung chọn tòa không đè chữ
 - 2026-12-10 · Claude · nhánh đã có bản 21/11 chưa mở PR (gần giống); giữ bản mới vì thêm số căn và e2e, gộp nhánh cũ bằng merge -s ours
 - 2026-12-10 · Claude · test database trước (đỏ: chưa có hàm), migration 3 hàm fn_quan_tri_*_toa, màn Q4, Q4-01, Q4-02, test unit, e2e · 50 phút. Bất ngờ: test tự viết so thứ tự chữ "À" theo collation, sửa so bằng collate "C"
 - 2026-11-21 · Claude (tự chạy, QD25) · tạo item từ YC13.3@1
