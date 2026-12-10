@@ -72,6 +72,26 @@ describe('YC8.2 · P11 Mẫu tin gửi khách', () => {
     expect(xemTruoc().endsWith('Sale Hùng2 đêm')).toBe(true);
   });
 
+  it('YC8.2-NT1 BG5 chạm "[Ngày]" rồi gõ tiếp ngay (trước khi app kịp đặt lại con trỏ) thì ô chèn sau vẫn vào đúng chỗ con trỏ', async () => {
+    // BG5: app đặt lại con trỏ sau một khung hình; máy chậm, người gõ nhanh thì lệnh đó kéo con trỏ về chỗ cũ.
+    const cho: FrameRequestCallback[] = [];
+    const raf = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((f) => { cho.push(f); return cho.length; });
+    try {
+      await ve(dichVu('Gửi '));
+      fireEvent.click(screen.getByRole('button', { name: '[Ngày]' }));
+      expect(o().value).toBe('Gửi [Ngày]');
+      go('Gửi [Ngày]:\n');
+      o().setSelectionRange(12, 12);
+      fireEvent.select(o());
+      cho.splice(0).forEach((f) => f(0));
+      fireEvent.select(o()); // trình duyệt báo sự kiện select khi app đặt con trỏ; jsdom không tự báo
+      fireEvent.click(screen.getByRole('button', { name: '[Danh sách căn]' }));
+      expect(o().value).toBe('Gửi [Ngày]:\n[Danh sách căn]');
+    } finally {
+      raf.mockRestore();
+    }
+  });
+
   it('YC8.2-NT2 bấm "Dùng lại mẫu mặc định" thì mẫu về nội dung mặc định', async () => {
     await ve(dichVu('Mẫu riêng của Hùng [Danh sách căn]'));
     expect(o().value).toBe('Mẫu riêng của Hùng [Danh sách căn]');
