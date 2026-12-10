@@ -83,7 +83,8 @@ export function P11MauTin(props: { dv?: DichVuMauTin; tenSale?: string | null; o
     conTro.current = { dau: kq.conTro, cuoi: kq.conTro };
     requestAnimationFrame(() => {
       const t = o.current;
-      if (t) { try { t.focus(); t.setSelectionRange(kq.conTro, kq.conTro); } catch { /* máy cũ */ } }
+      // BG5: người đã gõ tiếp trước khung hình này thì giữ con trỏ của người gõ, không kéo về chỗ cũ.
+      if (t && t.value === kq.mau) { try { t.focus(); t.setSelectionRange(kq.conTro, kq.conTro); } catch { /* máy cũ */ } }
     });
   };
 
