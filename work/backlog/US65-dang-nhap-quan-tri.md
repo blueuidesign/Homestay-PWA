@@ -2,7 +2,7 @@
 id: US65
 tieu_de: "Đăng nhập trang quản trị và quản trị viên"
 loai: US
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC13.1@2]
 truoc: [EN2, US2]
 lien_quan: []
@@ -14,8 +14,8 @@ nghiem_thu: khong
 uoc_luong:
 thuc_te:
 can_duyet: []
-based_on:
-pr:
+based_on: 1ed0e08
+pr: [93]
 ngay_tao: 2026-11-21
 ---
 ## Mục tiêu
@@ -61,13 +61,14 @@ Kịch bản test tay: tests/kb/US65-dang-nhap-quan-tri.md.
 ## Task
 - [x] US65-TA1 Code · Claude Code (opus): viết trước test database cho các NT lớp database của YC13.1, kể cả test vi phạm quyền. Task sau không sửa file test này (CL14.5)
 - [x] US65-TA2 Code · Claude Code (opus): migration, hàm fn_* cho tới khi test database xanh
-- [x] US65-TA3 Code · Claude Code: màn Q1, Q1-01, Q1-02, Q2, test unit, e2e
+- [x] US65-TA3 Code · Claude Code: màn Q1, Q1-01, Q1-02, Q2, test unit, e2e · PR #93
 - [ ] US65-TA4 Test tay · Đức: chạy tests/kb/US65-dang-nhap-quan-tri.md
 
 ## Kế hoạch
 Bảng admins có từ EN2. Hàm fn_la_quan_tri() so email trong auth.users của người gọi với danh sách. Mã gửi như đăng nhập app; người ngoài danh sách vào Q1-02 (YC13.1 bản 2, theo PQ Luật chung 4). fn_quan_tri_vao ghi nguoi_id, fn_quan_tri_them, fn_quan_tri_go chỉ la_goc gọi được; không gỡ chính mình.
 
 ## Nhật ký
+- 2026-12-10 · Claude · ghi lại: PR #93 đã gộp 21/11 theo QD25 (CI xanh), sang cho-test, chờ Đức chạy tests/kb/US65-dang-nhap-quan-tri.md
 - 2026-11-21 · Claude (tự chạy, QD25) · test database trước (đỏ vì chưa có hàm), migration fn_quan_tri_*, trang /quan-tri Q1, Q1-01, Q1-02, Q2 · khoảng 40 phút
 - 2026-11-21 · Claude (tự chạy, QD25) · tạo item từ YC13.1@2
 

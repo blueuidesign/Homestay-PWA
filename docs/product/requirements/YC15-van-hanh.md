@@ -3,7 +3,7 @@ id: YC15
 tieu_de: Vận hành
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 2
+rev: 3
 ban: 1
 ---
 # YC15 · Vận hành
@@ -21,7 +21,7 @@ YC này gồm: hai môi trường (thử và thật), phát hành, sao lưu và 
 
 Không thuộc YC này: người dùng tự tải file sao lưu (bản sau); bản Zalo Mini App (QD3). Cách làm từng bước nằm ở `docs/ha-tang/` (sổ tay); YC này nói phải đạt gì.
 
-Chặn bởi: nơi đặt dữ liệu người dùng [MỞ: QD23] (chưa trả lời thì không tạo môi trường thật); nội dung Điều khoản và Chính sách [MỞ: YC15-H1].
+Chặn bởi: nơi đặt dữ liệu người dùng [MỞ: QD23] (chưa trả lời thì không tạo môi trường thật); nội dung Điều khoản và Chính sách đã có trang (YC15-H1, tự chốt, chờ Tùng duyệt chữ). `[r3 · sửa]`
 
 ## Quy tắc của nhóm
 
@@ -86,3 +86,4 @@ Tiêu chí:
 |---|---|---|---|---|---|
 | r1 | 2026-11-18 | Claude | QD21-lam-lai-tai-lieu | Tạo từ story US39 và `docs/ha-tang/` (QD21) | Cả file |
 | r2 | 2026-11-19 | Claude | QD22-chot-dang-nhap | QD22 đã chốt, bỏ khỏi danh sách chặn (chỉ sửa chữ) | Phạm vi |
+| r3 | 2026-12-10 | Claude | docs-us65 | YC15-H1 đã trả lời (trang có từ EN7), bỏ khỏi danh sách chặn | Phạm vi |
