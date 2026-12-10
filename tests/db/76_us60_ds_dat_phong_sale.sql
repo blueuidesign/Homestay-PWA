@@ -86,7 +86,8 @@ update public.yeu_cau_dat_phong set trang_thai = 'bi_tu_choi', ly_do_tu_choi = '
 select t.tao_yeu_cau('Y5', t.can('1103'), t.id('hung'), '2026-10-01', '2026-10-02', array[700000]::bigint[]);
 select pg_temp.gui('Y5', '2026-09-30 08:00+07');
 select t.tao_yeu_cau('Y7', t.can('1103'), t.id('hung'), '2026-12-01', '2026-12-02', array[700000]::bigint[]);
-update public.yeu_cau_dat_phong set gui_luc = '2026-09-15 08:00+07', han_luc = now() - interval '1 hour' where id = t.b('Y7');
+-- BG4: hạn 14 ngày là mốc cố định (gửi 15/09 + 14 ngày), không theo giờ thật: dùng now() thì từ 02/12/2026 hạn rơi sau ngày nhận.
+update public.yeu_cau_dat_phong set gui_luc = '2026-09-15 08:00+07', han_luc = '2026-09-29 08:00+07' where id = t.b('Y7');
 select t.tao_yeu_cau('Y8', t.can('1509'), t.id('hung'), '2026-10-24', '2026-10-25', array[1300000]::bigint[]);
 select pg_temp.gui('Y8', '2026-10-05 08:00+07');
 update public.yeu_cau_dat_phong set trang_thai = 'bi_tu_choi', ly_do_tu_choi = 'Đã nhận đặt phòng khác' where id = t.b('Y8');
