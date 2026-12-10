@@ -76,6 +76,29 @@ describe('YC7.4 · S3 chi tiết căn', () => {
     await waitFor(() => expect(d.doc).toHaveBeenCalledTimes(2));
   });
 
+  it('YC7.4-NT1 BG3 bấm "+200k" ngay khi màn vừa hiện (effect chưa kịp chạy) thì giá bán vẫn đổi thành 2.600.000đ', async () => {
+    // BG3: CI máy chậm bấm chip trước khi effect đầu tiên của màn chạy, effect đó ghi đè lựa chọn về "Mặc định".
+    const g = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean };
+    g.IS_REACT_ACT_ENVIRONMENT = false;
+    let d: ReturnType<typeof dv>;
+    try {
+      // Đợi DOM có giá bán bằng MutationObserver (chạy ngay sau commit, trước khi React chạy effect).
+      const coGia = new Promise<void>((xong) => {
+        const mo = new MutationObserver(() => { if (screen.queryByTestId('gia-ban')) { mo.disconnect(); xong(); } });
+        mo.observe(document.body, { childList: true, subtree: true });
+      });
+      ({ d } = ve());
+      await coGia;
+    } finally {
+      g.IS_REACT_ACT_ENVIRONMENT = true;
+    }
+    expect(screen.getByTestId('gia-ban')).toBeInTheDocument();
+    fireEvent.click(chip('+200k'));
+    expect(giaBan()).toBe('2.600.000đ');
+    await waitFor(() => expect(d.doc).toHaveBeenCalledTimes(2));
+    expect(giaBan()).toBe('2.600.000đ');
+  });
+
   it('YC7.4-NT7 đã đặt "+200k" rồi chọn "Mặc định" thì giá bán 3.000.000đ và gửi lệnh bỏ mức riêng', async () => {
     const { d } = ve(dv({ khongConQuyen: false, ...CT, mucCongRieng: 200_000, mucCong: 200_000, tongGiaBan: 2_600_000 }));
     await screen.findByTestId('gia-ban');
