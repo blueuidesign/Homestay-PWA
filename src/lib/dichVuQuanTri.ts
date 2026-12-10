@@ -11,6 +11,8 @@ export class LoiKhongQuyenQuanTri extends LoiNguoiDung {
 export type QuanTriVien = { email: string; laGoc: boolean; themLuc: string };
 /** YC13.2: một dải ngày lễ chung. Ngày dạng YYYY-MM-DD (giờ Việt Nam). */
 export type DaiNgayLe = { id: string; nam: number; ten: string; tuNgay: string; denNgay: string };
+/** YC13.3: một tòa. datSan là "Home247 đặt sẵn", false là "người dùng thêm". */
+export type ToaNhaQt = { id: string; ten: string; khuVuc: string | null; datSan: boolean; soCan: number };
 
 export interface DichVuQuanTri {
   layPhien(): Promise<{ email: string } | null>;
@@ -28,6 +30,12 @@ export interface DichVuQuanTri {
   /** YC13.2 bước 2: id null là thêm. Sai luật kiểm thì ném LoiNguoiDung với câu của database. */
   luuNgayLe(d: { id: string | null; nam: number; ten: string; tuNgay: string; denNgay: string }): Promise<void>;
   xoaNgayLe(id: string): Promise<void>;
+  /** YC13.3 bước 1: mọi tòa, kèm số căn (fn_quan_tri_ds_toa). */
+  dsToa(): Promise<ToaNhaQt[]>;
+  /** YC13.3 bước 2, 3: id null là thêm (cờ đặt sẵn); sửa giữ cờ. Tên trùng thì ném LoiNguoiDung. */
+  luuToa(t: { id: string | null; ten: string; khuVuc: string }): Promise<void>;
+  /** YC13.3 bước 4: chuyển căn của tòa bo sang tòa giu rồi xóa tòa bo, một lệnh. */
+  gopToa(bo: string, giu: string): Promise<void>;
 }
 
 type LoiPg = { code?: string; message?: string } | null;
@@ -83,5 +91,11 @@ export function taoDichVuQuanTriSupabase(sb: SupabaseClient): DichVuQuanTri {
       await goi('fn_quan_tri_luu_ngay_le', { p_id: d.id, p_nam: d.nam, p_ten: d.ten, p_tu_ngay: d.tuNgay, p_den_ngay: d.denNgay });
     },
     async xoaNgayLe(id) { await goi('fn_quan_tri_xoa_ngay_le', { p_id: id }); },
+    async dsToa() {
+      const d = await goi<{ id: string; ten: string; khu_vuc: string | null; home247_dat_san: boolean; so_can: number }[]>('fn_quan_tri_ds_toa');
+      return (d ?? []).map((r) => ({ id: r.id, ten: r.ten, khuVuc: r.khu_vuc, datSan: r.home247_dat_san, soCan: Number(r.so_can) }));
+    },
+    async luuToa(t) { await goi('fn_quan_tri_luu_toa', { p_id: t.id, p_ten: t.ten, p_khu_vuc: t.khuVuc }); },
+    async gopToa(bo, giu) { await goi('fn_quan_tri_gop_toa', { p_bo: bo, p_giu: giu }); },
   };
 }
