@@ -14,8 +14,8 @@ nghiem_thu: khong
 uoc_luong:
 thuc_te:
 can_duyet: []
-based_on:
-pr: 93
+based_on: 1ed0e08
+pr: [93]
 ngay_tao: 2026-11-21
 ---
 ## Mục tiêu
@@ -61,7 +61,7 @@ Kịch bản test tay: tests/kb/US65-dang-nhap-quan-tri.md.
 ## Task
 - [x] US65-TA1 Code · Claude Code (opus): viết trước test database cho các NT lớp database của YC13.1, kể cả test vi phạm quyền. Task sau không sửa file test này (CL14.5)
 - [x] US65-TA2 Code · Claude Code (opus): migration, hàm fn_* cho tới khi test database xanh
-- [x] US65-TA3 Code · Claude Code: màn Q1, Q1-01, Q1-02, Q2, test unit, e2e
+- [x] US65-TA3 Code · Claude Code: màn Q1, Q1-01, Q1-02, Q2, test unit, e2e · PR #93
 - [ ] US65-TA4 Test tay · Đức: chạy tests/kb/US65-dang-nhap-quan-tri.md
 
 ## Kế hoạch

@@ -702,9 +702,10 @@ Gắn ở: YC14.2.
 
 ## YC15
 
-### YC15-H1 · mo
+### YC15-H1 · da-tra-loi
 Điều khoản và Chính sách quyền riêng tư: có link ở A1 nhưng chưa có màn nội dung.
 Gắn ở: YC15.
+Trả lời: Claude tự chốt, chờ Tùng duyệt lại, 10/12/2026: hai trang /dieu-khoan và /chinh-sach-rieng-tu đã có từ EN7 (21/11/2026, src/man/TrangPhapLy.tsx), link ở A1 mở đúng trang. Chữ do Claude soạn theo QD11, QD13, YC1-H7; Tùng duyệt chữ ở work/cho-tung.md (dòng 21/11). YC15.3-NT2 chỉ tính xong khi Tùng duyệt.
 
 ## QT2
 
