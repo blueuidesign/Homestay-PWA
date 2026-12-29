@@ -375,10 +375,10 @@
    "cha": "",
    "truoc": [],
    "file": "work/backlog/BG12-quy-tac-so-lieu.md",
-   "pr": "[]",
+   "pr": "[104]",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Test tay": {

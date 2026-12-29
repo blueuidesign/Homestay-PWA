@@ -14,7 +14,7 @@ uoc_luong: 2 giờ
 thuc_te:
 can_duyet: [gộp PR, chạy migration]
 based_on: bbea469
-pr: []
+pr: [104]
 ngay_tao: 2026-12-29
 ---
 ## Mục tiêu
@@ -42,7 +42,7 @@ Tài liệu không nói rõ.
 4. Gửi yêu cầu 366 đêm: thấy gửi được, mong bị chặn.
 
 ## Task
-- [ ] BG12-TA1 Code
+- [x] BG12-TA1 Code · PR #104
 
 ## Nhật ký
 - 2026-12-29 · Claude · Tùng chốt quy tắc; sửa trên nhánh claude/project-thread-b9asbw, chưa gộp
