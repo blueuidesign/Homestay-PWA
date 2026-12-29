@@ -24,7 +24,7 @@ ngay_tao: 2026-12-29
 YC11.3-NT1
 
 ## Đọc
-YC11.3@1
+YC11.3
 
 ## Phạm vi
 src/man/S703DanhSach.tsx.

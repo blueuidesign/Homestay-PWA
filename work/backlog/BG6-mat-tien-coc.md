@@ -24,7 +24,7 @@ Sửa đặt phòng đã thu đủ không làm mất tiền cọc.
 YC5.5-NT2, YC5.5-NT3, YC5.5-NT7
 
 ## Đọc
-YC5.5@2, YC5.6@2
+YC5.5, YC5.6
 
 ## Phạm vi
 supabase/migrations/20261229030000, chi tiết đặt phòng, file xuất, thống kê chủ nhà.

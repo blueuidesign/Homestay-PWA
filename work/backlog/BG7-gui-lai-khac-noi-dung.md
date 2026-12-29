@@ -24,7 +24,7 @@ Không báo đã lưu khi database đang giữ số cũ.
 YC5.3-NT4, QT5.6
 
 ## Đọc
-YC5.3@2
+YC5.3
 
 ## Phạm vi
 Bốn lệnh ghi có mã lần gửi (đặt phòng, sale tự ghi, yêu cầu) và form CN4, S6-05.
