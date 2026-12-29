@@ -15,6 +15,7 @@ import type { DichVuHuyDatPhong } from '../lib/dichVuHuyDatPhong';
 import { homNay as layHomNay, type Ngay } from '../lib/ngay';
 import { docSoTienGo, vietSo, vietTien } from '../lib/tien';
 import { ICON_QUAY_LAI } from './CN704ChiTietSale';
+import { KhoiDoiNgay } from './KhoiDoiNgay';
 import { KhoiHuyDatPhong } from './KhoiHuyDatPhong';
 import { Icon } from './TabChu';
 import './S3GuiYeuCau.css';
@@ -125,6 +126,9 @@ export function S310DatPhongSale(props: {
         ) : dp.ghiGiup ? (
           <section className="s3yc-bao" role="status"><span className="s3yc-bao-chu">{CAU_GHI_GIUP(dp.tenChu)}</span></section>
         ) : null}
+        {dv?.doiNgay && dp.trangThai === 'hieu_luc' && (
+          <KhoiDoiNgay bookingId={dp.id} dv={dv as DichVuHuyDatPhong} tenBenKia={dp.tenChu} onDoi={() => void doc()} />
+        )}
         {/* YC5.8 (US33): xin hủy, trả lời xin hủy, nhãn hủy ở cả hai bên (QD12). */}
         {dv?.tinhTrangHuy && (
           <KhoiHuyDatPhong bookingId={dp.id} dv={dv as DichVuHuyDatPhong} maCan={dp.maCan} ngayNhan={dp.ngayNhan}

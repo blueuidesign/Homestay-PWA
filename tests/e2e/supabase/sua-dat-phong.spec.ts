@@ -51,19 +51,15 @@ test('YC5.6-NT1 YC5.6-NT7 YC5.6-NT11 mở sửa từ chi tiết ngày 13, đổi
   // Bước 7c: đổi ngày thì tiền điền lại theo bảng giá; căn này chưa đặt giá nên ô trống, gõ lại tiền phòng.
   await expect(page.getByLabel('Tiền phòng (đ)')).toHaveValue('');
   await page.getByLabel('Tiền phòng (đ)').fill('2200000');
-  await page.getByRole('button', { name: 'Lưu thay đổi' }).click();
-
-  // YC5.6-NT7: về lại chi tiết ngày 13, toast "Đã lưu đặt phòng".
-  await expect(page.getByText('Đã lưu đặt phòng')).toBeVisible();
-  await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole('region', { name: `Ngày 13/${t2}/${nam}` })).toBeVisible();
-  await expect(page.locator(`[data-ngay="${ng(13)}"]`)).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator(`[data-ngay="${ng(16)}"]`)).toHaveAttribute('aria-label', /đã đặt phòng 1509/);
-
-  expect(sql(`select ngay_nhan || '|' || ngay_tra from public.booking where id = '${b1}'`)).toBe(`${ng(16)}|${ng(18)}`);
-  // YC5.6-NT5: Sale Hùng có thông báo "chủ sửa đặt phòng" ghi ngày cũ và mới.
+  // BG15 (YC5-H23): đơn của sale thì gửi lời xin, đặt phòng cũ giữ nguyên tới khi sale đồng ý.
+  await page.getByRole('button', { name: 'Gửi sale xin đổi ngày' }).click();
+  await expect(page.getByText('Đã gửi lời xin đổi ngày, chờ sale trả lời')).toBeVisible();
+  expect(sql(`select ngay_nhan || '|' || ngay_tra from public.booking where id = '${b1}'`)).toBe(`${ng(13)}|${ng(15)}`);
+  expect(sql(`select ngay_nhan || '|' || ngay_tra || '|' || trang_thai from public.doi_ngay where booking_id = '${b1}'`))
+    .toBe(`${ng(16)}|${ng(18)}|cho`);
+  // YC5.6-NT5: Sale Hùng có thông báo ghi ngày cũ và mới.
   expect(sql(`select (noi_dung->>'ngay_nhan_cu') || '|' || (noi_dung->>'ngay_nhan') from public.thong_bao
-              where nguoi_nhan = '${saleId}' and loai = 'chu_sua_dat_phong'`)).toBe(`${ng(13)}|${ng(16)}`);
+              where nguoi_nhan = '${saleId}' and loai = 'chu_xin_doi_ngay'`)).toBe(`${ng(13)}|${ng(16)}`);
 });
 
 // BG2: mở thẳng địa chỉ (mở lại app ở màn đó, tải lại trang) thì form sửa vẫn tải xong và lưu được.

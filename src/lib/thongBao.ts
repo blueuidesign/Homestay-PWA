@@ -76,6 +76,10 @@ export function chuCuaThongBao(tb: Pick<ThongBao, 'loai' | 'noiDung'>): ChuThong
       const doiCan = canCu !== canText(nd) ? `${canCu} → ${canText(nd)} · ` : `${canText(nd)} · `;
       return { chinh: `${chuNha} đã sửa đặt phòng của bạn`, phu: `${doiCan}${khoangNgay(nd, '_cu')} đổi thành ${khoangNgay(nd)}${doiTien}` };
     }
+    case 'chu_xin_doi_ngay':
+      return { chinh: `${chuNha} xin đổi ngày đặt phòng`, phu: `${canText(nd)} · ${khoangNgay(nd, '_cu')} thành ${khoangNgay(nd)}. Trả lời trong 7 ngày` };
+    case 'sale_tra_loi_doi_ngay':
+      return { chinh: `${chu(nd['ten_sale']) || 'Sale'} ${nd['dong_y'] === true ? 'đã đồng ý đổi ngày' : 'không đồng ý đổi ngày'}`, phu: `${canText(nd)} · ${khoangNgay(nd)}` };
     case 'can_da_gui_co_nguoi_dat':
       return { chinh: `${canText(nd)} · ${khoangNgay(nd)} vừa có người đặt`, phu: 'Báo khách chọn căn khác' };
     case 'chu_them_can':
@@ -107,6 +111,7 @@ export function chuCuaThongBao(tb: Pick<ThongBao, 'loai' | 'noiDung'>): ChuThong
 export function mauChamThongBao(loai: string): 'xanh' | 'do' | 'cam' | 'xam' {
   if (['chu_dong_y_ket_noi', 'yeu_cau_da_chot', 'chu_ghi_dat_phong_cho_sale', 'chu_them_can'].includes(loai)) return 'xanh';
   if (['yeu_cau_bi_tu_choi', 'yeu_cau_het_han', 'xin_huy'].includes(loai)) return 'do';
+  if (loai === 'chu_xin_doi_ngay') return 'cam';
   if (['dat_phong_chua_coc', 'chu_sua_dat_phong', 'can_da_gui_co_nguoi_dat', 'yeu_cau_moi'].includes(loai)) return 'cam';
   return 'xam';
 }
@@ -155,8 +160,8 @@ export function diemMoTuThongBao(tb: Pick<ThongBao, 'loai' | 'noiDung' | 'doiTuo
   switch (tb.loai) {
     case 'yeu_cau_moi': return id ? { kieu: 'cn9', yeuCauId: id } : null;
     case 'yeu_cau_da_chot': case 'yeu_cau_bi_tu_choi': case 'yeu_cau_het_han': return id ? { kieu: 's3-ket-qua', yeuCauId: id } : null;
-    case 'chu_ghi_dat_phong_cho_sale': case 'chu_sua_dat_phong': return id ? { kieu: 's3-dat-phong', id } : null;
-    case 'dat_phong_chua_coc': return id ? { kieu: 'dat-phong-chu', id } : null;
+    case 'chu_ghi_dat_phong_cho_sale': case 'chu_sua_dat_phong': case 'chu_xin_doi_ngay': return id ? { kieu: 's3-dat-phong', id } : null;
+    case 'dat_phong_chua_coc': case 'sale_tra_loi_doi_ngay': return id ? { kieu: 'dat-phong-chu', id } : null;
     case 'xin_huy': case 'tra_loi_huy':
       if (!id) return null;
       return vai === 'chu_nha' ? { kieu: 'dat-phong-chu', id } : { kieu: 's3-dat-phong', id };

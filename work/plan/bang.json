@@ -465,10 +465,44 @@
    "dang_cho": "Đức test tay"
   },
   {
+   "id": "BG15",
+   "loai": "BG",
+   "tieu_de": "\"Chủ nhà tự đổi số đêm đặt phòng của sale mà sale không được hỏi\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "BG14"
+   ],
+   "file": "work/backlog/BG15-xin-doi-ngay.md",
+   "pr": "[106]",
+   "task": {
+    "Code": {
+     "xong": 0,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Đức test tay"
+  },
+  {
    "id": "BG16",
    "loai": "BG",
    "tieu_de": "\"Giá năm 2027 phải lấy theo giá năm 2026 khi chưa đặt riêng\"",
-   "trang_thai": "dang-lam",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
@@ -494,7 +528,7 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Code đã xong, chưa đổi trạng thái (CL2.9)"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "EN1",

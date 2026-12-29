@@ -2,7 +2,7 @@
 id: BG16
 tieu_de: "Giá năm 2027 phải lấy theo giá năm 2026 khi chưa đặt riêng"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC4.2@7, YC4.5@7]
 truoc: []
 lien_quan: [BG11, US21, US24]
@@ -41,10 +41,10 @@ Tài liệu không nói rõ.
 - Mong đợi: tháng nào 2026 có giá thì 2027 có giá đó.
 
 ## Task
-- [x] BG16-TA1 Code
+- [x] BG16-TA1 Code · PR #107
 
 ## Nhật ký
-- 2026-12-29 · Claude · Tính lúc đọc, không chép dữ liệu; giá lễ không theo (YC4-H8) · PR #107, chưa gộp
+- 2026-12-29 · Claude · Tính lúc đọc, không chép dữ liệu; giá lễ không theo (YC4-H8) · PR #107, Tùng cho gộp; e2e gia-thang đổi theo NT11
 
 ## Bằng chứng
 tests/db/99_bg16_gia_theo_nam_truoc.sql, src/lib/gia.test.ts, src/man/CN6GiaCan.test.tsx; test database lọc YC4.2, YC4.5 xanh; 3 phép thử làm hỏng đạt.

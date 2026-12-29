@@ -44,7 +44,7 @@ Tài liệu không nói rõ.
 - [ ] BG13-TA1 Code
 
 ## Nhật ký
-- 2026-12-29 · Claude · PR #105, chưa gộp
+- 2026-12-29 · Claude · PR #105 đã gộp 29/12, staging đã chạy migration
 
 ## Bằng chứng
 tests/db/99_bg13_cho_huy.sql.
