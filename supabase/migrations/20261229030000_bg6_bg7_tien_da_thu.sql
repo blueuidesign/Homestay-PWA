@@ -729,12 +729,12 @@ begin
   perform 1 from public.can where id = v_b.can_id for no key update;
   select r.tien_thu_khach into v_thu from public.booking_rieng r where r.booking_id = v_b.id and r.nguoi_id = v_nguoi;
 
-  -- QT5.6: lệnh không đổi gì (gửi lại sau khi đã lưu) thì xong, không ghi lần hai.
-  if (v_b.ngay_nhan, v_b.ngay_tra, v_b.tien_phong, v_thu)
-     is not distinct from (p_ngay_nhan, p_ngay_tra, p_tra_chu, p_thu_khach) then
-    return;
-  end if;
   if p_sua_luc is not null and p_sua_luc is distinct from v_b.sua_luc then
+    -- QT5.6: gửi lại đúng lệnh đã lưu (mạng rớt, còn giữ lúc sửa cũ) thì xong, không báo lỗi, không ghi lần hai.
+    if (v_b.ngay_nhan, v_b.ngay_tra, v_b.tien_phong, v_thu)
+       is not distinct from (p_ngay_nhan, p_ngay_tra, p_tra_chu, p_thu_khach) then
+      return;
+    end if;
     raise exception 'Đặt phòng vừa được sửa ở máy khác. Mở lại để xem bản mới.' using errcode = 'P0001';
   end if;
 
