@@ -14,7 +14,7 @@ uoc_luong: 1 giờ
 thuc_te:
 can_duyet: [gộp PR, chạy migration]
 based_on: bbea469
-pr: []
+pr: [105]
 ngay_tao: 2026-12-29
 ---
 ## Mục tiêu
@@ -44,7 +44,7 @@ Tài liệu không nói rõ.
 - [ ] BG13-TA1 Code
 
 ## Nhật ký
-- 2026-12-29 · Claude · làm trên máy, chờ gộp PR 104 mới đẩy lên
+- 2026-12-29 · Claude · PR #105, chưa gộp
 
 ## Bằng chứng
 tests/db/99_bg13_cho_huy.sql.

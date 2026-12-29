@@ -45,7 +45,7 @@ Tài liệu không nói rõ.
 - [x] BG12-TA1 Code · PR #104
 
 ## Nhật ký
-- 2026-12-29 · Claude · Tùng chốt quy tắc; sửa trên nhánh claude/project-thread-b9asbw, chưa gộp
+- 2026-12-29 · Claude · Tùng chốt quy tắc; sửa trên nhánh claude/project-thread-b9asbw; đã gộp PR #104 theo "gộp 104", migration 20261229120000 đã chạy trên staging
 
 ## Bằng chứng
 tests/db/66, 72, 73, 75 đổi theo quy tắc mới, 99 mới.
