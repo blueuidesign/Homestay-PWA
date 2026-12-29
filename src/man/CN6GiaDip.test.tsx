@@ -91,7 +91,7 @@ describe('CN6-02 Giá ngày lễ, dịp đặc biệt (YC4.3)', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(cau);
     nhap('Từ ngày', '2027-09-02');
     expect(screen.queryByRole('alert')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Lưu giá' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Lưu giá' }));
     await waitFor(() => expect(dv.luuGiaDip).toHaveBeenCalledTimes(1));
   });
 
