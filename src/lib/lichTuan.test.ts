@@ -89,6 +89,9 @@ describe('YC2.5 · ô và thanh', () => {
     expect(nhanTien('chua_coc')).toBe('Chưa cọc');
     expect(nhanTien('da_thanh_toan')).toBe('Đã thanh toán');
     expect(nhanTien(null)).toBeNull();
+    // YC5-H20: chủ nhà sửa tiền phòng của đặt phòng đã thu đủ.
+    expect(nhanTien('da_thanh_toan', 2_700_000, 2_200_000)).toBe('Còn thu 500.000đ');
+    expect(nhanTien('da_thanh_toan', 1_900_000, 2_200_000)).toBe('Khách trả thừa 300.000đ');
   });
 
   it('YC2.5-NT7 đêm không có khách và chưa đặt giá thì ô hiện "–"', () => {

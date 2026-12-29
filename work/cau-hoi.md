@@ -613,6 +613,16 @@ Trả lời (Claude tự chốt, 20/11/2026, theo lời Tùng giao tự quyết:
 Gắn ở: YC11.
 Trả lời (Claude tự chốt, 20/11/2026, theo lời Tùng giao tự quyết: "Theo tôi những phần có thể suy luận bằng logic này thì bạn cứ tự làm nhé, tự nghiên cứu, tự quyết."): Chỉ đặt phòng "Chưa cọc", như quy tắc gốc, DLM.5 và hình CN8 (3.700.000đ). Sửa lại ngày 20/11/2026: lần chốt đầu (gồm cả phần còn lại của đặt phòng đã cọc) làm số tháng 10 thành 4.900.000đ vì B1 đã cọc, trái DLM.5, canvas và YC11.1-NT9. Phần còn thu của đặt phòng đã cọc xem ở chi tiết đặt phòng (YC5.5). Ghi vào YC11 r3, sửa YC11.1-NT13.
 
+### YC11-H10 · da-tra-loi
+"Chưa thu tiền" có gồm phần còn thu của đặt phòng đã cọc không (hỏi lại, thay YC11-H9 do Claude tự chốt)?
+Gắn ở: YC11.
+Trả lời (Tùng chốt, 29/12/2026: "tôi đồng ý 5 đề xuất của phần này" rồi "ok theo ý vừa trao đổi để sửa vào 5 đề xuất kia"): Có. Tính theo tiền phòng lúc khách đặt, vào tháng nhận phòng; tháng 10 của bộ số mẫu là 4.900.000đ. Canvas CN8 còn ghi 3.700.000đ, sửa sau. Ghi vào YC11 r5.
+
+### YC5-H20 · da-tra-loi
+Đặt phòng đã thu đủ mà tiền phòng đổi thì ghi thế nào?
+Gắn ở: YC5.5, QT6.1.
+Trả lời (Tùng chốt, 29/12/2026: "nếu giá phòng lúc tôi đặt và cọc là 1000000, thì khi tôi đến ở giá phòng có thay đổi theo thời điểm thì đấy là việc của homestay, chứ tôi chỉ biết thuê phòng 1 triệu thôi chứ", rồi "ok theo ý vừa trao đổi để sửa vào 5 đề xuất kia"): Giá lúc khách đặt được giữ, đổi bảng giá không đổi đơn cũ. Chỉ khi chủ nhà tự sửa tiền của chính đơn đã thu đủ thì ghi còn thu hoặc khách trả thừa. Tiền phòng mới thấp hơn cọc thì chặn hoàn tác. Ghi vào YC5 r8, QT6 r2.
+
 ## YC12
 
 ### YC12-H2 · da-tra-loi

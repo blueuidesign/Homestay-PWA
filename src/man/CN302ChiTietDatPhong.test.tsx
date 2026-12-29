@@ -95,6 +95,26 @@ describe('YC5.5 · CN3-02 Chi tiết đặt phòng', () => {
     expect(screen.queryByRole('button', { name: /Đã thu đủ|Hoàn tác/ })).toBeNull();
   });
 
+  it('YC5-H20 thu đủ 2.200.000đ rồi tăng lên 2.700.000đ: ghi còn thu 500.000đ, bấm thu nốt thì về "Đã thanh toán"', async () => {
+    const dv = dichVu({ ...B1, trangThaiTien: 'da_thanh_toan', coHoanTac: true, tienPhong: 2_700_000, daThu: 2_200_000 });
+    ve(dv);
+    expect(await screen.findByText('Còn thu thêm')).toBeInTheDocument();
+    expect(tien().getByText('Khách đã trả').nextSibling).toHaveTextContent('2.200.000đ');
+    expect(tien().getByText('Còn lại').nextSibling).toHaveTextContent('500.000đ');
+    fireEvent.click(screen.getByRole('button', { name: 'Đã thu đủ 500.000đ' }));
+    expect(await screen.findByRole('button', { name: 'Hoàn tác: chưa thu đủ' })).toBeInTheDocument();
+    expect(screen.getByText('Đã thanh toán')).toBeInTheDocument();
+    expect(tien().getByText('Còn lại').nextSibling).toHaveTextContent('0đ');
+  });
+
+  it('YC5-H20 thu đủ 2.200.000đ rồi giảm còn 1.900.000đ: ghi khách trả thừa 300.000đ, không có số âm', async () => {
+    ve(dichVu({ ...B1, trangThaiTien: 'da_thanh_toan', coHoanTac: false, tienPhong: 1_900_000, daThu: 2_200_000 }));
+    await screen.findByRole('region', { name: 'Tiền' });
+    expect(tien().getByText('Khách trả thừa').nextSibling).toHaveTextContent(/^300\.000đ$/);
+    expect(screen.getByRole('button', { name: 'Đã trả lại khách 300.000đ' })).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/-\d/);
+  });
+
   it('YC5.5 HV8 lệnh thu đủ bị database từ chối thì toast, nhãn giữ nguyên', async () => {
     ve(dichVu(B1, { daThuDu: vi.fn(async () => { throw new Error('mạng'); }) }));
     fireEvent.click(await screen.findByRole('button', { name: 'Đã thu đủ 1.200.000đ' }));

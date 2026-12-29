@@ -180,3 +180,12 @@ describe('YC5.6 · form sửa đặt phòng', () => {
     expect(kiemNgay([B1].filter((b) => b.id !== 'B1'), 'c1509', '2026-10-10', '2026-10-12').loai).toBe('khong-trung');
   });
 });
+
+describe('YC5-H20 · còn lại khi đã thu đủ', () => {
+  it('YC5-H20 còn lại = tiền phòng trừ số đã thu; âm là khách trả thừa; không có số đã thu thì 0', () => {
+    expect(tienConLai(2_700_000, 1_000_000, 'da_thanh_toan', 2_200_000)).toBe(500_000);
+    expect(tienConLai(1_900_000, 1_000_000, 'da_thanh_toan', 2_200_000)).toBe(-300_000);
+    expect(tienConLai(2_200_000, 1_000_000, 'da_thanh_toan', null)).toBe(0);
+    expect(tienConLai(2_200_000, 1_000_000, 'da_coc', null)).toBe(1_200_000);
+  });
+});

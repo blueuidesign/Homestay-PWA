@@ -144,6 +144,23 @@ describe('YC10.4 · S6-05 Đặt phòng nhanh', () => {
     expect(o('Thu khách (đ)').value).toBe('1.700.000');
   });
 
+  it('BG7 rớt mạng sau khi đã lưu, sửa tiền thu rồi bấm lại: hiện câu của database, không báo đã ghi, lần sau dùng mã mới', async () => {
+    const cau = 'Lần bấm trước đã lưu rồi: Villa Tuần Châu, 10/10 → 12/10, 3.400.000đ. Phần vừa sửa chưa được lưu, hãy mở đặt phòng đó để sửa.';
+    const ghi = vi.fn().mockRejectedValueOnce(new TypeError('Failed to fetch')).mockRejectedValueOnce(new LoiNguoiDung(cau)).mockResolvedValue('V2');
+    const { onDaLuu } = veS605(dvGia({ ghi }));
+    await waitFor(() => expect(o('Trả chủ (đ)').value).toBe('1.400.000'));
+    fireEvent.click(nutDat());
+    await screen.findByText('Chưa lưu được, bấm lại khi có mạng');
+    fireEvent.change(o('Thu khách (đ)'), { target: { value: '1.700.000' } });
+    fireEvent.click(nutDat());
+    expect(await screen.findByText(cau)).toBeInTheDocument();
+    expect(onDaLuu).not.toHaveBeenCalled();
+    fireEvent.click(nutDat());
+    await waitFor(() => expect(ghi).toHaveBeenCalledTimes(3));
+    expect(ghi.mock.calls[1]![0].clientId).toBe(ghi.mock.calls[0]![0].clientId);
+    expect(ghi.mock.calls[2]![0].clientId).not.toBe(ghi.mock.calls[0]![0].clientId);
+  });
+
   it('HV2-NT1 HV2-NT2 lệnh ghi hỏng vì mạng thì báo chưa lưu; có mạng lại không tự gửi; bấm lại gửi cùng mã lần gửi', async () => {
     const ghi = vi.fn().mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValue('V2');
     const { onDaLuu } = veS605(dvGia({ ghi }));

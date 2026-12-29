@@ -65,7 +65,7 @@ type DongChiTiet = {
   id: string; can_id: string; ma_can: string; ngay_nhan: string; ngay_tra: string; gio_nhan: string | null; gio_tra: string | null;
   tien_phong: number; tien_coc: number | null; trang_thai_tien: TrangThaiTien | null; co_hoan_tac: boolean; trang_thai: string;
   ghi_chu: string | null; sale_id: string | null; ten_sale: string | null; sdt_sale: string | null; sale_da_xoa: boolean;
-  ten_khach: string | null; sdt_khach: string | null; so_khach: number | null; sua_luc?: string | null;
+  ten_khach: string | null; sdt_khach: string | null; so_khach: number | null; sua_luc?: string | null; da_thu?: number | null;
 };
 
 /** YC5.5: đổi một dòng của fn_chi_tiet_dat_phong ra dữ liệu màn. Tiền là số nguyên đồng. */
@@ -77,6 +77,7 @@ export function docChiTiet(d: DongChiTiet): ChiTietDatPhong {
     trangThaiTien: d.trang_thai_tien, coHoanTac: !!d.co_hoan_tac, daHuy: d.trang_thai === 'da_huy',
     ghiChu: d.ghi_chu, saleId: d.sale_id, tenSale: d.ten_sale, sdtSale: d.sdt_sale, saleDaXoa: !!d.sale_da_xoa,
     tenKhach: d.ten_khach, sdtKhach: d.sdt_khach, soKhach: d.so_khach, suaLuc: d.sua_luc ?? null,
+    daThu: d.da_thu === null || d.da_thu === undefined ? null : Number(d.da_thu),
   };
 }
 

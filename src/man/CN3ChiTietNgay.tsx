@@ -30,7 +30,7 @@ function DongCoKhach(props: { can: CanLich; b: DatPhongLich; mau?: string; onMo:
       )}
       <div className="cn3-hang"><Icon co={14}>{ICON_LICH}</Icon><span>{khoangNgay(b.ngayNhan, b.ngayTra)}</span></div>
       {b.tienPhong !== undefined && (
-        <div className="cn3-hang"><Icon co={14}>{ICON_VI}</Icon><span>{chuTien(b.tienPhong, b.trangThaiTien, b.tienCoc)}</span></div>
+        <div className="cn3-hang"><Icon co={14}>{ICON_VI}</Icon><span>{chuTien(b.tienPhong, b.trangThaiTien, b.tienCoc, b.daThu)}</span></div>
       )}
       {b.ghiChu && <div className="cn3-hang"><Icon co={14}>{ICON_GHI_CHU}</Icon><span className="cn3-ghi-chu">{b.ghiChu}</span></div>}
     </li>

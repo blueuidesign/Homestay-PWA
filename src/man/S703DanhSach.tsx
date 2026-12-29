@@ -63,7 +63,9 @@ export function S703DanhSach(props: {
     try {
       const kq = await dv.lay(boQua);
       if (so !== lan.current) return;
-      datDong((cu) => (them && cu ? [...cu, ...kq.dong] : kq.dong));
+      datDong((cu) => (them && cu
+        // BG8: có đơn mới chen vào giữa hai lần tải thì trang sau lặp lại dòng cuối trang trước; giữ một dòng.
+        ? [...cu, ...kq.dong.filter((d) => !cu.some((x) => x.id === d.id))] : kq.dong));
       datConNua(kq.conNua);
     } catch {
       if (so === lan.current) datLoi(true);

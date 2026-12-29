@@ -8,7 +8,7 @@ const CT = {
   can_id: 'villa', ma_can: 'Villa Tuần Châu', toa_nha_id: null, ten_toa: null, so_phong_ngu: 4, so_giuong: 3, loai_view: 'bien',
   chu_can_ten: 'Chú Bình', chu_can_sdt: '0904123330', gia_chu_thuong: 1400000, gia_chu_cuoi_tuan: null,
   anh: [{ id: 'a1', duong_dan: 'hung/a.jpg' }],
-  dat_phong: [{ id: 'V1', ngay_nhan: '2026-09-20', ngay_tra: '2026-09-22', tra_chu: 2800000, thu_khach: 3400000 }],
+  dat_phong: [{ id: 'V1', ngay_nhan: '2026-09-20', ngay_tra: '2026-09-22', tra_chu: 2800000, thu_khach: 3400000, sua_luc: '2026-09-01T00:00:00+07:00' }],
 };
 
 function sbGia(kq: Record<string, { data?: unknown; error?: unknown }>) {
@@ -43,7 +43,7 @@ describe('YC10.3 · dịch vụ căn tự nhập', () => {
     const g = sbGia({ fn_can_tu_nhap: { data: CT } });
     const ct = await taoDichVuCanTuNhapSupabase(g.sb).doc('villa');
     expect(g.rpc).toHaveBeenCalledWith('fn_can_tu_nhap', { p_can_id: 'villa' });
-    expect(ct.datPhong).toEqual([{ id: 'V1', ngayNhan: '2026-09-20', ngayTra: '2026-09-22', traChu: 2_800_000, thuKhach: 3_400_000 }]);
+    expect(ct.datPhong).toEqual([{ id: 'V1', ngayNhan: '2026-09-20', ngayTra: '2026-09-22', traChu: 2_800_000, thuKhach: 3_400_000, suaLuc: '2026-09-01T00:00:00+07:00' }]);
     expect(ct.anh).toEqual([{ id: 'a1', url: 'https://kho/hung/a.jpg' }]);
     expect([ct.tenChu, ct.soDienThoai, ct.giaThuong, ct.giaCuoiTuan]).toEqual(['Chú Bình', '0904123330', 1_400_000, null]);
   });

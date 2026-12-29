@@ -67,6 +67,10 @@ describe('YC11.1 · chữ trên CN8', () => {
     expect(dongPhuChuaThu({ ...B2, conNgay: -2 })).toBe('Chưa cọc · đã nhận phòng');
     expect(dongChinhChuaThu({ ...B2, saleId: null, ten: null, khachLe: true })).toBe('Khách lẻ · 17/10 → 19/10');
   });
+  it('YC11-H10 YC5-H20 dòng phụ: đã cọc ghi "còn thu", thu đủ rồi tăng tiền ghi "còn thu thêm"', () => {
+    expect(dongPhuChuaThu({ ...B2, trangThaiTien: 'da_coc' })).toBe('Đã cọc, còn thu · nhận phòng sau 10 ngày');
+    expect(dongPhuChuaThu({ ...B2, trangThaiTien: 'da_thanh_toan' })).toBe('Còn thu thêm · nhận phòng sau 10 ngày');
+  });
 });
 
 describe('YC11.1 · đọc dữ liệu fn_thong_ke_chu', () => {

@@ -106,6 +106,15 @@ describe('YC11.3 · S7-03 đặt phòng và yêu cầu của sale', () => {
     expect(screen.queryByRole('button', { name: 'Xem thêm' })).not.toBeInTheDocument();
   });
 
+  it('BG8 YC11.3 có đơn mới chen vào giữa hai lần đọc thì "Xem thêm" không hiện một dòng hai lần', async () => {
+    const dau = { dong: Array.from({ length: 50 }, (_, i) => D({ id: `a${i}`, maCan: `A${i}`, trangThai: 'da_huy' })), conNua: true };
+    const sau = { dong: [dau.dong[49]!, D({ id: 'cuoi', maCan: '3402', tenToa: null, trangThai: 'da_huy' })], conNua: false };
+    ve({ dv: dv(dau, sau) });
+    fireEvent.click(await screen.findByRole('button', { name: 'Xem thêm' }));
+    expect(await screen.findByText('3402 · 10/10 → 12/10')).toBeInTheDocument();
+    expect(screen.getAllByText(/A49 · /)).toHaveLength(1);
+  });
+
   it('HV2 chưa tải được thì Thử lại', async () => {
     const lay = vi.fn().mockRejectedValueOnce(new Error('mạng')).mockResolvedValue(TAT_CA);
     ve({ dv: { lay } });

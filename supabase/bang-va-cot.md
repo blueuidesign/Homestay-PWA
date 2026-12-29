@@ -92,10 +92,12 @@ RLS: bật
 | gio_nhan | time without time zone | có |  |
 | gio_tra | time without time zone | có |  |
 | trang_thai_tien_truoc | text | có |  |
+| da_thu | bigint | có |  |
 
 Ràng buộc:
 - booking_can_id_fkey: FOREIGN KEY (can_id) REFERENCES can(id)
 - booking_client_id_khong_trung: UNIQUE (tao_boi, client_id)
+- booking_da_thu_check: CHECK ((da_thu >= 0))
 - booking_huy_tra_loi_boi_fkey: FOREIGN KEY (huy_tra_loi_boi) REFERENCES profiles(id)
 - booking_huy_tra_loi_check: CHECK ((huy_tra_loi = ANY (ARRAY['dong_y'::text, 'tu_choi'::text])))
 - booking_huy_xin_boi_fkey: FOREIGN KEY (huy_xin_boi) REFERENCES profiles(id)
@@ -700,7 +702,7 @@ Policy:
 - fn_chap_nhan_yeu_cau(p_yeu_cau_id uuid) → jsonb · security definer · gọi được: authenticated
 - fn_chi_tiet_can_cua_toi(p_can_id uuid, p_tu date) → jsonb · security definer · gọi được: authenticated
 - fn_chi_tiet_chu_nha(p_ket_noi_id uuid, p_ngay date) → jsonb · security definer · gọi được: authenticated
-- fn_chi_tiet_dat_phong(p_booking_id uuid) → TABLE(id uuid, can_id uuid, ma_can text, ngay_nhan date, ngay_tra date, gio_nhan time without time zone, gio_tra time without time zone, tien_phong bigint, tien_coc bigint, trang_thai_tien text, co_hoan_tac boolean, trang_thai text, nguon text, ghi_chu text, sale_id uuid, ten_sale text, sdt_sale text, sale_da_xoa boolean, ten_khach text, sdt_khach text, so_khach integer, sua_luc timestamp with time zone) · security definer · gọi được: authenticated
+- fn_chi_tiet_dat_phong(p_booking_id uuid) → TABLE(id uuid, can_id uuid, ma_can text, ngay_nhan date, ngay_tra date, gio_nhan time without time zone, gio_tra time without time zone, tien_phong bigint, tien_coc bigint, trang_thai_tien text, co_hoan_tac boolean, trang_thai text, nguon text, ghi_chu text, sale_id uuid, ten_sale text, sdt_sale text, sale_da_xoa boolean, ten_khach text, sdt_khach text, so_khach integer, sua_luc timestamp with time zone, da_thu bigint) · security definer · gọi được: authenticated
 - fn_chon_vai(p_vai text) → void · security definer · gọi được: authenticated
 - fn_chu_xem_yeu_cau(p_yeu_cau_id uuid) → jsonb · security definer · gọi được: authenticated
 - fn_da_thu_du(p_booking_id uuid) → text · security definer · gọi được: authenticated
@@ -774,7 +776,7 @@ Policy:
 - fn_sua_booking(p_booking_id uuid, p_sua_luc timestamp with time zone, p_can_id uuid, p_ngay_nhan date, p_ngay_tra date, p_tien_phong bigint, p_trang_thai_tien text, p_tien_coc bigint, p_ten_khach text, p_sdt_khach text, p_so_khach integer, p_gio_nhan time without time zone, p_gio_tra time without time zone, p_ghi_chu text) → timestamp with time zone · security definer · gọi được: authenticated
 - fn_sua_can(p_can_id uuid, p_sua jsonb) → void · security definer · gọi được: authenticated
 - fn_sua_can_tu_nhap(p_can_id uuid, p_sua jsonb) → void · security definer · gọi được: authenticated
-- fn_sua_dat_phong_tu_ghi(p_booking_id uuid, p_ngay_nhan date, p_ngay_tra date, p_tra_chu bigint, p_thu_khach bigint) → void · security definer · gọi được: authenticated
+- fn_sua_dat_phong_tu_ghi(p_booking_id uuid, p_ngay_nhan date, p_ngay_tra date, p_tra_chu bigint, p_thu_khach bigint, p_sua_luc timestamp with time zone) → void · security definer · gọi được: authenticated
 - fn_sua_ho_so(p_ten text, p_ten_hien_thi text, p_so text, p_anh text) → void · security definer · gọi được: authenticated
 - fn_tab_can_sale() → TABLE(nhom text, can_id uuid, ma_can text, ten_toa text, so_phong_ngu smallint, so_giuong smallint, loai_view text, khach_den date, ket_noi_id uuid, chu_id uuid, ten_chu text, chu_da_xoa_tai_khoan boolean, cap_nhat_luc timestamp with time zone, chu_can_ten text, chu_ngung boolean) · security definer · gọi được: authenticated
 - fn_tao_booking(p_can_id uuid, p_ngay_nhan date, p_ngay_tra date, p_tien_phong bigint, p_client_id uuid, p_sale_id uuid, p_ten_khach text, p_sdt_khach text, p_trang_thai_tien text, p_tien_coc bigint, p_so_khach integer, p_gio_nhan time without time zone, p_gio_tra time without time zone, p_ghi_chu text) → uuid · security definer · gọi được: authenticated
@@ -816,6 +818,7 @@ Policy:
 - kiem_can_tu_nhap(p_nguoi uuid, p_can_id uuid, p_ten text, p_sdt text, p_ma text, p_so_pn integer, p_toa uuid, p_view text, p_so_giuong integer, p_gia_thuong bigint, p_gia_cuoi_tuan bigint, p_bat_buoc text[]) → void · security definer
 - kiem_dat_phong_tu_ghi(p_can_id uuid, p_bo_id uuid, p_ngay_nhan date, p_ngay_tra date, p_tra_chu bigint, p_thu_khach bigint) → void · security definer
 - kiem_du_lieu_booking(p_ngay_nhan date, p_ngay_tra date, p_tien_phong bigint, p_trang_thai_tien text, p_tien_coc bigint, p_ten_khach text, p_sdt_khach text, p_so_khach integer, p_ghi_chu text, OUT o_trang_thai_tien text, OUT o_tien_coc bigint, OUT o_ten_khach text, OUT o_sdt_khach text, OUT o_ghi_chu text) → record
+- kiem_gui_lai_booking(p_id uuid, p_can_id uuid, p_ngay_nhan date, p_ngay_tra date, p_tien_phong bigint, p_sale_id uuid, p_trang_thai_tien text, p_tien_coc bigint, p_ten_khach text, p_sdt_khach text, p_so_khach integer, p_ghi_chu text, p_thu_khach bigint) → uuid
 - kiem_lenh_gui_khach(p_nguoi uuid, p_can_ids uuid[], p_tu date, p_den date) → void · security definer
 - kiem_tien_dem(p_booking_id uuid) → void · security definer
 - lam_sach_loi(p text, p_toi_da integer) → text
@@ -850,6 +853,7 @@ Policy:
 - tg_yeu_cau_can_chua_an() → trigger · security definer
 - thong_bao_bat(p_nguoi uuid, p_loai text) → boolean · security definer
 - tien_cac_dem(p_can_id uuid, p_ngay_nhan date, p_ngay_tra date, p_tong bigint) → bigint[] · security definer
+- tien_con_lai(p_trang_thai_tien text, p_tien_phong bigint, p_tien_coc bigint, p_da_thu bigint) → bigint
 - tien_dem_tu_ghi(p_can_id uuid, p_ngay_nhan date, p_ngay_tra date, p_tong bigint) → bigint[] · security definer
 - trang_thai_link_moi(p_link link_moi) → text · security definer
 - xin_lich_cua_toi() → TABLE(ma text, so_lan_gui integer, gui_cuoi_luc timestamp with time zone, so_chu_dong_y integer, co_nguon boolean) · gọi được: authenticated

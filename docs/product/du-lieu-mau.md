@@ -3,7 +3,7 @@ id: DLM
 tieu_de: Bộ dữ liệu mẫu
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 1
+rev: 2
 ---
 # Bộ dữ liệu mẫu chung (DLM)
 
@@ -63,7 +63,7 @@ B9 là booking nằm giữa hai tháng. Đặt ở tháng 11 – 12 để không
 - Theo căn: 1509 6.700.000đ (7 đêm: B1, B3, B5, B7). 3402 5.100.000đ (6 đêm: B2, B4, B6, B8).
 - Công suất: 13 / (2 × 31) = 13/62 = 21.0%.
 - Theo người bán, giảm dần: Sale Hùng 4.000.000đ (B1, B3), Sale Lan 3.500.000đ (B2, B4), Khách lẻ 2.600.000đ (B5, B6), Sale Minh 1.700.000đ (B7, B8). Cộng 11.800.000đ.
-- Chưa thu tiền (Chưa cọc): B2 Sale Lan 17/10 → 19/10, 1.900.000đ, "nhận phòng sau 10 ngày"; B5 Khách lẻ 13/10 → 15/10, 1.800.000đ, "nhận phòng sau 6 ngày". Tổng 3.700.000đ.
+- Chưa thu tiền `[r2 · sửa]` (YC11-H10): B1 Sale Hùng 10/10 → 12/10, còn 1.200.000đ, "nhận phòng sau 3 ngày"; B2 Sale Lan 17/10 → 19/10, 1.900.000đ, "nhận phòng sau 10 ngày"; B5 Khách lẻ 13/10 → 15/10, 1.800.000đ, "nhận phòng sau 6 ngày". Tổng 4.900.000đ.
 - Mục "Đặt phòng sắp tới" (nhận từ 07/10): B1, B5, B6, B2, B7, B8. Danh sách này là một phần của tháng, nên tổng của nó không bằng doanh thu tháng.
 - Biểu đồ 6 tháng: cột T9 9.6tr, T10 11.8tr. Các cột T5 đến T8 giữ số canvas (có "7.2tr", "13.4tr").
 - Chi tiết ngày 10/10 (CN3): 1509 có B1; 3402 trống.
@@ -116,3 +116,4 @@ Hùng tìm 10/10 → 12/10, 2 đêm (trạng thái 06/10, trước khi gửi yê
 - Căn và giá tháng 10 đến 12/2026: 1509, 3402 của Chị Hoa; 1103 của Anh Tuấn; Villa Tuần Châu là căn tự nhập của Sale Hùng (chủ căn Chú Bình, giá chủ 1.400.000đ).
 - Kết nối: Chị Hoa chia sẻ **tất cả căn** cho Sale Hùng; chia sẻ **chỉ 1509** cho Sale Lan (khác bộ đầy đủ, để thử phạm vi chọn căn); Sale Nga **chưa kết nối** (để thử người ngoài); Hùng chưa kết nối Anh Tuấn.
 - Đặt phòng: mỗi test tự tạo đặt phòng nó cần, theo mã ví dụ QT.
+| r2 | 2026-12-29 | Claude (Tùng chốt) | claude/project-thread-b9asbw | Chưa thu tiền gồm B1 còn 1.200.000đ, tổng 4.900.000đ (YC11-H10) | DLM.5 |

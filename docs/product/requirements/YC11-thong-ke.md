@@ -3,7 +3,7 @@ id: YC11
 tieu_de: Thống kê
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 4
+rev: 5
 ban: 1
 ---
 # YC11 · Thống kê
@@ -16,7 +16,7 @@ Vì sao quan trọng: đây là chỗ người dùng tin hay không tin app. M�
 
 ## Luồng chính
 
-Ngày 07/10/2026, Chị Hoa mở tab Thống kê. "DOANH THU THÁNG 10: 11.800.000đ", "+22.9% so với tháng 9". Phòng 1509 6.700.000đ, phòng 3402 5.100.000đ. "ĐÊM CÓ KHÁCH 13/62", "CÔNG SUẤT 21.0%". Theo người bán: Sale Hùng 4.000.000đ, Sale Lan 3.500.000đ, Khách lẻ 2.600.000đ, Sale Minh 1.700.000đ. "CHƯA THU TIỀN 3.700.000đ": B2 Sale Lan 17/10 → 19/10 1.900.000đ "Chưa cọc · nhận phòng sau 10 ngày", B5 Khách lẻ 13/10 → 15/10 1.800.000đ "nhận phòng sau 6 ngày" (DLM.5).
+Ngày 07/10/2026, Chị Hoa mở tab Thống kê. "DOANH THU THÁNG 10: 11.800.000đ", "+22.9% so với tháng 9". Phòng 1509 6.700.000đ, phòng 3402 5.100.000đ. "ĐÊM CÓ KHÁCH 13/62", "CÔNG SUẤT 21.0%". Theo người bán: Sale Hùng 4.000.000đ, Sale Lan 3.500.000đ, Khách lẻ 2.600.000đ, Sale Minh 1.700.000đ. "CHƯA THU TIỀN 4.900.000đ" [r5 · sửa]: B1 Sale Hùng 10/10 → 12/10 còn 1.200.000đ "Đã cọc, còn thu", B2 Sale Lan 17/10 → 19/10 1.900.000đ "Chưa cọc · nhận phòng sau 10 ngày", B5 Khách lẻ 13/10 → 15/10 1.800.000đ "nhận phòng sau 6 ngày" (DLM.5).
 
 Cùng ngày, Sale Hùng mở tab Thống kê. "TIỀN CHÊNH THÁNG 10: 1.600.000đ", "+33.3% so với tháng 9". "ĐẶT PHÒNG 6 · Tháng 9: 4", "DOANH SỐ 10.600.000đ · Tháng 9: 9.800.000đ". Theo chủ nhà: Chị Hoa 4.800.000đ · chênh 800.000đ, Anh Tuấn 4.200.000đ · chênh 600.000đ, Chú Bình 1.600.000đ · chênh 200.000đ. "CHỜ CHỦ NHÀ CHẤP NHẬN: 1", Y1 À La Carte 2208 · 10/10 → 12/10, "Gửi 14:20 · Anh Tuấn chưa trả lời" (DLM.6).
 
@@ -38,7 +38,7 @@ Không thuộc YC này (dễ tưởng là có):
 | Công suất | Số đêm có khách chia (số căn × số đêm của tháng), làm tròn một số lẻ. Mẫu số là tổng số đêm của tháng mà từng căn đã có và chưa ẩn hay xóa (từ ngày tạo căn); đêm có khách của căn đã ẩn vẫn tính ở tử số (YC11-H7) [r2 · sửa] | 13 / (2 × 31) = 21.0%; căn thêm ngày 16/10 góp 16 đêm |
 | So với tháng trước | (tháng này − tháng trước) / tháng trước, làm tròn một số lẻ, có dấu + hay −. Tháng trước bằng 0 thì không có dòng so sánh | (11.800.000 − 9.600.000) / 9.600.000 = +22.9% |
 | Khách lẻ | Đặt phòng chủ nhà ghi không gắn sale vào dòng "Khách lẻ" | B5, B6: 2.600.000đ |
-| Chưa thu tiền | Đặt phòng chưa hủy, trạng thái tiền "Chưa cọc". Số tiền là tiền phòng. Đặt phòng đã cọc không có dòng; phần còn thu xem ở chi tiết đặt phòng (YC5.5) (YC11-H9) [r3 · sửa] | 1.900.000đ + 1.800.000đ = 3.700.000đ |
+| Chưa thu tiền | Đặt phòng chưa hủy còn tiền phải thu, tính vào tháng của ngày nhận. Số tiền là phần còn thu: chưa cọc thì cả tiền phòng, đã cọc thì tiền phòng trừ cọc, đã thanh toán mà chủ nhà sửa tiền phòng lên thì phần thu thêm (YC5-H20). Theo tiền phòng của đặt phòng, không theo bảng giá hiện tại (YC11-H10, Tùng chốt 29/12/2026) [r5 · sửa] | 1.200.000đ + 1.900.000đ + 1.800.000đ = 4.900.000đ |
 | Đặt phòng của sale | Đặt phòng có sale đứng tên: thành từ yêu cầu, chủ nhà ghi cho sale (YC5.2), sale tự ghi cho căn tự nhập (YC10.4). Yêu cầu chưa được chấp nhận không tính (QT3.1). Đặt phòng ở căn của tôi (QD5) không tính, và bản 1 không có thống kê riêng cho căn của tôi (YC11-H1) [r2 · sửa] | 6 đặt phòng |
 | Đếm số đặt phòng | Mỗi đặt phòng đếm một lần, ở tháng của ngày nhận phòng (YC11-H6) [r2 · thêm] | 30/09 → 02/10 đếm ở tháng 9 |
 | Giá bán chia theo đêm | Mỗi đêm lấy phần giá bán theo tỉ lệ tiền đêm đó trong tiền phòng, làm tròn xuống tới đồng, phần dư dồn vào đêm cuối; tiền phòng bằng 0 thì chia đều. Tiền chênh tháng = phần giá bán các đêm của tháng trừ giá chủ các đêm đó (YC11-H2) [r2 · thêm] | Giá chủ 1.000.000đ + 1.000.000đ, giá bán 2.500.000đ: mỗi đêm 1.250.000đ |
@@ -75,7 +75,7 @@ Bản 1 · rủi ro: cao · Màn: CN8, CN8-00
 | 4 | Xem độ kín | "ĐÊM CÓ KHÁCH 13/62", "CÔNG SUẤT 21.0%" | Đêm có khách, số căn |
 | 5 | Xem biểu đồ | "DOANH THU 6 THÁNG": 6 cột, số rút gọn trên đầu ("9.6tr", "11.8tr"), nhãn "T5" đến "T10"; cột tháng đang xem đậm, cột khác nhạt; tháng không có đặt phòng không có thanh, không có số | Doanh thu 6 tháng |
 | 6 | Xem theo người bán | "DOANH THU THEO NGƯỜI BÁN", xếp theo tiền giảm dần, có dòng "Khách lẻ"; không có giá bán | Doanh thu theo người bán |
-| 7 | Xem chưa thu | "CHƯA THU TIỀN 3.700.000đ", mỗi dòng người bán và ngày, "Chưa cọc · nhận phòng sau 10 ngày", số tiền | Theo quy tắc Chưa thu tiền; số ngày tính theo hôm nay giờ Việt Nam |
+| 7 | Xem chưa thu | "CHƯA THU TIỀN 4.900.000đ", mỗi dòng người bán và ngày, "Chưa cọc · nhận phòng sau 10 ngày" hoặc "Đã cọc, còn thu · …" hoặc "Còn thu thêm · …", số tiền còn thu [r5 · sửa] | Theo quy tắc Chưa thu tiền; số ngày tính theo hôm nay giờ Việt Nam |
 | 8 | Chạm T09, T11 hay ‹ › | Mọi số đổi theo tháng đó; biểu đồ dời cửa sổ 6 tháng tới tháng đang xem | Như bước 1 |
 | 9 | Tháng chưa có đặt phòng | CN8-00: "0đ", "Chưa có đặt phòng", hai phòng 0đ, đêm có khách 0, công suất 0%, không có dòng so sánh; "Chưa có đặt phòng trong tháng."; "Không có khoản nào chưa thu." | Như bước 1 |
 
@@ -90,11 +90,11 @@ Tiêu chí:
 - **YC11.1-NT6** Khi doanh thu một tháng là 13.400.000đ, thì cột ghi "13.4tr". · unit
 - **YC11.1-NT7** Khi tháng 10 có 4 người bán, thì dòng xếp Sale Hùng 4.000.000đ, Sale Lan 3.500.000đ, Khách lẻ 2.600.000đ, Sale Minh 1.700.000đ, cộng bằng 11.800.000đ. · database, unit
 - **YC11.1-NT8** Khi Chị Hoa đọc thống kê, thì dữ liệu trả về không có giá bán, tiền chênh, mức cộng, và không có đặt phòng của chủ nhà khác. · database
-- **YC11.1-NT9** Khi có B2 và B5 chưa cọc, thì "CHƯA THU TIỀN" ghi 3.700.000đ và B2 ghi "nhận phòng sau 10 ngày" ngày 07/10. · database, unit
+- **YC11.1-NT9** Khi có B2 và B5 chưa cọc, thì "CHƯA THU TIỀN" có B2, B5 theo cả tiền phòng và B2 ghi "nhận phòng sau 10 ngày" ngày 07/10. · database, unit
 - **YC11.1-NT10** Khi chủ nhà đánh dấu đã thu đủ B2 (YC5.5), thì B2 không còn ở "CHƯA THU TIỀN". · database
 - **YC11.1-NT11** Khi tháng chưa có đặt phòng, thì mọi số ghi 0, không có dòng so sánh, và có hai dòng "Chưa có đặt phòng trong tháng.", "Không có khoản nào chưa thu." · unit
 - **YC11.1-NT12** Khi chủ nhà có 1509 từ trước và thêm căn mới ngày 16/10, thì mẫu số công suất tháng 10 là 31 + 16 = 47 đêm. [r2 · thêm] · database
-- **YC11.1-NT13** Khi B1 đã cọc 1.000.000đ còn thu 1.200.000đ, thì "CHƯA THU TIỀN" không có dòng B1 và tháng 10 vẫn ghi 3.700.000đ. [r3 · sửa] · database
+- **YC11.1-NT13** Khi B1 đã cọc 1.000.000đ còn thu 1.200.000đ, thì "CHƯA THU TIỀN" có dòng B1 1.200.000đ và tháng 10 ghi 4.900.000đ. [r5 · sửa] · database
 
 ## YC11.2 · Thống kê của sale
 
@@ -166,3 +166,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r2 | 2026-11-20 | Claude (QD25) | main | Claude tự chốt YC11-H1, H2, H3, H5, H6, H7, H8, H9; thêm YC11.1-NT12, NT13, YC11.2-NT9 đến NT11, YC11.3-NT8, NT9 | Quy tắc của nhóm, YC11.1, YC11.2, YC11.3 |
 | r3 | 2026-11-20 | Claude (QD25) | main | Sửa YC11-H9: chưa thu tiền chỉ gồm đặt phòng chưa cọc, khớp DLM.5 và CN8; sửa YC11.1-NT13 | Quy tắc của nhóm, YC11.1 |
 | r4 | 2026-11-20 | Claude (QD25) | US60-dat-phong-cua-sale | Claude tự chốt ba chỗ hở của YC11.3: đặt phòng đã hủy, câu hết hạn vì qua ngày nhận, mốc xếp | YC11.3 |
+| r5 | 2026-12-29 | Claude (Tùng chốt) | claude/project-thread-b9asbw | YC11-H10 thay YC11-H9: chưa thu tiền gồm phần còn thu của đặt phòng đã cọc và phần thu thêm; 3.700.000đ thành 4.900.000đ | Quy tắc của nhóm, Luồng chính, YC11.1 |

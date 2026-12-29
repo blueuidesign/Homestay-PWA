@@ -55,7 +55,7 @@ export function docChiTiet(d: Rpc): ChiTietCanTuNhap {
     tenChu: chu(d.chu_can_ten), soDienThoai: chu(d.chu_can_sdt), giaThuong: so(d.gia_chu_thuong), giaCuoiTuan: so(d.gia_chu_cuoi_tuan),
     anh: (Array.isArray(d.anh) ? (d.anh as Rpc[]) : []).map((a) => ({ id: String(a.id), url: chu(a.duong_dan) })),
     datPhong: (Array.isArray(d.dat_phong) ? (d.dat_phong as Rpc[]) : []).map((b) => ({
-      id: String(b.id), ngayNhan: String(b.ngay_nhan), ngayTra: String(b.ngay_tra), traChu: Number(b.tra_chu), thuKhach: so(b.thu_khach),
+      id: String(b.id), ngayNhan: String(b.ngay_nhan), ngayTra: String(b.ngay_tra), traChu: Number(b.tra_chu), thuKhach: so(b.thu_khach), suaLuc: chu(b.sua_luc),
     })),
   };
 }

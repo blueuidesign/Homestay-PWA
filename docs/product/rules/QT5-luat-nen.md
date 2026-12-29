@@ -3,7 +3,7 @@ id: QT5
 tieu_de: Luật nền
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 1
+rev: 2
 ---
 # QT5 · Luật nền
 
@@ -48,7 +48,7 @@ Dùng ở: YC5, YC7, YC8, YC9, YC10, YC11.
 Dùng ở: mọi YC.
 
 ## QT5.6 · Chống gửi trùng
-Mỗi lần người dùng bấm một việc ghi (thêm căn, đặt phòng, yêu cầu, mở app), app sinh một mã lần gửi và gửi kèm. Mạng rớt, app gửi lại cùng mã: database trả kết quả đã có, không ghi lần thứ hai.
+Mỗi lần người dùng bấm một việc ghi (thêm căn, đặt phòng, yêu cầu, mở app), app sinh một mã lần gửi và gửi kèm. Mạng rớt, app gửi lại cùng mã: database trả kết quả đã có, không ghi lần thứ hai. `[r2 · thêm]` Gửi lại cùng mã mà nội dung đã khác (người dùng sửa ô rồi mới bấm lại) thì database báo lần trước đã lưu và phần sửa chưa được lưu, không báo thành công (BG7).
 
 Dùng ở: YC3, YC5, YC9, YC10, YC12.
 
@@ -79,3 +79,4 @@ Giới hạn từng ô ghi ở mục Luật kiểm của YC có ô đó. Databas
 | Rev | Ngày | Người | Commit hoặc PR | Thay đổi | Mục bị đổi |
 |---|---|---|---|---|---|
 | r1 | 2026-11-18 | Claude | QD21-lam-lai-tai-lieu | Chuyển từ docs/luat-chung/Nghiep_vu.md phần 1 (QD21) | Cả file |
+| r2 | 2026-12-29 | Claude | claude/project-thread-b9asbw | Gửi lại cùng mã nhưng khác nội dung thì báo, không coi là thành công (BG7) | QT5.6 |

@@ -145,7 +145,8 @@ export function CN302ChiTietDatPhong(props: {
     if (!lenh || !ct) return;
     try {
       const tt = await lenh(ct.id);
-      datCt({ ...ct, trangThaiTien: tt, coHoanTac: !hoanTac && tt === 'da_thanh_toan' });
+      datCt({ ...ct, trangThaiTien: tt, coHoanTac: !hoanTac && tt === 'da_thanh_toan' && (ct.trangThaiTien !== 'da_thanh_toan' || ct.coHoanTac),
+        daThu: tt === 'da_thanh_toan' ? ct.tienPhong : null });
     } catch (e) {
       hienToast(cauBaoLoi(e), 'loi');
     }
@@ -170,8 +171,10 @@ export function CN302ChiTietDatPhong(props: {
   if (ct === undefined || ct === null) {
     than = loi ? <ManChuaTai onThuLai={() => void tai()} /> : <KhungXam />;
   } else {
-    const nhan = nhanTrangThaiTien(ct.trangThaiTien);
-    const conLai = tienConLai(ct.tienPhong, ct.tienCoc, ct.trangThaiTien);
+    const conLai = tienConLai(ct.tienPhong, ct.tienCoc, ct.trangThaiTien, ct.daThu);
+    // YC5-H20: chủ nhà sửa tiền của đặt phòng đã thu đủ thì nhãn ghi phần lệch, không ghi "Đã thanh toán".
+    const lech = ct.trangThaiTien === 'da_thanh_toan' && conLai !== 0;
+    const nhan = lech ? (conLai > 0 ? 'Còn thu thêm' : 'Khách trả thừa') : nhanTrangThaiTien(ct.trangThaiTien);
     than = (
       <>
         <section className="cn302-the cn302-the--dau" style={{ '--mau-can': props.mau?.(ct.canId) } as CSSProperties}>
@@ -188,7 +191,8 @@ export function CN302ChiTietDatPhong(props: {
           <h2 className="cn302-muc">Tiền</h2>
           <div className="cn302-hang"><span>Tiền phòng</span><b>{vietTien(ct.tienPhong)}</b></div>
           {ct.tienCoc !== null && <div className="cn302-hang"><span>Đã cọc</span><b>{vietTien(ct.tienCoc)}</b></div>}
-          <div className="cn302-hang cn302-hang--con"><span>Còn lại</span><b className="cn302-con-lai">{vietTien(conLai)}</b></div>
+          {lech && <div className="cn302-hang"><span>Khách đã trả</span><b>{vietTien(ct.daThu!)}</b></div>}
+          <div className="cn302-hang cn302-hang--con"><span>{conLai < 0 ? 'Khách trả thừa' : 'Còn lại'}</span><b className="cn302-con-lai">{vietTien(Math.abs(conLai))}</b></div>
         </section>
         {ct.ghiChu && (
           <section className="cn302-the" aria-label="Ghi chú">
@@ -210,7 +214,9 @@ export function CN302ChiTietDatPhong(props: {
     );
   }
 
-  const chan = ct && !ct.daHuy && ct.trangThaiTien !== null && (ct.trangThaiTien !== 'da_thanh_toan' || ct.coHoanTac);
+  const conLaiNut = ct ? tienConLai(ct.tienPhong, ct.tienCoc, ct.trangThaiTien, ct.daThu) : 0;
+  const lechNut = ct?.trangThaiTien === 'da_thanh_toan' && conLaiNut !== 0;
+  const chan = ct && !ct.daHuy && ct.trangThaiTien !== null && (ct.trangThaiTien !== 'da_thanh_toan' || ct.coHoanTac || lechNut);
   return (
     <div className="man cn302">
       <DaiMatKetNoi />
@@ -225,11 +231,11 @@ export function CN302ChiTietDatPhong(props: {
       {hoiXoa && ct && <HoiXoa cau={cauHoiXoa(ct)} onXoa={xoa} onKhong={() => datHoiXoa(false)} />}
       {chan && ct && (
         <div className="cn302-chan">
-          {ct.trangThaiTien === 'da_thanh_toan' ? (
+          {ct.trangThaiTien === 'da_thanh_toan' && !lechNut ? (
             <NutGhi chu="Hoàn tác: chưa thu đủ" chuDangGhi="Đang lưu…" lop="hh-btn hh-btn--secondary hh-btn--block"
                     onGhi={() => ghi(props.dv?.hoanTacThuDu?.bind(props.dv), true)} />
           ) : (
-            <NutGhi chu={`Đã thu đủ ${vietTien(tienConLai(ct.tienPhong, ct.tienCoc, ct.trangThaiTien))}`} chuDangGhi="Đang lưu…"
+            <NutGhi chu={conLaiNut < 0 ? `Đã trả lại khách ${vietTien(-conLaiNut)}` : `Đã thu đủ ${vietTien(conLaiNut)}`} chuDangGhi="Đang lưu…"
                     onGhi={() => ghi(props.dv?.daThuDu?.bind(props.dv), false)} />
           )}
         </div>

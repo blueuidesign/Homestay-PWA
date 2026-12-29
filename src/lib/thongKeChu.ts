@@ -9,10 +9,10 @@ export type CanThongKe = { canId: string; maCan: string; doanhThu: number; soDem
 export type ThangBieuDo = { thang: Ngay; doanhThu: number };
 /** YC11.1 bước 6, YC11 "Khách lẻ": một dòng người bán; khách lẻ không có saleId. */
 export type NguoiBan = { saleId: string | null; ten: string | null; khachLe: boolean; doanhThu: number };
-/** YC11.1 bước 7, YC11 "Chưa thu tiền" (YC11-H9, r3): chỉ đặt phòng chưa cọc; soTien là tiền phòng. */
+/** YC11.1 bước 7, YC11 "Chưa thu tiền" (YC11-H10): đặt phòng còn tiền phải thu; soTien là phần còn thu. */
 export type DongChuaThu = {
   bookingId: string; canId: string; maCan: string; saleId: string | null; ten: string | null; khachLe: boolean;
-  ngayNhan: Ngay; ngayTra: Ngay; trangThaiTien: 'chua_coc'; soTien: number; conNgay: number;
+  ngayNhan: Ngay; ngayTra: Ngay; trangThaiTien: 'chua_coc' | 'da_coc' | 'da_thanh_toan'; soTien: number; conNgay: number;
 };
 /** YC11.1 bước 1: số liệu một tháng (fn_thong_ke_chu). Không có giá bán, tiền chênh, mức cộng (PQ11.CHU, PQ15.CHU). */
 export type ThongKeThang = {
@@ -97,7 +97,9 @@ export function dongChinhChuaThu(d: DongChuaThu): string {
  */
 export function dongPhuChuaThu(d: DongChuaThu): string {
   const khi = d.conNgay > 0 ? `nhận phòng sau ${d.conNgay} ngày` : d.conNgay === 0 ? 'nhận phòng hôm nay' : 'đã nhận phòng';
-  return `Chưa cọc · ${khi}`;
+  // YC11-H10: phần còn thu của đặt phòng đã cọc; YC5-H20: còn thu thêm sau khi chủ nhà tăng tiền phòng.
+  const tien = d.trangThaiTien === 'da_coc' ? 'Đã cọc, còn thu' : d.trangThaiTien === 'da_thanh_toan' ? 'Còn thu thêm' : 'Chưa cọc';
+  return `${tien} · ${khi}`;
 }
 
 /** Canvas CN8: dòng sắp nhận phòng (trong 7 ngày) ghi màu cảnh báo (Claude tự chọn ngưỡng theo hình: 6 ngày đỏ, 10 ngày xám). */

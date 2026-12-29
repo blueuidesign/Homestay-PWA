@@ -37,6 +37,10 @@ const CHIP_DEM: { gt: ChipDem; chu: string }[] = [
 
 /** YC5.3 bước 11: câu database trả khi trùng đêm (QD6). */
 export const CAU_TRUNG_DEM = 'Căn đã có đặt phòng trong những đêm này';
+/** BG7, QT5.6: database báo lần gửi trước (cùng mã) đã lưu với nội dung khác. */
+export function laDaLuuTruoc(cau: string): boolean {
+  return cau.startsWith('Lần bấm trước đã lưu rồi');
+}
 /** YC5 Trạng thái màn, HV5: căn bị ẩn hay chủ nhà mất quyền với căn trong lúc nhập. */
 export const CAU_LOI_QUYEN = 'Có lỗi xảy ra. Bạn thử lại sau ít phút.';
 /** YC5.3 bước 13, HV1-H1: quá 15 giây không có trả lời thì coi như mất mạng. */
@@ -142,7 +146,7 @@ export function CN4ThemDatPhong(props: {
   const [ngayTra, datNgayTra] = useState<string>(dau.ngayTra);
   const [tuyChon, datTuyChon] = useState(dau.tuyChon);
   const [moTra, datMoTra] = useState(dau.tuyChon);
-  const [clientId] = useState(dau.clientId || taoMaLanGui());
+  const [clientId, datClientId] = useState(dau.clientId || taoMaLanGui());
   // YC5.3 bước 11: database từ chối vì trùng đêm; dòng kiểm đỏ tới khi đổi căn hay ngày.
   const [loiTrung, datLoiTrung] = useState(false);
   const daSua = useRef(dau.khoiPhuc);
@@ -318,6 +322,11 @@ export function CN4ThemDatPhong(props: {
       if (e instanceof LoiNguoiDung && e.message === CAU_TRUNG_DEM) {
         // Bước 11: ở lại form, dòng kiểm đỏ; đọc lại đặt phòng để dòng kiểm ở bước 4 đúng với dữ liệu mới.
         datLoiTrung(true);
+        void tai();
+      } else if (e instanceof LoiNguoiDung && laDaLuuTruoc(e.message)) {
+        // BG7, QT5.6: lần bấm trước đã lưu, nội dung vừa sửa thì chưa. Đọc lại lịch; lần bấm sau là một đặt phòng khác.
+        hienToast(e.message, 'loi');
+        datClientId(taoMaLanGui());
         void tai();
       } else if (e instanceof LoiNguoiDung) {
         hienToast(e.message, 'loi'); // bước 12, QT5.5: nguyên câu database trả về
