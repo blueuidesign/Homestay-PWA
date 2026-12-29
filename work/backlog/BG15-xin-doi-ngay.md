@@ -14,7 +14,7 @@ uoc_luong: 2 giờ
 thuc_te:
 can_duyet: [gộp PR, chạy migration]
 based_on: bbea469
-pr: []
+pr: [106]
 ngay_tao: 2026-12-29
 ---
 ## Mục tiêu
