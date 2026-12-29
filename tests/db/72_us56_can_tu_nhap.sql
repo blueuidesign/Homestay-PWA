@@ -316,7 +316,8 @@ select t.thoat();
 select t.ok((select chu_can_sdt = '0900000099' and chu_can_ten = 'Chú Bình Hạ Long' from public.can where id = t.can('villa')),
             'YC10.3 bước 12 tên và số chủ căn đã đổi');
 
--- ===== YC10.3-NT9: xóa căn tự nhập xóa thật căn, ảnh, V1, V2 =====
+-- ===== YC10.3-NT9 (YC10-H10): xóa căn tự nhập giữ V1, V2 đã nhận phòng, xóa đặt phòng chưa tới, ảnh =====
+select t.tao_booking('V9', t.can('villa'), public.local_today() + 30, public.local_today() + 31, 1400000);
 select set_config('t.chup_1509', pg_temp.chup(t.can('1509')), true);
 insert into public.muc_cong (sale_id, can_id, muc) values (t.id('hung'), t.can('villa'), 200000);
 insert into public.lan_gui_khach (sale_id, can_id, dem) values (t.id('hung'), t.can('villa'), daterange('2026-12-01', '2026-12-02'));
@@ -328,13 +329,14 @@ select t.ok(pg_temp.loi(format('select public.fn_can_tu_nhap(%L)', t.can('villa'
 select t.ok(coalesce(t.so(format('select 1 from public.fn_tab_can_sale() where can_id = %L', t.can('villa'))), 0) = 0,
             'YC10.3-NT9 tab Căn không còn Villa');
 select t.thoat();
-select t.ok(not exists (select 1 from public.can where id = t.can('villa')), 'YC10.3-NT9 dòng căn Villa không còn (xóa thật, không ẩn)');
+select t.ok(exists (select 1 from public.can where id = t.can('villa') and an_luc is not null and chu_can_sdt is null),
+            'YC10.3-NT9 Villa còn đặt phòng đã ở nên chỉ ẩn, bỏ số điện thoại chủ căn');
 select t.ok(not exists (select 1 from public.anh_can where can_id = t.can('villa') or duong_dan = t.id('hung')::text || '/villa-1.jpg'),
             'YC10.3-NT9 ảnh của Villa không còn');
-select t.ok(not exists (select 1 from public.booking where id in (t.b('V1'), t.b('V2'))), 'YC10.3-NT9 V1, V2 không còn');
-select t.ok(not exists (select 1 from public.booking_dem where booking_id in (t.b('V1'), t.b('V2')))
-            and not exists (select 1 from public.booking_rieng where booking_id in (t.b('V1'), t.b('V2'))),
-            'YC10.3-NT9 tiền từng đêm, thu khách của V1, V2 không còn');
+select t.ok((select count(*) from public.booking where id in (t.b('V1'), t.b('V2'))) = 2
+            and (select count(*) from public.booking_rieng where booking_id in (t.b('V1'), t.b('V2'))) = 2,
+            'YC10.3-NT9 V1, V2 đã nhận phòng được giữ cùng thu khách');
+select t.ok(not exists (select 1 from public.booking where id = t.b('V9')), 'YC10.3-NT9 đặt phòng chưa tới ngày nhận bị xóa');
 select t.ok(not exists (select 1 from public.muc_cong where can_id = t.can('villa'))
             and not exists (select 1 from public.lan_gui_khach where can_id = t.can('villa')),
             'YC10.3-NT9 giá bán, lần gửi khách của Villa không còn');

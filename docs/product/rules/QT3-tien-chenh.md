@@ -3,7 +3,7 @@ id: QT3
 tieu_de: Tiền chênh của sale
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 1
+rev: 2
 ---
 # QT3 · Tiền chênh của sale
 
@@ -21,7 +21,7 @@ Tiền chênh của một booking bằng tiền sale thu khách trừ tiền tr�
 
 ## QT3.2 · Tiền chênh thuộc tháng nào
 Rủi ro: tb
-Tiền chênh chia theo đêm, như doanh thu (QD10, QT2.2). Mỗi đêm mang phần chênh của đêm đó: giá bán đêm đó trừ giá chủ đêm đó. Booking chỉ có tổng tiền, không có giá từng đêm (căn tự nhập), thì chia đều tiền chênh cho các đêm (giả định GD12).
+Tiền chênh chia theo đêm, như doanh thu (QD10, QT2.2). Tiền chênh của booking chia đều cho các đêm, lẻ dồn đêm cuối, với mọi loại booking `[r2 · sửa]` (Tùng chốt 29/12/2026).
 
 | Mã | Booking | Phải ra |
 |---|---|---|
@@ -35,3 +35,4 @@ Các ví dụ dùng số trong `docs/product/du-lieu-mau.md`.
 | Rev | Ngày | Người | Commit hoặc PR | Thay đổi | Mục bị đổi |
 |---|---|---|---|---|---|
 | r1 | 2026-11-18 | Claude | QD21-lam-lai-tai-lieu | Tách từ docs/luat-chung/QT.md (QD21) | Cả file |
+| r2 | 2026-12-29 | Claude (Tùng chốt) | BG12 | Chênh chia đều theo đêm cho mọi booking | QT3.2 |

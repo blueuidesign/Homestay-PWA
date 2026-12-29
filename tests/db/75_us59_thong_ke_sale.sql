@@ -335,7 +335,7 @@ select t.bang(pg_temp.so_truoc(pg_temp.tk('2026-11-01')), '7|11850000|1850000',
 select t.thoat();
 
 -- YC11-H2: giá chủ hai đêm khác nhau. H21: 1103, đêm 31/10 1.300.000đ, đêm 01/11 900.000đ, giá bán 2.600.000đ.
--- Đêm 31/10: 2.600.000 × 1.300.000 / 2.200.000 = 1.536.363,6 → 1.536.363đ; đêm cuối 01/11: 2.600.000 − 1.536.363 = 1.063.637đ.
+-- Chênh 400.000đ chia đều: đêm 31/10 giá bán 1.500.000đ, đêm 01/11 1.100.000đ, mỗi đêm chênh 200.000đ (YC11-H2 r2, Tùng chốt).
 with b as (
   insert into public.booking (id, can_id, ngay_nhan, ngay_tra, nguon, sale_id, tao_boi, tien_phong)
   values ('00000000-0000-0000-0059-000000000021', t.can('1103'), '2026-10-31', '2026-11-02', 'tu_yeu_cau', t.id('hung'),
@@ -347,10 +347,10 @@ select b.id, v.d, v.tien from b, (values ('2026-10-31'::date, 1300000::bigint), 
 select set_config('t.ma_h21', '00000000-0000-0000-0059-000000000021', true);
 select pg_temp.ban('H21', t.id('hung'), 2600000);
 select t.dang_nhap(t.id('hung'));
-select t.bang(pg_temp.so(pg_temp.tk('2026-10-01')), '8|13386363|2086363',
-              'YC11.2-NT9 YC11-H2 H21 đêm 31/10 lấy 1.536.363đ giá bán (làm tròn xuống), chênh 236.363đ');
-select t.bang(pg_temp.so(pg_temp.tk('2026-11-01')), '0|2313637|413637',
-              'YC11.2-NT9 YC11-H2 H21 đêm cuối 01/11 nhận phần dư 1.063.637đ, chênh 163.637đ');
+select t.bang(pg_temp.so(pg_temp.tk('2026-10-01')), '8|13350000|2050000',
+              'YC11.2-NT9 YC11-H2 H21 đêm 31/10 lấy 1.500.000đ giá bán, chênh 200.000đ');
+select t.bang(pg_temp.so(pg_temp.tk('2026-11-01')), '0|2350000|450000',
+              'YC11.2-NT9 YC11-H2 H21 đêm 01/11 giá bán 1.100.000đ, chênh 200.000đ');
 select t.thoat();
 
 -- QD12: hủy H20, H21 thì không tháng nào còn tính.

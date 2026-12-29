@@ -8,7 +8,7 @@
 --     Từ chối: căn không trong my_shared_can_ids() (không có, ngoài phạm vi, đã ẩn, của chính mình, tự nhập, chưa kết nối):
 --       42501 "Không tìm thấy căn" (cùng câu như căn không có). Kết nối chu_ngung: 42501 "Không gửi được yêu cầu. Chủ nhà
 --       đã ngừng chia sẻ lịch." Chủ đã xóa tài khoản: 42501 "Không gửi được yêu cầu. Chủ nhà đã xóa tài khoản trên Home247."
---       Ngày nhận trước hôm nay (giờ Việt Nam): P0001 "Ngày nhận đã qua". Ngày trả không sau ngày nhận hay quá 366 đêm:
+--       Ngày nhận trước hôm nay (giờ Việt Nam): P0001 "Ngày nhận đã qua". Ngày trả không sau ngày nhận (quá 365 đêm: "Một đặt phòng dài tối đa 365 đêm"):
 --       P0001 "Ngày trả phải sau ngày nhận". Lời nhắn quá 500 ký tự: 22023 "Lời nhắn tối đa 500 ký tự" (toàn khoảng
 --       trắng ghi null). Có đêm đã thuộc đặt phòng chưa hủy: P0001 "Căn này đã được đặt rồi" (DETAIL: các đêm kín, ISO,
 --       cách bởi dấu phẩy). Đêm chưa có giá chủ: P0001 "Căn chưa có giá cho đêm DD/MM. Nhắn chủ nhà để hỏi giá." (đêm đầu tiên).
@@ -153,7 +153,7 @@ select t.ok(pg_temp.gui(t.can('3402'), pg_temp.d(21), pg_temp.d(22), repeat('a',
 select t.loi(format($$select public.fn_gui_yeu_cau(%L, %L, %L, null, gen_random_uuid())$$, t.can('3402'), pg_temp.d(28), pg_temp.d(28)),
              'Ngày trả phải sau ngày nhận', 'YC9.1 Luật kiểm ngày trả bằng ngày nhận: "Ngày trả phải sau ngày nhận"');
 select t.loi(format($$select public.fn_gui_yeu_cau(%L, %L, %L, null, gen_random_uuid())$$, t.can('3402'), pg_temp.d(28), pg_temp.d(395)),
-             'Ngày trả phải sau ngày nhận', 'YC9.1 Luật kiểm quá 366 đêm: bị từ chối');
+             'Một đặt phòng dài tối đa 365 đêm', 'YC9.1 Luật kiểm quá 365 đêm: bị từ chối (YC9-H11)');
 select t.thoat();
 
 -- ===== YC9.1-NT2: yêu cầu chờ không chiếm đêm, sale khác vẫn thấy trống =====

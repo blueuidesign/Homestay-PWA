@@ -3,7 +3,7 @@ id: YC11
 tieu_de: Thống kê
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 5
+rev: 6
 ban: 1
 ---
 # YC11 · Thống kê
@@ -35,13 +35,13 @@ Không thuộc YC này (dễ tưởng là có):
 | Tên | Quy tắc | Ví dụ |
 |---|---|---|
 | Tính theo đêm | Mỗi số thuộc một tháng lịch. Doanh thu, doanh số, tiền chênh, đêm có khách cộng theo đêm, mỗi đêm thuộc tháng của đêm đó (QD10, QT2.2, QT3.2, QT4.2). Đặt phòng đã hủy không tính (QD12) | Tháng 10 gồm 31 đêm |
-| Công suất | Số đêm có khách chia (số căn × số đêm của tháng), làm tròn một số lẻ. Mẫu số là tổng số đêm của tháng mà từng căn đã có và chưa ẩn hay xóa (từ ngày tạo căn); đêm có khách của căn đã ẩn vẫn tính ở tử số (YC11-H7) [r2 · sửa] | 13 / (2 × 31) = 21.0%; căn thêm ngày 16/10 góp 16 đêm |
+| Công suất | Số đêm có khách chia (số căn × số đêm của tháng), làm tròn một số lẻ. Mẫu số là tổng số đêm của tháng mà từng căn đã có và chưa ẩn hay xóa (từ ngày tạo căn, hoặc từ đêm có khách đầu tiên nếu đêm đó sớm hơn, YC11-H11 `[r6 · sửa]`); đêm có khách của căn đã ẩn vẫn tính ở tử số (YC11-H7) [r2 · sửa] | 13 / (2 × 31) = 21.0%; căn thêm ngày 16/10 góp 16 đêm |
 | So với tháng trước | (tháng này − tháng trước) / tháng trước, làm tròn một số lẻ, có dấu + hay −. Tháng trước bằng 0 thì không có dòng so sánh | (11.800.000 − 9.600.000) / 9.600.000 = +22.9% |
 | Khách lẻ | Đặt phòng chủ nhà ghi không gắn sale vào dòng "Khách lẻ" | B5, B6: 2.600.000đ |
 | Chưa thu tiền | Đặt phòng chưa hủy còn tiền phải thu, tính vào tháng của ngày nhận. Số tiền là phần còn thu: chưa cọc thì cả tiền phòng, đã cọc thì tiền phòng trừ cọc, đã thanh toán mà chủ nhà sửa tiền phòng lên thì phần thu thêm (YC5-H20). Theo tiền phòng của đặt phòng, không theo bảng giá hiện tại (YC11-H10, Tùng chốt 29/12/2026) [r5 · sửa] | 1.200.000đ + 1.900.000đ + 1.800.000đ = 4.900.000đ |
 | Đặt phòng của sale | Đặt phòng có sale đứng tên: thành từ yêu cầu, chủ nhà ghi cho sale (YC5.2), sale tự ghi cho căn tự nhập (YC10.4). Yêu cầu chưa được chấp nhận không tính (QT3.1). Đặt phòng ở căn của tôi (QD5) không tính, và bản 1 không có thống kê riêng cho căn của tôi (YC11-H1) [r2 · sửa] | 6 đặt phòng |
 | Đếm số đặt phòng | Mỗi đặt phòng đếm một lần, ở tháng của ngày nhận phòng (YC11-H6) [r2 · thêm] | 30/09 → 02/10 đếm ở tháng 9 |
-| Giá bán chia theo đêm | Mỗi đêm lấy phần giá bán theo tỉ lệ tiền đêm đó trong tiền phòng, làm tròn xuống tới đồng, phần dư dồn vào đêm cuối; tiền phòng bằng 0 thì chia đều. Tiền chênh tháng = phần giá bán các đêm của tháng trừ giá chủ các đêm đó (YC11-H2) [r2 · thêm] | Giá chủ 1.000.000đ + 1.000.000đ, giá bán 2.500.000đ: mỗi đêm 1.250.000đ |
+| Giá bán chia theo đêm | Tiền chênh của đặt phòng chia đều cho các đêm, lẻ dồn đêm cuối; giá bán của đêm = giá chủ đêm đó cộng phần chênh (YC11-H2, Tùng chốt 29/12/2026) `[r6 · sửa]` | Giá chủ 1.300.000đ + 900.000đ, giá bán 2.600.000đ: 1.500.000đ và 1.100.000đ |
 
 Quy tắc dùng chung: QT2.1, QT2.2, QT3.1, QT3.2, QT4.2; QT6.1 Trạng thái tiền đặt phòng; Viết số tiền rút gọn (`docs/product/glossary.md`).
 
@@ -167,3 +167,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r3 | 2026-11-20 | Claude (QD25) | main | Sửa YC11-H9: chưa thu tiền chỉ gồm đặt phòng chưa cọc, khớp DLM.5 và CN8; sửa YC11.1-NT13 | Quy tắc của nhóm, YC11.1 |
 | r4 | 2026-11-20 | Claude (QD25) | US60-dat-phong-cua-sale | Claude tự chốt ba chỗ hở của YC11.3: đặt phòng đã hủy, câu hết hạn vì qua ngày nhận, mốc xếp | YC11.3 |
 | r5 | 2026-12-29 | Claude (Tùng chốt) | claude/project-thread-b9asbw | YC11-H10 thay YC11-H9: chưa thu tiền gồm phần còn thu của đặt phòng đã cọc và phần thu thêm; 3.700.000đ thành 4.900.000đ | Quy tắc của nhóm, Luồng chính, YC11.1 |
+| r6 | 2026-12-29 | Claude (Tùng chốt) | BG12 | Chênh chia đều theo đêm (YC11-H2); công suất tính từ đêm có khách đầu nếu sớm hơn ngày thêm căn (YC11-H11) | Quy tắc của nhóm |
