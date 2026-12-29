@@ -8,6 +8,8 @@ export interface TinhTrangHuy {
   toiXin: boolean;
   traLoiDuoc: boolean;
   tenNguoiXin: string | null;
+  /** Bên kia đã xóa tài khoản: hủy luôn, không cần ai đồng ý. */
+  huyThang?: boolean;
 }
 
 export const CAU_DA_XIN_HUY = 'Đã gửi lời xin hủy';
@@ -22,6 +24,7 @@ export function docTinhTrangHuy(d: Record<string, unknown>): TinhTrangHuy {
     xinHuyDuoc: d.xin_huy_duoc === true,
     toiXin: d.toi_xin === true,
     traLoiDuoc: d.tra_loi_duoc === true,
+    ...(d.huy_thang === true ? { huyThang: true } : {}),
     tenNguoiXin: typeof d.ten_nguoi_xin === 'string' ? d.ten_nguoi_xin : null,
   };
 }
@@ -37,6 +40,10 @@ export function nhanHuy(t: TinhTrangHuy): string | null {
 /** YC5.8 bước 33: "Xin hủy đặt phòng 1509 · 10/10 → 12/10? Sale Hùng phải đồng ý thì mới hủy." */
 export function cauHoiXinHuy(maCan: string, ngayNhan: string, ngayTra: string, tenBenKia: string): string {
   return `Xin hủy đặt phòng ${maCan.trim()} · ${ngayThang(ngayNhan)} → ${ngayThang(ngayTra)}? ${tenBenKia} phải đồng ý thì mới hủy.`;
+}
+
+export function cauHoiHuyThang(maCan: string, ngayNhan: string, ngayTra: string, tenBenKia: string): string {
+  return `Hủy đặt phòng ${maCan.trim()} · ${ngayThang(ngayNhan)} → ${ngayThang(ngayTra)}? ${tenBenKia} đã xóa tài khoản nên đặt phòng hủy ngay.`;
 }
 
 /** YC5.8 bước 34: dòng bên kia thấy. */

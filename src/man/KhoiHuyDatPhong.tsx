@@ -7,7 +7,7 @@ import { cauBaoLoi } from '../chung/matKetNoi';
 import { useToast } from '../chung/Toast';
 import type { DichVuHuyDatPhong } from '../lib/dichVuHuyDatPhong';
 import {
-  CAU_DA_DONG_Y_HUY, CAU_DA_XIN_HUY, CAU_KHONG_DONG_Y_HUY, cauHoiXinHuy, cauNguoiXin, nhanHuy, type TinhTrangHuy,
+  CAU_DA_DONG_Y_HUY, CAU_DA_XIN_HUY, CAU_KHONG_DONG_Y_HUY, cauHoiHuyThang, cauHoiXinHuy, cauNguoiXin, nhanHuy, type TinhTrangHuy,
 } from '../lib/huyDatPhong';
 import './KhoiHuyDatPhong.css';
 
@@ -64,17 +64,17 @@ export function KhoiHuyDatPhong(props: {
         </>
       )}
       {tt.xinHuyDuoc && (
-        <button type="button" className="hh-btn hh-btn--text khuy-xin" onClick={() => datHoi(true)}>Xin hủy</button>
+        <button type="button" className="hh-btn hh-btn--text khuy-xin" onClick={() => datHoi(true)}>{tt.huyThang ? 'Hủy đặt phòng' : 'Xin hủy'}</button>
       )}
       {hoi && (
         <>
           <div className="khuy-man-toi" onClick={() => datHoi(false)} aria-hidden="true" />
           <div className="khuy-hoi" role="alertdialog" aria-modal="true" aria-label="Xác nhận xin hủy">
-            <p className="khuy-hoi-cau">{cauHoiXinHuy(props.maCan, props.ngayNhan, props.ngayTra, props.tenBenKia)}</p>
+            <p className="khuy-hoi-cau">{(tt.huyThang ? cauHoiHuyThang : cauHoiXinHuy)(props.maCan, props.ngayNhan, props.ngayTra, props.tenBenKia)}</p>
             <div className="khuy-nut">
               <button type="button" className="hh-btn hh-btn--secondary hh-btn--block" onClick={() => datHoi(false)}>Không</button>
-              <NutGhi chu="Xin hủy" chuDangGhi="Đang gửi…" lop="hh-btn hh-btn--primary hh-btn--block khuy-nut-huy"
-                      onGhi={() => lam(() => dv.xinHuy(bookingId), CAU_DA_XIN_HUY)} />
+              <NutGhi chu={tt.huyThang ? 'Hủy đặt phòng' : 'Xin hủy'} chuDangGhi="Đang gửi…" lop="hh-btn hh-btn--primary hh-btn--block khuy-nut-huy"
+                      onGhi={() => lam(() => dv.xinHuy(bookingId), tt.huyThang ? CAU_DA_DONG_Y_HUY : CAU_DA_XIN_HUY)} />
             </div>
           </div>
         </>

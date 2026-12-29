@@ -693,6 +693,7 @@ Policy:
 - can_tim(p_nguoi uuid, p_tu date, p_den date, p_pn smallint[], p_toa uuid[], p_view text[]) → TABLE(can_id uuid, nhom text, ma_can text, toa_nha_id uuid, ten_toa text, ten_chu text, so_phong_ngu smallint, loai_view text, lich_doi_luc timestamp with time zone, tong_gia_chu bigint, tong_gia_ban bigint) · security definer
 - chu_dai_ngay(p_tu date, p_den date) → text · gọi được: authenticated
 - chuan_hoa_so(p_so text) → text · security definer
+- dang_cho_huy(b booking) → boolean
 - dem_can_trong(p_nguoi uuid, p_tu date, p_den date, p_pn smallint[], p_toa uuid[], p_view text[], OUT so integer, OUT ten_toa jsonb) → record · security definer
 - fn_bao_loi_hang_ngay() → integer · security definer
 - fn_bo_dong_sale(p_ket_noi_id uuid) → void · security definer · gọi được: authenticated

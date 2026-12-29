@@ -257,9 +257,10 @@ Vị trí nút "Xin hủy" và khối trả lời ở chi tiết đặt phòng c
 Gắn ở: YC5.8.
 Trả lời 2026-11-20 (Claude tự chốt, QD25, chờ Tùng duyệt lại): cuối chi tiết đặt phòng, chỗ nút "Xóa đặt phòng" của khách lẻ, hỏi lại bằng hộp từ dưới lên. Ghi ở YC5 r7.
 
-### YC5-H18 · mo
+### YC5-H18 · da-tra-loi
 Xin hủy hết hạn sau bao lâu, và hết hạn thì đặt phòng thành gì?
-Chặn: Việc nền tự hết hạn xin hủy. Đang tạm làm: Xin hủy không hết hạn. Hỏi ngày 18/11/2026.
+Gắn ở: YC5.8.
+Trả lời (Tùng chốt, 29/12/2026: "đồng ý hết nhưng câu 3 và 7 cần xem lại"): Đang chờ thì khóa sửa và thu tiền. Quá 7 ngày không trả lời thì lời xin hết hạn, đặt phòng vẫn hiệu lực. Bên kia đã xóa tài khoản thì bên còn lại hủy được ngay. Ghi vào YC5 r9.
 
 ### YC5-H19 · da-tra-loi
 Chọn "Đã cọc · còn thu" thì số tiền cọc có bắt buộc không?
