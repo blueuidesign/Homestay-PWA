@@ -3,7 +3,7 @@ id: QT6
 tieu_de: Quy tắc dùng chung
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 1
+rev: 2
 ---
 # QT6 · Quy tắc dùng chung
 
@@ -11,7 +11,7 @@ Quy tắc nghiệp vụ dùng ở từ hai YC trở lên. Quy tắc chỉ một 
 
 ## QT6.1 · Trạng thái tiền đặt phòng
 bản 1 · dùng ở: YC2, YC5, YC11, YC12
-Mỗi đặt phòng có một trong ba trạng thái: "Chưa cọc", "Đã cọc · còn thu" (nhãn kèm số tiền cọc, ví dụ "Cọc 1.000.000đ"), "Đã thanh toán". Tiền còn lại = tiền phòng − tiền cọc, tính lúc hiện, không lưu. Đặt phòng sale tự ghi cho căn tự nhập không có trạng thái tiền
+Mỗi đặt phòng có một trong ba trạng thái: "Chưa cọc", "Đã cọc · còn thu" (nhãn kèm số tiền cọc, ví dụ "Cọc 1.000.000đ"), "Đã thanh toán". Tiền còn lại = tiền phòng − tiền cọc, tính lúc hiện, không lưu. `[r2 · thêm]` Đã thanh toán thì lưu số khách đã trả; chủ nhà sửa tiền phòng sau đó thì còn lại = tiền phòng − số đã trả, âm là khách trả thừa (YC5-H20). Đặt phòng sale tự ghi cho căn tự nhập không có trạng thái tiền
 
 ## QT6.2 · Chủ nhà chỉ làm việc với sale
 bản 1 · dùng ở: YC5, YC9
@@ -33,3 +33,4 @@ Xóa tài khoản chỉ bỏ số điện thoại và đánh dấu đã xóa; c�
 | Rev | Ngày | Người | Commit hoặc PR | Thay đổi | Mục bị đổi |
 |---|---|---|---|---|---|
 | r1 | 2026-11-18 | Claude | QD21-lam-lai-tai-lieu | Chuyển từ docs/luat-chung/QT5, QT6 phần 2 (QD21) | Cả file |
+| r2 | 2026-12-29 | Claude (Tùng chốt) | claude/project-thread-b9asbw | Đã thanh toán lưu số khách đã trả (YC5-H20) | QT6.1 |

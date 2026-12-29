@@ -3,7 +3,7 @@ id: YC5
 tieu_de: Đặt phòng
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 7
+rev: 8
 ban: 1
 ---
 # YC5 · Đặt phòng
@@ -41,7 +41,8 @@ Không thuộc YC này (dễ tưởng là có):
 
 | Tên | Quy tắc | Ví dụ |
 |---|---|---|
-| Tiền còn lại | Còn lại bằng tiền phòng trừ tiền cọc, tính lúc hiện, không lưu. "Đã thu đủ" đưa đặt phòng về đã thanh toán, tiền cọc giữ nguyên | 2.200.000đ trừ 1.000.000đ còn 1.200.000đ |
+| Tiền còn lại | Còn lại bằng tiền phòng trừ tiền cọc, tính lúc hiện, không lưu. "Đã thu đủ" đưa đặt phòng về đã thanh toán, tiền cọc giữ nguyên |
+| Giá lúc khách đặt được giữ | `[r8 · thêm]` Đổi bảng giá không đổi đồng nào ở đặt phòng đã ghi. Đặt phòng đã thanh toán nhớ số khách đã trả; chỉ khi chủ nhà tự sửa tiền phòng của chính đặt phòng đó thì ghi "Còn thu" hoặc "Khách trả thừa" phần chênh, không có số âm. Tiền cọc lớn hơn tiền phòng mới thì không hoàn tác được thu đủ (YC5-H20, Tùng chốt 29/12/2026) | Đã trả 2.200.000đ, sửa thành 2.700.000đ: còn thu 500.000đ | 2.200.000đ trừ 1.000.000đ còn 1.200.000đ |
 | Giờ nhận trả mặc định | Không nhập giờ thì đặt phòng lấy giờ nhận, giờ trả trong cài đặt của chủ nhà (YC1), mặc định 14:00 và 12:00 | 14:00, 12:00 |
 | Xóa phải bấm hai lần | Bấm xóa lần đầu thì hỏi lại, xác nhận mới xóa | Không |
 | Không xóa đặt phòng của sale | Đặt phòng có sale đứng tên (thành từ yêu cầu, hay chủ nhà ghi giúp sale) thì chủ nhà không xóa được, chỉ sửa hay xin hủy. Database chặn, không chỉ ẩn nút | Không |
@@ -202,7 +203,7 @@ Database là chỗ chặn thật; app chặn trước cho người dùng thấy 
 | Số khách | không | Số nguyên 1 đến 99 | "Số khách từ 1 đến 99" |
 | Giờ nhận, giờ trả | không | Giờ hợp lệ; không gửi thì lấy cài đặt của chủ nhà | |
 | Ghi chú | không | Tối đa 500 ký tự | "Ghi chú dài tối đa 500 ký tự" |
-| Mã lần gửi | không | Trùng với đặt phòng đã có thì trả đặt phòng đó, không ghi mới | |
+| Mã lần gửi | không | `[r8 · sửa]` Trùng với đặt phòng đã có và cùng nội dung thì trả đặt phòng đó, không ghi mới. Khác nội dung thì từ chối, không báo đã lưu (BG7) | "Lần bấm trước đã lưu rồi: <căn>, <ngày>, <tiền>. Phần vừa sửa chưa được lưu, hãy mở đặt phòng đó để sửa." |
 
 Trùng đêm: "Căn đã có đặt phòng trong những đêm này".
 
@@ -258,6 +259,7 @@ Nút trên màn theo loại đặt phòng: khách lẻ có "Sửa" và "Xóa đ�
 Tiêu chí:
 - **YC5.5-NT1** Khi B1 có tiền phòng 2.200.000đ và đã cọc 1.000.000đ, thì mục Tiền ghi "Còn lại 1.200.000đ" và nút "Đã thu đủ 1.200.000đ". · unit
 - **YC5.5-NT2** Khi Chị Hoa bấm "Đã thu đủ" ở B1, thì nhãn thành "Đã thanh toán", tiền cọc vẫn 1.000.000đ và nút thành "Hoàn tác: chưa thu đủ". · database, unit
+- `[r8 · thêm]` **YC5.5-NT7** Khi B1 đã thu đủ 2.200.000đ và Chị Hoa sửa tiền phòng thành 2.700.000đ, thì ghi còn thu 500.000đ; thành 1.900.000đ thì ghi khách trả thừa 300.000đ; thành 900.000đ (thấp hơn cọc) thì không hoàn tác được. · database, unit
 - **YC5.5-NT3** Khi Chị Hoa bấm "Hoàn tác: chưa thu đủ" ngay sau đó, thì B1 về "Đã cọc · còn thu". · database
 - **YC5.5-NT4** Khi Sale Hùng đã xóa tài khoản và Chị Hoa mở B1, thì thấy tên "Sale Hùng" kèm "đã xóa tài khoản", không có số điện thoại và nút "Gọi sale", còn đêm 10/10, 11/10 vẫn kín. · unit, database (không còn số)
 - **YC5.5-NT5** Khi Sale Hùng gửi lệnh ghi đã thu đủ cho B1, thì database từ chối và trạng thái tiền không đổi. · database
@@ -291,7 +293,7 @@ Luật kiểm khi sửa, xóa, thu tiền, hủy (dùng cả ở YC5.5, YC5.7, Y
 |---|---|---|
 | Sửa | Chỉ chủ nhà giữ căn; đặt phòng chưa hủy; đặt phòng chưa bị sửa ở máy khác kể từ lúc mở form | "Đặt phòng đã hủy, không sửa được" · "Đặt phòng vừa được sửa ở máy khác. Mở lại để xem bản mới." |
 | Xóa | Chỉ đặt phòng khách lẻ của căn mình | "Đặt phòng của sale không xóa được, hãy xin hủy" |
-| Đã thu đủ | Đặt phòng chưa hủy, chưa "Đã thanh toán" | "Không đánh dấu được đặt phòng này" |
+| Đã thu đủ | Đặt phòng chưa hủy, chưa "Đã thanh toán" hoặc còn lệch với số khách đã trả `[r8 · sửa]` | "Không đánh dấu được đặt phòng này" |
 | Hoàn tác thu đủ | Đặt phòng đang "Đã thanh toán" do bấm "Đã thu đủ" | "Đặt phòng này chưa ghi đã thu đủ" |
 | Xin hủy | Đặt phòng có sale, đang hiệu lực, chưa từng bị từ chối hủy | "Đặt phòng này không cần xin hủy" · "Đặt phòng đang chờ hủy hoặc đã hủy" · "Đã bị từ chối hủy, không xin hủy lại được" |
 | Trả lời xin hủy | Bên không phải bên xin; đặt phòng đang chờ hủy | "Không có lời xin hủy nào chờ bạn" · "Người kia phải trả lời lời xin hủy của bạn" |
@@ -394,3 +396,4 @@ Hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệch Y
 | r5 | 2026-11-20 | Claude (QD25) | US29-ghi-dat-phong-cho-sale | Trả lời YC5-H13: giá bán điền sẵn làm tròn như QT5.4 (Claude tự chốt) | YC5.4 |
 | r6 | 2026-11-20 | Claude (QD25) | US34-sale-xem-dat-phong | Trả lời YC5-H10, YC5-H11: chênh âm được, sale bị ngừng vẫn sửa giá bán, màn theo khung S3-10 (Claude tự chốt) | YC5.9 |
 | r7 | 2026-11-20 | Claude (QD25) | US33-huy-dat-phong-co-sale | Trả lời YC5-H17: vị trí nút xin hủy và khối trả lời (Claude tự chốt) | YC5.8 |
+| r8 | 2026-12-29 | Claude (Tùng chốt) | claude/project-thread-b9asbw | YC5-H20: giá lúc đặt được giữ, còn thu hoặc trả thừa khi sửa tiền đơn đã thu đủ; BG7: gửi lại khác nội dung thì từ chối; thêm YC5.5-NT7 | Quy tắc của nhóm, YC5.3, YC5.5, YC5.6 |
