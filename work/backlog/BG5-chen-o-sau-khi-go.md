@@ -2,7 +2,7 @@
 id: BG5
 tieu_de: "Chạm ô chèn ở Mẫu tin rồi gõ tiếp ngay thì ô chèn sau vào sai chỗ"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC8.2]
 truoc: [US49]
 lien_quan: [US67]
@@ -14,7 +14,7 @@ uoc_luong: 1 giờ
 thuc_te:
 can_duyet: []
 based_on: 3d06ae8
-pr: []
+pr: [100]
 ngay_tao: 2026-12-10
 ---
 ## Mục tiêu
@@ -44,9 +44,10 @@ Máy: CI GitHub (e2e Chromium 390×844, máy chậm). Chưa thấy trên điện
 Gốc: sau khi chèn, app đặt lại con trỏ ở khung hình kế tiếp (requestAnimationFrame). Người gõ trước khung hình đó thì lệnh kéo con trỏ về chỗ cũ, sự kiện select ghi lại chỗ cũ.
 
 ## Task
-- [ ] BG5-TA1 Code
+- [x] BG5-TA1 Code · PR #100
 
 ## Nhật ký
+- 2026-12-29 · Claude · gộp PR #100 theo lời Tùng 29/12 ("ok làm ddi"), CI xanh, sang cho-test
 - 2026-12-10 · Claude · tạo từ CI PR #99 đỏ; chỉ đặt lại con trỏ khi ô chưa đổi từ lúc chèn · 30 phút
 
 ## Bằng chứng

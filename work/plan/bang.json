@@ -141,6 +141,40 @@
    "dang_cho": "–"
   },
   {
+   "id": "BG5",
+   "loai": "BG",
+   "tieu_de": "\"Chạm ô chèn ở Mẫu tin rồi gõ tiếp ngay thì ô chèn sau vào sai chỗ\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "US49"
+   ],
+   "file": "work/backlog/BG5-chen-o-sau-khi-go.md",
+   "pr": "[100]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Đức test tay"
+  },
+  {
    "id": "EN1",
    "loai": "EN",
    "tieu_de": "\"Dựng nền app: khung PWA, cấu trúc thư mục, công cụ test, CI và bản Preview\"",
