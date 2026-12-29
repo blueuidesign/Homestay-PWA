@@ -78,6 +78,23 @@ describe('CN6-02 Giá ngày lễ, dịp đặc biệt (YC4.3)', () => {
     expect(screen.getByText('4 ngày · T5 30/4 → CN 3/5')).toBeInTheDocument();
   });
 
+  it('BG10 (YC4.3 bước 2) dịp chưa có ngày: hiện dòng đỏ và không lưu vào hôm nay khi chưa chọn ngày', async () => {
+    const dv = dichVu();
+    await moCN602(dv);
+    await waitFor(() => expect(dv.layNgayLe).toHaveBeenCalled());
+    const cau = 'Home247 chưa đặt ngày cho Quốc khánh 2/9 năm 2026. Chọn Từ ngày và Đến ngày rồi mới lưu được.';
+    fireEvent.click(screen.getByRole('button', { name: 'Quốc khánh 2/9' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(cau);
+    nhap('Giá mỗi đêm (đ)', '2000000');
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu giá' }));
+    expect(dv.luuGiaDip).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent(cau);
+    nhap('Từ ngày', '2027-09-02');
+    expect(screen.queryByRole('alert')).toBeNull();
+    fireEvent.click(await screen.findByRole('button', { name: 'Lưu giá' }));
+    await waitFor(() => expect(dv.luuGiaDip).toHaveBeenCalledTimes(1));
+  });
+
   it('YC4.3-NT2 dải 13 ngày thì cảnh báo "Tối đa 10 ngày…" và nút Lưu giá không bấm được', async () => {
     const dv = dichVu();
     await moCN602(dv);

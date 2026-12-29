@@ -46,6 +46,7 @@ Gốc: lệnh sửa không so lúc sửa cuối như đặt phòng của chủ n
 
 ## Nhật ký
 - 2026-12-29 · Claude · Tùng "ok sửa đi" sau đề xuất ở báo cáo kiểm thử; sửa trên nhánh claude/project-thread-b9asbw, chưa gộp
+- 2026-12-29 · Claude · gộp PR #101 (Tùng: "gộp luôn đi"), staging đã chạy migration 20261229030000 · cho-test
 
 ## Bằng chứng
 tests/db/98_bg9_sua_tu_ghi_hai_may.sql, src/man/S606SuaDatPhong.test.tsx "BG9".

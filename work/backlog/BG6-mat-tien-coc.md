@@ -14,7 +14,7 @@ uoc_luong: 1 giờ
 thuc_te:
 can_duyet: [gộp PR, chạy migration]
 based_on: 786e33e
-pr: []
+pr: [101]
 ngay_tao: 2026-12-29
 ---
 ## Mục tiêu
@@ -42,10 +42,11 @@ Tài liệu không nói rõ.
 Gốc: form sửa không gửi tiền cọc khi đã thanh toán và database ghi đè cọc thành trống. Dữ liệu đã bị mất cọc trước bản sửa không tự khôi phục được.
 
 ## Task
-- [ ] BG6-TA1 Code · PR chung với BG6, BG7, BG8 (một nhánh)
+- [x] BG6-TA1 Code · PR #101
 
 ## Nhật ký
 - 2026-12-29 · Claude (Tùng giao) · tạo và sửa trên nhánh claude/project-thread-b9asbw, chưa gộp
+- 2026-12-29 · Claude · gộp PR #101 (Tùng: "gộp luôn đi"), staging đã chạy migration 20261229030000 · cho-test
 
 ## Bằng chứng
 tests/db/97_bg6_bg7_tien_da_thu.sql đỏ trên code cũ, xanh sau sửa.

@@ -14,7 +14,7 @@ uoc_luong: 1 giờ
 thuc_te:
 can_duyet: [gộp PR, chạy migration]
 based_on: 786e33e
-pr: []
+pr: [101]
 ngay_tao: 2026-12-29
 ---
 ## Mục tiêu
@@ -42,10 +42,11 @@ Tài liệu không nói rõ.
 Gốc: trang sau tính theo số dòng đã đọc, có đơn chen đầu thì lệch một.
 
 ## Task
-- [ ] BG8-TA1 Code · PR chung với BG6, BG7, BG8 (một nhánh)
+- [x] BG8-TA1 Code · PR #101
 
 ## Nhật ký
 - 2026-12-29 · Claude (Tùng giao) · tạo và sửa trên nhánh claude/project-thread-b9asbw, chưa gộp
+- 2026-12-29 · Claude · gộp PR #101 (Tùng: "gộp luôn đi"), staging đã chạy migration 20261229030000 · cho-test
 
 ## Bằng chứng
 S703DanhSach.test.tsx "BG8": đỏ trước, xanh sau.

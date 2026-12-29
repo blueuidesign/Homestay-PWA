@@ -39,6 +39,8 @@ export function CN6GiaDip(props: {
   const [chip, datChip] = useState<string | null>(null);
   const [ngayLe, datNgayLe] = useState<NgayLeChung[] | undefined>(undefined);
   const [loi, datLoi] = useState<string | null>(null);
+  // BG10: dịp chọn nhanh mà Home247 chưa đặt ngày. Ô ngày còn là ngày cũ nên chưa cho lưu tới khi chủ nhà tự chọn.
+  const [thieuNgay, datThieuNgay] = useState<string | null>(null);
 
   useEffect(() => {
     let con = true;
@@ -56,14 +58,15 @@ export function CN6GiaDip(props: {
     datTen(tenDip);
     datLaNgayLe(true);
     const d = ngayLe?.find((x) => x.ten === tenDip);
-    if (d) { datTu(d.tuNgay); datDen(d.denNgay); }
-    else hienToast(`Home247 chưa đặt ngày cho ${tenDip} năm ${props.nam}. Chọn ngày bên dưới.`);
+    if (d) { datTu(d.tuNgay); datDen(d.denNgay); datThieuNgay(null); }
+    else datThieuNgay(`Home247 chưa đặt ngày cho ${tenDip} năm ${props.nam}. Chọn Từ ngày và Đến ngày rồi mới lưu được.`);
   };
 
-  const doiTu = (v: string) => { datLoi(null); if (!v) return; datTu(v); if (den < v) datDen(v); };
-  const doiDen = (v: string) => { datLoi(null); if (v) datDen(v); };
+  const doiTu = (v: string) => { datLoi(null); if (!v) return; datThieuNgay(null); datTu(v); if (den < v) datDen(v); };
+  const doiDen = (v: string) => { datLoi(null); if (v) { datThieuNgay(null); datDen(v); } };
 
   const luu = async () => {
+    if (thieuNgay) return;
     const loiKiem = kiemDip(tu, den, ten, gia) ?? cauTrungDip(props.dip, tu, den);
     if (loiKiem) { datLoi(loiKiem); return; }
     datLoi(null);
@@ -100,6 +103,7 @@ export function CN6GiaDip(props: {
             ))}
           </div>
           <span className="cn6-meo-nho">Home247 đặt sẵn dải ngày nghỉ của từng dịp mỗi năm, gồm nghỉ bù và nối cuối tuần. Chọn xong vẫn sửa được ngày.</span>
+          {thieuNgay && <p className="hh-field__loi" role="alert">{thieuNgay}</p>}
         </section>
 
         <section className="cn6-the" aria-label="Dải ngày">
@@ -122,7 +126,7 @@ export function CN6GiaDip(props: {
               return (
                 <button key={o.ngay} type="button" aria-pressed={chon} data-ngay={o.ngay}
                         className={'cn6-dip-o' + (chon ? ' cn6-dip-o--chon' : cuoi ? ' cn6-dip-o--cuoi' : '')}
-                        onClick={() => { datLoi(null); const [a, b] = noiDai(tu, den, o.ngay); datTu(a); datDen(b); }}>
+                        onClick={() => { datLoi(null); datThieuNgay(null); const [a, b] = noiDai(tu, den, o.ngay); datTu(a); datDen(b); }}>
                   <span className="cn6-dip-thu">{o.thu}</span><span className="cn6-dip-ngay">{o.nhan}</span>
                 </button>
               );
