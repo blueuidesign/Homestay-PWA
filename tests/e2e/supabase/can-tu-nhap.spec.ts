@@ -52,12 +52,14 @@ test('YC10.3-NT2 YC10.3-NT3 YC10.3-NT6 YC10.3-NT9 Sale Hùng thêm căn tự nh�
   await expect(ct.getByTestId('dat-phong')).toContainText('Trả chủ 2.800.000đ · Thu khách 3.400.000đ');
   await expect(ct.getByTestId('dat-phong')).toContainText('+600.000đ');
 
-  // YC10.3-NT9: bấm một lần chưa xóa; bấm xác nhận thì về S6 và căn, đặt phòng không còn.
+  // YC10.3-NT9: bấm một lần chưa xóa; bấm xác nhận thì về S6, căn không còn trong Nguồn phòng.
   await ct.getByRole('button', { name: 'Xóa căn tự nhập' }).click();
   await expect(ct.getByText('Chỉ xóa khỏi Nguồn phòng của bạn.')).toBeVisible();
   expect(sql(`select count(*) from public.can where id = '${canId}'`)).toBe('1');
   await ct.getByRole('button', { name: 'Xác nhận xóa Villa Tuần Châu?' }).click();
   await expect(page.getByRole('heading', { name: 'Chưa có căn nào' })).toBeVisible();
-  expect(sql(`select count(*) from public.can where id = '${canId}'`)).toBe('0');
-  expect(sql(`select count(*) from public.booking where can_id = '${canId}'`)).toBe('0');
+  // YC10-H10: V1 đã nhận phòng được giữ cho thống kê, căn chỉ ẩn và bỏ số chủ căn.
+  expect(sql(`select (an_luc is not null)::text || ',' || coalesce(chu_can_sdt, 'null') from public.can where id = '${canId}'`))
+    .toBe('true,null');
+  expect(sql(`select count(*) from public.booking where can_id = '${canId}'`)).toBe('1');
 });
