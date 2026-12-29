@@ -853,6 +853,7 @@ Policy:
 - gia_ban_tu_tien_dem(p_sale_id uuid, p_can_id uuid, p_tien_dem bigint[]) → bigint · security definer
 - gia_chu_dem(p_can_id uuid, p_dem date) → bigint · security definer
 - gia_gui_khach_dem(p_nguoi uuid, p_can_id uuid, p_dem date) → bigint · security definer
+- gia_thang_ap_dung(p_can_id uuid, p_ngay date) → TABLE(gia_thuong bigint, gia_cuoi_tuan bigint) · security definer
 - het_han_vi(p_y yeu_cau_dat_phong) → text · security definer
 - hom_nay() → date
 - ket_qua_tra_loi(p_id uuid, p_doi boolean) → jsonb · security definer

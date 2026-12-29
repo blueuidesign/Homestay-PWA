@@ -3,7 +3,12 @@ import { congNgay, laDemCuoiTuan, thuTrongTuan, type Ngay, type Thu } from './ng
 import { vietKhoangGia } from './tien';
 
 /** Giá một tháng: ngày thường và cuối tuần (YC4 Quy tắc "Giá hai loại đêm"). */
-export type GiaThang = { thuong: number; cuoiTuan: number };
+export type GiaThang = {
+  thuong: number;
+  cuoiTuan: number;
+  /** Có khi tháng này chưa đặt riêng và đang lấy giá cùng tháng của năm `theoNam` (QT5.3 bước 3). */
+  theoNam?: number;
+};
 
 /** Một dải giá ngày lễ hay dịp đặc biệt của căn (YC4.3). */
 export type DipGia = { id: string; tuNgay: Ngay; denNgay: Ngay; ten: string | null; gia: number; laNgayLe: boolean };
@@ -107,6 +112,31 @@ export function chuOThang(nam: number, thang: number, giaThang: GiaThang | null 
   if (!giaThang) return 'Chưa đặt';
   const gia = cacDemCuaThang(nam, thang).map((d) => giaDem(d, giaThang, dip, demCuoiTuan)).filter((g): g is number => g !== null);
   return vietKhoangGia(Math.min(...gia), Math.max(...gia));
+}
+
+/** Một dòng của bảng gia_thang. */
+export type DongGiaThang = { thang: Ngay; gia_thuong: number; gia_cuoi_tuan: number };
+
+/**
+ * QT5.3 bước 3, YC4.2-NT9: giá áp dụng cho một tháng, cùng cách tính với gia_thang_ap_dung ở database: giá đặt cho đúng
+ * tháng đó, không có thì cùng tháng của năm gần nhất trước đó; chưa năm nào có thì null.
+ */
+export function giaThangApDung(dong: readonly DongGiaThang[], nam: number, thang: number): GiaThang | null {
+  const dich = dauThang(nam, thang);
+  let chon: DongGiaThang | null = null;
+  for (const d of dong) {
+    if (d.thang.slice(5, 7) === dich.slice(5, 7) && d.thang <= dich && (!chon || d.thang > chon.thang)) chon = d;
+  }
+  if (!chon) return null;
+  const gia = { thuong: Number(chon.gia_thuong), cuoiTuan: Number(chon.gia_cuoi_tuan) };
+  return chon.thang === dich ? gia : { ...gia, theoNam: Number(chon.thang.slice(0, 4)) };
+}
+
+/** YC4.2-NT11: dòng báo ở tab Giá khi năm đang xem có tháng lấy theo năm trước; không có thì null. */
+export function cauTheoNamTruoc(nam: number, thang: readonly (GiaThang | null)[]): string | null {
+  const theo = [...new Set(thang.flatMap((g) => (g?.theoNam ? [g.theoNam] : [])))].sort((a, b) => a - b);
+  if (!theo.length) return null;
+  return `Tháng chưa đặt giá riêng cho năm ${nam} đang lấy theo giá năm ${theo.join(', ')}. Giá ngày lễ và dịp đặc biệt không tự lấy theo, cần đặt riêng.`;
 }
 
 /** Đọc số tiền người dùng gõ: bỏ dấu chấm, khoảng trắng. Trống thì null, có chữ khác số thì NaN. */

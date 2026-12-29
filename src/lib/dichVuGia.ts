@@ -2,7 +2,7 @@
 // ở hồ sơ của mình (profiles_doc). Ghi giá tháng qua fn_dat_gia_thang; lịch giá một tháng qua fn_lich_gia_thang (QT5.3).
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { LoiNguoiDung } from '../chung/matKetNoi';
-import { DEM_CUOI_TUAN_MAC_DINH_ISO, type DemGia, type DipGia, type GiaThang, type KetQuaSaoChep, type NgayLeChung } from './gia';
+import { DEM_CUOI_TUAN_MAC_DINH_ISO, giaThangApDung, type DemGia, type DipGia, type DongGiaThang, type GiaThang, type KetQuaSaoChep, type NgayLeChung } from './gia';
 import type { GiaTuan } from './can';
 import { congNgay, thuTrongTuan, type Ngay } from './ngay';
 
@@ -55,7 +55,7 @@ export function taoDichVuGiaSupabase(sb: SupabaseClient): DichVuGia {
     async layBangGia(canId, nam) {
       const [gt, dp, hs] = await Promise.all([
         sb.from('gia_thang').select('thang, gia_thuong, gia_cuoi_tuan').eq('can_id', canId)
-          .gte('thang', `${nam}-01-01`).lte('thang', `${nam}-12-01`),
+          .lte('thang', `${nam}-12-01`), // cả các năm trước: tháng chưa đặt thì lấy theo năm trước (QT5.3)
         sb.from('gia_dip').select('id, tu_ngay, den_ngay, ten, gia, la_ngay_le').eq('can_id', canId)
           .lte('tu_ngay', `${nam}-12-31`).gte('den_ngay', `${nam}-01-01`).order('tu_ngay'),
         sb.auth.getUser().then(async ({ data }) => data.user
@@ -64,10 +64,8 @@ export function taoDichVuGiaSupabase(sb: SupabaseClient): DichVuGia {
       ]);
       if (gt.error) throw loiGia(gt.error);
       if (dp.error) throw loiGia(dp.error);
-      const thang: (GiaThang | null)[] = Array.from({ length: 12 }, () => null);
-      for (const r of (gt.data ?? []) as { thang: string; gia_thuong: number; gia_cuoi_tuan: number }[]) {
-        thang[Number(r.thang.slice(5, 7)) - 1] = { thuong: Number(r.gia_thuong), cuoiTuan: Number(r.gia_cuoi_tuan) };
-      }
+      const dong = (gt.data ?? []) as DongGiaThang[];
+      const thang = Array.from({ length: 12 }, (_, i) => giaThangApDung(dong, nam, i + 1));
       const dip = ((dp.data ?? []) as { id: string; tu_ngay: string; den_ngay: string; ten: string | null; gia: number; la_ngay_le: boolean }[])
         .map((d) => ({ id: d.id, tuNgay: d.tu_ngay, denNgay: d.den_ngay, ten: d.ten, gia: Number(d.gia), laNgayLe: d.la_ngay_le }));
       const dct = (hs.data as { dem_cuoi_tuan: number[] | null } | null)?.dem_cuoi_tuan;
@@ -109,12 +107,10 @@ export function taoDichVuGiaSupabase(sb: SupabaseClient): DichVuGia {
       if (can.error) throw loiGia(can.error);
       const c = can.data as { id: string; ma_can: string } | null;
       if (!c) return null;
-      const gt = await sb.from('gia_thang').select('thang, gia_thuong, gia_cuoi_tuan').eq('can_id', c.id).in('thang', thang);
+      const gt = await sb.from('gia_thang').select('thang, gia_thuong, gia_cuoi_tuan').eq('can_id', c.id).lte('thang', thang[thang.length - 1]!);
       if (gt.error) throw loiGia(gt.error);
       const giaThang: Record<Ngay, GiaThang | null> = {};
-      for (const r of (gt.data ?? []) as { thang: string; gia_thuong: number; gia_cuoi_tuan: number }[]) {
-        giaThang[r.thang] = { thuong: Number(r.gia_thuong), cuoiTuan: Number(r.gia_cuoi_tuan) };
-      }
+      for (const t of thang) giaThang[t] = giaThangApDung((gt.data ?? []) as DongGiaThang[], Number(t.slice(0, 4)), Number(t.slice(5, 7)));
       return { maCan: c.ma_can, giaThang };
     },
 

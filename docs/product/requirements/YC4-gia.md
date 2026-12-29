@@ -3,7 +3,7 @@ id: YC4
 tieu_de: Giá
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 6
+rev: 7
 ban: 1
 ---
 # YC4 · Giá
@@ -39,6 +39,7 @@ Không thuộc YC này (dễ tưởng là có):
 |---|---|---|
 | Giá hai loại đêm | Mỗi tháng có hai giá: ngày thường và cuối tuần, cả hai bắt buộc. Đêm nào là cuối tuần theo lựa chọn ở YC4.6 (mặc định đêm T6, T7), áp cho mọi căn của chủ nhà. Tính theo đêm ở: nhận T6, trả CN là 2 đêm cuối tuần | Nhận T6 trả CN: 2 đêm cuối tuần |
 | Giá theo tháng và năm | Giá đặt theo tháng, chọn nhiều tháng một lần, cho năm nay hoặc năm sau | Tháng 11 – 12 cùng 800k / 1,1tr |
+| Tháng chưa đặt lấy theo năm trước | `[r7 · thêm]` Tháng chưa đặt giá thì dùng giá cùng tháng của năm gần nhất trước đó (QT5.3). Sửa giá 2026 thì tháng 2027 chưa đặt riêng đổi theo; đặt riêng 2027 thì thôi theo. Giá ngày lễ, dịp đặc biệt không lấy theo vì ngày nghỉ mỗi năm một khác | Tháng 10/2026 giá 900k / 1,3tr, tháng 10/2027 chưa đặt thì cũng 900k / 1,3tr |
 | Giá dịp thay giá tháng | Đêm nằm trong một dải ngày lễ hay dịp đặc biệt của căn thì lấy giá của dải đó | 24/10 – 25/10 giá 1.300.000đ, lịch giá hiện 1,3tr |
 | Giá dịp không chồng ngày | Hai dải của cùng một căn không có ngày chung. Hai dải liền nhau thì được. Chặn ở database | 24/10 – 25/10 và 25/10 – 26/10 chồng ngày 25/10 |
 | Dải tối đa 10 ngày | Một dải ngày lễ hay dịp đặc biệt dài tối đa 10 ngày | 30/4 → 3/5 là 4 ngày; 13 ngày là quá |
@@ -125,6 +126,9 @@ Tiêu chí:
 - **YC4.2-NT6** Khi Anh Tuấn hay Sale Hùng gửi lệnh đặt giá tháng cho 3402, thì database từ chối và giá 3402 không đổi. · database
 - **YC4.2-NT7** Khi 1509 đã có B1 (2.200.000đ) và Chị Hoa đổi giá tháng 10 của 1509, thì B1 vẫn 2.200.000đ và doanh thu tháng 10 không đổi vì B1. · database
 - **YC4.2-NT8** Khi lệnh đặt giá có giá cuối tuần trống hoặc bằng 0, thì database từ chối với câu "Cần nhập giá ngày thường và giá cuối tuần" hay "Giá phải lớn hơn 0". · database
+- **YC4.2-NT9** `[r7 · thêm]` Khi 1509 có giá tháng 10/2026 (900.000đ / 1.300.000đ) mà chưa đặt giá tháng 10/2027, thì đêm T2 04/10/2027 có giá 900.000đ, đêm T6 01/10/2027 có giá 1.300.000đ, cả với chủ nhà, sale và ô tiền phòng điền sẵn; tháng 3 chưa năm nào có giá thì vẫn chưa có giá. · database, unit
+- **YC4.2-NT10** `[r7 · thêm]` Khi chủ nhà sửa giá tháng 11/2026, thì tháng 11/2027 chưa đặt riêng đổi theo; đã đặt riêng thì giữ giá riêng. · database
+- **YC4.2-NT11** `[r7 · thêm]` Khi xem năm 2027 mà có tháng đang lấy theo năm 2026, thì ô tháng hiện giá đó và có dòng "Tháng chưa đặt giá riêng cho năm 2027 đang lấy theo giá năm 2026. Giá ngày lễ và dịp đặc biệt không tự lấy theo, cần đặt riêng." · unit
 
 ## YC4.3 · Giá ngày lễ và dịp đặc biệt
 
@@ -207,6 +211,7 @@ Tiêu chí:
 - **YC4.5-NT5** Khi 1509 có dịp 25/10 – 26/10 và chủ nhà sao chép dịp 24/10 – 25/10 của 3402 sang 1509, thì 1509 giữ dịp 25/10 – 26/10, không có dịp 24/10 – 25/10, và popup liệt kê dịp bị bỏ. · database, unit
 - **YC4.5-NT6** Khi Chị Hoa gửi lệnh sao chép giá từ 3402 sang Sapphire 1103 hay từ 1103 sang 3402, hoặc Sale Hùng gửi lệnh sao chép từ 1509, thì database từ chối, không căn nào đổi và không đọc được giá 1103. · database
 - **YC4.5-NT7** Khi sao chép xong sang 1 căn, thì thấy toast "Đã sao chép giá sang 1 căn". · unit
+- **YC4.5-NT8** `[r7 · thêm]` Khi sao chép giá tháng năm 2027 từ 3402 mà 3402 đang lấy theo giá 2026, thì 1509 nhận đúng giá đang áp dụng đó cho năm 2027; giá 2026 của 1509 không đổi. · database
 
 ## YC4.6 · Những đêm tính giá cuối tuần
 
@@ -245,3 +250,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r4 | 2026-11-20 | Claude | US22-gia-ngay-le | Trả lời YC4-H6: tên tự đặt khi bật "Là ngày lễ" (Claude tự quyết, QD25) | YC4.3 |
 | r5 | 2026-11-20 | Claude | US24-sao-chep-gia | Trả lời YC4-H1: chép năm đang xem (Claude tự quyết, QD25) | YC4.5 |
 | r6 | 2026-12-29 | Tùng | BG11 | "khi ấn vào ngày lễ thì bên dưới phải tự nhảy ra đúng dải ngày chứ, sau khi đúng dải ngày người dùng muốn chỉnh sao thì chỉnh": chọn nhanh lấy lần sắp tới; lưu xong chuyển sang năm của dải | YC4.3 |
+| r7 | 2026-12-29 | Tùng | BG16 | Tháng chưa đặt giá lấy theo cùng tháng năm trước (YC4-H7) | Quy tắc của nhóm, YC4.2, YC4.5 |

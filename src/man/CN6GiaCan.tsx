@@ -8,7 +8,7 @@ import { useQuayLaiTuNen } from '../chung/nhap';
 import { useToast } from '../chung/Toast';
 import type { BangGiaNam, DichVuGia } from '../lib/dichVuGia';
 import {
-  CAU_CHUA_CO_GIA, cacDemCuaThang, chuDai, chuOThang, chuThang, congThang, dauThang, dinhDangOGia, docSoTien,
+  CAU_CHUA_CO_GIA, cacDemCuaThang, cauTheoNamTruoc, chuDai, chuOThang, chuThang, congThang, dauThang, dinhDangOGia, docSoTien,
   dongDangChon, kiemGia, sangThu, soOTrongDau, tenDip, tenOGia, tenThangNgan, type DemGia,
 } from '../lib/gia';
 import { homNay as homNayVN, laDemCuoiTuan, type Ngay } from '../lib/ngay';
@@ -226,6 +226,7 @@ export function CN6GiaCan(props: {
   if (!bang) return khung(loi ? <ManChuaTai onThuLai={() => void tai()} /> : <KhungXam soDong={6} />);
 
   const chuaCoGia = bang.thang.every((g) => !g) && bang.dip.length === 0; // CN6-00
+  const theoNamTruoc = cauTheoNamTruoc(nam, bang.thang); // QT5.3 bước 3, YC4.2-NT11
   const ten = tenOGia(bang.demCuoiTuan);
   const chuChon = chuThang(chon);
   const doiChon = (t: number) => { datLoiO(null); datChon((c) => (c.includes(t) ? c.filter((x) => x !== t) : [...c, t])); };
@@ -280,6 +281,7 @@ export function CN6GiaCan(props: {
             );
           })}
         </div>
+        {theoNamTruoc && <p className="cn6-meo-nho">{theoNamTruoc}</p>}
         <p className={chon.length ? 'cn6-dang-chon' : 'cn6-dang-chon cn6-dang-chon--chua'}>{dongDangChon(chon)}</p>
         <div className="cn6-hai-o">
           <label className="hh-field">

@@ -547,3 +547,8 @@ BG9 máy B còn giữ bản cũ | do $h$ begin execute replace(pg_get_functionde
 BG13 đang chờ hủy thì không thu đủ được | do $h$ begin execute replace(pg_get_functiondef('public.khoa_booking_cua_chu(uuid)'::regprocedure), 'if public.dang_cho_huy(v_b) then', 'if false then'); end $h$
 BG14 đã ở thì không xóa được | create or replace function public.da_nhan_phong(b public.booking) returns boolean language sql stable set search_path = '' as $$ select false $$
 BG14 đã cọc mà không chọn thì không xóa được | create or replace function public.da_nhan_tien(b public.booking) returns boolean language sql immutable set search_path = '' as $$ select false $$
+
+# BG16 · Tháng chưa đặt giá lấy theo năm trước (YC4.2, QT5.3)
+YC4.2-NT9 đêm T2 04/10/2027 | do $h$ begin execute replace(pg_get_functiondef('public.gia_thang_ap_dung(uuid, date)'::regprocedure), 'g.thang <= p_ngay', 'g.thang = date_trunc(''month'', p_ngay)::date'); end $h$
+YC4.2-NT9 PQ5 danh mục | grant execute on function public.gia_thang_ap_dung(uuid, date) to authenticated
+YC4.2-NT10 tháng 11/2027 đã đặt riêng | do $h$ begin execute replace(pg_get_functiondef('public.gia_thang_ap_dung(uuid, date)'::regprocedure), 'g.thang desc', 'g.thang asc'); end $h$

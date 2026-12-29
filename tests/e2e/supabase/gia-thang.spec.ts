@@ -61,9 +61,12 @@ test('YC4.2-NT1 YC4.2 luồng chính: mở tab Giá của 3402, chọn Tháng 11
   await expect(lich.locator(`[data-ngay="${dauT2}"]`)).toContainText('800k');
   await expect(lich.locator(`[data-ngay="${dauT6}"]`)).toContainText('1,1tr');
 
-  // YC4.2-NT5: đổi sang năm sau thì 12 ô của năm sau, chưa có giá.
+  // YC4.2-NT5: đổi sang năm sau thì 12 ô hiện giá của năm sau.
   await page.getByRole('button', { name: `Năm ${nam}` }).click();
   await page.getByRole('dialog', { name: 'Đặt giá cho năm' }).getByRole('button', { name: new RegExp(`Năm ${nam + 1}`) }).click();
   await expect(page.getByRole('button', { name: `Năm ${nam + 1}` })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^Tháng 11 / })).toContainText('Chưa đặt');
+  // YC4.2-NT11 (đổi theo BG16): tháng 11 năm sau chưa đặt riêng thì lấy giá tháng 11 năm nay, có dòng báo; tháng 1 cả hai năm chưa đặt.
+  await expect(page.getByRole('button', { name: /^Tháng 11 / })).toContainText('800k–1,1tr');
+  await expect(page.getByText(`đang lấy theo giá năm ${nam}`)).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Tháng 1 / })).toContainText('Chưa đặt');
 });
