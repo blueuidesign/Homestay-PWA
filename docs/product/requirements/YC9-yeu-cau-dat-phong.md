@@ -3,7 +3,7 @@ id: YC9
 tieu_de: Yêu cầu đặt phòng
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 3
+rev: 4
 ban: 2
 ---
 # YC9 · Yêu cầu đặt phòng
@@ -92,7 +92,7 @@ Luật kiểm:
 |---|---|---|
 | Căn | Căn có lịch, sale được xem (PQ10.SALE) | Không tìm thấy |
 | Ngày nhận | Từ hôm nay (giờ Việt Nam) trở đi (YC9-H1) | "Ngày nhận đã qua" |
-| Ngày trả | Sau ngày nhận, tối đa 366 đêm | "Ngày trả phải sau ngày nhận" |
+| Ngày trả | `[r4 · sửa]` Sau ngày nhận, tối đa 365 đêm (YC9-H11) | "Ngày trả phải sau ngày nhận" · "Một đặt phòng dài tối đa 365 đêm" |
 | Lời nhắn | Tối đa 500 ký tự; toàn khoảng trắng coi như trống | "Lời nhắn tối đa 500 ký tự" |
 | Giá | Mọi đêm đã có giá chủ nhà (YC9-H2) | "Căn chưa có giá cho đêm 11/10. Nhắn chủ nhà để hỏi giá." |
 
@@ -204,3 +204,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r1 | 2026-11-18 | Claude | QD21-lam-lai-tai-lieu | Tạo từ story US15 (QD21) | Cả file |
 | r2 | 2026-11-19 | Claude | QD22-chot-dang-nhap | Theo QD22: bỏ bước xin số khi gửi và chấp nhận yêu cầu; bỏ YC9.1-NT6, YC9.2-NT6 | Phạm vi, YC9.1, YC9.2, Màn hình |
 | r3 | 2026-11-19 | Claude (QD25) | main | Claude tự chốt YC9-H1 đến H10; thêm YC9.1-NT11 đến NT13, YC9.2-NT9 đến NT11, YC9.4-NT7, NT8 | Phạm vi, Quy tắc của nhóm, Dữ liệu, YC9.1, YC9.2, YC9.4, Màn hình |
+| r4 | 2026-12-29 | Claude (Tùng chốt) | BG12 | Yêu cầu tối đa 365 đêm như đặt phòng (YC9-H11) | YC9.1 |

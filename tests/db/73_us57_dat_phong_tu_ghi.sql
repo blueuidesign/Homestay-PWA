@@ -321,11 +321,13 @@ select t.ok(pg_temp.loi(format('select public.fn_xoa_dat_phong_tu_ghi(%L)', t.b(
 select t.ok(pg_temp.loi(pg_temp.cau_ghi(t.can('villa'), '2026-10-08', '2026-10-09', 1400000, 1600000)) = 'qua',
             'YC10.4-NT9 QT2.1 xóa V2 thì ghi lại được đêm 08/10');
 
--- ===== YC10 "Dữ liệu": xóa căn tự nhập (US56) xóa thật mọi đặt phòng tự ghi ghi qua lệnh này =====
+-- ===== YC10 "Dữ liệu" (YC10-H10): xóa căn tự nhập (US56) xóa đặt phòng chưa tới ngày nhận, giữ cái đã nhận phòng =====
 select t.ok(pg_temp.loi(format('select public.fn_xoa_can_tu_nhap(%L)', t.can('villa'))) = 'qua',
             'YC10.4 YC10.3-NT9 QD12 xóa căn tự nhập có đặt phòng tự ghi: xóa được');
 select t.thoat();
-select t.bang(pg_temp.so_dp(t.can('villa')), 0::bigint, 'YC10.4 YC10 "Dữ liệu" xóa căn tự nhập xóa mọi đặt phòng tự ghi của nó');
-select t.ok(not exists (select 1 from public.booking_rieng r where r.booking_id in (t.b('V1'), t.b('V3'), t.b('V4'))),
-            'YC10.4 QD11 xóa căn tự nhập xóa cả thu khách của các đặt phòng tự ghi');
+select t.ok(not exists (select 1 from public.booking where can_id = t.can('villa') and ngay_nhan > public.local_today()),
+            'YC10.4 YC10 "Dữ liệu" xóa căn tự nhập xóa đặt phòng tự ghi chưa tới ngày nhận');
+select t.ok(not exists (select 1 from public.booking b where b.can_id = t.can('villa')
+                        and not exists (select 1 from public.booking_rieng r where r.booking_id = b.id)),
+            'YC10.4 QD11 đặt phòng được giữ vẫn còn thu khách');
 select t.bang(pg_temp.so_dp(t.b('VL')), 1::bigint, 'YC10.4 QT1.3 xóa căn của Hùng không đụng căn tự nhập của Lan');

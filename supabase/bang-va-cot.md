@@ -219,7 +219,7 @@ Ràng buộc:
 - can_pkey: PRIMARY KEY (id)
 - can_toa_nha_id_fkey: FOREIGN KEY (toa_nha_id) REFERENCES toa_nha(id)
 - can_ma_khong_trung: CREATE UNIQUE INDEX can_ma_khong_trung ON public.can USING btree (nguoi_giu, lower(btrim(ma_can))) WHERE ((an_luc IS NULL) AND (loai = 'co_lich'::text))
-- can_tu_nhap_ma_khong_trung: CREATE UNIQUE INDEX can_tu_nhap_ma_khong_trung ON public.can USING btree (nguoi_giu, COALESCE(toa_nha_id, '00000000-0000-0000-0000-000000000000'::uuid), lower(btrim(ma_can))) WHERE (loai = 'tu_nhap'::text)
+- can_tu_nhap_ma_khong_trung: CREATE UNIQUE INDEX can_tu_nhap_ma_khong_trung ON public.can USING btree (nguoi_giu, COALESCE(toa_nha_id, '00000000-0000-0000-0000-000000000000'::uuid), lower(btrim(ma_can))) WHERE ((loai = 'tu_nhap'::text) AND (an_luc IS NULL))
 
 Policy:
 - can_doc (SELECT, authenticated): ((nguoi_giu = ( SELECT auth.uid() AS uid)) OR (id IN ( SELECT my_shared_can_ids() AS my_shared_can_ids)))

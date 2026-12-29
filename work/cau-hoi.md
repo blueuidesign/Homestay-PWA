@@ -524,6 +524,11 @@ CN9 có ba chip lý do "Đã có khách đặt", "Đang sửa phòng", "Lý do k
 Gắn ở: YC9.2. Tới khi có câu trả lời: chỉ có ba chip, lý do không bắt buộc.
 Trả lời (Claude tự chốt, 19/11/2026, theo lời Tùng giao tự quyết: "Theo tôi những phần có thể suy luận bằng logic này thì bạn cứ tự làm nhé, tự nghiên cứu, tự quyết."): Chỉ ba chip, không bắt buộc chọn, "Lý do khác" không có ô nhập chữ. Không chọn lý do thì sale thấy "Lý do: Chị Hoa không nhận đặt phòng." Chọn "Lý do khác" thì sale thấy "Lý do: Chị Hoa không nhận đặt phòng · Lý do khác." Ít bước cho chủ nhà lớn tuổi; sale cần biết thêm thì nhắn Zalo. Ghi vào YC9.2 r3, thêm YC9.2-NT11.
 
+### YC9-H11 · da-tra-loi
+Yêu cầu của sale dài tối đa bao nhiêu đêm?
+Gắn ở: YC9.1.
+Trả lời (Tùng chốt, 29/12/2026: "đồng ý hết nhưng câu 3 và 7 cần xem lại", rồi "câu 7 chia đều như đề xuất"): 365 đêm như đặt phòng. Ghi vào YC9 r4.
+
 ## YC10
 
 ### YC10-H1 · da-tra-loi
@@ -571,6 +576,11 @@ Căn tự nhập có giá chủ ngày thường mà không có giá cuối tuầ
 Gắn ở: YC10.4.
 Trả lời (Claude tự chốt, 20/11/2026, theo lời Tùng giao tự quyết: "Theo tôi những phần có thể suy luận bằng logic này thì bạn cứ tự làm nhé, tự nghiên cứu, tự quyết."): Lấy giá ngày thường. Giá cuối tuần không bắt buộc, nên để trống nghĩa là chú căn lấy một giá cho mọi đêm (DLM: Villa Tuần Châu "1.400.000đ mỗi đêm"). Để trống ô tiền ở đêm cuối tuần sẽ bắt sale gõ lại một số đã lưu. Ghi vào YC10 r5, thêm YC10.4-NT10.
 
+### YC10-H10 · da-tra-loi
+Sale xóa căn tự nhập thì số các tháng cũ có giữ không?
+Gắn ở: YC10.3.
+Trả lời (Tùng chốt, 29/12/2026: "đồng ý hết nhưng câu 3 và 7 cần xem lại", rồi "câu 7 chia đều như đề xuất"): Giữ số cũ, chỉ ẩn căn. Đặt phòng chưa tới ngày nhận vẫn xóa (Claude chọn cách hiểu này). Ghi vào YC10 r6.
+
 ## YC11
 
 ### YC11-H1 · da-tra-loi
@@ -582,6 +592,7 @@ Trả lời (Claude tự chốt, 20/11/2026, theo lời Tùng giao tự quyết:
 Đặt phòng vắt qua hai tháng chia giá bán cho các đêm thế nào?
 Gắn ở: YC11.2.
 Trả lời (Claude tự chốt, 20/11/2026, theo lời Tùng giao tự quyết: "Theo tôi những phần có thể suy luận bằng logic này thì bạn cứ tự làm nhé, tự nghiên cứu, tự quyết."): Mỗi đêm lấy phần giá bán theo tỉ lệ tiền đêm đó trong tiền phòng (giá chủ từng đêm), làm tròn xuống tới đồng, phần dư dồn vào đêm cuối. Tiền phòng bằng 0 thì chia đều theo số đêm. Tiền chênh của một tháng là phần giá bán của các đêm trong tháng trừ giá chủ các đêm đó. Như vậy cộng hai tháng luôn ra đúng tổng giá bán, không tính trùng. Ghi vào YC11 r2, thêm YC11.2-NT9.
+Đổi lại (Tùng chốt, 29/12/2026: "câu 7 chia đều như đề xuất"): tiền chênh chia đều theo đêm. Ghi vào YC11 r6, QT3 r2.
 
 ### YC11-H3 · da-tra-loi
 Đặt phòng sale tự ghi cho căn tự nhập có trong danh sách không?
@@ -622,6 +633,11 @@ Trả lời (Tùng chốt, 29/12/2026: "tôi đồng ý 5 đề xuất của ph�
 Đặt phòng đã thu đủ mà tiền phòng đổi thì ghi thế nào?
 Gắn ở: YC5.5, QT6.1.
 Trả lời (Tùng chốt, 29/12/2026: "nếu giá phòng lúc tôi đặt và cọc là 1000000, thì khi tôi đến ở giá phòng có thay đổi theo thời điểm thì đấy là việc của homestay, chứ tôi chỉ biết thuê phòng 1 triệu thôi chứ", rồi "ok theo ý vừa trao đổi để sửa vào 5 đề xuất kia"): Giá lúc khách đặt được giữ, đổi bảng giá không đổi đơn cũ. Chỉ khi chủ nhà tự sửa tiền của chính đơn đã thu đủ thì ghi còn thu hoặc khách trả thừa. Tiền phòng mới thấp hơn cọc thì chặn hoàn tác. Ghi vào YC5 r8, QT6 r2.
+
+### YC11-H11 · da-tra-loi
+Ghi bù đơn trước ngày thêm căn thì công suất tính thế nào?
+Gắn ở: YC11.1.
+Trả lời (Tùng chốt, 29/12/2026: "đồng ý hết nhưng câu 3 và 7 cần xem lại", rồi "câu 7 chia đều như đề xuất"): Tính căn có từ đêm có khách đầu tiên. Ghi vào YC11 r6.
 
 ## YC12
 

@@ -3,7 +3,7 @@ id: YC10
 tieu_de: Nguồn phòng và căn tự nhập
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 5
+rev: 6
 ban: 2
 ---
 # YC10 · Nguồn phòng và căn tự nhập
@@ -58,7 +58,7 @@ Theo `docs/security/PQ-ma-tran-quyen.md`: PQ1.SALE, PQ2.SALE, PQ3.SALE, PQ7.SALE
 Mô hình chung: `docs/architecture/thiet-ke-db.md`. YC này cần database bảo đảm:
 - Căn có loại: có lịch (của chủ nhà hay của sale) hay tự nhập. Căn tự nhập thêm tên chủ căn, số chủ căn (xóa được), giá chủ ngày thường, giá chủ cuối tuần (không bắt buộc), tối đa 12 ảnh.
 - Đặt phòng tự ghi: nguồn "sale tự ghi", trả chủ ở tiền phòng, thu khách ở phần riêng của sale (QD11), không trạng thái tiền, chặn trùng theo QT1.3.
-- Xóa căn tự nhập xóa thật căn, ảnh và mọi đặt phòng tự ghi của nó.
+- `[r6 · sửa]` Xóa căn tự nhập xóa ảnh, giá và đặt phòng chưa tới ngày nhận. Đặt phòng đã nhận phòng được giữ để số các tháng cũ không đổi; khi đó căn chỉ ẩn, bỏ số chủ căn. Không còn đặt phòng nào thì xóa thật (YC10-H10).
 - Bỏ nguồn đổi kết nối sang "sale bỏ"; từ đó mọi lệnh đọc của sale không còn căn của chủ nhà đó.
 - Danh sách nguồn phòng của sale gồm dòng chủ nhà đã xóa tài khoản (tên và cờ, không gì khác) tới khi sale bỏ dòng.
 
@@ -143,7 +143,7 @@ Bản 1 · rủi ro: tb · Màn: S6-02, S6-03, S6-03-00
 | 10 | Bấm "Gửi cho khách" | S5 với căn này (YC8) | Không |
 | 11 | Bấm "Mời chú Bình dùng app" | Như YC10.1 bước 4 | Không |
 | 12 | Bấm "Sửa thông tin căn" | Sửa ảnh, giá chủ, số phòng ngủ, tên và số chủ căn; xóa được số (QD11) | Ghi thay đổi; xóa số thì không còn giữ số |
-| 13 | Bấm "Xóa căn tự nhập" | Nút đổi thành "Xác nhận xóa Villa Tuần Châu?", "Chỉ xóa khỏi Nguồn phòng của bạn."; bấm lần nữa về S6 (giả định GD23) | Xóa căn, ảnh, đặt phòng tự ghi của căn |
+| 13 | Bấm "Xóa căn tự nhập" | Nút đổi thành "Xác nhận xóa Villa Tuần Châu?", "Chỉ xóa khỏi Nguồn phòng của bạn."; bấm lần nữa về S6 (giả định GD23) | `[r6 · sửa]` Xóa căn, ảnh, đặt phòng chưa tới; đã có đặt phòng nhận phòng thì ẩn căn và giữ chúng |
 
 Màn sửa căn tự nhập chưa thiết kế: dùng lại S6-02 điền sẵn dữ liệu, nút "Lưu thay đổi" (giả định GD23, YC10-H7). `[r4 · sửa]`
 
@@ -156,7 +156,7 @@ Tiêu chí:
 - **YC10.3-NT6** Khi Villa Tuần Châu có V1, thì S6-03 ghi "20/09 → 22/09", "Trả chủ 2.800.000đ · Thu khách 3.400.000đ", "+600.000đ" và không ghi "trống" cho ngày nào. · unit
 - **YC10.3-NT7** Khi Sale Lan đọc, sửa, xóa Villa Tuần Châu của Hùng, hay ghi đặt phòng vào đó, hay đọc V1, V2; hoặc Chị Hoa đọc hay tạo căn tự nhập, thì không được và dữ liệu không đổi. · database
 - **YC10.3-NT8** Khi sale xóa số điện thoại chủ căn rồi lưu, thì database không còn số đó và nút "Gọi hỏi lịch" không dùng được. · database, unit
-- **YC10.3-NT9** Khi sale bấm "Xóa căn tự nhập" một lần, thì chưa xóa; bấm xác nhận thì căn, ảnh và V1, V2 không còn. · unit, database
+- **YC10.3-NT9** Khi sale bấm "Xóa căn tự nhập" một lần, thì chưa xóa; bấm xác nhận thì căn không còn trong Nguồn phòng, ảnh và đặt phòng chưa tới không còn, V1, V2 đã nhận phòng vẫn tính trong thống kê. `[r6 · sửa]` · unit, database
 - **YC10.3-NT10** `[r4 · thêm]` Khi Hùng đã có căn tự nhập "1509" ở tòa ICON40, thì thêm căn tự nhập cùng tòa với mã " 1509 " bị từ chối; thêm "1509" ở tòa khác, hay Lan thêm "1509" ở ICON40, thì được. · database
 
 ## YC10.4 · Ghi đặt phòng cho căn tự nhập
@@ -211,3 +211,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r3 | 2026-11-19 | Claude | TKE-canvas-pwa-sua-yc | Nút "Chia sẻ lời mời" theo canvas PWA | YC10.1 |
 | r4 | 2026-11-20 | Claude (QD25) | main | Claude tự chốt YC10-H1 đến H8; thêm YC10.1-NT11, YC10.2-NT6 đến NT8, YC10.3-NT10, YC10.4-NT8, NT9 | Phạm vi, YC10.1, YC10.2, YC10.3, YC10.4, Màn hình |
 | r5 | 2026-11-20 | Claude (QD25) | main | Claude tự chốt YC10-H9: căn tự nhập thiếu giá cuối tuần dùng giá ngày thường; thêm YC10.4-NT10 | Quy tắc của nhóm, YC10.4 |
+| r6 | 2026-12-29 | Claude (Tùng chốt) | BG12 | Xóa căn tự nhập giữ đặt phòng đã nhận phòng (YC10-H10) | Dữ liệu, YC10.3 |

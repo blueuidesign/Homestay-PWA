@@ -367,6 +367,38 @@
    "dang_cho": "Đức test tay"
   },
   {
+   "id": "BG12",
+   "loai": "BG",
+   "tieu_de": "\"Chênh chia đều, công suất khi ghi bù, xóa căn tự nhập giữ số cũ, yêu cầu tối đa 365 đêm\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/BG12-quy-tac-so-lieu.md",
+   "pr": "[104]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Đức test tay"
+  },
+  {
    "id": "EN1",
    "loai": "EN",
    "tieu_de": "\"Dựng nền app: khung PWA, cấu trúc thư mục, công cụ test, CI và bản Preview\"",
