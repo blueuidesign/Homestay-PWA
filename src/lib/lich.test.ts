@@ -103,6 +103,13 @@ describe('YC2.1 · tháng và nhãn', () => {
 });
 
 describe('YC2.2 · chi tiết một ngày', () => {
+  it('YC5-H20 đã thu đủ mà chủ nhà sửa tiền phòng: ghi còn thu hoặc khách trả thừa; khớp thì "Đã thanh toán"', () => {
+    expect(chuTien(2_700_000, 'da_thanh_toan', null, 2_200_000)).toBe('2.700.000đ · Còn thu 500.000đ');
+    expect(chuTien(1_900_000, 'da_thanh_toan', null, 2_200_000)).toBe('1.900.000đ · Khách trả thừa 300.000đ');
+    expect(chuTien(2_200_000, 'da_thanh_toan', null, 2_200_000)).toBe('2.200.000đ · Đã thanh toán');
+    expect(chuTien(2_200_000, 'da_thanh_toan', null, null)).toBe('2.200.000đ · Đã thanh toán');
+  });
+
   it('YC2.2 bước 7 tiêu đề "Ngày 10/10/2026"', () => {
     expect(tieuDeNgay('2026-10-10')).toBe('Ngày 10/10/2026');
     expect(tieuDeNgay('2026-11-01')).toBe('Ngày 01/11/2026');

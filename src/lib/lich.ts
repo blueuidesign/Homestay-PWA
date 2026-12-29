@@ -19,7 +19,7 @@ export type NguoiDat = { loai: 'sale'; ten: string | null; sdt: string | null } 
  */
 export type DatPhongLich = {
   id: string; canId: string; ngayNhan: Ngay; ngayTra: Ngay;
-  tienPhong?: number; tienCoc?: number | null; trangThaiTien?: TrangThaiTien | null; nguoiDat?: NguoiDat; ghiChu?: string | null;
+  tienPhong?: number; tienCoc?: number | null; trangThaiTien?: TrangThaiTien | null; daThu?: number | null; nguoiDat?: NguoiDat; ghiChu?: string | null;
 };
 
 /** Căn trên lịch, theo thứ tự hiện (căn thêm trước đứng trước). */
@@ -97,12 +97,19 @@ export function khoangNgay(nhan: Ngay, tra: Ngay): string {
   return `${ngayThangNgan(nhan)} → ${ngayThangNgan(tra)} (${soDem(nhan, tra)} đêm)`;
 }
 
+/** YC5-H20: đặt phòng đã thu đủ mà chủ nhà sửa tiền phòng: "Còn thu 500.000đ", "Khách trả thừa 300.000đ"; khớp thì null. */
+export function chuLechDaThu(tienPhong: number | undefined, daThu: number | null | undefined): string | null {
+  if (tienPhong === undefined || daThu === null || daThu === undefined || daThu === tienPhong) return null;
+  return tienPhong > daThu ? `Còn thu ${vietTien(tienPhong - daThu)}` : `Khách trả thừa ${vietTien(daThu - tienPhong)}`;
+}
+
 /** YC2.2 bước 8, QT6.1: "2.200.000đ · Cọc: 1.000.000đ", "… · Chưa cọc", "… · Đã thanh toán". */
-export function chuTien(tienPhong: number, trangThai: TrangThaiTien | null | undefined, tienCoc: number | null | undefined): string {
+export function chuTien(tienPhong: number, trangThai: TrangThaiTien | null | undefined, tienCoc: number | null | undefined,
+  daThu?: number | null): string {
   const tien = vietTien(tienPhong);
   if (trangThai === 'da_coc') return `${tien} · Cọc: ${vietTien(tienCoc ?? 0)}`;
   if (trangThai === 'chua_coc') return `${tien} · Chưa cọc`;
-  if (trangThai === 'da_thanh_toan') return `${tien} · Đã thanh toán`;
+  if (trangThai === 'da_thanh_toan') return `${tien} · ${chuLechDaThu(tienPhong, daThu) ?? 'Đã thanh toán'}`;
   return tien;
 }
 
@@ -165,10 +172,11 @@ export function datPhongSapToi(ds: readonly DatPhongLich[], homNay: Ngay, nam: n
 }
 
 /** YC2.4 bước 14, QT6.1: nhãn trạng thái tiền ở dòng sắp tới: "Cọc 1.000.000đ", "Chưa cọc", "Đã thanh toán"; không có thì rỗng. */
-export function chuTrangThaiTien(trangThai: TrangThaiTien | null | undefined, tienCoc: number | null | undefined): string {
+export function chuTrangThaiTien(trangThai: TrangThaiTien | null | undefined, tienCoc: number | null | undefined,
+  tienPhong?: number, daThu?: number | null): string {
   if (trangThai === 'da_coc') return `Cọc ${vietTien(tienCoc ?? 0)}`;
   if (trangThai === 'chua_coc') return 'Chưa cọc';
-  if (trangThai === 'da_thanh_toan') return 'Đã thanh toán';
+  if (trangThai === 'da_thanh_toan') return chuLechDaThu(tienPhong, daThu) ?? 'Đã thanh toán';
   return '';
 }
 
@@ -181,6 +189,6 @@ export function dongSapToi(b: DatPhongLich, maCan: ReadonlyMap<string, string>):
     nguoiDat: chuNguoiDat(b.nguoiDat),
     canNgay: `${tenCan(maCan.get(b.canId) ?? '')} · ${khoangNgay(b.ngayNhan, b.ngayTra)}`,
     tien: b.tienPhong === undefined ? '' : vietTien(b.tienPhong),
-    trangThai: chuTrangThaiTien(b.trangThaiTien, b.tienCoc),
+    trangThai: chuTrangThaiTien(b.trangThaiTien, b.tienCoc, b.tienPhong, b.daThu),
   };
 }

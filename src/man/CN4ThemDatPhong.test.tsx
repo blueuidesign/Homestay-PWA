@@ -480,6 +480,29 @@ describe('YC5.3 · CN4 lưu và chặn trùng', () => {
     expect(onDaLuu).toHaveBeenCalledTimes(1);
   });
 
+  it('BG7 QT5.6 rớt mạng sau khi đã lưu, sửa tiền rồi bấm lại: không báo đã thêm, đọc lại lịch, lần sau dùng mã mới', async () => {
+    const cau = 'Lần bấm trước đã lưu rồi: 1509, 31/10 → 02/11, 2.200.000đ. Phần vừa sửa chưa được lưu, hãy mở đặt phòng đó để sửa.';
+    let lan = 0;
+    const tao = vi.fn(async (_d: DatPhongMoi) => {
+      lan += 1;
+      if (lan === 1) throw new TypeError('Failed to fetch');
+      if (lan === 2) throw new LoiNguoiDung(cau);
+      return 'moi';
+    });
+    const dv = dichVuDu({ taoDatPhong: tao });
+    const { onDaLuu } = await chon3110HaiToast(dv);
+    await act(async () => { fireEvent.click(nutLuu()); });
+    fireEvent.change(oTien(), { target: { value: '2000000' } });
+    const lanDoc = vi.mocked(dv.layDatPhong).mock.calls.length;
+    await act(async () => { fireEvent.click(nutLuu()); });
+    expect(await screen.findByText(cau)).toBeInTheDocument();
+    expect(onDaLuu).not.toHaveBeenCalled();
+    expect(vi.mocked(dv.layDatPhong).mock.calls.length).toBeGreaterThan(lanDoc);
+    await act(async () => { fireEvent.click(nutLuu()); });
+    expect(tao.mock.calls[1]![0].clientId).toBe(tao.mock.calls[0]![0].clientId);
+    expect(tao.mock.calls[2]![0].clientId).not.toBe(tao.mock.calls[0]![0].clientId);
+  });
+
   it('YC5.3 bước 13 quá 15 giây không có trả lời thì toast mất mạng, giữ dữ liệu', async () => {
     const tao = vi.fn(() => new Promise<string>(() => {}));
     const { onDaLuu } = await chon3110HaiToast(dichVuDu({ taoDatPhong: tao }));

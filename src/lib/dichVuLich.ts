@@ -38,6 +38,7 @@ export interface DichVuLich {
 type DongBooking = {
   id: string; can_id: string; ngay_nhan: string; ngay_tra: string;
   sale_id: string | null; tien_phong: number; tien_coc: number | null; trang_thai_tien: TrangThaiTien | null;
+  da_thu?: number | null;
 };
 
 /** YC2.2 bước 8, YC2.5 bước 18: thêm người đặt (khách chính mình nhập, tên sale đang kết nối) vào các dòng booking. */
@@ -72,12 +73,12 @@ async function themNguoiDat(sb: SupabaseClient, dong: DongBooking[]): Promise<Da
     return {
       id: d.id, canId: d.can_id, ngayNhan: d.ngay_nhan, ngayTra: d.ngay_tra,
       tienPhong: Number(d.tien_phong), tienCoc: d.tien_coc === null ? null : Number(d.tien_coc),
-      trangThaiTien: d.trang_thai_tien, nguoiDat,
+      trangThaiTien: d.trang_thai_tien, daThu: d.da_thu === null || d.da_thu === undefined ? null : Number(d.da_thu), nguoiDat,
     };
   });
 }
 
-const COT_BOOKING = 'id, can_id, ngay_nhan, ngay_tra, sale_id, tien_phong, tien_coc, trang_thai_tien';
+const COT_BOOKING = 'id, can_id, ngay_nhan, ngay_tra, sale_id, tien_phong, tien_coc, trang_thai_tien, da_thu';
 
 export function taoDichVuLichSupabase(sb: SupabaseClient): DichVuLich {
   return {
@@ -109,7 +110,7 @@ export function taoDichVuLichSupabase(sb: SupabaseClient): DichVuLich {
       const homNay = homNayVN();
       if (!canIds.length) return { datPhong: [], coDatPhong: false, sapToi: [] };
       const { tu, den } = khoangThang(nam, thang);
-      const cot = 'id, can_id, ngay_nhan, ngay_tra, sale_id, tien_phong, tien_coc, trang_thai_tien';
+      const cot = 'id, can_id, ngay_nhan, ngay_tra, sale_id, tien_phong, tien_coc, trang_thai_tien, da_thu';
       const [thangNay, mot, dt, sapToi] = await Promise.all([
         // YC2.2 bước 8, PQ8.CHU: kèm tiền phòng, cọc, trạng thái tiền và sale đứng tên cho chi tiết ngày.
         sb.from('booking').select(cot)

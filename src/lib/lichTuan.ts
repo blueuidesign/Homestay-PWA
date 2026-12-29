@@ -1,7 +1,7 @@
 // Phần tính của lịch tuần nhiều căn CN2 (YC2.5): khung tuần, hàng căn, ô giá, thanh đặt phòng, chip lọc, ba ô tóm tắt.
 // QT2.1 (đêm có khách), QT6.1 (trạng thái tiền), YC2 Quy tắc "Tuần bắt đầu thứ hai", glossary "Viết số tiền".
 import { chuPhongNgu, thuHaiCuaTuan } from './can';
-import { chuNguoiDat, type DatPhongLich, type TrangThaiTien } from './lich';
+import { chuLechDaThu, chuNguoiDat, type DatPhongLich, type TrangThaiTien } from './lich';
 import { congNgay, thuTrongTuan, type Ngay } from './ngay';
 import { vietTienGon } from './tien';
 
@@ -52,10 +52,10 @@ export function chuOGia(gia: number | null | undefined): string {
 }
 
 /** YC2.5 bước 18, QT6.1: nhãn tiền trên thanh. */
-export function nhanTien(tt: TrangThaiTien | null | undefined): string | null {
+export function nhanTien(tt: TrangThaiTien | null | undefined, tienPhong?: number, daThu?: number | null): string | null {
   if (tt === 'da_coc') return 'Đã cọc';
   if (tt === 'chua_coc') return 'Chưa cọc';
-  if (tt === 'da_thanh_toan') return 'Đã thanh toán';
+  if (tt === 'da_thanh_toan') return chuLechDaThu(tienPhong, daThu) ?? 'Đã thanh toán';
   return null;
 }
 
@@ -81,7 +81,7 @@ export function hangTuan(can: CanTuan, t2: Ngay, datPhong: readonly DatPhongLich
     let j = i + 1;
     while (j < 7 && ngay[j]! < bk.ngayTra) j++;
     kq.push({
-      loai: 'thanh', datPhong: bk, cot: i, soCot: j - i, nguoi: chuNguoiDat(bk.nguoiDat), nhan: nhanTien(bk.trangThaiTien),
+      loai: 'thanh', datPhong: bk, cot: i, soCot: j - i, nguoi: chuNguoiDat(bk.nguoiDat), nhan: nhanTien(bk.trangThaiTien, bk.tienPhong, bk.daThu),
       // Canvas CN2: "Đã cọc / đã thanh toán" thanh đậm, "Chưa cọc" thanh nhạt có viền.
       daTra: bk.trangThaiTien !== 'chua_coc',
     });

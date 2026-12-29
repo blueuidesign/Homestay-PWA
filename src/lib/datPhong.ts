@@ -183,7 +183,9 @@ export function tenNguoiDatToast(v: { sale?: string | null; tenKhach?: string | 
  */
 export type ChiTietDatPhong = {
   id: string; canId: string; maCan: string; ngayNhan: Ngay; ngayTra: Ngay; gioNhan: string | null; gioTra: string | null;
-  tienPhong: number; tienCoc: number | null; trangThaiTien: TrangThaiTien | null; coHoanTac: boolean; daHuy: boolean;
+  tienPhong: number; tienCoc: number | null; trangThaiTien: TrangThaiTien | null;
+  /** YC5-H20: số khách đã trả khi "Đã thanh toán"; không có thì coi như bằng tiền phòng. */
+  daThu?: number | null; coHoanTac: boolean; daHuy: boolean;
   ghiChu: string | null; saleId: string | null; tenSale: string | null; sdtSale: string | null; saleDaXoa: boolean;
   tenKhach: string | null; sdtKhach: string | null; soKhach: number | null;
   /** YC5.6 bước 29: thời điểm sửa cuối lúc app đọc, gửi kèm lệnh sửa. */
@@ -202,8 +204,9 @@ export function nhanTrangThaiTien(tt: TrangThaiTien | null): string | null {
  * YC5 Quy tắc "Tiền còn lại", QT6.1, YC5.5-NT1: còn lại = tiền phòng − tiền cọc, tính lúc hiện, không lưu.
  * Đã thanh toán thì không còn thu gì: 0đ (Claude tự quyết, QD25).
  */
-export function tienConLai(tienPhong: number, tienCoc: number | null, tt: TrangThaiTien | null): number {
-  if (tt === 'da_thanh_toan') return 0;
+export function tienConLai(tienPhong: number, tienCoc: number | null, tt: TrangThaiTien | null, daThu?: number | null): number {
+  // YC5-H20: chủ nhà tự sửa tiền của đặt phòng đã thu đủ. Dương là còn thu, âm là khách trả thừa.
+  if (tt === 'da_thanh_toan') return tienPhong - (daThu ?? tienPhong);
   return Math.max(0, tienPhong - (tienCoc ?? 0));
 }
 

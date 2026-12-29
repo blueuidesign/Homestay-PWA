@@ -191,12 +191,18 @@ export function S605GhiDatPhong(props: {
   onDong: () => void;
   onDaLuu: (g: GiaTriDatPhong) => void;
 }) {
-  const [clientId] = useState(taoMaLanGui);
+  const ma = useRef(taoMaLanGui());
   return (
     <FormDatPhongTuGhi tieuDe="Đặt phòng" tenCan={props.tenCan} tenChu={props.tenChu} canId={props.canId} homNay={props.homNay}
                        dv={props.dv} nut="Đặt phòng" manCon="S6-05" onDong={props.onDong}
                        onLuu={async (g) => {
-                         await props.dv.ghi({ canId: props.canId, clientId, ...g });
+                         try {
+                           await props.dv.ghi({ canId: props.canId, clientId: ma.current, ...g });
+                         } catch (e) {
+                           // BG7, QT5.6: lần bấm trước đã lưu với nội dung khác; lần bấm sau là một đặt phòng khác.
+                           if (e instanceof LoiNguoiDung && e.message.startsWith('Lần bấm trước đã lưu rồi')) ma.current = taoMaLanGui();
+                           throw e;
+                         }
                          props.onDaLuu(g);
                        }} />
   );
