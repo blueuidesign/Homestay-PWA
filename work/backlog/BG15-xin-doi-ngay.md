@@ -44,7 +44,7 @@ Tài liệu không nói rõ.
 - [ ] BG15-TA1 Code
 
 ## Nhật ký
-- 2026-12-29 · Claude · làm trên máy, chờ gộp PR 105 mới đẩy lên; e2e Supabase chưa chạy
+- 2026-12-29 · Claude · PR 105 đã gộp; mở PR, e2e Supabase chờ CI
 
 ## Bằng chứng
 tests/db/99_bg15_xin_doi_ngay.sql, src/man/KhoiDoiNgay.test.tsx.
