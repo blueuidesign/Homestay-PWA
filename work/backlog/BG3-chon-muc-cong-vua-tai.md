@@ -2,7 +2,7 @@
 id: BG3
 tieu_de: "Bấm mức cộng ngay khi màn Chi tiết căn vừa hiện thì giá bán nhảy về mức cũ"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC7.4]
 truoc: [US46]
 lien_quan: [US66]
@@ -14,7 +14,7 @@ uoc_luong: 1 giờ
 thuc_te:
 can_duyet: []
 based_on: c2a77d8
-pr: []
+pr: [97]
 ngay_tao: 2026-12-10
 ---
 ## Mục tiêu
@@ -44,9 +44,10 @@ Máy: CI GitHub (máy chậm), test unit. Chưa thấy trên điện thoại th�
 Gốc: `ThanS3` đặt lại lựa chọn theo database trong `useEffect([ct])`. Effect lần đầu chạy trễ hơn cú bấm nên ghi đè lựa chọn vừa bấm.
 
 ## Task
-- [ ] BG3-TA1 Code
+- [x] BG3-TA1 Code
 
 ## Nhật ký
+- 2026-12-29 · Claude · gộp PR #97 theo lời Tùng 29/12 ("gộp đo"), CI xanh, sang cho-test
 - 2026-12-10 · Claude · tạo từ CI PR #95 đỏ (test S3 YC7.4-NT1, không thuộc phần US66)
 - 2026-12-10 · Claude · bỏ effect, so `ct` ngay khi vẽ; test unit tái hiện bằng MutationObserver ngoài act · 40 phút
 

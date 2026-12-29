@@ -2,7 +2,7 @@
 id: US66
 tieu_de: "Dải ngày lễ"
 loai: US
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC13.2@1]
 truoc: [US65]
 lien_quan: []
@@ -15,7 +15,7 @@ uoc_luong:
 thuc_te:
 can_duyet: []
 based_on:
-pr:
+pr: [95]
 ngay_tao: 2026-11-21
 ---
 ## Mục tiêu
@@ -68,6 +68,7 @@ Kịch bản test tay: tests/kb/US66-dai-ngay-le.md.
 fn_quan_tri_luu_ngay_le (thêm hoặc sửa), fn_quan_tri_xoa_ngay_le; ràng buộc tối đa 10 ngày và không chồng ngày cùng năm ở database. Giá dịp của chủ nhà không đụng tới.
 
 ## Nhật ký
+- 2026-12-29 · Claude · PR #95 đã gộp (trước 29/12), sang cho-test
 - 2026-11-21 · Claude (tự chạy, QD25) · test database trước, ràng buộc 10 ngày và không chồng ngày, fn_quan_tri_luu_ngay_le, fn_quan_tri_xoa_ngay_le, màn Q3, Q3-01 · khoảng 25 phút
 - 2026-11-21 · Claude (tự chạy, QD25) · tạo item từ YC13.2@1
 

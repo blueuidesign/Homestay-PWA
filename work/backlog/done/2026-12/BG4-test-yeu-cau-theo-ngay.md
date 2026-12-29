@@ -2,7 +2,7 @@
 id: BG4
 tieu_de: "Test database Y7 hết hạn đỏ từ 02/12/2026 vì dùng giờ thật"
 loai: BG
-trang_thai: dang-lam
+trang_thai: xong
 thuc_hien: [YC11.3]
 truoc: [US60]
 lien_quan: [BG3, US66]
@@ -14,7 +14,7 @@ uoc_luong: 30 phút
 thuc_te:
 can_duyet: []
 based_on: 3d06ae8
-pr: []
+pr: [98]
 ngay_tao: 2026-12-10
 ---
 ## Mục tiêu
@@ -43,9 +43,10 @@ Máy: CI và Postgres 16 trên máy cloud, ngày 10/12/2026.
 Gốc: dữ liệu dựng đặt hạn của Y7 là `now() - 1 giờ` (giờ thật). Ngày nhận Y7 là 01/12/2026 cố định, nên từ 02/12/2026 hạn rơi sau ngày nhận và hàm `het_han_vi` đúng khi trả "quá ngày nhận". Code app không sai.
 
 ## Task
-- [ ] BG4-TA1 Code
+- [x] BG4-TA1 Code
 
 ## Nhật ký
+- 2026-12-29 · Claude · gộp PR #98 theo lời Tùng 29/12 ("gộp đo"), CI xanh; chỉ sửa test, không có màn nên xong
 - 2026-12-10 · Claude · tạo từ CI PR #97 đỏ; hạn của Y7 đặt mốc cố định 29/09/2026 (gửi 15/09 + 14 ngày) · 20 phút
 
 ## Bằng chứng
