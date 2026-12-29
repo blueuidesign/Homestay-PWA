@@ -3,7 +3,7 @@ id: YC5
 tieu_de: Đặt phòng
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 10
+rev: 11
 ban: 1
 ---
 # YC5 · Đặt phòng
@@ -399,3 +399,4 @@ Hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệch Y
 | r8 | 2026-12-29 | Claude (Tùng chốt) | claude/project-thread-b9asbw | YC5-H20: giá lúc đặt được giữ, còn thu hoặc trả thừa khi sửa tiền đơn đã thu đủ; BG7: gửi lại khác nội dung thì từ chối; thêm YC5.5-NT7 | Quy tắc của nhóm, YC5.3, YC5.5, YC5.6 |
 | r9 | 2026-12-29 | Claude (Tùng chốt) | BG13 | Đang chờ hủy thì khóa sửa và thu tiền, hết hạn sau 7 ngày, bên kia xóa tài khoản thì hủy ngay (YC5-H18) | YC5.8 |
 | r10 | 2026-12-29 | Claude (Tùng chốt) | BG14 | Hủy đơn đã nhận tiền thì ghi trả hay giữ; khách đã ở thì không hủy, không dời ngày nhận ra sau; sửa đơn tháng cũ có báo trước và ghi người sửa | YC5.6, YC5.7, YC5.8 |
+| r11 | 2026-12-29 | Claude (Tùng chốt) | BG15 | Chủ nhà đổi ngày đặt phòng của sale phải được sale đồng ý: gửi lời xin, đơn cũ giữ nguyên, đêm mới giữ tạm 7 ngày, sale nhập giá bán mới rồi đồng ý hoặc từ chối (YC5-H23). Thay bước sửa ngày trực tiếp ở YC5.6 | YC5.6 |

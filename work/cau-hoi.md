@@ -928,3 +928,8 @@ Trả lời (Tùng chốt, 29/12/2026: "đồng ý hết nhưng câu 3 và 7 c�
 Đặt phòng tháng đã qua có được sửa, hủy không?
 Gắn ở: YC5.6, YC5.7, YC5.8.
 Trả lời (Tùng chốt, 29/12/2026: "đồng ý hết nhưng câu 3 và 7 cần xem lại"): Cho sửa, báo trước và ghi ai sửa. Khách đã ở ít nhất một đêm thì chỉ rút ngắn, không hủy cả đơn. Claude hiểu thêm: cũng không dời ngày nhận ra sau, vì làm vậy rồi sẽ hủy được. Ghi vào YC5 r10.
+
+### YC5-H23 · da-tra-loi
+Chủ nhà có được tự đổi số đêm hay ngày của đặt phòng có sale không?
+Gắn ở: YC5.6.
+Trả lời (Tùng chốt, 29/12/2026: "nếu chủ kéo thành 4 đêm thì không được chứ chỉ, phải qua sale đã chứ", rồi "ok" với đề xuất): Không. Chủ nhà gửi xin đổi ngày, đơn cũ giữ nguyên trong lúc chờ, đêm mới giữ tạm; sale nhập giá bán mới rồi đồng ý, hoặc từ chối; quá 7 ngày hết hạn. Áp dụng kéo dài, rút ngắn, dời ngày. Sale đã xóa tài khoản thì chủ nhà sửa thẳng. Ghi vào YC5 r11.
