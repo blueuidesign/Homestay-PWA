@@ -465,6 +465,38 @@
    "dang_cho": "Đức test tay"
   },
   {
+   "id": "BG16",
+   "loai": "BG",
+   "tieu_de": "\"Giá năm 2027 phải lấy theo giá năm 2026 khi chưa đặt riêng\"",
+   "trang_thai": "dang-lam",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/BG16-gia-nam-sau-theo-nam-truoc.md",
+   "pr": "[]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Code đã xong, chưa đổi trạng thái (CL2.9)"
+  },
+  {
    "id": "EN1",
    "loai": "EN",
    "tieu_de": "\"Dựng nền app: khung PWA, cấu trúc thư mục, công cụ test, CI và bản Preview\"",

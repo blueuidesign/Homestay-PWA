@@ -174,6 +174,15 @@ Bỏ trống tên khi bật "Là ngày lễ" thì tên tự đặt là gì?
 Gắn ở: YC4.3.
 Trả lời (Claude tự chốt, 20/11/2026, chờ Tùng duyệt lại, theo QD25): "Ngày lễ <ngày đầu> – <ngày cuối>", ví dụ "Ngày lễ 01/01". Cùng khuôn với "Dịp đặc biệt <ngày đầu> – <ngày cuối>" để chủ nhà nhận ra dải nằm ở mục Giá ngày lễ. Ghi vào YC4.3 r4.
 
+### YC4-H7 · da-tra-loi
+Năm sau chưa đặt giá thì để trống hay lấy theo năm trước?
+Gắn ở: YC4.2, QT5.3.
+Trả lời (Tùng, 29/12/2026): "giá 2027 phải update theo 2026 chứ". Claude hiểu là: tháng chưa đặt riêng lấy giá cùng tháng của năm gần nhất trước đó, sửa giá 2026 thì 2027 đổi theo. Ghi vào QT5.3 r3, YC4.2 r7 (BG16).
+
+### YC4-H8 · mo
+Giá ngày lễ, dịp đặc biệt của năm 2026 có tự lấy sang đúng dịp đó của năm 2027 không?
+Gắn ở: YC4.3. Tới khi có câu trả lời: không lấy sang, tab Giá có dòng nhắc đặt riêng.
+
 ## YC5
 
 ### YC5-H1 · da-tra-loi

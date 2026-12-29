@@ -1,7 +1,7 @@
 // Test unit cho giá theo tháng (YC4.2, QT5.3): chữ ô tháng, tháng đã chọn, tên ô giá, luật kiểm giá, lưới lịch.
 import { describe, expect, it } from 'vitest';
 import {
-  CAU_CAN_NHAP_GIA, CAU_CHUA_CHON_THANG, CAU_GIA_LON_HON_0, CAU_GIA_TOI_DA, chuDai, chuOThang, chuThang, congThang,
+  cauTheoNamTruoc, giaThangApDung, CAU_CAN_NHAP_GIA, CAU_CHUA_CHON_THANG, CAU_GIA_LON_HON_0, CAU_GIA_TOI_DA, chuDai, chuOThang, chuThang, congThang,
   dinhDangOGia, docSoTien, doiDemCuoiTuan, dongDangChon, giaDem, kiemGia, mauMotTuan, soOTrongDau, tenDemIso, tenDip, tenOGia, tenThangNgan, type DipGia,
 } from './gia';
 
@@ -142,5 +142,25 @@ describe('YC4.6 · đêm cuối tuần của chủ nhà', () => {
     const mau = mauMotTuan('2026-10-28', { '2026-10-01': { thuong: 900_000, cuoiTuan: 1_300_000 } }, [5, 6]);
     expect(mau.map((o) => o.dem)).toEqual(['2026-10-26', '2026-10-27', '2026-10-28', '2026-10-29', '2026-10-30', '2026-10-31', '2026-11-01']);
     expect(mau.map((o) => o.gia)).toEqual([900_000, 900_000, 900_000, 900_000, 1_300_000, 1_300_000, null]);
+  });
+});
+
+// YC4.2-NT9, QT5.3 bước 3: tháng chưa đặt thì lấy cùng tháng của năm gần nhất trước đó.
+describe('giaThangApDung, cauTheoNamTruoc', () => {
+  const D = (thang: string, a: number, b: number) => ({ thang, gia_thuong: a, gia_cuoi_tuan: b });
+  const DONG = [D('2027-11-01', 1_000_000, 1_500_000), D('2026-11-01', 900_000, 1_300_000), D('2026-10-01', 900_000, 1_300_000)];
+  it('YC4.2-NT9 tháng 10/2027 chưa đặt thì lấy giá tháng 10/2026', () => {
+    expect(giaThangApDung(DONG, 2027, 10)).toEqual({ thuong: 900_000, cuoiTuan: 1_300_000, theoNam: 2026 });
+  });
+  it('YC4.2-NT9 tháng đã đặt riêng thì dùng giá riêng; năm 2028 lấy 2027 là năm gần nhất', () => {
+    expect(giaThangApDung(DONG, 2027, 11)).toEqual({ thuong: 1_000_000, cuoiTuan: 1_500_000 });
+    expect(giaThangApDung(DONG, 2028, 11)?.theoNam).toBe(2027);
+  });
+  it('YC4.2-NT9 không lấy ngược từ năm sau, tháng chưa năm nào có giá thì null', () => {
+    expect(giaThangApDung([D('2027-03-01', 1, 1)], 2026, 3)).toBeNull();
+    expect(giaThangApDung(DONG, 2027, 1)).toBeNull();
+  });
+  it('YC4.2-NT11 không tháng nào lấy theo năm trước thì không có dòng báo', () => {
+    expect(cauTheoNamTruoc(2026, [null, { thuong: 1, cuoiTuan: 1 }])).toBeNull();
   });
 });

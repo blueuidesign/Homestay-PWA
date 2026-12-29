@@ -3,7 +3,7 @@ id: QT5
 tieu_de: Luật nền
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 2
+rev: 3
 ---
 # QT5 · Luật nền
 
@@ -27,7 +27,7 @@ Dùng ở: mọi YC.
 Theo thứ tự ưu tiên:
 1. Có giá dịp (ngày lễ hay dịp đặc biệt) phủ đêm đó: lấy giá dịp.
 2. Căn tự nhập: giá cuối tuần hay giá ngày thường sale đã ghi cho căn.
-3. Giá tháng của tháng chứa đêm đó: giá cuối tuần nếu là đêm cuối tuần, không thì giá ngày thường.
+3. Giá tháng của tháng chứa đêm đó: giá cuối tuần nếu là đêm cuối tuần, không thì giá ngày thường. `[r3 · sửa]` Tháng đó chưa đặt giá thì lấy giá cùng tháng của năm gần nhất trước đó.
 4. Không có gì: không có giá. Màn hiện "Chưa có giá" hay "Chưa đặt", không hiện 0.
 
 Ví dụ số: QT4.1. Dùng ở: YC2, YC4, YC5, YC7, YC9, YC10.
@@ -80,3 +80,4 @@ Giới hạn từng ô ghi ở mục Luật kiểm của YC có ô đó. Databas
 |---|---|---|---|---|---|
 | r1 | 2026-11-18 | Claude | QD21-lam-lai-tai-lieu | Chuyển từ docs/luat-chung/Nghiep_vu.md phần 1 (QD21) | Cả file |
 | r2 | 2026-12-29 | Claude | claude/project-thread-b9asbw | Gửi lại cùng mã nhưng khác nội dung thì báo, không coi là thành công (BG7) | QT5.6 |
+| r3 | 2026-12-29 | Tùng | BG16 | Tháng chưa đặt giá lấy theo cùng tháng năm trước (YC4-H7) | QT5.3 |

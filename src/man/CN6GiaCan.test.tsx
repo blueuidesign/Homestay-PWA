@@ -149,6 +149,19 @@ describe('YC4.2 · CN6 tab Giá', () => {
     expect(await screen.findByRole('region', { name: 'Lịch giá tháng 9' })).toBeInTheDocument();
   });
 
+  it('YC4.2-NT11 năm 2027 lấy theo 2026 thì ô tháng hiện giá 2026 kèm dòng báo; tháng chưa năm nào có giá vẫn "Chưa đặt"', async () => {
+    const theo: Record<string, GiaThang> = Object.fromEntries(
+      Object.entries(GIA_3402).map(([k, g]) => [k.replace('2026', '2027'), { ...g, theoNam: 2026 }]));
+    const dv = dichVu({ ...GIA_3402, ...theo });
+    await ve(dv);
+    expect(screen.queryByText(/đang lấy theo giá năm/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Năm 2026/ }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /Năm 2027/ }));
+    expect(await screen.findByText(/Tháng chưa đặt giá riêng cho năm 2027 đang lấy theo giá năm 2026\. Giá ngày lễ và dịp đặc biệt không tự lấy theo/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tháng 11 800k–1,1tr' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tháng 1 Chưa đặt' })).toBeInTheDocument();
+  });
+
   it('YC4.2-NT5 đổi sang "Năm 2027" (CN6-09) thì 12 ô tháng hiện giá của năm 2027', async () => {
     const dv = dichVu({ ...GIA_3402, '2027-01-01': { thuong: 900_000, cuoiTuan: 1_200_000 }, '2027-03-01': { thuong: 1_500_000, cuoiTuan: 1_500_000 } });
     await ve(dv);
