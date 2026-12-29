@@ -14,7 +14,7 @@ uoc_luong: 2 giờ
 thuc_te:
 can_duyet: [gộp PR, chạy migration]
 based_on: 64a41a7
-pr: []
+pr: [107]
 ngay_tao: 2026-12-29
 ---
 ## Mục tiêu
@@ -44,7 +44,7 @@ Tài liệu không nói rõ.
 - [x] BG16-TA1 Code
 
 ## Nhật ký
-- 2026-12-29 · Claude · Tính lúc đọc, không chép dữ liệu; giá lễ không theo (YC4-H8)
+- 2026-12-29 · Claude · Tính lúc đọc, không chép dữ liệu; giá lễ không theo (YC4-H8) · PR #107, chưa gộp
 
 ## Bằng chứng
 tests/db/99_bg16_gia_theo_nam_truoc.sql, src/lib/gia.test.ts, src/man/CN6GiaCan.test.tsx; test database lọc YC4.2, YC4.5 xanh; 3 phép thử làm hỏng đạt.
