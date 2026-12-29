@@ -25,7 +25,7 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 
 ### US22-KB2 · Chọn nhanh ngày lễ `[Chính]`
 - **Mục đích:** chủ nhà đặt giá lễ nhanh theo lịch nghỉ Home247 đặt sẵn.
-- **Chuẩn bị:** quản trị đã nhập dải "Lễ 30/4 – 1/5" cho năm đang chọn ở tab Giá. Đăng nhập Chị Hoa, tab Giá của 3402.
+- **Chuẩn bị:** quản trị đã nhập dải "Lễ 30/4 – 1/5" cho lần sắp tới (đã qua 30/4 thì nhập cho năm sau). Đăng nhập Chị Hoa, tab Giá của 3402.
 - **Làm:** bấm "Đặt giá ngày lễ, dịp đặc biệt", chạm "Lễ 30/4 – 1/5", gõ giá 2.500.000, bấm "Lưu giá".
 - **Mong đợi:** ô ngày điền đúng dải Home247 đặt, ô tên "Lễ 30/4 – 1/5", "Là ngày lễ" bật; lưu xong dải ở mục "Giá ngày lễ".
 - **Nguồn:** YC4.3-NT1, NT4

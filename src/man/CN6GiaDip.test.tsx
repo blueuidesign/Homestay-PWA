@@ -66,16 +66,28 @@ describe('CN6-02 Giá ngày lễ, dịp đặc biệt (YC4.3)', () => {
     expect(screen.getByText(/Home247 đặt sẵn dải ngày nghỉ của từng dịp mỗi năm/)).toBeInTheDocument();
   });
 
-  it('YC4.3-NT1 chạm "Lễ 30/4 – 1/5" thì ô ngày điền dải Home247 đặt cho năm đang chọn và "Là ngày lễ" bật', async () => {
+  it('YC4.3-NT1 chạm "Lễ 30/4 – 1/5" thì ô ngày điền dải của lần sắp tới và "Là ngày lễ" bật', async () => {
     const dv = dichVu();
     await moCN602(dv);
-    await waitFor(() => expect(dv.layNgayLe).toHaveBeenCalledWith(2026));
+    await waitFor(() => expect(dv.layNgayLe).toHaveBeenCalledWith(2027));
+    // Hôm nay 07/10/2026: 30/4/2026 đã qua nên lần sắp tới là 2027, không cần đổi năm ở tab Giá.
     fireEvent.click(screen.getByRole('button', { name: 'Lễ 30/4 – 1/5' }));
-    expect(oTu().value).toBe('2026-04-30');
-    expect(oDen().value).toBe('2026-05-03');
+    expect(oTu().value).toBe('2027-04-30');
+    expect(oDen().value).toBe('2027-05-02');
     expect((screen.getByLabelText('Tên dịp') as HTMLInputElement).value).toBe('Lễ 30/4 – 1/5');
     expect(screen.getByRole('checkbox', { name: /Là ngày lễ/ })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByText('4 ngày · T5 30/4 → CN 3/5')).toBeInTheDocument();
+    expect(screen.getByText('3 ngày · T6 30/4 → CN 2/5')).toBeInTheDocument();
+  });
+
+  it('YC4.3-NT10 lưu dịp của năm sau thì tab Giá chuyển sang năm đó và thấy dải vừa lưu', async () => {
+    const dv = dichVu();
+    await moCN602(dv);
+    await waitFor(() => expect(dv.layNgayLe).toHaveBeenCalledWith(2027));
+    fireEvent.click(screen.getByRole('button', { name: 'Lễ 30/4 – 1/5' }));
+    nhap('Giá mỗi đêm (đ)', '2000000');
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu giá' }));
+    await waitFor(() => expect(dv.layBangGia).toHaveBeenLastCalledWith('c3402', 2027));
+    await waitFor(() => expect(within(screen.getByRole('region', { name: 'Giá ngày lễ' })).getByText('Lễ 30/4 – 1/5')).toBeInTheDocument());
   });
 
   it('BG10 (YC4.3 bước 2) dịp chưa có ngày: hiện dòng đỏ và không lưu vào hôm nay khi chưa chọn ngày', async () => {
