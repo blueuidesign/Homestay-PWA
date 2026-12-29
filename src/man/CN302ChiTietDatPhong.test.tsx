@@ -34,7 +34,7 @@ function dichVu(ct: ChiTietDatPhong | null, them: Partial<DichVuDatPhong> = {}):
 function ve(dv: DichVuDatPhong, onKhongCon = vi.fn()) {
   render(
     <ToastProvider>
-      <CN302ChiTietDatPhong id="B1" dv={dv} onQuayLai={vi.fn()} onKhongCon={onKhongCon} />
+      <CN302ChiTietDatPhong homNay="2026-10-07" id="B1" dv={dv} onQuayLai={vi.fn()} onKhongCon={onKhongCon} />
     </ToastProvider>,
   );
   return onKhongCon;
@@ -171,7 +171,7 @@ describe('YC5.6 · nút Sửa ở CN3-02', () => {
     const onSua = vi.fn();
     render(
       <ToastProvider>
-        <CN302ChiTietDatPhong id="B1" dv={dichVu(B1)} onQuayLai={vi.fn()} onKhongCon={vi.fn()} onSua={onSua} />
+        <CN302ChiTietDatPhong homNay="2026-10-07" id="B1" dv={dichVu(B1)} onQuayLai={vi.fn()} onKhongCon={vi.fn()} onSua={onSua} />
       </ToastProvider>,
     );
     fireEvent.click(await screen.findByRole('button', { name: 'Sửa đặt phòng' }));
@@ -179,7 +179,7 @@ describe('YC5.6 · nút Sửa ở CN3-02', () => {
     cleanup();
     render(
       <ToastProvider>
-        <CN302ChiTietDatPhong id="B1" dv={dichVu({ ...B1, daHuy: true })} onQuayLai={vi.fn()} onKhongCon={vi.fn()} onSua={onSua} />
+        <CN302ChiTietDatPhong homNay="2026-10-07" id="B1" dv={dichVu({ ...B1, daHuy: true })} onQuayLai={vi.fn()} onKhongCon={vi.fn()} onSua={onSua} />
       </ToastProvider>,
     );
     await screen.findByRole('heading', { name: 'Đặt phòng · Sale Hùng' });
@@ -201,7 +201,7 @@ describe('YC5.7 · CN3-02 Xóa đặt phòng khách lẻ', () => {
     const onSua = vi.fn();
     render(
       <ToastProvider>
-        <CN302ChiTietDatPhong id="B5" dv={dv} onQuayLai={vi.fn()} onKhongCon={onKhongCon} onSua={onSua} onDaXoa={onDaXoa} />
+        <CN302ChiTietDatPhong homNay="2026-10-07" id="B5" dv={dv} onQuayLai={vi.fn()} onKhongCon={onKhongCon} onSua={onSua} onDaXoa={onDaXoa} />
       </ToastProvider>,
     );
     return { onDaXoa, onKhongCon };

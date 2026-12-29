@@ -918,3 +918,13 @@ Gắn ở: PQ23.
 - CH-093 · trước 18/11/2026 (bản Zalo) · Đã trả lời bởi YC13.1: đăng nhập bằng mã gửi tới email. `[r6 · sửa]` Đã áp dụng ở: `docs/_lich-su/zalo/bao-mat.md`.
 - CH-094 · trước 18/11/2026 (bản Zalo) · Đã trả lời bởi YC13.1: quản trị viên đầu tiên là email ghi trong `bootstrap_admins` (không ghi vào repo), thêm người đồng quản trị trên web (YC13.1). Phần cấp và gỡ còn lại ở câu 12, 13. Đã áp dụng ở: `docs/_lich-su/zalo/bao-mat.md`.
 - CH-037 · 18/11/2026 · Bản 1 nạp dải ngày lễ và tòa nhà bằng seed; trang quản trị làm sau (pwa.md P11, YC13). Đã áp dụng ở: YC13, YC15.
+
+### YC5-H21 · da-tra-loi
+Hủy đặt phòng khách đã đưa tiền thì tiền đó ghi thế nào?
+Gắn ở: YC5.7, YC5.8.
+Trả lời (Tùng chốt, 29/12/2026: "đồng ý hết nhưng câu 3 và 7 cần xem lại"): App hỏi "đã trả lại" hay "giữ cọc", lưu vào đơn, không tính doanh thu phòng. Áp cho đặt phòng chủ nhà ghi; chủ nhà là người chọn. Ghi vào YC5 r10.
+
+### YC5-H22 · da-tra-loi
+Đặt phòng tháng đã qua có được sửa, hủy không?
+Gắn ở: YC5.6, YC5.7, YC5.8.
+Trả lời (Tùng chốt, 29/12/2026: "đồng ý hết nhưng câu 3 và 7 cần xem lại"): Cho sửa, báo trước và ghi ai sửa. Khách đã ở ít nhất một đêm thì chỉ rút ngắn, không hủy cả đơn. Claude hiểu thêm: cũng không dời ngày nhận ra sau, vì làm vậy rồi sẽ hủy được. Ghi vào YC5 r10.

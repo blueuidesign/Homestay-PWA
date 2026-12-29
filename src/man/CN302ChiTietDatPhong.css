@@ -40,3 +40,6 @@
 .cn302-hoi-nut { display: flex; gap: 12px; }
 .cn302-hoi-nut > * { flex: 1 1 0; min-height: 44px; }
 .cn302-nut-xoa { background: var(--danger); border-color: var(--danger); }
+
+/* YC5-H21: ba nút xếp dọc khi hỏi tiền đi đâu. */
+.cn302-hoi > button + button { margin-top: 8px; }

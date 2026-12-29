@@ -42,6 +42,8 @@ export function laDaLuuTruoc(cau: string): boolean {
   return cau.startsWith('Lần bấm trước đã lưu rồi');
 }
 /** YC5 Trạng thái màn, HV5: căn bị ẩn hay chủ nhà mất quyền với căn trong lúc nhập. */
+/** YC5-H22: sửa đặt phòng có ngày nhận ở tháng trước. */
+export const CAU_THANG_CU = 'Đặt phòng này thuộc tháng đã qua. Sửa sẽ làm đổi số liệu của tháng đó.';
 export const CAU_LOI_QUYEN = 'Có lỗi xảy ra. Bạn thử lại sau ít phút.';
 /** YC5.3 bước 13, HV1-H1: quá 15 giây không có trả lời thì coi như mất mạng. */
 export const THOI_GIAN_CHO_LUU_MS = 15000;
@@ -361,6 +363,7 @@ export function CN4ThemDatPhong(props: {
       <DaiMatKetNoi />
       <div className="cn4-than">
         {dau.khoiPhuc && <p className="cn4-khoi-phuc" role="status">{CAU_KHOI_PHUC}</p>}
+        {sua && sua.ngayNhan.slice(0, 7) < homNay.slice(0, 7) && <p className="cn4-khoi-phuc" role="note">{CAU_THANG_CU}</p>}
 
         <div className="cn4-muc">
           <span className="cn4-nhan" id="cn4-phong">Phòng</span>

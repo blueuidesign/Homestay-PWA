@@ -11,7 +11,8 @@ test('YC5.6-NT1 YC5.6-NT7 YC5.6-NT11 mở sửa từ chi tiết ngày 13, đổi
   const saleId = sql(`select id from auth.users where email = '${sale.email}'`);
   const c1509 = sql(`insert into public.can (nguoi_giu, ma_can, so_phong_ngu) values ('${nguoi}', '1509', 2) returning id`).split('\n')[0]!;
   sql(`insert into public.ket_noi (chu_id, sale_id, trang_thai, nguon) values ('${nguoi}', '${saleId}', 'da_ket_noi', 'link_moi')`);
-  const [nam, thang] = sql(`select to_char(public.local_today(), 'YYYY|FMMM')`).split('|').map(Number) as [number, number];
+  // Tháng sau: khách chưa nhận phòng thì mới xóa hay dời ngày được (YC5-H22).
+  const [nam, thang] = sql(`select to_char(public.local_today() + interval '1 month', 'YYYY|FMMM')`).split('|').map(Number) as [number, number];
   const t2 = String(thang).padStart(2, '0');
   const ng = (n: number) => `${nam}-${t2}-${String(n).padStart(2, '0')}`;
 
@@ -24,6 +25,7 @@ test('YC5.6-NT1 YC5.6-NT7 YC5.6-NT11 mở sửa từ chi tiết ngày 13, đổi
        select id from b`).split('\n')[0]!;
 
   await dangNhapBangMa(page, chu.email);
+  await page.locator('.cn1-chuyen').last().click();
   await expect(page.getByRole('heading', { name: `Tháng ${thang}/${nam}` })).toBeVisible();
 
   // YC5.6 bước 24: chi tiết ngày 13 → dòng 1509 → CN3-02 → Sửa.

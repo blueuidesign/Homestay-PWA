@@ -10,6 +10,8 @@
 --   toi_xin, tra_loi_duoc, ten_nguoi_xin}: cho chủ nhà giữ căn và sale đứng tên. Người khác: 42501.
 -- Xin hủy không hết hạn (YC5-H18 đang tạm làm). Đã qua ngày trả, sale bị ngừng vẫn xin được (YC5-H14, YC5-H15 database
 -- đang cho). QT2.1, QT6.1, QD6, QD7, QD11, QD12, PQ7, PQ17, KT-DB.3.8.
+-- Dữ liệu mẫu DLM coi hôm nay là 07/10/2026; đặt đúng ngày đó để khách chưa nhận phòng (YC5-H22).
+create or replace function public.hom_nay() returns date language sql stable set search_path = '' as $$ select date '2026-10-07' $$;
 select t.fixture();
 
 -- B1: Chị Hoa ghi 1509 10/10 → 12/10 cho Hùng (DLM.4), giá bán 2.600.000đ. B3: Hùng, 1509 24/10 → 26/10, giá bán 2.300.000đ.
