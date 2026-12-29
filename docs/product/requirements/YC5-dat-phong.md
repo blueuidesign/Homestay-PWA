@@ -3,7 +3,7 @@ id: YC5
 tieu_de: Đặt phòng
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 8
+rev: 10
 ban: 1
 ---
 # YC5 · Đặt phòng
@@ -320,7 +320,7 @@ Bản 1 · rủi ro: cao · Màn: CN3-02
 
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
-| 30 | Bấm "Xóa đặt phòng" ở B5 (khách lẻ) | Hỏi "Xác nhận xóa đặt phòng? Ngày 13/10 → 15/10 của 1509 trống lại." với hai nút "Xóa" và "Không" (quy tắc "Xóa phải bấm hai lần") | Không |
+| 30 | Bấm "Xóa đặt phòng" ở B5 (khách lẻ) | Hỏi "Xác nhận xóa đặt phòng? Ngày 13/10 → 15/10 của 1509 trống lại." với hai nút "Xóa" và "Không" (quy tắc "Xóa phải bấm hai lần") | Không `[r10 · thêm]` Khách đã đưa tiền thì hỏi "Đã trả lại khách" hay "Giữ lại tiền"; đặt phòng chuyển "Đã hủy", ghi lựa chọn, không xóa dòng, không tính doanh thu (YC5-H21). Khách đã ở ít nhất một đêm thì không có nút Xóa (YC5-H22). |
 | 31 | Bấm "Xóa" | Quay về đúng màn đã mở chi tiết đặt phòng, toast "Đã xóa đặt phòng" | Lệnh xóa đặt phòng: chỉ chủ nhà giữ căn, chỉ đặt phòng không có sale; ghi nhật ký thay đổi; xóa dòng, các đêm trống lại. Không báo ai |
 | 32 | Lệnh xóa đặt phòng có sale gửi thẳng tới database | (app không có nút) | Từ chối "Đặt phòng của sale không xóa được, hãy xin hủy" |
 
@@ -341,9 +341,9 @@ Bản 1 · rủi ro: cao · Màn: CN3-02, S3-10 (khối hủy ở cuối chi ti�
 |---|---|---|---|
 | 33 | Một bên bấm "Xin hủy" | Hỏi lại "Xin hủy đặt phòng 1509 · 10/10 → 12/10? Sale Hùng phải đồng ý thì mới hủy." rồi nhãn "Chờ đồng ý hủy" ở cả hai bên. Đêm vẫn kín | Lệnh xin hủy: chỉ chủ nhà giữ căn hoặc sale của đặt phòng; đặt phòng đang hiệu lực, chưa từng bị từ chối hủy; ghi ai xin, lúc nào; trigger ghi thông báo "xin hủy" cho bên kia |
 | 34 | Bên kia mở đặt phòng | Dòng "<tên người xin> xin hủy đặt phòng này", hai nút "Đồng ý hủy", "Không đồng ý". Bên xin chỉ thấy nhãn "Chờ đồng ý hủy" | Không |
-| 35 | Bấm "Đồng ý hủy" | Nhãn "Đã hủy" ở cả hai bên; đặt phòng vẫn nằm trong danh sách | Lệnh trả lời xin hủy (đồng ý): trạng thái đã hủy; các đêm thôi chiếm lịch nên bán được cho khách khác; không còn tính vào doanh thu, đêm có khách, tiền chênh; trigger ghi thông báo "trả lời xin hủy" cho bên xin |
+| 35 | Bấm "Đồng ý hủy" | Nhãn "Đã hủy" ở cả hai bên; đặt phòng vẫn nằm trong danh sách | Lệnh trả lời xin hủy (đồng ý): trạng thái đã hủy; các đêm thôi chiếm lịch nên bán được cho khách khác; không còn tính vào doanh thu, đêm có khách, tiền chênh; trigger ghi thông báo "trả lời xin hủy" cho bên xin `[r10 · thêm]` Khách đã đưa tiền thì chủ nhà chọn đã trả lại hay giữ lại (lúc xin hoặc lúc đồng ý). Khách đã ở thì không xin, không đồng ý hủy được (YC5-H21, YC5-H22). |
 | 36 | Bấm "Không đồng ý" | Đặt phòng như cũ, dòng "Bị từ chối hủy" ở cả hai bên; không còn nút "Xin hủy" | Lệnh trả lời xin hủy (không đồng ý): về hiệu lực, ghi lúc từ chối; không cho xin hủy lại. Ngoài app hai bên tự làm việc với nhau (Tùng, bản Zalo 03/11/2026) |
-| 37 | Không ai trả lời | Nhãn "Chờ đồng ý hủy" giữ nguyên | [MỞ: YC5-H18] Xin hủy có hết hạn không. Tới khi có câu trả lời, không hết hạn |
+| 37 | Không ai trả lời | Nhãn "Chờ đồng ý hủy" giữ nguyên | `[r9 · sửa]` Đang chờ thì không sửa, không thu tiền được. Quá 7 ngày lời xin hết hạn, đặt phòng vẫn hiệu lực. Bên kia đã xóa tài khoản thì nút là "Hủy đặt phòng" và hủy ngay (YC5-H18) |
 
 Đặt phòng khách lẻ không có nút "Xin hủy"; chủ nhà xóa theo mục trên. Xin hủy đặt phòng đã qua ngày trả: [MỞ: YC5-H14], database đang cho. Sale đã bị ngừng cho xem xin hủy được không: [MỞ: YC5-H15], database đang cho (QD7 giữ đặt phòng cũ của sale). Bên kia đã xóa tài khoản thì xin hủy thế nào: [MỞ: YC5-H16]. Sửa, ghi đã thu đủ khi đặt phòng đang chờ hủy hay đã hủy: [MỞ: YC5-H7]; database đang cho sửa khi chờ hủy, chặn khi đã hủy.
 
@@ -397,3 +397,5 @@ Hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệch Y
 | r6 | 2026-11-20 | Claude (QD25) | US34-sale-xem-dat-phong | Trả lời YC5-H10, YC5-H11: chênh âm được, sale bị ngừng vẫn sửa giá bán, màn theo khung S3-10 (Claude tự chốt) | YC5.9 |
 | r7 | 2026-11-20 | Claude (QD25) | US33-huy-dat-phong-co-sale | Trả lời YC5-H17: vị trí nút xin hủy và khối trả lời (Claude tự chốt) | YC5.8 |
 | r8 | 2026-12-29 | Claude (Tùng chốt) | claude/project-thread-b9asbw | YC5-H20: giá lúc đặt được giữ, còn thu hoặc trả thừa khi sửa tiền đơn đã thu đủ; BG7: gửi lại khác nội dung thì từ chối; thêm YC5.5-NT7 | Quy tắc của nhóm, YC5.3, YC5.5, YC5.6 |
+| r9 | 2026-12-29 | Claude (Tùng chốt) | BG13 | Đang chờ hủy thì khóa sửa và thu tiền, hết hạn sau 7 ngày, bên kia xóa tài khoản thì hủy ngay (YC5-H18) | YC5.8 |
+| r10 | 2026-12-29 | Claude (Tùng chốt) | BG14 | Hủy đơn đã nhận tiền thì ghi trả hay giữ; khách đã ở thì không hủy, không dời ngày nhận ra sau; sửa đơn tháng cũ có báo trước và ghi người sửa | YC5.6, YC5.7, YC5.8 |

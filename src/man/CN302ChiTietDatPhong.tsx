@@ -15,7 +15,9 @@ import {
 } from '../lib/datPhong';
 import type { DichVuDatPhong } from '../lib/dichVuDatPhong';
 import type { DichVuHuyDatPhong } from '../lib/dichVuHuyDatPhong';
+import { CAU_DA_NHAN_PHONG, CAU_HOI_TIEN, CHU_DA_TRA, CHU_GIU_LAI, type TienKhiHuy } from '../lib/huyDatPhong';
 import { khoangNgay, vietSoDienThoai } from '../lib/lich';
+import { homNay as homNayVN, type Ngay } from '../lib/ngay';
 import { vietTien } from '../lib/tien';
 import { KhoiHuyDatPhong } from './KhoiHuyDatPhong';
 import { Icon } from './TabChu';
@@ -33,16 +35,25 @@ export function cauHoiXoa(d: Pick<ChiTietDatPhong, 'ngayNhan' | 'ngayTra' | 'maC
 }
 
 /** YC5.7 bước 30, quy tắc "Xóa phải bấm hai lần": hộp hỏi lại với hai nút "Xóa" và "Không". */
-function HoiXoa(props: { cau: string; onXoa: () => Promise<unknown>; onKhong: () => void }) {
+function HoiXoa(props: { cau: string; hoiTien: boolean; onXoa: (tien?: TienKhiHuy) => Promise<unknown>; onKhong: () => void }) {
   return (
     <>
       <div className="cn302-man-toi" onClick={props.onKhong} aria-hidden="true" />
       <div className="cn302-hoi" role="alertdialog" aria-modal="true" aria-label="Xác nhận xóa đặt phòng">
         <p className="cn302-hoi-cau">{props.cau}</p>
-        <div className="cn302-hoi-nut">
-          <button type="button" className="hh-btn hh-btn--secondary hh-btn--block" onClick={props.onKhong}>Không</button>
-          <NutGhi chu="Xóa" chuDangGhi="Đang xóa…" lop="hh-btn hh-btn--primary hh-btn--block cn302-nut-xoa" onGhi={props.onXoa} />
-        </div>
+        {props.hoiTien ? (
+          <>
+            <p className="cn302-hoi-cau">{CAU_HOI_TIEN}</p>
+            <NutGhi chu={CHU_DA_TRA} chuDangGhi="Đang xóa…" lop="hh-btn hh-btn--primary hh-btn--block" onGhi={() => props.onXoa('da_tra')} />
+            <NutGhi chu={CHU_GIU_LAI} chuDangGhi="Đang xóa…" lop="hh-btn hh-btn--secondary hh-btn--block" onGhi={() => props.onXoa('giu_lai')} />
+            <button type="button" className="hh-btn hh-btn--text hh-btn--block" onClick={props.onKhong}>Không xóa</button>
+          </>
+        ) : (
+          <div className="cn302-hoi-nut">
+            <button type="button" className="hh-btn hh-btn--secondary hh-btn--block" onClick={props.onKhong}>Không</button>
+            <NutGhi chu="Xóa" chuDangGhi="Đang xóa…" lop="hh-btn hh-btn--primary hh-btn--block cn302-nut-xoa" onGhi={() => props.onXoa()} />
+          </div>
+        )}
       </div>
     </>
   );
@@ -121,6 +132,7 @@ export function CN302ChiTietDatPhong(props: {
   dv: DichVuDatPhong | undefined;
   /** Màu của căn theo tab Lịch (YC2 Quy tắc "Màu theo căn"). */
   mau?: (canId: string) => string | undefined;
+  homNay?: Ngay;
   onQuayLai: () => void;
   /** HV5: đặt phòng không còn thì về màn trước. */
   onKhongCon: () => void;
@@ -153,11 +165,11 @@ export function CN302ChiTietDatPhong(props: {
   };
 
   // YC5.7 bước 31, 32: xóa được thì toast và về màn đã mở; database từ chối thì toast câu lỗi (QT5.5); không còn thì HV5.
-  const xoa = async () => {
+  const xoa = async (tien?: TienKhiHuy) => {
     if (!ct) return;
     if (!props.dv?.xoaDatPhong) { datHoiXoa(false); hienToast(CAU_SE_CO); return; }
     try {
-      await props.dv.xoaDatPhong(ct.id);
+      await (tien ? props.dv.xoaDatPhong(ct.id, tien) : props.dv.xoaDatPhong(ct.id));
       hienToast(CAU_DA_XOA);
       (props.onDaXoa ?? props.onQuayLai)();
     } catch (e) {
@@ -207,6 +219,9 @@ export function CN302ChiTietDatPhong(props: {
         ) : !ct.daHuy && (ct.saleId ? (
           // YC5.7-NT3, NT5: đặt phòng có sale chỉ Sửa hay Xin hủy.
           <button type="button" className="hh-btn hh-btn--text cn302-nut-phu" onClick={() => hienToast(CAU_SE_CO)}>Xin hủy</button>
+        ) : ct.ngayNhan < (props.homNay ?? homNayVN()) ? (
+          // YC5-H22: khách đã ở thì không xóa cả đặt phòng.
+          <p className="cn302-cau">{CAU_DA_NHAN_PHONG}</p>
         ) : (
           <button type="button" className="hh-btn hh-btn--text cn302-nut-phu cn302-nut-phu--xoa" onClick={() => datHoiXoa(true)}>Xóa đặt phòng</button>
         ))}
@@ -228,7 +243,7 @@ export function CN302ChiTietDatPhong(props: {
         )}
       </header>
       <div className="cn302-than">{than}</div>
-      {hoiXoa && ct && <HoiXoa cau={cauHoiXoa(ct)} onXoa={xoa} onKhong={() => datHoiXoa(false)} />}
+      {hoiXoa && ct && <HoiXoa cau={cauHoiXoa(ct)} hoiTien={ct.trangThaiTien === 'da_coc' || ct.trangThaiTien === 'da_thanh_toan'} onXoa={xoa} onKhong={() => datHoiXoa(false)} />}
       {chan && ct && (
         <div className="cn302-chan">
           {ct.trangThaiTien === 'da_thanh_toan' && !lechNut ? (

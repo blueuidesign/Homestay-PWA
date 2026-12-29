@@ -5,6 +5,8 @@
 -- YC5 "Ai được làm gì": PQ7.CHU, PQ7.SALE, PQ7.LINK có test vi phạm trong file.
 -- Số theo DLM.3: B1 1509, 10/10 → 12/10, Sale Hùng (thành từ yêu cầu); B5 khách lẻ 1509, 13/10 → 15/10;
 -- GH: Chị Hoa ghi giúp Sale Hùng 1509, 20/10 → 22/10, 1.800.000đ (YC5.4-NT1).
+-- Dữ liệu mẫu DLM coi hôm nay là 07/10/2026; đặt đúng ngày đó để khách chưa nhận phòng (YC5-H22).
+create or replace function public.hom_nay() returns date language sql stable set search_path = '' as $$ select date '2026-10-07' $$;
 select t.fixture();
 
 select t.tao_booking('B1', t.can('1509'), '2026-10-10', '2026-10-12', 2200000, t.id('hung'), 'tu_yeu_cau');

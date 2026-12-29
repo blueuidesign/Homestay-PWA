@@ -6,6 +6,7 @@
 // US31 (YC5.6): lệnh sửa fn_sua_booking (PQ7.CHU, QT1.2, QT4.2), gửi kèm thời điểm sửa cuối đã đọc (bước 29).
 // US32 (YC5.7): lệnh xóa fn_xoa_booking, chỉ đặt phòng khách lẻ của căn mình (PQ7.CHU, QD12).
 // US28 (YC5.3 bước 9, HV7 bước 1): phiên hết hạn khi ghi thì làm mới phiên rồi gửi lại một lần, cùng mã lần gửi (QT5.6).
+import type { TienKhiHuy } from './huyDatPhong';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { LoiNguoiDung } from '../chung/matKetNoi';
 import { LoiHetPhien } from '../chung/phien';
@@ -58,7 +59,7 @@ export interface DichVuDatPhong extends Partial<DichVuHuyDatPhong> {
   /** YC5.6 bước 26: lệnh sửa fn_sua_booking; trả thời điểm sửa cuối mới. Database từ chối thì LoiNguoiDung (QT5.5). */
   suaDatPhong?(d: DatPhongSua): Promise<string>;
   /** YC5.7 bước 31: lệnh xóa fn_xoa_booking. Đặt phòng có sale thì LoiNguoiDung (bước 32); không còn thì lỗi mã 42501 (HV5). */
-  xoaDatPhong?(id: string): Promise<void>;
+  xoaDatPhong?(id: string, tien?: TienKhiHuy): Promise<void>;
 }
 
 type DongChiTiet = {
@@ -219,8 +220,8 @@ export function taoDichVuDatPhongSupabase(sb: SupabaseClient): DichVuDatPhong {
     },
 
     // YC5.7 bước 31, 32, HV7: phiên hết hạn thì làm mới rồi gửi lại một lần.
-    async xoaDatPhong(id) {
-      await goiLenhGhi(sb, 'fn_xoa_booking', { p_booking_id: id });
+    async xoaDatPhong(id, tien) {
+      await goiLenhGhi(sb, 'fn_xoa_booking', { p_booking_id: id, ...(tien ? { p_tien: tien } : {}) });
     },
   };
 }

@@ -41,7 +41,7 @@ function huyGia(dau: TinhTrangHuy, nguoiGoi: string) {
 const dvChu = (ct: ChiTietDatPhong, huy: ReturnType<typeof huyGia>): DichVuDatPhong =>
   ({ layDatPhong: vi.fn(async () => []), layChiTiet: vi.fn(async () => ct), ...huy });
 const veChu = (dv: DichVuDatPhong, id = 'B1') =>
-  render(<ToastProvider><CN302ChiTietDatPhong id={id} dv={dv} onQuayLai={vi.fn()} onKhongCon={vi.fn()} /></ToastProvider>);
+  render(<ToastProvider><CN302ChiTietDatPhong homNay="2026-10-07" id={id} dv={dv} onQuayLai={vi.fn()} onKhongCon={vi.fn()} /></ToastProvider>);
 const veSale = (huy: ReturnType<typeof huyGia>) =>
   render(<ToastProvider><S310DatPhongSale id="B1" homNay="2026-10-07" onQuayLai={vi.fn()}
                                           dv={{ xem: vi.fn(async () => SB1), suaGiaBan: vi.fn(), ...huy }} /></ToastProvider>);
@@ -113,5 +113,28 @@ describe('YC5.8 · hủy đặt phòng có sale', () => {
     expect(nhanHuy(TT({}))).toBeNull();
     expect(nhanHuy(TT({ tinhTrang: 'da_huy' }))).toBe('Đã hủy');
     expect(cauHoiXinHuy('1509 ', '2026-10-10', '2026-10-12', 'Sale Hùng')).toBe('Xin hủy đặt phòng 1509 · 10/10 → 12/10? Sale Hùng phải đồng ý thì mới hủy.');
+  });
+});
+
+describe('YC5.8 · khách đã đưa tiền, khách đã ở (BG14)', () => {
+  it('YC5.8 chủ đồng ý hủy đơn đã cọc thì phải chọn đã trả lại hay giữ lại', async () => {
+    const huy = huyGia(TT({ tinhTrang: 'cho_dong_y', xinHuyDuoc: false, traLoiDuoc: true, tenNguoiXin: 'Sale Hùng', hoiTien: true }), 'Sale Hùng');
+    veChu(dvChu(B1, huy));
+    fireEvent.click(await screen.findByRole('button', { name: 'Đồng ý hủy' }));
+    expect(huy.traLoiHuy).not.toHaveBeenCalled();
+    fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Giữ lại tiền' }));
+    await waitFor(() => expect(huy.traLoiHuy).toHaveBeenCalledWith('B1', true, 'giu_lai'));
+  });
+  it('YC5.7 đơn khách lẻ đã cọc: xóa thì gửi lựa chọn', async () => {
+    const xoaDatPhong = vi.fn(async () => {});
+    veChu({ ...dvChu(B5, huyGia(TT({}), 'Chị Hoa')), xoaDatPhong }, 'B5');
+    fireEvent.click(await screen.findByRole('button', { name: 'Xóa đặt phòng' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Đã trả lại khách' }));
+    await waitFor(() => expect(xoaDatPhong).toHaveBeenCalledWith('B5', 'da_tra'));
+  });
+  it('YC5.7 khách đã nhận phòng thì không có nút Xóa', async () => {
+    veChu(dvChu({ ...B5, ngayNhan: '2026-10-05' }, huyGia(TT({}), 'Chị Hoa')), 'B5');
+    expect(await screen.findByText(/sửa ngày trả/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Xóa đặt phòng' })).not.toBeInTheDocument();
   });
 });

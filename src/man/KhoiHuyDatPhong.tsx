@@ -7,7 +7,8 @@ import { cauBaoLoi } from '../chung/matKetNoi';
 import { useToast } from '../chung/Toast';
 import type { DichVuHuyDatPhong } from '../lib/dichVuHuyDatPhong';
 import {
-  CAU_DA_DONG_Y_HUY, CAU_DA_XIN_HUY, CAU_KHONG_DONG_Y_HUY, cauHoiXinHuy, cauNguoiXin, nhanHuy, type TinhTrangHuy,
+  CAU_DA_DONG_Y_HUY, CAU_DA_XIN_HUY, CAU_KHONG_DONG_Y_HUY, cauHoiHuyThang, cauHoiXinHuy, cauNguoiXin, nhanHuy, nhanTienKhiHuy,
+  CAU_DA_NHAN_PHONG, CAU_HOI_TIEN, CHU_DA_TRA, CHU_GIU_LAI, type TienKhiHuy, type TinhTrangHuy,
 } from '../lib/huyDatPhong';
 import './KhoiHuyDatPhong.css';
 
@@ -19,7 +20,8 @@ export function KhoiHuyDatPhong(props: {
 }) {
   const { bookingId, dv, onDoi } = props;
   const [tt, datTt] = useState<TinhTrangHuy | null>(null);
-  const [hoi, datHoi] = useState(false);
+  // 'xin': hỏi lại trước khi xin; 'dong-y': chủ đồng ý hủy mà khách đã đưa tiền.
+  const [hoi, datHoi] = useState<'xin' | 'dong-y' | null>(null);
   const hienToast = useToast();
   const lan = useRef(0);
 
@@ -42,16 +44,22 @@ export function KhoiHuyDatPhong(props: {
     } catch (e) {
       hienToast(cauBaoLoi(e), 'loi');
     }
-    datHoi(false);
+    datHoi(null);
     await doc();
     onDoi?.();
   };
 
   if (!dv || !tt) return null;
   const nhan = nhanHuy(tt);
+  const xin = (tien?: TienKhiHuy) => lam(() => (tien ? dv.xinHuy(bookingId, tien) : dv.xinHuy(bookingId)),
+    tt.huyThang ? CAU_DA_DONG_Y_HUY : CAU_DA_XIN_HUY);
+  const dongY = (tien: TienKhiHuy) => lam(() => dv.traLoiHuy(bookingId, true, tien), CAU_DA_DONG_Y_HUY);
+  const chon = hoi === 'dong-y' ? dongY : xin;
   return (
     <section className="khuy" aria-label="Hủy đặt phòng">
       {nhan && <span className={`khuy-nhan khuy-nhan--${tt.tinhTrang}`} role="status">{nhan}</span>}
+      {tt.tinhTrang === 'da_huy' && tt.tienKhiHuy && <p className="khuy-cau">{nhanTienKhiHuy(tt.tienKhiHuy)}</p>}
+      {tt.daNhanPhong && <p className="khuy-cau">{CAU_DA_NHAN_PHONG}</p>}
       {tt.traLoiDuoc && (
         <>
           <p className="khuy-cau">{cauNguoiXin(tt)}</p>
@@ -59,23 +67,34 @@ export function KhoiHuyDatPhong(props: {
             <NutGhi chu="Không đồng ý" chuDangGhi="Đang lưu…" lop="hh-btn hh-btn--secondary hh-btn--block"
                     onGhi={() => lam(() => dv.traLoiHuy(bookingId, false), CAU_KHONG_DONG_Y_HUY)} />
             <NutGhi chu="Đồng ý hủy" chuDangGhi="Đang lưu…" lop="hh-btn hh-btn--primary hh-btn--block khuy-nut-huy"
-                    onGhi={() => lam(() => dv.traLoiHuy(bookingId, true), CAU_DA_DONG_Y_HUY)} />
+                    onGhi={async () => (tt.hoiTien ? datHoi('dong-y') : lam(() => dv.traLoiHuy(bookingId, true), CAU_DA_DONG_Y_HUY))} />
           </div>
         </>
       )}
       {tt.xinHuyDuoc && (
-        <button type="button" className="hh-btn hh-btn--text khuy-xin" onClick={() => datHoi(true)}>Xin hủy</button>
+        <button type="button" className="hh-btn hh-btn--text khuy-xin" onClick={() => datHoi('xin')}>{tt.huyThang ? 'Hủy đặt phòng' : 'Xin hủy'}</button>
       )}
       {hoi && (
         <>
-          <div className="khuy-man-toi" onClick={() => datHoi(false)} aria-hidden="true" />
+          <div className="khuy-man-toi" onClick={() => datHoi(null)} aria-hidden="true" />
           <div className="khuy-hoi" role="alertdialog" aria-modal="true" aria-label="Xác nhận xin hủy">
-            <p className="khuy-hoi-cau">{cauHoiXinHuy(props.maCan, props.ngayNhan, props.ngayTra, props.tenBenKia)}</p>
-            <div className="khuy-nut">
-              <button type="button" className="hh-btn hh-btn--secondary hh-btn--block" onClick={() => datHoi(false)}>Không</button>
-              <NutGhi chu="Xin hủy" chuDangGhi="Đang gửi…" lop="hh-btn hh-btn--primary hh-btn--block khuy-nut-huy"
-                      onGhi={() => lam(() => dv.xinHuy(bookingId), CAU_DA_XIN_HUY)} />
-            </div>
+            {hoi === 'xin' && (
+              <p className="khuy-hoi-cau">{(tt.huyThang ? cauHoiHuyThang : cauHoiXinHuy)(props.maCan, props.ngayNhan, props.ngayTra, props.tenBenKia)}</p>
+            )}
+            {tt.hoiTien ? (
+              <>
+                <p className="khuy-hoi-cau">{CAU_HOI_TIEN}</p>
+                <NutGhi chu={CHU_DA_TRA} chuDangGhi="Đang gửi…" lop="hh-btn hh-btn--primary hh-btn--block" onGhi={() => chon('da_tra')} />
+                <NutGhi chu={CHU_GIU_LAI} chuDangGhi="Đang gửi…" lop="hh-btn hh-btn--secondary hh-btn--block" onGhi={() => chon('giu_lai')} />
+                <button type="button" className="hh-btn hh-btn--text hh-btn--block" onClick={() => datHoi(null)}>Không hủy</button>
+              </>
+            ) : (
+              <div className="khuy-nut">
+                <button type="button" className="hh-btn hh-btn--secondary hh-btn--block" onClick={() => datHoi(null)}>Không</button>
+                <NutGhi chu={tt.huyThang ? 'Hủy đặt phòng' : 'Xin hủy'} chuDangGhi="Đang gửi…" lop="hh-btn hh-btn--primary hh-btn--block khuy-nut-huy"
+                        onGhi={() => xin()} />
+              </div>
+            )}
           </div>
         </>
       )}

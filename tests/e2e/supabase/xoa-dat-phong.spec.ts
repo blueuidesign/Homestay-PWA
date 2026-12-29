@@ -8,7 +8,8 @@ test('YC5.7-NT1 YC5.7-NT2 xóa khách lẻ từ chi tiết ngày 13: hỏi lại
   const chu = taoTaiKhoan('chu_nha', 'Chủ Xóa Đặt Phòng');
   const nguoi = sql(`select id from auth.users where email = '${chu.email}'`);
   const c1509 = sql(`insert into public.can (nguoi_giu, ma_can, so_phong_ngu) values ('${nguoi}', '1509', 2) returning id`).split('\n')[0]!;
-  const [nam, thang] = sql(`select to_char(public.local_today(), 'YYYY|FMMM')`).split('|').map(Number) as [number, number];
+  // Tháng sau: khách chưa nhận phòng thì mới xóa hay dời ngày được (YC5-H22).
+  const [nam, thang] = sql(`select to_char(public.local_today() + interval '1 month', 'YYYY|FMMM')`).split('|').map(Number) as [number, number];
   const t2 = String(thang).padStart(2, '0');
   const ng = (n: number) => `${nam}-${t2}-${String(n).padStart(2, '0')}`;
 
@@ -21,6 +22,7 @@ test('YC5.7-NT1 YC5.7-NT2 xóa khách lẻ từ chi tiết ngày 13: hỏi lại
        select id from b`).split('\n')[0]!;
 
   await dangNhapBangMa(page, chu.email);
+  await page.locator('.cn1-chuyen').last().click();
   await expect(page.getByRole('heading', { name: `Tháng ${thang}/${nam}` })).toBeVisible();
 
   // YC5.7 bước 30: chi tiết ngày 13 → dòng 1509 → CN3-02 → "Xóa đặt phòng".
@@ -68,7 +70,8 @@ test('YC5.7-NT3 đặt phòng có sale: CN3-02 không có nút "Xóa đặt phò
   const saleId = sql(`select id from auth.users where email = '${sale.email}'`);
   const c1509 = sql(`insert into public.can (nguoi_giu, ma_can, so_phong_ngu) values ('${nguoi}', '1509', 2) returning id`).split('\n')[0]!;
   sql(`insert into public.ket_noi (chu_id, sale_id, trang_thai, nguon) values ('${nguoi}', '${saleId}', 'da_ket_noi', 'link_moi')`);
-  const [nam, thang] = sql(`select to_char(public.local_today(), 'YYYY|FMMM')`).split('|').map(Number) as [number, number];
+  // Tháng sau: khách chưa nhận phòng thì mới xóa hay dời ngày được (YC5-H22).
+  const [nam, thang] = sql(`select to_char(public.local_today() + interval '1 month', 'YYYY|FMMM')`).split('|').map(Number) as [number, number];
   const ng = (n: number) => `${nam}-${String(thang).padStart(2, '0')}-${String(n).padStart(2, '0')}`;
   const b1 = sql(`with b as (
          insert into public.booking (can_id, ngay_nhan, ngay_tra, nguon, sale_id, tao_boi, tien_phong, trang_thai_tien)
@@ -78,7 +81,7 @@ test('YC5.7-NT3 đặt phòng có sale: CN3-02 không có nút "Xóa đặt phò
        select id from b`).split('\n')[0]!;
 
   await dangNhapBangMa(page, chu.email);
-  await expect(page.getByRole('heading', { name: `Tháng ${thang}/${nam}` })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Tháng \d+\/\d{4}$/ })).toBeVisible();
   await page.goto(`/dat-phong/${b1}`);
   await expect(page.getByRole('heading', { name: 'Đặt phòng · Sale Hùng' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sửa đặt phòng' })).toBeVisible();

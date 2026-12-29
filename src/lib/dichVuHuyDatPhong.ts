@@ -2,14 +2,14 @@
 // chi tiết đặt phòng của chủ nhà (CN3-02) và của sale (S3-10).
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { LoiNguoiDung } from '../chung/matKetNoi';
-import { docTinhTrangHuy, type TinhTrangHuy } from './huyDatPhong';
+import { docTinhTrangHuy, type TienKhiHuy, type TinhTrangHuy } from './huyDatPhong';
 
 export interface DichVuHuyDatPhong {
   tinhTrangHuy(bookingId: string): Promise<TinhTrangHuy>;
   /** YC5.8 bước 33. Database từ chối thì LoiNguoiDung với câu của database. */
-  xinHuy(bookingId: string): Promise<void>;
+  xinHuy(bookingId: string, tien?: TienKhiHuy): Promise<void>;
   /** YC5.8 bước 35, 36. */
-  traLoiHuy(bookingId: string, dongY: boolean): Promise<void>;
+  traLoiHuy(bookingId: string, dongY: boolean, tien?: TienKhiHuy): Promise<void>;
 }
 
 function loiRpc(error: { message?: string; code?: string }): Error {
@@ -24,12 +24,12 @@ export function taoDichVuHuySupabase(sb: SupabaseClient): DichVuHuyDatPhong {
       if (error) throw loiRpc(error);
       return docTinhTrangHuy((data ?? {}) as Record<string, unknown>);
     },
-    async xinHuy(bookingId) {
-      const { error } = await sb.rpc('fn_xin_huy', { p_booking_id: bookingId });
+    async xinHuy(bookingId, tien) {
+      const { error } = await sb.rpc('fn_xin_huy', { p_booking_id: bookingId, ...(tien ? { p_tien: tien } : {}) });
       if (error) throw loiRpc(error);
     },
-    async traLoiHuy(bookingId, dongY) {
-      const { error } = await sb.rpc('fn_tra_loi_huy', { p_booking_id: bookingId, p_dong_y: dongY });
+    async traLoiHuy(bookingId, dongY, tien) {
+      const { error } = await sb.rpc('fn_tra_loi_huy', { p_booking_id: bookingId, p_dong_y: dongY, ...(tien ? { p_tien: tien } : {}) });
       if (error) throw loiRpc(error);
     },
   };
