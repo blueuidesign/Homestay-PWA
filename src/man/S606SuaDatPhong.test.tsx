@@ -47,7 +47,7 @@ describe('YC10.4 · sửa, xóa đặt phòng tự ghi', () => {
     expect(within(tam).getByTestId('dong-loi')).toHaveTextContent('Bạn lời 400.000đ');
     fireEvent.click(within(tam).getByRole('button', { name: 'Lưu thay đổi' }));
     await waitFor(() => expect(datPhong.sua).toHaveBeenCalledWith('V2', {
-      ngayNhan: '2026-10-08', ngayTra: '2026-10-09', traChu: 1_400_000, thuKhach: 1_800_000,
+      ngayNhan: '2026-10-08', ngayTra: '2026-10-09', traChu: 1_400_000, thuKhach: 1_800_000, suaLuc: undefined,
     }));
     await waitFor(() => expect(doc).toHaveBeenCalledTimes(2));
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -64,6 +64,17 @@ describe('YC10.4 · sửa, xóa đặt phòng tự ghi', () => {
     expect(await within(tam).findByText('Bạn đã ghi đặt phòng cho căn này đêm 21/09')).toBeInTheDocument();
     expect(datPhong.sua).toHaveBeenCalledWith('V2', expect.objectContaining({ ngayNhan: '2026-09-21', ngayTra: '2026-09-22' }));
     expect(screen.getByRole('dialog', { name: 'Sửa đặt phòng' })).toBeInTheDocument();
+  });
+
+  it('BG9 máy khác vừa sửa V2 thì báo câu đó, giữ form, đọc lại danh sách', async () => {
+    const cau = 'Đặt phòng vừa được sửa ở máy khác. Mở lại để xem bản mới.';
+    const { datPhong, doc } = ve({ sua: async () => { throw new LoiNguoiDung(cau); } });
+    const tam = await moV2();
+    fireEvent.change(o('Thu khách (đ)'), { target: { value: '1800000' } });
+    fireEvent.click(within(tam).getByRole('button', { name: 'Lưu thay đổi' }));
+    expect(await within(tam).findByText(cau)).toBeInTheDocument();
+    expect(datPhong.sua).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(doc).toHaveBeenCalledTimes(2));
   });
 
   it('YC10.4-NT9 bấm "Xóa đặt phòng" một lần thì chưa xóa; bấm xác nhận thì V2 không còn', async () => {

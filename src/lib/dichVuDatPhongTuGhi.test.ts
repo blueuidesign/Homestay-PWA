@@ -41,7 +41,7 @@ describe('YC10.4 · dịch vụ đặt phòng tự ghi', () => {
     const dv = taoDichVuDatPhongTuGhiSupabase(g.sb);
     await dv.sua('V2', { ngayNhan: '2026-10-08', ngayTra: '2026-10-09', traChu: 1_400_000, thuKhach: 1_800_000 });
     expect(g.rpc).toHaveBeenCalledWith('fn_sua_dat_phong_tu_ghi', {
-      p_booking_id: 'V2', p_ngay_nhan: '2026-10-08', p_ngay_tra: '2026-10-09', p_tra_chu: 1400000, p_thu_khach: 1800000,
+      p_booking_id: 'V2', p_ngay_nhan: '2026-10-08', p_ngay_tra: '2026-10-09', p_tra_chu: 1400000, p_thu_khach: 1800000, p_sua_luc: null,
     });
     await dv.xoa('V2');
     expect(g.rpc).toHaveBeenCalledWith('fn_xoa_dat_phong_tu_ghi', { p_booking_id: 'V2' });

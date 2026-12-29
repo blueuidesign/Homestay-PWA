@@ -673,3 +673,92 @@ begin
   ) into v_kq;
   return v_kq;
 end $function$;
+
+-- BG9 (Tùng giao 29/12/2026): hai máy cùng sửa một đặt phòng tự ghi thì máy lưu sau bị báo, không ghi đè (như đặt phòng của
+-- chủ nhà, YC5.6 bước 29). fn_can_tu_nhap trả thêm sua_luc. p_sua_luc mặc định null để app bản cũ còn trong máy vẫn lưu được.
+create or replace function public.fn_can_tu_nhap(p_can_id uuid) returns jsonb
+language plpgsql stable security definer set search_path = ''
+as $$
+declare
+  v_nguoi uuid := public.can_dang_nhap();
+  v_kq jsonb;
+begin
+  select jsonb_build_object(
+           'can_id', c.id, 'ma_can', c.ma_can, 'toa_nha_id', c.toa_nha_id, 'ten_toa', tn.ten,
+           'so_phong_ngu', c.so_phong_ngu, 'so_giuong', c.so_giuong, 'loai_view', c.loai_view,
+           'chu_can_ten', c.chu_can_ten, 'chu_can_sdt', c.chu_can_sdt,
+           'gia_chu_thuong', c.gia_chu_thuong, 'gia_chu_cuoi_tuan', c.gia_chu_cuoi_tuan,
+           'anh', coalesce((select jsonb_agg(jsonb_build_object('id', a.id, 'duong_dan', a.duong_dan) order by a.thu_tu, a.id)
+                            from public.anh_can a where a.can_id = c.id), '[]'::jsonb),
+           'dat_phong', coalesce((select jsonb_agg(jsonb_build_object(
+                                     'id', b.id, 'ngay_nhan', b.ngay_nhan, 'ngay_tra', b.ngay_tra,
+                                     'tra_chu', b.tien_phong, 'thu_khach', r.tien_thu_khach, 'sua_luc', b.sua_luc)
+                                     order by b.ngay_nhan, b.id)
+                                  from public.booking b
+                                  left join public.booking_rieng r on r.booking_id = b.id and r.nguoi_id = v_nguoi
+                                  where b.can_id = c.id and b.trang_thai <> 'da_huy'), '[]'::jsonb))
+    into v_kq
+  from public.can c
+  left join public.toa_nha tn on tn.id = c.toa_nha_id
+  where c.id = p_can_id and c.nguoi_giu = v_nguoi and c.loai = 'tu_nhap';
+  if v_kq is null then
+    raise exception 'Không tìm thấy căn' using errcode = '42501';
+  end if;
+  return v_kq;
+end $$;
+
+drop function public.fn_sua_dat_phong_tu_ghi(uuid, date, date, bigint, bigint);
+create function public.fn_sua_dat_phong_tu_ghi(
+  p_booking_id uuid, p_ngay_nhan date, p_ngay_tra date, p_tra_chu bigint, p_thu_khach bigint,
+  p_sua_luc timestamptz default null
+) returns void
+language plpgsql volatile security definer set search_path = ''
+as $$
+declare
+  v_nguoi uuid := public.can_dang_nhap();
+  v_b public.booking%rowtype;
+  v_thu bigint;
+  v_tien bigint[];
+begin
+  select b.* into v_b from public.booking b join public.can c on c.id = b.can_id
+  where b.id = p_booking_id and c.nguoi_giu = v_nguoi and c.loai = 'tu_nhap' and b.nguon = 'sale_tu_ghi'
+  for update of b;
+  if not found then
+    raise exception 'Không tìm thấy đặt phòng' using errcode = '42501';
+  end if;
+  perform 1 from public.can where id = v_b.can_id for no key update;
+  select r.tien_thu_khach into v_thu from public.booking_rieng r where r.booking_id = v_b.id and r.nguoi_id = v_nguoi;
+
+  -- QT5.6: lệnh không đổi gì (gửi lại sau khi đã lưu) thì xong, không ghi lần hai.
+  if (v_b.ngay_nhan, v_b.ngay_tra, v_b.tien_phong, v_thu)
+     is not distinct from (p_ngay_nhan, p_ngay_tra, p_tra_chu, p_thu_khach) then
+    return;
+  end if;
+  if p_sua_luc is not null and p_sua_luc is distinct from v_b.sua_luc then
+    raise exception 'Đặt phòng vừa được sửa ở máy khác. Mở lại để xem bản mới.' using errcode = 'P0001';
+  end if;
+
+  perform public.kiem_dat_phong_tu_ghi(v_b.can_id, v_b.id, p_ngay_nhan, p_ngay_tra, p_tra_chu, p_thu_khach);
+
+  if (v_b.ngay_nhan, v_b.ngay_tra, v_b.tien_phong) is distinct from (p_ngay_nhan, p_ngay_tra, p_tra_chu) then
+    v_tien := public.tien_dem_tu_ghi(v_b.can_id, p_ngay_nhan, p_ngay_tra, p_tra_chu);
+  end if;
+  begin
+    -- sua_luc đổi cả khi chỉ đổi tiền thu khách, để máy kia biết bản đang giữ đã cũ.
+    update public.booking set ngay_nhan = p_ngay_nhan, ngay_tra = p_ngay_tra, tien_phong = p_tra_chu, sua_luc = clock_timestamp()
+     where id = v_b.id;
+  exception when exclusion_violation then
+    raise exception 'Bạn đã ghi đặt phòng cho căn này đêm %', to_char(p_ngay_nhan, 'DD/MM') using errcode = 'P0001';
+  end;
+  if v_tien is not null then
+    delete from public.booking_dem where booking_id = v_b.id;
+    insert into public.booking_dem (booking_id, dem, tien)
+    select v_b.id, p_ngay_nhan + (i - 1), v_tien[i] from generate_series(1, p_ngay_tra - p_ngay_nhan) i;
+  end if;
+
+  insert into public.booking_rieng (booking_id, nguoi_id, tien_thu_khach) values (v_b.id, v_nguoi, p_thu_khach)
+  on conflict (booking_id, nguoi_id) do update set tien_thu_khach = excluded.tien_thu_khach;
+end $$;
+revoke execute on function public.fn_sua_dat_phong_tu_ghi(uuid, date, date, bigint, bigint, timestamptz)
+  from public, anon, authenticated;
+grant execute on function public.fn_sua_dat_phong_tu_ghi(uuid, date, date, bigint, bigint, timestamptz) to authenticated;

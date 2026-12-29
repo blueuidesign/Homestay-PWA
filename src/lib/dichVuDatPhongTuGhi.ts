@@ -9,7 +9,8 @@ export type GiaDienSan = { traChu: number | null; thuKhach: number | null };
 
 /** YC10.4 bước 5. clientId giữ nguyên khi bấm lại (HV1-NT1, QT5.6). Tiền là số nguyên đồng. */
 export type DatPhongTuGhiMoi = { canId: string; ngayNhan: Ngay; ngayTra: Ngay; traChu: number; thuKhach: number; clientId: string };
-export type SuaDatPhongTuGhi = { ngayNhan: Ngay; ngayTra: Ngay; traChu: number; thuKhach: number };
+/** suaLuc: lúc sửa cuối khi app đọc; máy khác đã sửa sau đó thì database từ chối (BG9). */
+export type SuaDatPhongTuGhi = { ngayNhan: Ngay; ngayTra: Ngay; traChu: number; thuKhach: number; suaLuc?: string | null };
 
 export interface DichVuDatPhongTuGhi {
   dienSan(canId: string, ngayNhan: Ngay, ngayTra: Ngay): Promise<GiaDienSan>;
@@ -48,7 +49,7 @@ export function taoDichVuDatPhongTuGhiSupabase(sb: SupabaseClient): DichVuDatPho
     },
     async sua(id, d) {
       const { error } = await sb.rpc('fn_sua_dat_phong_tu_ghi', {
-        p_booking_id: id, p_ngay_nhan: d.ngayNhan, p_ngay_tra: d.ngayTra, p_tra_chu: d.traChu, p_thu_khach: d.thuKhach,
+        p_booking_id: id, p_ngay_nhan: d.ngayNhan, p_ngay_tra: d.ngayTra, p_tra_chu: d.traChu, p_thu_khach: d.thuKhach, p_sua_luc: d.suaLuc ?? null,
       });
       if (error) throw loiRpc(error);
     },

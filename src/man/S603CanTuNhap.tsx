@@ -211,7 +211,8 @@ export function S603CanTuNhap(props: {
         <S606SuaDatPhong key={moDp.sua.id} canId={canId} tenCan={ten} tenChu={ct.tenChu} homNay={ngayNay} datPhong={moDp.sua}
                          dv={dv.datPhong} onDong={() => datMoDp(null)}
                          onDaLuu={(g) => { datMoDp(null); hienToast(cauDaSua(g.ngayNhan, g.ngayTra)); void tai(); }}
-                         onDaXoa={(d) => { datMoDp(null); hienToast(cauDaXoa(d.ngayNhan, d.ngayTra)); void tai(); }} />
+                         onDaXoa={(d) => { datMoDp(null); hienToast(cauDaXoa(d.ngayNhan, d.ngayTra)); void tai(); }}
+                         onBanCu={() => void tai()} />
       ))}
     </div>
   );

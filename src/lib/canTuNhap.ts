@@ -84,7 +84,7 @@ export function cauXacNhanXoa(tenCan: string): string {
 }
 
 /** Một đặt phòng tự ghi của căn (fn_can_tu_nhap): trả chủ là tiền phòng, thu khách là phần riêng của sale (QD11). */
-export type DatPhongTuGhi = { id: string; ngayNhan: Ngay; ngayTra: Ngay; traChu: number; thuKhach: number | null };
+export type DatPhongTuGhi = { id: string; ngayNhan: Ngay; ngayTra: Ngay; traChu: number; thuKhach: number | null; suaLuc?: string | null };
 
 /**
  * YC10.3 bước 9, YC10.3-NT6, QT3.1: "20/09 → 22/09 (2 đêm)", "Trả chủ 2.800.000đ · Thu khách 3.400.000đ", "+600.000đ".

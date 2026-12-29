@@ -3,10 +3,11 @@
 // (YC10 "Bấm hai lần" áp như xóa căn tự nhập): lần một đổi chữ nút, lần hai gọi fn_xoa_dat_phong_tu_ghi.
 // Trạng thái: HV1 nút khóa khi đang ghi, HV2 mất mạng thì báo và giữ form, HV8 toast.
 import { useState } from 'react';
-import { CAU_CHUA_LUU, cauBaoLoi } from '../chung/matKetNoi';
+import { CAU_CHUA_LUU, cauBaoLoi, LoiNguoiDung } from '../chung/matKetNoi';
 import { useToast } from '../chung/Toast';
 import type { DatPhongTuGhi } from '../lib/canTuNhap';
 import { cauXacNhanXoaDatPhong, NUT_XOA } from '../lib/datPhongTuGhi';
+import { CAU_SUA_MAY_KHAC } from '../lib/datPhong';
 import type { DichVuDatPhongTuGhi } from '../lib/dichVuDatPhongTuGhi';
 import type { Ngay } from '../lib/ngay';
 import { FormDatPhongTuGhi, type GiaTriDatPhong } from './S605GhiDatPhong';
@@ -21,6 +22,8 @@ export function S606SuaDatPhong(props: {
   onDong: () => void;
   onDaLuu: (g: GiaTriDatPhong) => void;
   onDaXoa: (d: DatPhongTuGhi) => void;
+  /** BG9: bản đang mở đã cũ (máy khác vừa sửa), đọc lại để "Mở lại" thấy số mới. */
+  onBanCu?: () => void;
 }) {
   const d = props.datPhong;
   const hienToast = useToast();
@@ -47,7 +50,12 @@ export function S606SuaDatPhong(props: {
                        dv={props.dv} nut="Lưu thay đổi" manCon="S6-05-sua" onDong={props.onDong}
                        dau={{ ngayNhan: d.ngayNhan, ngayTra: d.ngayTra, traChu: d.traChu, thuKhach: d.thuKhach }}
                        onLuu={async (g) => {
-                         await props.dv.sua(d.id, g);
+                         try {
+                           await props.dv.sua(d.id, { ...g, suaLuc: d.suaLuc });
+                         } catch (e) {
+                           if (e instanceof LoiNguoiDung && e.message === CAU_SUA_MAY_KHAC) props.onBanCu?.();
+                           throw e;
+                         }
                          props.onDaLuu(g);
                        }}
                        duoi={
