@@ -20,15 +20,16 @@ export function CN6GiaDip(props: {
   canId: string;
   tieuDe: string;
   dv: DichVuGia | undefined;
-  /** Năm đang chọn ở tab Giá: chọn nhanh lấy dải ngày lễ chung của năm này (YC4.3 bước 1). */
+  /** Năm đang chọn ở tab Giá: chọn nhanh lấy lần sắp tới, tính từ năm này (YC4.3 bước 2). */
   nam: number;
+  homNay: Ngay;
   /** Dải đã có của căn, để báo trùng ngày trước khi gửi (YC4.3 bước 8). Database vẫn kiểm lại. */
   dip: readonly DipGia[];
   /** Ngày điền sẵn (chạm một ngày trên lịch giá). */
   ngayDau: Ngay;
   onQuayLai: () => void;
-  /** Lưu xong: tab Giá hiện toast và đọc lại giá. */
-  onDaLuu: (ten: string) => void;
+  /** Lưu xong: tab Giá hiện toast, chuyển sang năm của dải và đọc lại giá. */
+  onDaLuu: (ten: string, nam: number) => void;
 }) {
   const hienToast = useToast();
   const [tu, datTu] = useState<Ngay>(props.ngayDau);
@@ -44,7 +45,12 @@ export function CN6GiaDip(props: {
 
   useEffect(() => {
     let con = true;
-    props.dv?.layNgayLe?.(props.nam).then((d) => { if (con) datNgayLe(d); }).catch(() => { if (con) datNgayLe([]); });
+    const lay = props.dv?.layNgayLe;
+    // Cuối năm thì lần sắp tới của một dịp thường nằm ở năm sau, nên đọc cả hai năm.
+    if (lay) {
+      Promise.all([lay(props.nam), lay(props.nam + 1)])
+        .then(([a, b]) => { if (con) datNgayLe([...a, ...b]); }).catch(() => { if (con) datNgayLe([]); });
+    }
     return () => { con = false; };
   }, [props.dv, props.nam]);
 
@@ -57,7 +63,9 @@ export function CN6GiaDip(props: {
     datChip(tenDip);
     datTen(tenDip);
     datLaNgayLe(true);
-    const d = ngayLe?.find((x) => x.ten === tenDip);
+    // YC4.3 bước 2: lần sắp tới là dải chưa kết thúc, bắt đầu sớm nhất.
+    const d = ngayLe?.filter((x) => x.ten === tenDip && x.denNgay >= props.homNay)
+      .sort((a, b) => a.tuNgay.localeCompare(b.tuNgay))[0];
     if (d) { datTu(d.tuNgay); datDen(d.denNgay); datThieuNgay(null); }
     else datThieuNgay(`Home247 chưa đặt ngày cho ${tenDip} năm ${props.nam}. Chọn Từ ngày và Đến ngày rồi mới lưu được.`);
   };
@@ -80,7 +88,7 @@ export function CN6GiaDip(props: {
       else hienToast(cauBaoLoi(e), 'loi');
       return;
     }
-    props.onDaLuu(tenLuu || tenTuDat(tu, den, laNgayLe));
+    props.onDaLuu(tenLuu || tenTuDat(tu, den, laNgayLe), Number(tu.slice(0, 4)));
   };
 
   return (

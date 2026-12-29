@@ -203,9 +203,14 @@ export function CN6GiaCan(props: {
   // YC4.3: màn CN6-02. Lưu xong về tab Giá, toast "Đã lưu giá <tên>", đọc lại giá (bước 7).
   if (moDip && bang) {
     return (
-      <CN6GiaDip canId={props.canId} tieuDe={tieuDe} dv={props.dv} nam={nam} dip={bang.dip} ngayDau={moDip}
+      <CN6GiaDip canId={props.canId} tieuDe={tieuDe} dv={props.dv} nam={nam} homNay={homNay} dip={bang.dip} ngayDau={moDip}
                  onQuayLai={() => datMoDip(null)}
-                 onDaLuu={(tenDai) => { datMoDip(null); hienToast(`Đã lưu giá ${tenDai}`); void tai(); void lich.tai(); }} />
+                 onDaLuu={(tenDai, namDai) => {
+                   datMoDip(null); hienToast(`Đã lưu giá ${tenDai}`); void lich.tai();
+                   // Tab Giá chỉ có năm nay và năm sau: dải lưu ở năm kia thì chuyển sang để thấy ngay.
+                   if (namDai !== nam && (namDai === namNay || namDai === namNay + 1)) { datNam(namDai); datChon([]); }
+                   else void tai();
+                 }} />
     );
   }
 

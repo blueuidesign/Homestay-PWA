@@ -3,7 +3,7 @@ id: YC4
 tieu_de: Giá
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 5
+rev: 6
 ban: 1
 ---
 # YC4 · Giá
@@ -132,8 +132,8 @@ Bản 1 · rủi ro: cao · Màn: CN6-02, CN6-03, CN6-03-01
 
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
-| 1 | Bấm "Đặt giá ngày lễ, dịp đặc biệt" ở tab Giá, hay chạm một ngày trên lịch giá | Tiêu đề "Giá ngày lễ, dịp đặc biệt", "Phòng 3402", hàng "Chọn nhanh ngày lễ" ("Lễ 30/4 – 1/5", "Quốc khánh 2/9", "Tết Dương lịch", "Tết Âm lịch"), ghi chú "Home247 đặt sẵn dải ngày nghỉ của từng dịp mỗi năm, gồm nghỉ bù và nối cuối tuần. Chọn xong vẫn sửa được ngày." | Đọc dải ngày lễ chung của năm đang chọn |
-| 2 | Chạm một dịp chọn nhanh | Điền "Từ ngày", "Đến ngày", tên dịp, bật "Là ngày lễ", dòng "4 ngày · T5 30/4 → CN 3/5" | Không |
+| 1 | Bấm "Đặt giá ngày lễ, dịp đặc biệt" ở tab Giá, hay chạm một ngày trên lịch giá | Tiêu đề "Giá ngày lễ, dịp đặc biệt", "Phòng 3402", hàng "Chọn nhanh ngày lễ" ("Lễ 30/4 – 1/5", "Quốc khánh 2/9", "Tết Dương lịch", "Tết Âm lịch"), ghi chú "Home247 đặt sẵn dải ngày nghỉ của từng dịp mỗi năm, gồm nghỉ bù và nối cuối tuần. Chọn xong vẫn sửa được ngày." | `[r6 · sửa]` Đọc dải ngày lễ chung của năm đang chọn và năm sau |
+| 2 | Chạm một dịp chọn nhanh | `[r6 · sửa]` Điền "Từ ngày", "Đến ngày" bằng dải của lần sắp tới (dải chưa kết thúc, sớm nhất, dù tab Giá đang ở năm nay), tên dịp, bật "Là ngày lễ", dòng "4 ngày · T5 30/4 → CN 3/5" | Không |
 | 3 | Sửa dải ngày | Lưới tuần tròn từ T2 tới CN hiện các ngày đã chọn, cuối tuần có màu riêng. Chạm một ô để nới dải | Không |
 | 4 | Nhập "Tên dịp" và "Giá mỗi đêm (đ)" | Bỏ trống tên khi tắt "Là ngày lễ": ô tên hiện sẵn "Dịp đặc biệt 24/10 – 25/10" (CN6-03-01) | Không |
 | 5 | Bật, tắt "Là ngày lễ (hiện trong mục Giá ngày lễ)" | Bật: dải nằm ở mục "Giá ngày lễ". Tắt: nằm ở "Dịp đặc biệt" | Không |
@@ -152,7 +152,7 @@ Luật kiểm:
 | Giá mỗi đêm | có | Số nguyên đồng lớn hơn 0, tối đa 100.000.000 | "Cần nhập giá mỗi đêm" · "Giá phải lớn hơn 0" |
 
 Tiêu chí:
-- **YC4.3-NT1** Khi chủ nhà chạm "Lễ 30/4 – 1/5", thì các ô ngày điền sẵn dải Home247 đặt cho năm đang chọn và "Là ngày lễ" bật. · unit
+- **YC4.3-NT1** `[r6 · sửa]` Khi chủ nhà chạm "Lễ 30/4 – 1/5", thì các ô ngày điền sẵn dải của lần sắp tới Home247 đã đặt (hôm nay 07/10/2026 thì là dải năm 2027) và "Là ngày lễ" bật. · unit
 - **YC4.3-NT2** Khi dải dài 13 ngày, thì có cảnh báo "Tối đa 10 ngày…" và không lưu được; lệnh lưu dải 11 ngày gửi thẳng tới database bị từ chối. · unit, database
 - **YC4.3-NT3** Khi chủ nhà lưu dải 24/10 – 25/10 giá 1.300.000đ, tắt "Là ngày lễ", thì dải ở mục "Dịp đặc biệt" và lịch giá ghi "1,3tr" ở hai ngày đó. · unit, database
 - **YC4.3-NT4** Khi chủ nhà lưu một dải với "Là ngày lễ" bật, thì dải ở mục "Giá ngày lễ". · unit
@@ -161,6 +161,7 @@ Tiêu chí:
 - **YC4.3-NT7** Khi hai lệnh lưu hai dải chồng ngày của cùng căn chạy cùng lúc, thì đúng một lệnh qua. · database
 - **YC4.3-NT8** Khi 3402 có dịp 24/10 – 25/10 và chủ nhà lưu dải 26/10 – 27/10, thì lưu được. · database
 - **YC4.3-NT9** Khi Chị Hoa lưu dải "Lễ 30/4 – 1/5" cho 3402 với ngày khác dải chung, thì dải chung của Home247 không đổi; khi Anh Tuấn hay Sale Hùng gửi lệnh thêm dải cho 3402, thì database từ chối. · database
+- **YC4.3-NT10** `[r6 · thêm]` Khi chủ nhà đang ở năm 2026 của tab Giá và lưu dải thuộc năm 2027, thì tab Giá chuyển sang 2027 và thấy dải vừa lưu. · unit
 
 ## YC4.4 · Đặt giá nhiều căn
 
@@ -243,3 +244,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r3 | 2026-11-19 | Claude | US25-dem-cuoi-tuan | Trả lời YC4-H4 (Claude tự quyết, QD25) | YC4.6 |
 | r4 | 2026-11-20 | Claude | US22-gia-ngay-le | Trả lời YC4-H6: tên tự đặt khi bật "Là ngày lễ" (Claude tự quyết, QD25) | YC4.3 |
 | r5 | 2026-11-20 | Claude | US24-sao-chep-gia | Trả lời YC4-H1: chép năm đang xem (Claude tự quyết, QD25) | YC4.5 |
+| r6 | 2026-12-29 | Tùng | BG11 | "khi ấn vào ngày lễ thì bên dưới phải tự nhảy ra đúng dải ngày chứ, sau khi đúng dải ngày người dùng muốn chỉnh sao thì chỉnh": chọn nhanh lấy lần sắp tới; lưu xong chuyển sang năm của dải | YC4.3 |
