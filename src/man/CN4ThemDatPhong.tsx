@@ -23,6 +23,7 @@ import {
 import type { DichVuDatPhong } from '../lib/dichVuDatPhong';
 import { CAU_MAT_MANG } from '../lib/kiemCan';
 import { mauCan, type CanLich, type DatPhongLich } from '../lib/lich';
+import { CAU_CHI_GUI_NGAY, CAU_DA_GUI_XIN, CHU_GUI_XIN } from '../lib/doiNgay';
 import { homNay as homNayVN, laNgay, type Ngay } from '../lib/ngay';
 import { CN4NguoiDat } from './CN4NguoiDat';
 import { CN4TienPhong } from './CN4TienPhong';
@@ -285,6 +286,9 @@ export function CN4ThemDatPhong(props: {
   const coTheLuu = coLenh && !loiTrung && kiem?.loai === 'khong-trung' && !!chipChon && chipChon.loai !== 'sale-moi'
     && giaDem !== undefined && !loiTienPhong(tien) && !loiCoc;
 
+  // YC5-H23: đơn của sale còn tài khoản mà đổi ngày thì gửi lời xin, không lưu thẳng.
+  const phaiXin = !!sua?.saleId && !sua.saleDaXoa && !!props.dv?.xinDoiNgay && (ngayNhan !== sua.ngayNhan || ngayTra !== sua.ngayTra);
+
   // YC5.3 bước 9 tới 12: lưu; database từ chối thì ở lại form, toast đỏ là câu database trả về (QT5.5).
   const luu = async () => {
     const tao = props.dv?.taoDatPhong;
@@ -299,6 +303,12 @@ export function CN4ThemDatPhong(props: {
       ghiChu: ghiChu.trim() || null,
     };
     try {
+      if (sua && phaiXin) {
+        await choToiDa(props.dv!.xinDoiNgay!(sua.id, ngayNhan, ngayTra, tien), THOI_GIAN_CHO_LUU_MS);
+        hienToast(CAU_DA_GUI_XIN);
+        props.onDong();
+        return;
+      }
       if (sua && lenhSua) {
         // YC5.6 bước 26, 28, 29: gửi kèm thời điểm sửa đã đọc; bấm lại sau mất mạng gửi đúng lệnh cũ.
         const coChiTiet = daMoChiTiet || sua.soKhach !== null;
@@ -444,7 +454,8 @@ export function CN4ThemDatPhong(props: {
 
       <div className="cn4-thanh-duoi">
         {/* YC5.2-NT3, NT7, NT8, YC5.1 bước 4: chưa chọn người đặt, thiếu tiền phòng, cọc quá tiền, trùng đêm thì không bấm được. */}
-        <NutGhi chu={sua ? 'Lưu thay đổi' : 'Thêm đặt phòng'} disabled={!coTheLuu} onGhi={luu} />
+        {phaiXin && <p className="cn4-khoi-phuc" role="note">{CAU_CHI_GUI_NGAY}</p>}
+        <NutGhi chu={phaiXin ? CHU_GUI_XIN : sua ? 'Lưu thay đổi' : 'Thêm đặt phòng'} disabled={!coTheLuu} onGhi={luu} />
       </div>
     </div>
   );

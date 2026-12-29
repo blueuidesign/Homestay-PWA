@@ -465,6 +465,40 @@
    "dang_cho": "Đức test tay"
   },
   {
+   "id": "BG15",
+   "loai": "BG",
+   "tieu_de": "\"Chủ nhà tự đổi số đêm đặt phòng của sale mà sale không được hỏi\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "BG14"
+   ],
+   "file": "work/backlog/BG15-xin-doi-ngay.md",
+   "pr": "[]",
+   "task": {
+    "Code": {
+     "xong": 0,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Đức test tay"
+  },
+  {
    "id": "EN1",
    "loai": "EN",
    "tieu_de": "\"Dựng nền app: khung PWA, cấu trúc thư mục, công cụ test, CI và bản Preview\"",

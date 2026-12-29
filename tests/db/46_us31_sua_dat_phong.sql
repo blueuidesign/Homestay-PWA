@@ -130,7 +130,8 @@ select t.dang_nhap(t.id('hoa'));
 select t.bang(pg_temp.loi(pg_temp.cau_sua(t.b('B5'), p_nhan => '2026-10-11', p_tra => '2026-10-15')),
               'P0001|Căn đã có đặt phòng trong những đêm này',
               'YC5.6-NT2 Chị Hoa đổi B5 (1509, 13/10 → 15/10) thành 11/10 → 15/10 thì database từ chối vì trùng B1');
-select t.bang(pg_temp.loi(pg_temp.cau_sua(t.b('B1'), p_tra => '2026-10-14')),
+-- BG15 (YC5-H23): đặt phòng của sale đổi ngày bằng lời xin, vẫn chặn trùng như cũ.
+select t.bang(pg_temp.loi(format('select public.fn_xin_doi_ngay(%L, %L, %L, 2200000)', t.b('B1'), '2026-10-10', '2026-10-14')),
               'P0001|Căn đã có đặt phòng trong những đêm này',
               'YC5.6-NT2 QT1.2-VD2 Chị Hoa đổi B1 thành 10/10 → 14/10 thì từ chối: trùng đêm 13/10 của B5');
 select t.thoat();
@@ -211,17 +212,20 @@ select t.ok(not exists (select 1 from public.thong_bao tb where tb.loai = 'chu_s
 select t.tao_yeu_cau('Y1', t.can('1509'), t.id('lan'), '2026-10-12', '2026-10-13');
 select t.tao_yeu_cau('Y2', t.can('1509'), t.id('lan'), '2026-10-20', '2026-10-21');
 update public.can set lich_doi_luc = '2000-01-01' where id in (t.can('1509'), t.can('3402'));
+-- BG15 (Tùng chốt 29/12/2026): chủ nhà xin đổi ngày, sale đồng ý thì mới đổi.
 select t.dang_nhap(t.id('hoa'));
-select t.bang(pg_temp.loi(pg_temp.cau_sua(t.b('B1'), p_nhan => '2026-10-11', p_tra => '2026-10-13')), 'qua',
-              'YC5.6-NT5 Chị Hoa đổi ngày B1 sang 11/10 → 13/10 thì lưu được');
+select t.bang(pg_temp.loi(format('select public.fn_xin_doi_ngay(%L, %L, %L, 1800000)', t.b('B1'), '2026-10-11', '2026-10-13')), 'qua',
+              'YC5.6-NT5 Chị Hoa xin đổi ngày B1 sang 11/10 → 13/10 thì gửi được');
 select t.thoat();
-select t.bang(pg_temp.so_tb(t.id('hung')), 2::bigint, 'YC5.6-NT5 Sale Hùng có thêm một thông báo "chủ sửa đặt phòng"');
 select t.bang((select (noi_dung->>'ngay_nhan_cu') || '|' || (noi_dung->>'ngay_tra_cu') || '|' || (noi_dung->>'ngay_nhan')
                       || '|' || (noi_dung->>'ngay_tra') || '|' || (noi_dung->>'ma_can')
-               from public.thong_bao where nguoi_nhan = t.id('hung') and loai = 'chu_sua_dat_phong'
-               order by tao_luc desc, (noi_dung->>'ngay_nhan') desc limit 1),
+               from public.thong_bao where nguoi_nhan = t.id('hung') and loai = 'chu_xin_doi_ngay'),
               '2026-10-10|2026-10-12|2026-10-11|2026-10-13|1509',
               'YC5.6-NT5 thông báo cho Hùng ghi ngày cũ 10/10 → 12/10 và ngày mới 11/10 → 13/10');
+select t.dang_nhap(t.id('hung'));
+select t.bang(pg_temp.loi(format('select public.fn_tra_loi_doi_ngay(%L, true, 2600000)', t.b('B1'))), 'qua',
+              'YC5.6-NT5 Sale Hùng đồng ý đổi ngày thì lưu được');
+select t.thoat();
 select t.bang(pg_temp.dem(t.b('B1')), '11/10:900000,12/10:900000',
               'YC5.6-NT5 QT4.2 đổi ngày: tiền từng đêm theo các đêm mới (tổng bằng bảng giá thì mỗi đêm theo bảng giá)');
 select t.bang((select trang_thai from public.yeu_cau_dat_phong where id = t.b('Y1')), 'bi_tu_choi',
@@ -279,7 +283,7 @@ select t.thoat();
 select t.bang((select coalesce(ten_khach, '-') || '|' || so_khach from public.booking_rieng
                where booking_id = t.b('B1') and nguoi_id = t.id('hoa')),
               '-|5', 'YC5.6 QD11 đặt phòng có sale: số khách vào phần riêng của chủ nhà, tên khách không ghi');
-select t.bang(pg_temp.so_tb(t.id('hung')), 2::bigint, 'YC5.6 YC5-H9 sửa số khách thì Sale Hùng không có thông báo mới');
+select t.bang(pg_temp.so_tb(t.id('hung')), 1::bigint, 'YC5.6 YC5-H9 sửa số khách thì Sale Hùng không có thông báo mới');
 
 -- ===== YC5-H6: trạng thái nhớ để hoàn tác =====
 update public.booking set trang_thai_tien = 'da_thanh_toan', trang_thai_tien_truoc = 'da_coc' where id = t.b('B1');
@@ -295,7 +299,7 @@ select t.bang(pg_temp.loi(pg_temp.cau_sua(t.b('B1'), p_tt => 'da_coc_con_thu', p
 select t.thoat();
 select t.bang((select trang_thai_tien || '|' || tien_coc || '|' || coalesce(trang_thai_tien_truoc, '-') from public.booking where id = t.b('B1')),
               'da_coc|1000000|-', 'YC5.6 YC5-H6 đổi trạng thái tiền ở form sửa thì bỏ trạng thái nhớ để hoàn tác');
-select t.bang(pg_temp.so_tb(t.id('hung')), 2::bigint, 'YC5.6 YC5-H9 đổi trạng thái tiền thì Sale Hùng không có thông báo mới');
+select t.bang(pg_temp.so_tb(t.id('hung')), 1::bigint, 'YC5.6 YC5-H9 đổi trạng thái tiền thì Sale Hùng không có thông báo mới');
 
 -- ===== Luật kiểm khi sửa =====
 select set_config('t.ban_b1', pg_temp.ban(t.b('B1')), true);

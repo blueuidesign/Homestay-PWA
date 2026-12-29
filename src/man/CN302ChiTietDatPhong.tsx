@@ -19,6 +19,7 @@ import { CAU_DA_NHAN_PHONG, CAU_HOI_TIEN, CHU_DA_TRA, CHU_GIU_LAI, type TienKhiH
 import { khoangNgay, vietSoDienThoai } from '../lib/lich';
 import { homNay as homNayVN, type Ngay } from '../lib/ngay';
 import { vietTien } from '../lib/tien';
+import { KhoiDoiNgay } from './KhoiDoiNgay';
 import { KhoiHuyDatPhong } from './KhoiHuyDatPhong';
 import { Icon } from './TabChu';
 import './CN302ChiTietDatPhong.css';
@@ -211,6 +212,9 @@ export function CN302ChiTietDatPhong(props: {
             <h2 className="cn302-muc">Ghi chú</h2>
             <p className="cn302-ghi-chu">{ct.ghiChu}</p>
           </section>
+        )}
+        {ct.saleId && dvHuy && !ct.daHuy && (
+          <KhoiDoiNgay bookingId={ct.id} dv={dvHuy} tenBenKia={ct.tenSale ?? 'Sale'} onDoi={() => void tai()} />
         )}
         {ct.saleId && dvHuy ? (
           // YC5.8 (US33): xin hủy, trả lời xin hủy, nhãn "Chờ đồng ý hủy", "Bị từ chối hủy", "Đã hủy" (QD12).
