@@ -124,8 +124,13 @@ function ThanS3(props: {
   const hienToast = useToast();
   const [chon, datChon] = useState<ChonMuc>(() => chonHienTai(ct));
   const [dangGhi, datDangGhi] = useState(false);
-  // Database đọc lại thì theo database (mức đã lưu).
-  useEffect(() => { datChon(chonHienTai(ct)); }, [ct]);
+  // Database đọc lại thì theo database (mức đã lưu). So ngay khi vẽ, không dùng effect:
+  // effect lần đầu chạy trễ sẽ ghi đè lựa chọn sale vừa bấm (BG3).
+  const [ctDaTheo, datCtDaTheo] = useState(ct);
+  if (ct !== ctDaTheo) {
+    datCtDaTheo(ct);
+    datChon(chonHienTai(ct));
+  }
 
   const giaBan = giaBanTheoChon(ct, chon);
   const goi = duongDanGoi(ct.chu.soDienThoai);

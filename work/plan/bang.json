@@ -1,7 +1,7 @@
 {
  "tu_sinh": "scripts/plan.py",
  "ghi_chu": "[tự sinh] File này do scripts/plan.py sinh từ item backlog. Không sửa tay.",
- "ngay_sinh": "2026-11-20",
+ "ngay_sinh": "2026-12-29",
  "item": [
   {
    "id": "BG1",
@@ -37,6 +37,108 @@
    "co_code": true,
    "nghiem_thu": "",
    "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "BG2",
+   "loai": "BG",
+   "tieu_de": "\"Mở thẳng địa chỉ màn sửa đặt phòng thì kẹt Đang tải\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "US31"
+   ],
+   "file": "work/backlog/BG2-mo-thang-dia-chi-ket-tai.md",
+   "pr": "[94]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "BG3",
+   "loai": "BG",
+   "tieu_de": "\"Bấm mức cộng ngay khi màn Chi tiết căn vừa hiện thì giá bán nhảy về mức cũ\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "US46"
+   ],
+   "file": "work/backlog/BG3-chon-muc-cong-vua-tai.md",
+   "pr": "[97]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "BG4",
+   "loai": "BG",
+   "tieu_de": "\"Test database Y7 hết hạn đỏ từ 02/12/2026 vì dùng giờ thật\"",
+   "trang_thai": "xong",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "US60"
+   ],
+   "file": "work/backlog/done/2026-12/BG4-test-yeu-cau-theo-ngay.md",
+   "pr": "[98]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "–"
   },
   {
    "id": "EN1",
@@ -175,7 +277,7 @@
    "id": "EN5",
    "loai": "EN",
    "tieu_de": "\"Môi trường và phát hành\"",
-   "trang_thai": "moi",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [
@@ -183,10 +285,10 @@
     "EN2"
    ],
    "file": "work/backlog/EN5-moi-truong-va-phat-hanh.md",
-   "pr": "",
+   "pr": "91",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Test tay": {
@@ -204,13 +306,13 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Bị chặn bởi EN1, EN2"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "EN6",
    "loai": "EN",
    "tieu_de": "\"Sao lưu và khôi phục\"",
-   "trang_thai": "moi",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [
@@ -218,45 +320,10 @@
     "EN2"
    ],
    "file": "work/backlog/EN6-sao-luu-va-khoi-phuc.md",
-   "pr": "",
+   "pr": "88",
    "task": {
     "Code": {
-     "xong": 0,
-     "tong": 0
-    },
-    "Test tay": {
-     "xong": 0,
-     "tong": 0
-    },
-    "Nghiệm thu": {
-     "xong": 0,
-     "tong": 0
-    },
-    "khác": {
-     "xong": 0,
-     "tong": 1
-    }
-   },
-   "co_code": false,
-   "nghiem_thu": "",
-   "dang_cho": "Bị chặn bởi EN1, EN2"
-  },
-  {
-   "id": "EN7",
-   "loai": "EN",
-   "tieu_de": "\"Theo dõi lỗi và pháp lý\"",
-   "trang_thai": "moi",
-   "nguoi": "Tùng",
-   "cha": "",
-   "truoc": [
-    "EN1",
-    "EN2"
-   ],
-   "file": "work/backlog/EN7-theo-doi-loi-va-phap.md",
-   "pr": "",
-   "task": {
-    "Code": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Test tay": {
@@ -274,7 +341,42 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Bị chặn bởi EN1, EN2"
+   "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "EN7",
+   "loai": "EN",
+   "tieu_de": "\"Theo dõi lỗi và pháp lý\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "EN1",
+    "EN2"
+   ],
+   "file": "work/backlog/EN7-theo-doi-loi-va-phap.md",
+   "pr": "89",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 1
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "EN8",
@@ -508,6 +610,43 @@
    "dang_cho": "–"
   },
   {
+   "id": "EN15",
+   "loai": "EN",
+   "tieu_de": "\"Kiểm thử e2e các luồng có cả chủ nhà và sale\"",
+   "trang_thai": "dang-lam",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "US33",
+    "US53",
+    "US59",
+    "US8"
+   ],
+   "file": "work/backlog/done/2026-11/EN15-kiem-thu-luong-chu-sale.md",
+   "pr": "",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Code đã xong, chưa đổi trạng thái (CL2.9)"
+  },
+  {
    "id": "US1",
    "loai": "US",
    "tieu_de": "\"Màn đầu và chọn vai\"",
@@ -695,7 +834,7 @@
    "id": "US6",
    "loai": "US",
    "tieu_de": "\"Xuất file CSV\"",
-   "trang_thai": "moi",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [
@@ -705,10 +844,10 @@
     "US2"
    ],
    "file": "work/backlog/US6-xuat-file-csv.md",
-   "pr": "",
+   "pr": "86",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 3,
      "tong": 3
     },
     "Test tay": {
@@ -726,7 +865,7 @@
    },
    "co_code": true,
    "nghiem_thu": "khong",
-   "dang_cho": "Bị chặn bởi EN1, EN2, EN4, US2"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "US7",
@@ -769,7 +908,7 @@
    "id": "US8",
    "loai": "US",
    "tieu_de": "\"Xóa tài khoản\"",
-   "trang_thai": "moi",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [
@@ -779,10 +918,10 @@
     "US2"
    ],
    "file": "work/backlog/US8-xoa-tai-khoan.md",
-   "pr": "",
+   "pr": "87",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 3,
      "tong": 3
     },
     "Test tay": {
@@ -800,7 +939,7 @@
    },
    "co_code": true,
    "nghiem_thu": "khong",
-   "dang_cho": "Bị chặn bởi EN1, EN2, EN4, US2"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "US9",
@@ -2730,7 +2869,7 @@
    "id": "US61",
    "loai": "US",
    "tieu_de": "\"Popup thông báo mới\"",
-   "trang_thai": "moi",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [
@@ -2740,10 +2879,10 @@
     "US2"
    ],
    "file": "work/backlog/US61-popup-thong-bao-moi.md",
-   "pr": "",
+   "pr": "83",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 2,
      "tong": 2
     },
     "Test tay": {
@@ -2761,13 +2900,13 @@
    },
    "co_code": true,
    "nghiem_thu": "khong",
-   "dang_cho": "Bị chặn bởi EN1, EN2, EN4, US2"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "US62",
    "loai": "US",
    "tieu_de": "\"Màn Thông báo\"",
-   "trang_thai": "moi",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [
@@ -2777,10 +2916,10 @@
     "US2"
    ],
    "file": "work/backlog/US62-man-thong-bao.md",
-   "pr": "",
+   "pr": "84",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 2,
      "tong": 2
     },
     "Test tay": {
@@ -2798,13 +2937,13 @@
    },
    "co_code": true,
    "nghiem_thu": "khong",
-   "dang_cho": "Bị chặn bởi EN1, EN2, EN4, US2"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "US63",
    "loai": "US",
    "tieu_de": "\"Nhắc đặt phòng chưa cọc\"",
-   "trang_thai": "moi",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [
@@ -2814,10 +2953,10 @@
     "US2"
    ],
    "file": "work/backlog/US63-nhac-dat-phong-chua-coc.md",
-   "pr": "",
+   "pr": "85",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 2,
      "tong": 2
     },
     "Test tay": {
@@ -2835,7 +2974,7 @@
    },
    "co_code": true,
    "nghiem_thu": "khong",
-   "dang_cho": "Bị chặn bởi EN1, EN2, EN4, US2"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "US64",
@@ -2873,6 +3012,177 @@
    "co_code": true,
    "nghiem_thu": "khong",
    "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "US65",
+   "loai": "US",
+   "tieu_de": "\"Đăng nhập trang quản trị và quản trị viên\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "EN2",
+    "US2"
+   ],
+   "file": "work/backlog/US65-dang-nhap-quan-tri.md",
+   "pr": "[93]",
+   "task": {
+    "Code": {
+     "xong": 3,
+     "tong": 3
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 1
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "khong",
+   "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "US66",
+   "loai": "US",
+   "tieu_de": "\"Dải ngày lễ\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "US65"
+   ],
+   "file": "work/backlog/US66-dai-ngay-le.md",
+   "pr": "[95]",
+   "task": {
+    "Code": {
+     "xong": 3,
+     "tong": 3
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 1
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "khong",
+   "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "US67",
+   "loai": "US",
+   "tieu_de": "\"Tòa nhà ở trang quản trị\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "US65"
+   ],
+   "file": "work/backlog/US67-toa-nha-quan-tri.md",
+   "pr": "[99]",
+   "task": {
+    "Code": {
+     "xong": 3,
+     "tong": 3
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 1
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "khong",
+   "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "US68",
+   "loai": "US",
+   "tieu_de": "\"Tạo nhóm và mời\"",
+   "trang_thai": "on-hold",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "US60"
+   ],
+   "file": "work/backlog/US68-tao-nhom-va-moi.md",
+   "pr": "",
+   "task": {
+    "Code": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": false,
+   "nghiem_thu": "khong",
+   "dang_cho": "Bị chặn bởi US60"
+  },
+  {
+   "id": "US69",
+   "loai": "US",
+   "tieu_de": "\"Màn nhóm\"",
+   "trang_thai": "on-hold",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "US60"
+   ],
+   "file": "work/backlog/US69-man-nhom.md",
+   "pr": "",
+   "task": {
+    "Code": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": false,
+   "nghiem_thu": "khong",
+   "dang_cho": "Bị chặn bởi US60"
   }
  ]
 }
