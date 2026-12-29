@@ -14,7 +14,7 @@ uoc_luong: 1 giờ
 thuc_te:
 can_duyet: [gộp PR]
 based_on: 587109a
-pr: []
+pr: [103]
 ngay_tao: 2026-12-29
 ---
 ## Mục tiêu
@@ -42,7 +42,7 @@ Tài liệu không nói rõ.
 Gốc: yêu cầu cũ chỉ lấy dải của năm đang chọn ở tab Giá.
 
 ## Task
-- [ ] BG11-TA1 Code
+- [x] BG11-TA1 Code · PR #103
 
 ## Nhật ký
 - 2026-12-29 · Claude · Tùng yêu cầu tự nhảy đúng dải ngày; sửa trên nhánh claude/project-thread-b9asbw, chưa gộp

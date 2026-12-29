@@ -343,10 +343,10 @@
    "cha": "",
    "truoc": [],
    "file": "work/backlog/BG11-dip-le-tu-nhay-lan-sap-toi.md",
-   "pr": "[]",
+   "pr": "[103]",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Test tay": {
