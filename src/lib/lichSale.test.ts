@@ -1,7 +1,7 @@
 // Test unit phần tính lịch 7 ngày của sale (YC7.1, US43). Số theo DLM: Sale Hùng, 07/10 → 13/10/2026.
 import { describe, expect, it } from 'vitest';
 import {
-  bayNgay, chiaNhom, chuO, cotNgay, dungHang, phuHang, sapXep, tenHang, tenKhoang, type DongLichSale,
+  bayNgay, chiaNhom, chuO, cotNgay, dungHang, phuHang, sapXep, tenGoi, tenHang, tenKhoang, type DongLichSale,
 } from './lichSale';
 
 // Hàng: mã, tòa, nhóm, chủ, số PN, view, số bán, 7 ô ('k' kín kèm giá, số là giá trống, '?' chưa biết, 'b' bạn).
@@ -41,6 +41,13 @@ describe('YC7.1 · lịch 7 ngày của sale', () => {
     expect(icon.o.map((o) => o.chu)).toEqual(['1,1tr', 'Kín', 'Kín', '1,3tr', '1,1tr', '1,1tr', '1,1tr']);
     expect(chuO('trong', null)).toBe('–');
     expect(chuO('kin', 1_200_000)).toBe('Kín');
+  });
+
+  it('YC7.1-NT9 đêm sale đã đặt ghi tên gọi của sale, tô như đặt phòng của bạn; đêm người khác đặt vẫn "Kín"', () => {
+    const dong = mauLichHung().map((d) => (d.maCan === '1509' && d.dem === '2026-10-08' ? { ...d, tenSale: 'Sale Hùng' } : d));
+    const o = dungHang(dong).find((x) => x.ten === 'ICON40 1509')!.o;
+    expect(o.slice(0, 3).map((x) => `${x.loai}:${x.chu}`)).toEqual(['trong:1,1tr', 'ban:Hùng', 'kin:Kín']);
+    expect([tenGoi(' Nguyễn Thị  Lan '), tenGoi('Hùng'), tenGoi('  '), tenGoi(null)]).toEqual(['Lan', 'Hùng', null, null]);
   });
 
   it('YC7.1-NT5 căn tự nhập: mọi ô "?" trừ đêm sale đã ghi ("Bạn"); không ô nào ghi giá hay trống', () => {

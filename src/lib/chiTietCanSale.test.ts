@@ -83,6 +83,10 @@ describe('YC7.4 · chữ trên S3', () => {
     expect(o.map((x) => `${x.so}:${x.chu}:${x.khachHoi}`)).toEqual(['5:Kín:false', '6::false', '10:Trống:true', '12:Trống:false']);
     expect(oHaiTuan(lich, '2026-10-07', null).some((x) => x.khachHoi)).toBe(false);
   });
+  it('YC7.4-NT8 lịch 2 tuần: đêm sale đã đặt ghi tên gọi của sale, đêm người khác đặt ghi "Kín"', () => {
+    const o = oHaiTuan([{ ngay: '2026-10-10', o: 'kin', tenSale: 'Sale Hùng' }, { ngay: '2026-10-11', o: 'kin' }], '2026-10-07', null);
+    expect(o.map((x) => `${x.loai}:${x.chu}`)).toEqual(['cua_ban:Hùng', 'kin:Kín']);
+  });
   it('YC7-H6 mở từ lịch 7 ngày: ngày đầu đang xem, 1 đêm, không tô ngày khách hỏi', () => {
     expect(khoangTuLich('2026-10-06')).toEqual({ tu: '2026-10-06', den: '2026-10-07', khachHoi: false });
   });

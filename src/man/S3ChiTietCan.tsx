@@ -110,6 +110,7 @@ function LichHaiTuan(props: { ct: ChiTietCanSale; homNay: Ngay; khachHoi: boolea
       </div>
       <div className="s3-chu-thich">
         <span><i className="s3-mau s3-mau--kin" />Kín</span>
+        {o.some((x) => x.loai === 'cua_ban') && <span><i className="s3-mau s3-mau--ban" />Đặt phòng của bạn</span>}
         {props.khachHoi && <span><i className="s3-mau s3-mau--hoi" />Ngày khách hỏi</span>}
       </div>
     </section>

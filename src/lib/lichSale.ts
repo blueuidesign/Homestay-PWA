@@ -9,10 +9,17 @@ export type DongLichSale = {
   canId: string; nhom: 'cua_toi' | 'nguon' | 'tu_nhap'; maCan: string; tenToa: string | null; tenChu: string | null;
   soPhongNgu: number | null; loaiView: string | null; lichDoiLuc: string | null; soBan: number;
   dem: Ngay; o: 'kin' | 'trong' | 'ban' | 'chua_biet'; giaBan: number | null;
+  /** YC7.1-NT9: tên của chính sale khi đêm kín là đặt phòng của mình; đêm người khác đặt thì không có. */
+  tenSale?: string | null;
 };
 
 /** Một ô ngày trên S1. */
 export type OLichSale = { dem: Ngay; loai: 'kin' | 'trong' | 'ban' | 'chua_biet'; chu: string; gia: number | null };
+
+/** YC7.1-NT9, YC7.4-NT8: ô hẹp nên chỉ ghi tên gọi, là chữ cuối của tên: "Sale Hùng" ghi "Hùng". */
+export function tenGoi(ten: string | null | undefined): string | null {
+  return ten?.trim().split(/\s+/).pop() || null;
+}
 
 /** Một hàng căn trên S1. */
 export type HangLichSale = {
@@ -37,6 +44,12 @@ export function chuO(o: DongLichSale['o'], gia: number | null): string {
   return gia == null ? '–' : vietTienGon(gia);
 }
 
+/** YC7.1-NT3, NT9: một ô. Đêm kín do chính sale đặt ghi tên sale, tô như đặt phòng của bạn; đêm người khác đặt ghi "Kín". */
+export function oLich(d: Pick<DongLichSale, 'dem' | 'o' | 'giaBan' | 'tenSale'>): Pick<OLichSale, 'dem' | 'loai' | 'chu'> {
+  const ten = d.o === 'kin' ? tenGoi(d.tenSale) : null;
+  return ten ? { dem: d.dem, loai: 'ban', chu: ten } : { dem: d.dem, loai: d.o, chu: chuO(d.o, d.giaBan) };
+}
+
 /** YC7.1 bước 3: "ICON40 1509", "3402", "Villa Tuần Châu". */
 export function tenHang(d: Pick<DongLichSale, 'maCan' | 'tenToa'>): string {
   const toa = d.tenToa?.trim();
@@ -59,7 +72,7 @@ export function dungHang(dong: readonly DongLichSale[]): HangLichSale[] {
       h = { canId: d.canId, nhom: d.nhom, ten: tenHang(d), phu: phuHang(d), soBan: d.soBan, o: [] };
       theoCan.set(d.canId, h);
     }
-    h.o.push({ dem: d.dem, loai: d.o, chu: chuO(d.o, d.giaBan), gia: d.o === 'ban' || d.o === 'chua_biet' ? null : d.giaBan });
+    h.o.push({ ...oLich(d), gia: d.o === 'ban' || d.o === 'chua_biet' ? null : d.giaBan });
   }
   for (const h of theoCan.values()) h.o.sort((a, b) => (a.dem < b.dem ? -1 : a.dem > b.dem ? 1 : 0));
   return [...theoCan.values()];

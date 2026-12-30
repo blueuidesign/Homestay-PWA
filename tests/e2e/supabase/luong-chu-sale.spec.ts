@@ -353,23 +353,26 @@ test('Luồng 6 · YC11.1-NT8 YC11.2-NT1 YC12.3-NT1 YC12.3-NT3 thống kê hai b
   mucCong(hungId, 300000);
   // Đặt phòng trong tháng này để cả hai bên thấy trong thống kê tháng hiện tại; nhận phòng sau 3 ngày để nhắc chưa cọc chạy.
   const nay = homNay();
-  let nhan = cong(nay, 3);
-  if (nhan.slice(0, 7) !== nay.slice(0, 7) || cong(nhan, 2).slice(0, 7) !== nay.slice(0, 7)) nhan = cong(nay, 1);
+  // Cuối tháng thì nhận sớm hơn, trong khoảng nhắc 0 đến 3 ngày. Ngày cuối tháng chỉ còn một đêm thuộc tháng này,
+  // số tính theo đêm (QT4.2) nên mong đợi nhân với số đêm trong tháng.
+  const trongThang = (n: string) => n.slice(0, 7) === nay.slice(0, 7);
+  const nhan = [3, 2, 1].map((d) => cong(nay, d)).find((n) => trongThang(cong(n, 1))) ?? nay;
+  const soDem = trongThang(cong(nhan, 1)) ? 2 : 1;
   const chu = await dienThoai(browser);
   const sale = await dienThoai(browser);
   await datPhongQuaYeuCau(chu, sale, hoa.email, hung.email, hoa.c1509, nhan);
   const thang = Number(nay.slice(5, 7));
 
-  // Sale: tiền chênh 2 đêm × 300k = 600.000đ.
+  // Sale: tiền chênh 2 đêm × 300k = 600.000đ (ngày cuối tháng: 1 đêm, 300.000đ).
   await sale.goto('/');
   await quayLaiTuNen(sale);
   await sale.getByRole('navigation', { name: 'Tab' }).getByRole('button', { name: 'Thống kê' }).click();
-  await expect(sale.getByRole('region', { name: `Tiền chênh tháng ${thang}` }).getByText('600.000đ')).toBeVisible();
+  await expect(sale.getByRole('region', { name: `Tiền chênh tháng ${thang}` }).getByText(soDem === 2 ? '600.000đ' : '300.000đ')).toBeVisible();
 
-  // Chủ: thống kê có 2.200.000đ, không phản hồi nào có giá bán, tiền chênh.
+  // Chủ: thống kê có 2.200.000đ (ngày cuối tháng: 1.100.000đ), không phản hồi nào có giá bán, tiền chênh.
   const phanHoiChu = ghiPhanHoi(chu);
   await chu.getByRole('navigation', { name: 'Tab' }).getByRole('button', { name: 'Thống kê' }).click();
-  await expect(chu.getByText('2.200.000đ').first()).toBeVisible();
+  await expect(chu.getByText(soDem === 2 ? '2.200.000đ' : '1.100.000đ').first()).toBeVisible();
   await expect(chu.getByText(/chênh/i)).toHaveCount(0);
   expect(phanHoiChu.join('\n')).not.toMatch(/2800000|600000|tien_chenh|gia_ban/);
 

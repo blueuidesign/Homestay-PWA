@@ -1,12 +1,12 @@
 // Chữ và giá của S3 · Chi tiết căn của chủ nhà (YC7.4, QT5.4, GD13, glossary "Mức cộng của sale"). Tiền là số nguyên đồng.
 import { chuPhongNgu, dongThongTin, ngayThang } from './can';
-import { tenHang } from './lichSale';
+import { tenGoi, tenHang } from './lichSale';
 import { congNgay, soDem, type Ngay } from './ngay';
 import { boChipMucCong, chuMuc, giaBanDem } from './mucCong';
 
 /** Một đêm của khoảng đang xem: giá chủ, giá bán theo mức cộng đang lưu (null khi chưa có giá). */
 export type DemChiTiet = { ngay: Ngay; giaChu: number | null; giaBan: number | null };
-export type OLichChiTiet = { ngay: Ngay; o: 'kin' | 'trong' };
+export type OLichChiTiet = { ngay: Ngay; o: 'kin' | 'trong'; tenSale?: string | null };
 
 /** Dữ liệu fn_sale_chi_tiet_can khi sale được xem căn; ảnh đã đổi sang đường dẫn có hạn 1 giờ. */
 export type ChiTietCanSale = {
@@ -92,19 +92,20 @@ export function chonHienTai(c: Pick<ChiTietCanSale, 'mucCongRieng'>): ChonMuc {
 }
 
 /** Một ô "Lịch 2 tuần tới". */
-export type OHaiTuan = { ngay: Ngay; so: string; chu: string; loai: 'kin' | 'trong' | 'qua'; khachHoi: boolean };
+export type OHaiTuan = { ngay: Ngay; so: string; chu: string; loai: 'kin' | 'cua_ban' | 'trong' | 'qua'; khachHoi: boolean };
 
 /**
- * YC7.4 bước 5, YC7-H6: 14 ô từ thứ Hai (database trả), "Kín" hay "Trống"; ngày đã qua để trống chữ (trừ Kín, như canvas);
+ * YC7.4 bước 5, YC7-H6: 14 ô từ thứ Hai (database trả), "Kín", "Trống", hay tên sale ở đêm mình đã đặt (YC7.4-NT8); ngày đã qua để trống chữ (trừ Kín, như canvas);
  * đêm khách hỏi (từ ngày nhận tới trước ngày trả, QT2.1) được tô khi `toKhachHoi`.
  */
 export function oHaiTuan(lich: readonly OLichChiTiet[], homNay: Ngay, khach: { tu: Ngay; den: Ngay } | null): OHaiTuan[] {
   return lich.map((l) => {
     const qua = l.ngay < homNay;
-    const loai = l.o === 'kin' ? 'kin' : qua ? 'qua' : 'trong';
+    const ten = l.o === 'kin' ? tenGoi(l.tenSale) : null;
+    const loai = ten ? 'cua_ban' : l.o === 'kin' ? 'kin' : qua ? 'qua' : 'trong';
     return {
       ngay: l.ngay, so: String(Number(l.ngay.slice(8, 10))),
-      chu: l.o === 'kin' ? 'Kín' : qua ? '' : 'Trống', loai,
+      chu: ten ?? (l.o === 'kin' ? 'Kín' : qua ? '' : 'Trống'), loai,
       khachHoi: !!khach && l.ngay >= khach.tu && l.ngay < khach.den,
     };
   });

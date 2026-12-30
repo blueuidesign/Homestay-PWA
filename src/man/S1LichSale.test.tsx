@@ -77,6 +77,11 @@ describe('YC7.1 · S1 Lịch phòng của sale', () => {
     expect(oCua('Green Bay 0812')).toEqual(['750k', 'Kín', 'Kín', '900k', '750k', '750k', '750k']);
   });
 
+  it('YC7.1-NT9 S1: đêm Sale Hùng đã đặt 1509 ghi "Hùng", đêm người khác đặt ghi "Kín"', () => {
+    veS1({ dong: mauLichHung().map((d) => (d.maCan === '1509' && d.dem === '2026-10-08' ? { ...d, tenSale: 'Sale Hùng' } : d)) });
+    expect(oCua('ICON40 1509').slice(0, 4)).toEqual(['1,1tr', 'Hùng', 'Kín', '1,3tr']);
+  });
+
   it('YC7.1-NT5 căn tự nhập: mọi ô "?" trừ đêm sale đã ghi ("Bạn"); không ô nào ghi giá hay trống', () => {
     veS1();
     expect(within(hang('Villa Tuần Châu')).getByText('Chú Bình · tự nhập')).toBeInTheDocument();
@@ -84,9 +89,9 @@ describe('YC7.1 · S1 Lịch phòng của sale', () => {
     expect(oCua('Villa Tuần Châu').some((c) => /\d|trống|Kín/.test(c ?? ''))).toBe(false);
   });
 
-  it('YC7.1 bước 5 chú thích "Hôm nay", "Kín", "?", "Đặt phòng bạn đã ghi", "Số là giá đêm của bạn · chạm căn để xem"', () => {
+  it('YC7.1 bước 5 chú thích "Hôm nay", "Kín", "?", "Đặt phòng của bạn", "Số là giá đêm của bạn · chạm căn để xem"', () => {
     veS1();
-    for (const c of ['Hôm nay', 'Căn tự nhập: gọi chủ hỏi', 'Đặt phòng bạn đã ghi', 'Số là giá đêm của bạn · chạm căn để xem']) {
+    for (const c of ['Hôm nay', 'Căn tự nhập: gọi chủ hỏi', 'Đặt phòng của bạn', 'Số là giá đêm của bạn · chạm căn để xem']) {
       expect(screen.getByText(c)).toBeInTheDocument();
     }
   });

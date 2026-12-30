@@ -28,7 +28,7 @@ export function docChiTiet(d: Rpc | null | undefined): KetQuaChiTiet {
     .map((x) => ({ ngay: String(x.ngay), giaChu: so(x.gia_chu), giaBan: so(x.gia_ban) }));
   const lich: OLichChiTiet[] = (Array.isArray(d.lich) ? (d.lich as Rpc[]) : [])
     .filter((x) => x.o === 'kin' || x.o === 'trong')
-    .map((x) => ({ ngay: String(x.ngay), o: x.o as OLichChiTiet['o'] }));
+    .map((x) => ({ ngay: String(x.ngay), o: x.o as OLichChiTiet['o'], ...(chu(x.ten_sale) ? { tenSale: chu(x.ten_sale) } : {}) }));
   const ct: ChiTietCanSale = {
     canId: String(d.can_id), maCan: String(d.ma_can ?? ''), tenToa: chu(d.ten_toa), khuVuc: chu(d.khu_vuc),
     soPhongNgu: so(d.so_phong_ngu), soGiuong: so(d.so_giuong), loaiView: chu(d.loai_view), lichDoiLuc: chu(d.lich_doi_luc),
