@@ -14,7 +14,7 @@ uoc_luong: 1 ngày
 thuc_te:
 can_duyet: [gộp PR]
 based_on: 2f7d1e9
-pr: []
+pr: [110]
 ngay_tao: 2026-12-30
 ---
 ## Mục tiêu
@@ -36,7 +36,7 @@ Hàm giá từng đêm và sao chép giá (migration 20261230090000), dòng nh�
 Có đặt phòng đổi tiền theo.
 
 ## Task
-- [ ] BG20-TA1 Code
+- [ ] BG20-TA1 Code · PR #110
 
 ## Nhật ký
 - 2026-12-30 · Claude · code và test trên nhánh claude/project-thread-9o6m5z, chung một PR với các item cùng đợt họp 30/12 · chờ CI

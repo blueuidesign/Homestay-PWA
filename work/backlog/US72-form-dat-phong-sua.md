@@ -13,7 +13,7 @@ uoc_luong: 1 ngày
 thuc_te:
 can_duyet: [gộp PR]
 based_on: 2f7d1e9
-pr: []
+pr: [110]
 ngay_tao: 2026-12-30
 ---
 ## Mục tiêu
@@ -35,7 +35,7 @@ Chặn ghi bù. Cho sale chưa kết nối đứng tên đặt phòng.
 Muốn sale chưa có tài khoản đứng tên đặt phòng.
 
 ## Task
-- [ ] US72-TA1 Code
+- [ ] US72-TA1 Code · PR #110
 - [ ] US72-TA2 Test tay · tests/kb/US72-form-dat-phong.md
 
 ## Nhật ký

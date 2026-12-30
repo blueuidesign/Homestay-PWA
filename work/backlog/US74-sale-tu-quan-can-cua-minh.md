@@ -13,7 +13,7 @@ uoc_luong: 1 ngày
 thuc_te:
 can_duyet: [gộp PR]
 based_on: 2f7d1e9
-pr: []
+pr: [110]
 ngay_tao: 2026-12-30
 ---
 ## Mục tiêu
@@ -35,7 +35,7 @@ Tab Căn của sale, S6-07 Căn của tôi, dùng lại màn của chủ nhà qu
 Database từ chối người giữ căn vì vai sale.
 
 ## Task
-- [ ] US74-TA1 Code
+- [ ] US74-TA1 Code · PR #110
 - [ ] US74-TA2 Test tay · tests/kb/US74-can-cua-sale.md
 
 ## Nhật ký

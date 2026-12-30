@@ -13,7 +13,7 @@ uoc_luong: 1 ngày
 thuc_te:
 can_duyet: [gộp PR]
 based_on: 2f7d1e9
-pr: []
+pr: [110]
 ngay_tao: 2026-12-30
 ---
 ## Mục tiêu
@@ -35,7 +35,7 @@ CN1 Lịch tháng, CN2 Lịch tuần, S1 Lịch phòng của sale.
 Lọc cần thêm quyền đọc.
 
 ## Task
-- [ ] US73-TA1 Code
+- [ ] US73-TA1 Code · PR #110
 - [ ] US73-TA2 Test tay · tests/kb/US73-loc-lich.md
 
 ## Nhật ký

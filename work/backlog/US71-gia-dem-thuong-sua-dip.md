@@ -13,7 +13,7 @@ uoc_luong: 1 ngày
 thuc_te:
 can_duyet: [gộp PR]
 based_on: 2f7d1e9
-pr: []
+pr: [110]
 ngay_tao: 2026-12-30
 ---
 ## Mục tiêu
@@ -35,7 +35,7 @@ Tab Giá, đặt giá nhiều căn, sao chép giá, ngày tính giá cuối tu�
 Phải đổi quyền sửa giá.
 
 ## Task
-- [ ] US71-TA1 Code
+- [ ] US71-TA1 Code · PR #110
 - [ ] US71-TA2 Test tay · tests/kb/US71-gia-dip.md
 
 ## Nhật ký
