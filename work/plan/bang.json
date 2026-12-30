@@ -726,7 +726,7 @@
    "id": "BG23",
    "loai": "BG",
    "tieu_de": "\"Form đặt phòng bỏ mất ngày đang chọn ở lịch\"",
-   "trang_thai": "dang-lam",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
@@ -734,7 +734,7 @@
    "pr": "[112]",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Test tay": {
@@ -752,7 +752,7 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Đang code"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "EN1",
