@@ -1,7 +1,7 @@
 {
  "tu_sinh": "scripts/plan.py",
  "ghi_chu": "[tự sinh] File này do scripts/plan.py sinh từ item backlog. Không sửa tay.",
- "ngay_sinh": "2026-12-29",
+ "ngay_sinh": "2026-12-30",
  "item": [
   {
    "id": "BG1",
@@ -529,6 +529,102 @@
    "co_code": true,
    "nghiem_thu": "",
    "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "BG17",
+   "loai": "BG",
+   "tieu_de": "\"Kết quả tìm phòng thiếu ảnh căn, Thêm lịch ghi mã view, Mức cộng lộ mã màn\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/BG17-hien-thi-sai-khi-demo.md",
+   "pr": "[108]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "BG18",
+   "loai": "BG",
+   "tieu_de": "\"Đêm sale đã đặt phải hiện tên sale đó, không phải Kín\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/BG18-ten-sale-dem-da-dat.md",
+   "pr": "[109]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "BG19",
+   "loai": "BG",
+   "tieu_de": "\"Mở yêu cầu từ thông báo, trả lời xong bấm Về lịch lại về Thông báo\"",
+   "trang_thai": "san-sang",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/BG19-ve-lich-tu-thong-bao.md",
+   "pr": "[]",
+   "task": {
+    "Code": {
+     "xong": 0,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "–"
   },
   {
    "id": "EN1",

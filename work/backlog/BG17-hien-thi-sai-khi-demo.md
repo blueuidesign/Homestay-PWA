@@ -46,6 +46,7 @@ Sale phải có quyền mới mới đọc được ảnh.
 ## Nhật ký
 - 2026-12-30 · Claude · Tự tìm khi dựng demo, sửa trên nhánh claude/project-thread-pcvu14 · PR #108, chờ Tùng cho gộp
 - 2026-12-30 · Claude · e2e Luồng 6 (EN15) đỏ vì chọn ngày sai khi chạy ngày 30, main cũng đỏ; sửa cách chọn ngày của test ở PR #108
+- 2026-12-30 · Claude · gộp PR #108 (Tùng: "gộp đi") · cho-test · chưa bấm thử trên bản thử
 
 ## Bằng chứng
 Test unit của 5 file đổi: 4 test đỏ trước, xanh sau.
