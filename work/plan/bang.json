@@ -755,6 +755,38 @@
    "dang_cho": "–"
   },
   {
+   "id": "BG24",
+   "loai": "BG",
+   "tieu_de": "\"Lịch sale xoay ngang bị khuất cột ngày cuối, không cuộn ngang được\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/BG24-xoay-ngang-bi-khuat.md",
+   "pr": "[113]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Đức test tay"
+  },
+  {
    "id": "EN1",
    "loai": "EN",
    "tieu_de": "\"Dựng nền app: khung PWA, cấu trúc thư mục, công cụ test, CI và bản Preview\"",

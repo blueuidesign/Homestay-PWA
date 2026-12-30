@@ -2,7 +2,7 @@
 id: BG24
 tieu_de: "Lịch sale xoay ngang bị khuất cột ngày cuối, không cuộn ngang được"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC7.1@9]
 truoc: []
 lien_quan: [US43]
@@ -36,7 +36,8 @@ Tự xoay theo cảm biến (YC7.1-NT8).
 Không có.
 
 ## Task
-- [ ] BG24-TA1 Code · PR #113
+- [x] BG24-TA1 Code · PR #113
 
 ## Nhật ký
 - 2026-12-30 · Claude · khung xoay dùng 100vh nên dài hơn phần nhìn thấy; đổi sang 100dvh, thu gọn hàng đầu · chờ CI
+- 2026-12-30 · Claude · gộp PR #113 (Tùng: "gộp") · cho-test · cần thử trên trình duyệt điện thoại thật
