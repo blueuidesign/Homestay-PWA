@@ -50,8 +50,9 @@ export const DUONG_DAN_TAB = { lich: '/', can: '/can', sale: '/sale', 'thong-ke'
 
 /** YC3.1 bước 8, 13, 14: /can/moi là CN5-A1, /can/<mã> là CN5-02 (tab Thông tin). YC4.2 bước 1: /can/<mã>/gia là CN6 tab Giá. */
 /** YC5.1 bước 1a, 1b: địa chỉ mở CN4, kèm căn và ngày nhận khi bấm "Đặt phòng" ở dòng căn trống của CN3. */
-export function duongDanDatPhongMoi(chon?: { canId: string; ngay: string }): string {
-  return chon ? `/dat-phong/moi/${chon.canId}/${chon.ngay}` : '/dat-phong/moi';
+export function duongDanDatPhongMoi(chon?: { canId: string; ngay?: string }): string {
+  if (!chon) return '/dat-phong/moi';
+  return chon.ngay ? `/dat-phong/moi/${chon.canId}/${chon.ngay}` : `/dat-phong/moi/${chon.canId}`;
 }
 
 /** YC5.5, YC2.2 bước 9: địa chỉ chi tiết đặt phòng CN3-02. */
@@ -87,6 +88,9 @@ export function chonManChu(duongDan: string): ManChu {
   if (d === '/dat-phong/moi') return { tab: 'dat-phong-moi' };
   const dp = /^\/dat-phong\/moi\/([A-Za-z0-9-]+)\/(\d{4}-\d{2}-\d{2})$/.exec(d);
   if (dp && laNgay(dp[2]!)) return { tab: 'dat-phong-moi', canId: dp[1]!, ngay: dp[2]! };
+  // YC5.1-NT9 (BG22): lịch đang lọc một căn thì địa chỉ chỉ kèm căn; ngày do form tự điền.
+  const dpCan = /^\/dat-phong\/moi\/([A-Za-z0-9-]+)$/.exec(d);
+  if (dpCan && dpCan[1] !== 'sua') return { tab: 'dat-phong-moi', canId: dpCan[1]! };
   // YC5.5: /dat-phong/<mã đặt phòng> mở CN3-02.
   const ctdp = /^\/dat-phong\/([A-Za-z0-9-]+)$/.exec(d);
   if (ctdp && ctdp[1] !== 'moi') return { tab: 'dat-phong', id: ctdp[1]! };

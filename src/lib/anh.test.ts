@@ -1,6 +1,6 @@
 // Test unit luật ảnh căn phía app (YC3.3 Luật kiểm "File ảnh", bước 23, 26).
 import { describe, expect, it } from 'vitest';
-import { CAU_LOI_FILE, cauBoAnh, chiaChoTrong, CO_TOI_DA, coMoi, kiemFileAnh, loaiFile } from './anh';
+import { CAU_LOI_FILE, catVienTrang, cauBoAnh, chiaChoTrong, CO_TOI_DA, coMoi, kiemFileAnh, loaiFile } from './anh';
 
 const MB = 1024 * 1024;
 
@@ -34,5 +34,33 @@ describe('YC3.3 · luật file ảnh', () => {
     expect(coMoi(4032, 3024)).toEqual({ rong: 1600, cao: 1200 });
     expect(coMoi(3024, 4032)).toEqual({ rong: 1200, cao: 1600 });
     expect(coMoi(800, 600)).toEqual({ rong: 800, cao: 600 });
+  });
+});
+
+/** Ảnh giả: nền xám, viền trắng theo số điểm từng bên. */
+function anhCoVien(rong: number, cao: number, v: { trai?: number; phai?: number; tren?: number; duoi?: number }) {
+  const d = new Uint8ClampedArray(rong * cao * 4).fill(255);
+  for (let y = v.tren ?? 0; y < cao - (v.duoi ?? 0); y++) {
+    for (let x = v.trai ?? 0; x < rong - (v.phai ?? 0); x++) d.fill(90, (y * rong + x) * 4, (y * rong + x) * 4 + 3);
+  }
+  return d;
+}
+
+describe('YC3.3-NT7 · cắt khung trắng của máy chụp', () => {
+  it('YC3.3-NT7 ảnh có khung trắng đều hai bên thì cắt hết khung', () => {
+    expect(catVienTrang(anhCoVien(400, 300, { trai: 16, phai: 17, tren: 16, duoi: 30 }), 400, 300))
+      .toEqual({ x: 18, y: 18, rong: 363, cao: 250 });
+  });
+
+  it('YC3.3-NT7 ảnh không có khung thì giữ nguyên', () => {
+    expect(catVienTrang(anhCoVien(400, 300, {}), 400, 300)).toEqual({ x: 0, y: 0, rong: 400, cao: 300 });
+  });
+
+  it('YC3.3-NT7 trắng một bên, trắng quá rộng, hay trắng cả ảnh thì giữ nguyên', () => {
+    const nguyen = { x: 0, y: 0, rong: 400, cao: 300 };
+    expect(catVienTrang(anhCoVien(400, 300, { trai: 20 }), 400, 300)).toEqual(nguyen);
+    expect(catVienTrang(anhCoVien(400, 300, { trai: 100, phai: 100 }), 400, 300)).toEqual(nguyen);
+    expect(catVienTrang(new Uint8ClampedArray(400 * 300 * 4).fill(255), 400, 300)).toEqual(nguyen);
+    expect(catVienTrang(new Uint8ClampedArray(4).fill(255), 1, 1)).toEqual({ x: 0, y: 0, rong: 1, cao: 1 });
   });
 });

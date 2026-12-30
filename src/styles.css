@@ -150,12 +150,12 @@ body { margin: 0; min-height: 100dvh; }
 .cn5-ds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .cn5-muc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
 .cn5-the { width: 100%; display: block; padding: 0; text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-/* Ảnh và nhãn đặt tuyệt đối trong khung cao cố định theo tỷ lệ (padding), không dựa vào height: 100% trong khung aspect-ratio: Safari cũ tính sai, ảnh hụt hai bên và nhãn bị cắt. */
+/* Ảnh và nhãn đặt tuyệt đối trong khung cao cố định theo tỷ lệ (padding), không dựa vào height: 100% trong khung aspect-ratio (Safari cũ tính sai). Nhãn số ảnh có viền để thấy được trên ảnh trắng (BG21). */
 .cn5-anh { position: relative; display: block; width: 100%; height: 0; padding-top: 45%; overflow: hidden; background: var(--border-subtle); }
 .cn5-anh img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
 .cn5-chua-anh { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
 .cn5-so-anh, .cn5-moi { position: absolute; z-index: 1; bottom: 10px; white-space: nowrap; font-size: 14px; line-height: 20px; font-weight: 600; padding: 2px 10px; border-radius: 9999px; }
-.cn5-so-anh { right: 10px; color: var(--ink-body); background: var(--surface); }
+.cn5-so-anh { right: 10px; color: var(--ink-body); background: var(--surface); box-shadow: 0 0 0 1px var(--border); }
 .cn5-moi { left: 10px; color: var(--on-action); background: var(--action); }
 .cn5-noi-dung { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
 .cn5-nhom { display: flex; flex-direction: column; gap: 2px; }

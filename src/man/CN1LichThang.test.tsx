@@ -279,6 +279,22 @@ describe('YC2.2 · CN3 chi tiết ngày dưới lưới CN1', () => {
     expect(onDatPhong).toHaveBeenCalledTimes(1);
   });
 
+  it('YC5.1-NT9 đang lọc một căn thì cả hai nút "Đặt phòng" mở form kèm căn đó; bỏ lọc thì không kèm', async () => {
+    const onDatPhong = vi.fn();
+    ve(HAI_CAN, dichVu(), { onDatPhong });
+    await choLuoi();
+    fireEvent.click(screen.getByRole('button', { name: '3402' }));
+    const nut = screen.getAllByRole('button', { name: 'Đặt phòng' });
+    expect(nut).toHaveLength(2);
+    for (const n of nut) {
+      fireEvent.click(n);
+      expect(onDatPhong).toHaveBeenLastCalledWith({ canId: 'c3402' });
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Cả 2 phòng' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Đặt phòng' })[0]!);
+    expect(onDatPhong).toHaveBeenLastCalledWith();
+  });
+
   it('YC5.1 bước 1a, 1b nút "Đặt phòng" đầu màn mở CN4 không kèm căn; nút ở dòng căn trống của CN3 kèm căn và ngày đang xem', async () => {
     const onDatPhong = vi.fn();
     ve(HAI_CAN, dichVu(), { onDatPhong });

@@ -339,7 +339,7 @@ export function taoDichVuCanSupabase(sb: SupabaseClient): DichVuCan {
       const { data: phien } = await sb.auth.getSession();
       const nguoi = phien.session?.user.id;
       if (!url || !khoa || !phien.session || !nguoi) throw new TypeError('chưa nối database');
-      const d = await thuAnh(f);
+      const d = await thuAnh(f, { boVien: true });
       // QT5.7, YC3.3-NT5: thư mục đầu là uid người tải (policy anh_can_tai_len).
       const duongDan = `${nguoi}/${maNgauNhien()}.${d.duoi}`;
       try {

@@ -141,11 +141,12 @@ export function CN4ThemDatPhong(props: {
     const tuCN3 = !!props.canIdBanDau && !!props.ngayBanDau && laNgay(props.ngayBanDau);
     // HV7 bước 2: mở lại đúng địa chỉ từ CN3 sau khi đăng nhập lại thì nháp cùng căn, cùng ngày nhận vẫn được dùng.
     const docNhap = docBanNhapDatPhong();
-    const nhap = !tuCN3 ? docNhap
+    // YC5.1-NT9 (BG22): mở kèm căn đang lọc ở lịch thì nháp của căn khác không được đè lên căn đó.
+    const nhap = !tuCN3 ? (!props.canIdBanDau || docNhap?.canId === props.canIdBanDau ? docNhap : null)
       : docNhap && docNhap.canId === props.canIdBanDau && docNhap.ngayNhan === props.ngayBanDau ? docNhap : null;
     if (nhap) return { ...nhap, khoiPhuc: true };
     return {
-      canId: tuCN3 ? props.canIdBanDau! : '',
+      canId: props.canIdBanDau ?? '',
       ngayNhan: tuCN3 ? props.ngayBanDau! : '',
       ngayTra: tuCN3 ? ngayTraTheoSoDem(props.ngayBanDau!, 1) : '',
       tuyChon: false, clientId: taoMaLanGui(), khoiPhuc: false,
