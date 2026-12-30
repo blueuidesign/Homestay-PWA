@@ -2,7 +2,7 @@
 id: BG20
 tieu_de: "Giá năm sau không tự lấy theo năm trước"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC4.2@8, YC4.5@8]
 truoc: []
 lien_quan: [US70, US71, US72, US73, US74, BG16]
@@ -36,10 +36,11 @@ Hàm giá từng đêm và sao chép giá (migration 20261230090000), dòng nh�
 Có đặt phòng đổi tiền theo.
 
 ## Task
-- [ ] BG20-TA1 Code · PR #110
+- [x] BG20-TA1 Code · PR #110
 
 ## Nhật ký
 - 2026-12-30 · Claude · code và test trên nhánh claude/project-thread-9o6m5z, chung một PR với các item cùng đợt họp 30/12 · chờ CI
+- 2026-12-30 · Claude · gộp PR #110 (Tùng chọn trên thẻ quyết định) · cho-test · staging đã chạy migration
 
 ## Bằng chứng
 Test unit, database và e2e trên Supabase máy của các tiêu chí ở trên đều qua.

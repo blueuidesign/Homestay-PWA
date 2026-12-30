@@ -2,7 +2,7 @@
 id: US72
 tieu_de: "Form đặt phòng: thêm sale tại chỗ, đổi căn dời ngày, hỏi lại ngày đã qua"
 loai: US
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC5.1@12, YC5.2@12, YC5.3@12, YC10.4@7]
 truoc: []
 lien_quan: [US70, BG20, US71, US73, US74]
@@ -35,11 +35,12 @@ Chặn ghi bù. Cho sale chưa kết nối đứng tên đặt phòng.
 Muốn sale chưa có tài khoản đứng tên đặt phòng.
 
 ## Task
-- [ ] US72-TA1 Code · PR #110
+- [x] US72-TA1 Code · PR #110
 - [ ] US72-TA2 Test tay · tests/kb/US72-form-dat-phong.md
 
 ## Nhật ký
 - 2026-12-30 · Claude · code và test trên nhánh claude/project-thread-9o6m5z, chung một PR với các item cùng đợt họp 30/12 · chờ CI
+- 2026-12-30 · Claude · gộp PR #110 (Tùng chọn trên thẻ quyết định) · cho-test · staging đã chạy migration
 
 ## Bằng chứng
 Test unit, database và e2e trên Supabase máy của các tiêu chí ở trên đều qua.

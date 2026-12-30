@@ -627,6 +627,38 @@
    "dang_cho": "–"
   },
   {
+   "id": "BG20",
+   "loai": "BG",
+   "tieu_de": "\"Giá năm sau không tự lấy theo năm trước\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/BG20-gia-nam-sau-khong-tu-lay.md",
+   "pr": "[110]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Đức test tay"
+  },
+  {
    "id": "EN1",
    "loai": "EN",
    "tieu_de": "\"Dựng nền app: khung PWA, cấu trúc thư mục, công cụ test, CI và bản Preview\"",
@@ -3669,6 +3701,166 @@
    "co_code": false,
    "nghiem_thu": "khong",
    "dang_cho": "Bị chặn bởi US60"
+  },
+  {
+   "id": "US70",
+   "loai": "US",
+   "tieu_de": "\"Căn: số khách tối đa, chọn tòa nhà, nút Thêm căn trên đầu\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/US70-can-so-khach-toa-nha.md",
+   "pr": "[110]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 1
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "khong",
+   "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "US71",
+   "loai": "US",
+   "tieu_de": "\"Giá: chữ đêm thường, khoảng giá, sửa và xóa giá dịp\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/US71-gia-dem-thuong-sua-dip.md",
+   "pr": "[110]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 1
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "khong",
+   "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "US72",
+   "loai": "US",
+   "tieu_de": "\"Form đặt phòng: thêm sale tại chỗ, đổi căn dời ngày, hỏi lại ngày đã qua\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/US72-form-dat-phong-sua.md",
+   "pr": "[110]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 1
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "khong",
+   "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "US73",
+   "loai": "US",
+   "tieu_de": "\"Lịch: hai nút dưới lịch, bỏ ô tóm tắt, lọc theo mã căn và trạng thái\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/US73-lich-hai-nut-va-loc.md",
+   "pr": "[110]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 1
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "khong",
+   "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "US74",
+   "loai": "US",
+   "tieu_de": "\"Sale thêm, sửa và đặt phòng cho căn của mình\"",
+   "trang_thai": "cho-test",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/US74-sale-tu-quan-can-cua-minh.md",
+   "pr": "[110]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 1
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "khong",
+   "dang_cho": "Đức test tay"
   }
  ]
 }

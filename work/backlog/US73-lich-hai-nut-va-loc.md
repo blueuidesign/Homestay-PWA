@@ -2,7 +2,7 @@
 id: US73
 tieu_de: "Lịch: hai nút dưới lịch, bỏ ô tóm tắt, lọc theo mã căn và trạng thái"
 loai: US
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC2.1@6, YC2.5@6, YC7.1@9]
 truoc: []
 lien_quan: [US70, BG20, US71, US72, US74]
@@ -35,11 +35,12 @@ CN1 Lịch tháng, CN2 Lịch tuần, S1 Lịch phòng của sale.
 Lọc cần thêm quyền đọc.
 
 ## Task
-- [ ] US73-TA1 Code · PR #110
+- [x] US73-TA1 Code · PR #110
 - [ ] US73-TA2 Test tay · tests/kb/US73-loc-lich.md
 
 ## Nhật ký
 - 2026-12-30 · Claude · code và test trên nhánh claude/project-thread-9o6m5z, chung một PR với các item cùng đợt họp 30/12 · chờ CI
+- 2026-12-30 · Claude · gộp PR #110 (Tùng chọn trên thẻ quyết định) · cho-test · staging đã chạy migration
 
 ## Bằng chứng
 Test unit, database và e2e trên Supabase máy của các tiêu chí ở trên đều qua.

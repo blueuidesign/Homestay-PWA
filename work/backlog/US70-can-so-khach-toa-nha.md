@@ -2,7 +2,7 @@
 id: US70
 tieu_de: "Căn: số khách tối đa, chọn tòa nhà, nút Thêm căn trên đầu"
 loai: US
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC3.1@7, YC3.2@7, YC3.4@7, YC3.5@7, YC10.3@7]
 truoc: []
 lien_quan: [BG20, US71, US72, US73, US74]
@@ -35,11 +35,12 @@ Xóa cột số giường cũ. Nạp tòa nhà vào migration.
 Danh sách tòa phải dùng nguồn trả tiền.
 
 ## Task
-- [ ] US70-TA1 Code · PR #110
+- [x] US70-TA1 Code · PR #110
 - [ ] US70-TA2 Test tay · tests/kb/US70-can-khach.md
 
 ## Nhật ký
 - 2026-12-30 · Claude · code và test trên nhánh claude/project-thread-9o6m5z, chung một PR với các item cùng đợt họp 30/12 · chờ CI
+- 2026-12-30 · Claude · gộp PR #110 (Tùng chọn trên thẻ quyết định) · cho-test · staging đã chạy migration
 
 ## Bằng chứng
 Test unit, database và e2e trên Supabase máy của các tiêu chí ở trên đều qua.
