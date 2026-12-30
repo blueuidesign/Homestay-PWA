@@ -411,4 +411,4 @@ Hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệch Y
 | r11 | 2026-12-29 | Claude (Tùng chốt) | BG15 | Chủ nhà đổi ngày đặt phòng của sale phải được sale đồng ý: gửi lời xin, đơn cũ giữ nguyên, đêm mới giữ tạm 7 ngày, sale nhập giá bán mới rồi đồng ý hoặc từ chối (YC5-H23). Thay bước sửa ngày trực tiếp ở YC5.6 | YC5.6 |
 | r12 | 2026-12-30 | Tùng | US72 | Đổi căn dời ngày, "Tổng tiền", thêm sale tại chỗ, hỏi lại khi ghi vào ngày đã qua (ghi chú kanban họp 30/12) | YC5.1, YC5.2, YC5.3, YC5.5 |
 | r13 | 2026-12-30 | Tùng | #111 | Form đặt phòng chọn sẵn căn đang lọc ở lịch (BG22) | YC5.1 |
-| r14 | 2026-12-30 | Tùng | BG23 | Form đặt phòng giữ ngày đang chọn trên lịch, báo ngay khi ngày đã qua | YC5.1 |
+| r14 | 2026-12-30 | Tùng | #112 | Form đặt phòng giữ ngày đang chọn trên lịch, báo ngay khi ngày đã qua | YC5.1 |
