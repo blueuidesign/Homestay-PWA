@@ -142,4 +142,4 @@ Mã HV4-NT1 đến NT4 và HV6-NT1 là tiêu chí của bản Zalo (hộp thoạ
 | r3 | 2026-11-19 | Claude | EN4-hanh-vi-chung | Tên nút "Chia sẻ chữ" theo canvas PWA (chỉ sửa chữ) | HV6 |
 | r4 | 2026-11-19 | Claude | US15-them-can | Trả lời HV3-H1: nháp giữ 7 ngày (Claude tự quyết, QD25) | HV3 |
 | r5 | 2026-11-19 | Claude | BG1-toast-loi-co-dau-tich | Toast báo lỗi không có dấu ✓, thêm HV8-NT4 (Claude tự quyết, QD25) | HV8 |
-| r6 | 2026-12-30 | Claude | BG25-nut-chia-se-loi-moi | Máy tính và bảng chia sẻ không hiện thì sao chép, thêm HV6-NT3 đến NT5 | HV6 |
+| r6 | 2026-12-30 | Claude | #114 | Máy tính và bảng chia sẻ không hiện thì sao chép, thêm HV6-NT3 đến NT5 | HV6 |

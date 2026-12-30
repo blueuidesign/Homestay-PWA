@@ -14,7 +14,7 @@ uoc_luong: 0,5 ngày
 thuc_te:
 can_duyet: [gộp PR]
 based_on: 8e14b94
-pr: []
+pr: [114]
 ngay_tao: 2026-12-30
 ---
 ## Mục tiêu
@@ -36,7 +36,7 @@ Hàm gửi chữ dùng chung (src/chung/chiaSe.ts), nên các nút chia sẻ ch�
 Không có.
 
 ## Task
-- [x] BG25-TA1 Code
+- [x] BG25-TA1 Code · PR #114
 
 ## Bằng chứng
 - `npx vitest run src/chung/chiaSe.test.ts`: lần đầu đỏ 3 test mới (NT3, NT4, NT5), sau khi sửa đạt.
