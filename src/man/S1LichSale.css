@@ -29,7 +29,8 @@
 .s1-o--nay { background: var(--action-tint); }
 .s1-o--kin { font-weight: 400; color: var(--ink-faint); background: var(--border-subtle); }
 .s1-o--chua_biet { color: var(--ink-muted); background: var(--surface-page); }
-.s1-o--ban { font-weight: 700; color: var(--action-ink); background: var(--action-soft); }
+/* YC7.1-NT9: ô hẹp 32 px ở máy 360 px, tên dài hơn ô thì cắt ở cuối, giữ chữ đầu. */
+.s1-o--ban { font-weight: 600; letter-spacing: -0.5px; overflow: hidden; justify-content: safe center; color: var(--action-ink); background: var(--action-soft); }
 
 .s1-chu-thich { display: flex; gap: 16px; flex-wrap: wrap; padding: 0 4px; color: var(--ink-muted); font-size: 12px; line-height: 16px; }
 .s1-chu-thich > span { display: flex; align-items: center; gap: 6px; }

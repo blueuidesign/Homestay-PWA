@@ -60,6 +60,14 @@ describe('YC7.4 · S3 chi tiết căn', () => {
     expect(screen.getByText('Nhận phòng 14:00 · Trả phòng 12:00')).toBeInTheDocument();
   });
 
+  it('YC7.4-NT8 S3: đêm sale đã đặt ghi "Hùng" và có chú thích "Đặt phòng của bạn"', async () => {
+    ve(dv({ khongConQuyen: false, ...CT, lich: lich.map((l) => (l.ngay === '2026-10-13' ? { ...l, tenSale: 'Sale Hùng' } : l)) }));
+    const o = await screen.findAllByRole('gridcell');
+    expect(o[8]).toHaveTextContent('13Hùng');
+    expect(o[9]).toHaveTextContent('14Kín');
+    expect(screen.getByText('Đặt phòng của bạn')).toBeInTheDocument();
+  });
+
   it('YC7.4-NT2 sale thấy cả giá chủ nhà và giá bán', async () => {
     ve();
     expect(await screen.findByTestId('gia-chu')).toHaveTextContent('2.200.000đ');

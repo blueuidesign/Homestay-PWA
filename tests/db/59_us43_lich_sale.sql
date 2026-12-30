@@ -68,8 +68,8 @@ select t.bang((select string_agg(p.parameter_name, ',' order by p.ordinal_positi
                from information_schema.routines r
                join information_schema.parameters p on p.specific_name = r.specific_name
                where r.routine_schema = 'public' and r.routine_name = 'fn_sale_lich' and p.parameter_mode = 'OUT'),
-              'can_id,nhom,ma_can,ten_toa,ten_chu,so_phong_ngu,loai_view,lich_doi_luc,so_ban,dem,o,gia_ban',
-              'YC7.1-NT4 KT-DB.3.5 fn_sale_lich chỉ có các cột đã định (không tên người đặt, khách, tiền phòng, giá chủ nhà)');
+              'can_id,nhom,ma_can,ten_toa,ten_chu,so_phong_ngu,loai_view,lich_doi_luc,so_ban,dem,o,gia_ban,ten_sale',
+              'YC7.1-NT4 KT-DB.3.5 fn_sale_lich chỉ có các cột đã định (không tên khách, tiền phòng, giá chủ nhà; ten_sale chỉ là tên người gọi, BG18)');
 
 -- ===== YC7.1-NT2: nhóm "CĂN CỦA TÔI · 2" trên "NGUỒN PHÒNG · 5" =====
 select t.dang_nhap(t.id('hung'));

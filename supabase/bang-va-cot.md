@@ -808,7 +808,7 @@ Policy:
 - fn_sale_bo_nguon(p_ket_noi_id uuid) → void · security definer · gọi được: authenticated
 - fn_sale_chi_tiet_can(p_can_id uuid, p_tu date, p_den date) → jsonb · security definer · gọi được: authenticated
 - fn_sale_da_coc(p_booking_id uuid) → boolean · security definer · gọi được: authenticated
-- fn_sale_lich(p_tu date, p_den date) → TABLE(can_id uuid, nhom text, ma_can text, ten_toa text, ten_chu text, so_phong_ngu smallint, loai_view text, lich_doi_luc timestamp with time zone, so_ban integer, dem date, o text, gia_ban bigint) · security definer · gọi được: authenticated
+- fn_sale_lich(p_tu date, p_den date) → TABLE(can_id uuid, nhom text, ma_can text, ten_toa text, ten_chu text, so_phong_ngu smallint, loai_view text, lich_doi_luc timestamp with time zone, so_ban integer, dem date, o text, gia_ban bigint, ten_sale text) · security definer · gọi được: authenticated
 - fn_sale_sua_gia_ban(p_booking_id uuid, p_gia_ban bigint) → void · security definer · gọi được: authenticated
 - fn_sale_tim(p_tu date, p_den date, p_so_phong_ngu smallint[], p_toa_nha uuid[], p_view text[]) → jsonb · security definer · gọi được: authenticated
 - fn_sale_xem_dat_phong(p_booking_id uuid) → jsonb · security definer · gọi được: authenticated
@@ -880,6 +880,7 @@ Policy:
 - my_shared_can_ids() → SETOF uuid · security definer · gọi được: authenticated
 - o_lich(p_can_id uuid, p_dem date) → text · security definer · gọi được: authenticated
 - tach_tien_theo_dem(p_tong bigint, p_so_dem integer) → bigint[] · security definer · gọi được: authenticated
+- ten_sale_dem(p_sale uuid, p_can_id uuid, p_dem date) → text · security definer
 - tg_bao_chu_them_can() → trigger · security definer
 - tg_bao_yeu_cau_bi_tu_choi() → trigger · security definer
 - tg_bao_yeu_cau_het_han() → trigger · security definer

@@ -14,6 +14,10 @@ describe('YC7.1 · dịch vụ lịch của sale', () => {
     expect(d).toMatchObject({ canId: 'c1', nhom: 'nguon', maCan: '3402', tenChu: 'Chị Hoa', dem: '2026-10-08', o: 'trong', giaBan: 1_200_000, soBan: 2 });
   });
 
+  it('YC7.1-NT9 đọc tên sale ở đêm mình đặt; không có thì null', () => {
+    expect(docDongLichSale([{ ...DONG, o: 'kin', ten_sale: 'Sale Hùng' }, { ...DONG, o: 'kin' }]).map((d) => d.tenSale)).toEqual(['Sale Hùng', null]);
+  });
+
   it('YC7.1 dòng có nhóm hay ô lạ bị bỏ; rỗng là chưa có căn', () => {
     expect(docDongLichSale([{ ...DONG, o: 'trong_lam' }, { ...DONG, nhom: 'khac' }])).toEqual([]);
     expect(docDongLichSale(null)).toEqual([]);

@@ -98,6 +98,7 @@ export function S4LichTuanKetQua(props: {
         <div className="s1-chu-thich">
           <span><i className="s1-mau s1-mau--nay" />Đêm khách hỏi</span>
           <span><i className="s1-mau s1-mau--kin" />Kín</span>
+          <span><i className="s1-mau s1-mau--ban" />Đặt phòng của bạn</span>
           <span><i className="s1-mau s1-mau--hoi">?</i>Căn tự nhập: gọi chủ hỏi</span>
           <span>Số là giá đêm của bạn</span>
         </div>

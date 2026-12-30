@@ -277,6 +277,11 @@ YC7.1-NT6 Chị Hoa ngừng Sale Hùng: không còn 1509 | create or replace fun
 YC7.1-NT6 PQ23.SALE Chị Hoa xóa tài khoản: không còn 1509 | create or replace function public.my_shared_can_ids() returns setof uuid language sql stable security definer set search_path = '' as $$ select c.id from public.can c join public.ket_noi k on k.chu_id = c.nguoi_giu where k.sale_id = auth.uid() and k.trang_thai = 'da_ket_noi' and c.loai = 'co_lich' and c.an_luc is null and (k.pham_vi = 'tat_ca' or exists (select 1 from public.ket_noi_can kc where kc.ket_noi_id = k.id and kc.can_id = c.id)) $$
 YC7.1-NT6 PQ3.SALE căn 3402 ngoài phạm vi của Sale Lan | create or replace function public.my_shared_can_ids() returns setof uuid language sql stable security definer set search_path = '' as $$ select c.id from public.can c join public.ket_noi k on k.chu_id = c.nguoi_giu join public.profiles p on p.id = c.nguoi_giu where k.sale_id = auth.uid() and k.trang_thai = 'da_ket_noi' and c.loai = 'co_lich' and c.an_luc is null and p.da_xoa_luc is null $$
 
+# BG18 · tên sale ở đêm sale đã đặt (ten_sale_dem, YC7.1-NT9, YC7.4-NT8)
+YC7.1-NT9 Sale Lan: đêm của Hùng chỉ kín | do $h$ begin execute replace(pg_get_functiondef('public.ten_sale_dem(uuid,uuid,date)'::regprocedure), 'and b.sale_id = p_sale', ''); end $h$
+YC7.4-NT8 Sale Lan mở 1509 | do $h$ begin execute replace(pg_get_functiondef('public.ten_sale_dem(uuid,uuid,date)'::regprocedure), 'and b.sale_id = p_sale', ''); end $h$
+YC7.1-NT9 QT2.1 đặt phòng của Hùng đã hủy | do $h$ begin execute replace(pg_get_functiondef('public.ten_sale_dem(uuid,uuid,date)'::regprocedure), 'b.trang_thai <> ''da_huy''', 'true'); end $h$
+
 # US44 · tìm phòng trống theo ngày (fn_sale_tim, YC7.2)
 YC7.2-NT6 PQ13.SALE PQ14.SALE kết quả của Lan không có | do $h$ begin execute replace(pg_get_functiondef('public.can_tim(uuid,date,date,smallint[],uuid[],text[])'::regprocedure), 'c.id in (select public.my_shared_can_ids())', 'c.id in (select x.id from public.can x)'); end $h$
 YC7.2-NT3 Hùng tìm 10/10 → 12/10 · 3PN · ICON40: 0 căn trống | do $h$ begin execute replace(pg_get_functiondef('public.can_tim(uuid,date,date,smallint[],uuid[],text[])'::regprocedure), 'b.trang_thai <> ''da_huy'' and b.dem && daterange(p_tu, p_den)', 'false'); end $h$
