@@ -281,4 +281,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r5 | 2026-11-19 | Claude | US19 chuẩn bị | Nút "Xóa phòng" ở CN5-02, xóa xong về CN5 (YC3-H3); hỏi lại một lần (YC3-H8); Claude tự chốt, QD25 | YC3.6 |
 | r6 | 2026-11-20 | Claude (QD25) | main | Mẫu số công suất của căn đã xóa theo YC11-H7 | YC3.6 |
 | r7 | 2026-12-30 | Tùng | US70 | Số khách tối đa (người lớn, trẻ em) thay số giường; ô tòa nhà xổ xuống; hai nút Thêm căn; giá dưới tên trên thẻ (ghi chú kanban họp 30/12: "Sửa theo mô tả mới nhất") | YC3.1, YC3.2, YC3.4, YC3.5 |
-| r8 | 2026-12-30 | Tùng | BG21 | Cắt khung trắng của máy chụp ở ảnh căn (Tùng báo "ảnh chưa được đúng"; cách cắt do Claude chọn) | YC3.3 |
+| r8 | 2026-12-30 | Tùng | #111 | Cắt khung trắng của máy chụp ở ảnh căn (Tùng báo "ảnh chưa được đúng"; cách cắt do Claude chọn) | YC3.3 |

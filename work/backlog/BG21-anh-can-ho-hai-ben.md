@@ -14,7 +14,7 @@ uoc_luong: 0,5 ngày
 thuc_te:
 can_duyet: [gộp PR]
 based_on: b78c712
-pr: []
+pr: [111]
 ngay_tao: 2026-12-30
 ---
 ## Mục tiêu
