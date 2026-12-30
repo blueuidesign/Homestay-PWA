@@ -129,6 +129,11 @@ test('YC7.1-NT2 YC7.1-NT3 YC7.1-NT5 YC7.1-NT7 YC7.1-NT8 Sale Hùng: hai nhóm, g
   const hop = await ngang.boundingBox();
   expect(Math.round(hop!.width)).toBe(390);
   expect(Math.round(hop!.height)).toBe(844);
+  // BG24: máy ngắn (trình duyệt có thanh công cụ) vẫn thấy trọn cột ngày cuối và nút "Xoay dọc".
+  await page.setViewportSize({ width: 360, height: 640 });
+  await expect(page.getByRole('columnheader').last()).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Xoay dọc' })).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Xoay dọc' }).click();
   await expect(page.locator('[data-man="S1"]')).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Tab' })).toBeVisible();

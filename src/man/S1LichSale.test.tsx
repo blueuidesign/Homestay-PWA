@@ -171,6 +171,13 @@ describe('YC7.1 · S1 Lịch phòng của sale', () => {
     expect(onXoay).toHaveBeenLastCalledWith(false);
   });
 
+  it('YC7.1-NT8 (BG24) S1-05 dài bằng phần màn hình nhìn thấy (100dvh, không phải 100vh), bảng cuộn được cả hai chiều', () => {
+    // Khai báo sau thắng: 100vh chỉ là dự phòng cho máy cũ.
+    expect(cssS1).toMatch(/\.s1-xoay\s*\{[^}]*width: 100vh; width: 100dvh;/);
+    expect(cssS1).toMatch(/html\[data-xoay="ngang"\] \.toast\s*\{[^}]*width: calc\(100dvh - 24px\)/);
+    expect(cssS1).toMatch(/\.s1-xoay-than\s*\{[^}]*overflow: auto;/);
+  });
+
   it('HV8-NT3 đang xoay giả ở S1-05 và có toast thì toast đọc theo chiều ngang', () => {
     function NutToast() {
       const hien = useToast();
