@@ -2,7 +2,7 @@
 id: US74
 tieu_de: "Sale thêm, sửa và đặt phòng cho căn của mình"
 loai: US
-trang_thai: cho-test
+trang_thai: xong
 thuc_hien: [YC10.1@7, YC7.1@9]
 truoc: []
 lien_quan: [US70, BG20, US71, US72, US73]
@@ -36,12 +36,13 @@ Database từ chối người giữ căn vì vai sale.
 
 ## Task
 - [x] US74-TA1 Code · PR #110
-- [ ] US74-TA2 Test tay · tests/kb/US74-can-cua-sale.md
+- [x] US74-TA2 Test tay · tests/kb/US74-can-cua-sale.md · Tùng tự thử trên bản thử, không chạy kịch bản của Đức
 
 ## Nhật ký
 - 2026-12-30 · Claude · code và test trên nhánh claude/project-thread-9o6m5z, chung một PR với các item cùng đợt họp 30/12 · chờ CI
 - 2026-12-30 · Claude · gộp PR #110 (Tùng chọn trên thẻ quyết định) · cho-test · staging đã chạy migration
 - 2026-12-30 · Tùng · tích trên kanban sau khi thử bản thử: thẻ k04 đạt · cho-test, kịch bản tay của Đức chưa chạy
+- 2026-12-30 · Tùng · "xong luôn": bỏ bước Đức test tay · xong
 
 ## Bằng chứng
 Test unit, database và e2e trên Supabase máy của các tiêu chí ở trên đều qua.

@@ -3802,11 +3802,11 @@
    "id": "US70",
    "loai": "US",
    "tieu_de": "\"Căn: số khách tối đa, chọn tòa nhà, nút Thêm căn trên đầu\"",
-   "trang_thai": "cho-test",
+   "trang_thai": "xong",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
-   "file": "work/backlog/US70-can-so-khach-toa-nha.md",
+   "file": "work/backlog/done/2026-12/US70-can-so-khach-toa-nha.md",
    "pr": "[110]",
    "task": {
     "Code": {
@@ -3814,7 +3814,7 @@
      "tong": 1
     },
     "Test tay": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Nghiệm thu": {
@@ -3828,17 +3828,17 @@
    },
    "co_code": true,
    "nghiem_thu": "khong",
-   "dang_cho": "Đức test tay"
+   "dang_cho": "–"
   },
   {
    "id": "US71",
    "loai": "US",
    "tieu_de": "\"Giá: chữ đêm thường, khoảng giá, sửa và xóa giá dịp\"",
-   "trang_thai": "cho-test",
+   "trang_thai": "xong",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
-   "file": "work/backlog/US71-gia-dem-thuong-sua-dip.md",
+   "file": "work/backlog/done/2026-12/US71-gia-dem-thuong-sua-dip.md",
    "pr": "[110]",
    "task": {
     "Code": {
@@ -3846,7 +3846,7 @@
      "tong": 1
     },
     "Test tay": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Nghiệm thu": {
@@ -3860,17 +3860,17 @@
    },
    "co_code": true,
    "nghiem_thu": "khong",
-   "dang_cho": "Đức test tay"
+   "dang_cho": "–"
   },
   {
    "id": "US72",
    "loai": "US",
    "tieu_de": "\"Form đặt phòng: thêm sale tại chỗ, đổi căn dời ngày, hỏi lại ngày đã qua\"",
-   "trang_thai": "cho-test",
+   "trang_thai": "xong",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
-   "file": "work/backlog/US72-form-dat-phong-sua.md",
+   "file": "work/backlog/done/2026-12/US72-form-dat-phong-sua.md",
    "pr": "[110]",
    "task": {
     "Code": {
@@ -3878,7 +3878,7 @@
      "tong": 1
     },
     "Test tay": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Nghiệm thu": {
@@ -3892,17 +3892,17 @@
    },
    "co_code": true,
    "nghiem_thu": "khong",
-   "dang_cho": "Đức test tay"
+   "dang_cho": "–"
   },
   {
    "id": "US73",
    "loai": "US",
    "tieu_de": "\"Lịch: hai nút dưới lịch, bỏ ô tóm tắt, lọc theo mã căn và trạng thái\"",
-   "trang_thai": "cho-test",
+   "trang_thai": "xong",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
-   "file": "work/backlog/US73-lich-hai-nut-va-loc.md",
+   "file": "work/backlog/done/2026-12/US73-lich-hai-nut-va-loc.md",
    "pr": "[110]",
    "task": {
     "Code": {
@@ -3910,7 +3910,7 @@
      "tong": 1
     },
     "Test tay": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Nghiệm thu": {
@@ -3924,17 +3924,17 @@
    },
    "co_code": true,
    "nghiem_thu": "khong",
-   "dang_cho": "Đức test tay"
+   "dang_cho": "–"
   },
   {
    "id": "US74",
    "loai": "US",
    "tieu_de": "\"Sale thêm, sửa và đặt phòng cho căn của mình\"",
-   "trang_thai": "cho-test",
+   "trang_thai": "xong",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
-   "file": "work/backlog/US74-sale-tu-quan-can-cua-minh.md",
+   "file": "work/backlog/done/2026-12/US74-sale-tu-quan-can-cua-minh.md",
    "pr": "[110]",
    "task": {
     "Code": {
@@ -3942,7 +3942,7 @@
      "tong": 1
     },
     "Test tay": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Nghiệm thu": {
@@ -3956,7 +3956,7 @@
    },
    "co_code": true,
    "nghiem_thu": "khong",
-   "dang_cho": "Đức test tay"
+   "dang_cho": "–"
   }
  ]
 }
