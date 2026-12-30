@@ -723,6 +723,38 @@
    "dang_cho": "–"
   },
   {
+   "id": "BG23",
+   "loai": "BG",
+   "tieu_de": "\"Form đặt phòng bỏ mất ngày đang chọn ở lịch\"",
+   "trang_thai": "dang-lam",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/BG23-form-giu-ngay-dang-chon.md",
+   "pr": "[112]",
+   "task": {
+    "Code": {
+     "xong": 0,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Đang code"
+  },
+  {
    "id": "EN1",
    "loai": "EN",
    "tieu_de": "\"Dựng nền app: khung PWA, cấu trúc thư mục, công cụ test, CI và bản Preview\"",

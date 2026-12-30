@@ -6,6 +6,7 @@
 .cn4-dong:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .cn4-than { flex: 1 1 auto; display: flex; flex-direction: column; gap: 28px; padding: 20px 20px calc(116px + env(safe-area-inset-bottom)); }
 .cn4-khoi-phuc { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--action-tint); color: var(--action-ink); font-size: 14px; line-height: 20px; }
+.cn4-ngay-qua { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--warning-tint); border: 1px solid var(--warning-border); color: var(--warning-ink); font-size: 14px; line-height: 20px; }
 .cn4-muc { display: flex; flex-direction: column; gap: 10px; }
 /* Tiêu đề phần đậm hơn nhãn ô để nhìn ra từng khu vực (Tùng 30/12/2026). */
 .cn4-nhan { font-size: 16px; line-height: 24px; font-weight: 700; color: var(--ink); }
