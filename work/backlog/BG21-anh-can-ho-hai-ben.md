@@ -2,7 +2,7 @@
 id: BG21
 tieu_de: "Ảnh trên thẻ căn hở trắng hai bên"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC3.3@8]
 truoc: []
 lien_quan: [US70, US16]
@@ -36,7 +36,8 @@ Cắt ảnh hồ sơ. Sửa ảnh đã tải lên trước đó.
 Ảnh bình thường bị cắt nhầm.
 
 ## Task
-- [ ] BG21-TA1 Code
+- [x] BG21-TA1 Code · PR #111
 
 ## Nhật ký
 - 2026-12-30 · Claude · dựng lại đúng hình Tùng chụp bằng ảnh có khung trắng, code và test trên nhánh claude/project-thread-9o6m5z · chờ CI
+- 2026-12-30 · Claude · gộp PR #111 (Tùng: "gộp") · cho-test

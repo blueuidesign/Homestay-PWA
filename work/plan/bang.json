@@ -662,7 +662,7 @@
    "id": "BG21",
    "loai": "BG",
    "tieu_de": "\"Ảnh trên thẻ căn hở trắng hai bên\"",
-   "trang_thai": "dang-lam",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
@@ -670,7 +670,7 @@
    "pr": "[111]",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Test tay": {
@@ -688,13 +688,13 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Đang code"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "BG22",
    "loai": "BG",
    "tieu_de": "\"Form đặt phòng không chọn sẵn căn đang lọc ở lịch\"",
-   "trang_thai": "dang-lam",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
@@ -702,7 +702,7 @@
    "pr": "[111]",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Test tay": {
@@ -720,7 +720,7 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Đang code"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "EN1",
