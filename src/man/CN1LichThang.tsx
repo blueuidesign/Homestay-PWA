@@ -137,8 +137,15 @@ export function CN1LichThang(props: {
   useEffect(() => { if (canLoc && !canIds.includes(canLoc)) datCanLoc(null); }, [canIds, canLoc]);
 
   const chuTatCa = chuChipTatCa(props.ds.length);
-  // YC5.1 bước 1a, YC5.1-NT9 (BG22): lịch đang lọc một căn thì form chọn sẵn căn đó.
-  const datPhong = () => (canLoc ? props.onDatPhong({ canId: canLoc }) : props.onDatPhong());
+  // YC5.1 bước 1a. NT9 (BG22): lịch đang lọc một căn thì form chọn sẵn căn đó. NT10 (BG23): đang chọn một ngày (chi tiết ngày
+  // đang mở) thì form giữ ngày đó, kể cả ngày đã qua; không lọc căn thì lấy căn đầu tiên trống đêm đó, kín cả thì căn đầu.
+  const datPhong = () => {
+    const ngay = hien && chon && chon.slice(0, 7) === `${hien.thang[0]}-${String(hien.thang[1]).padStart(2, '0')}` ? chon : null;
+    if (!ngay) { if (canLoc) props.onDatPhong({ canId: canLoc }); else props.onDatPhong(); return; }
+    const kin = new Set(hien!.duLieu.datPhong.filter((b) => b.ngayNhan <= ngay && ngay < b.ngayTra).map((b) => b.canId));
+    const canId = canLoc ?? canIds.find((id) => !kin.has(id)) ?? canIds[0];
+    if (canId) props.onDatPhong({ canId, ngay }); else props.onDatPhong();
+  };
   const nutDatPhong = (
     <button type="button" className="hh-btn hh-btn--primary hh-btn--pill" onClick={datPhong}>
       <Icon>{ICON_THEM}</Icon>Đặt phòng

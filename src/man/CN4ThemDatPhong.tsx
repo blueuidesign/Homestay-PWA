@@ -47,6 +47,8 @@ export function laDaLuuTruoc(cau: string): boolean {
 }
 /** YC5 Trạng thái màn, HV5: căn bị ẩn hay chủ nhà mất quyền với căn trong lúc nhập. */
 /** YC5-H22: sửa đặt phòng có ngày nhận ở tháng trước. */
+/** YC5.1-NT11 (BG23, Tùng 30/12/2026). */
+export const cauNgayQua = (ngay: Ngay) => `Ngày nhận ${ngay.slice(8, 10)}/${ngay.slice(5, 7)} đã qua. Bạn đang ghi bù đặt phòng cũ.`;
 export const CAU_THANG_CU = 'Đặt phòng này thuộc tháng đã qua. Sửa sẽ làm đổi số liệu của tháng đó.';
 export const CAU_LOI_QUYEN = 'Có lỗi xảy ra. Bạn thử lại sau ít phút.';
 /** YC5.3 bước 13, HV1-H1: quá 15 giây không có trả lời thì coi như mất mạng. */
@@ -451,6 +453,8 @@ export function CN4ThemDatPhong(props: {
           </div>
           {/* YC5.1 bước 4: báo sớm; chặn thật ở database (QD6). */}
           <div className="cn4-dong-kiem">{dongKiem}</div>
+          {/* YC5.1-NT11 (BG23): báo ngay khi ngày nhận đã qua; lúc lưu vẫn hỏi lại (YC5.3-NT8). */}
+          {ngayQua && <p className="cn4-ngay-qua" role="note">{cauNgayQua(ngayNhan)}</p>}
         </div>
 
         <CN4NguoiDat chips={chips} chon={chon} onChon={chonNguoi} ten={tenKhach} sdt={sdtKhach}

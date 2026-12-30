@@ -295,6 +295,25 @@ describe('YC2.2 · CN3 chi tiết ngày dưới lưới CN1', () => {
     expect(onDatPhong).toHaveBeenLastCalledWith();
   });
 
+  it('YC5.1-NT10 đang lọc một căn và chọn một ngày đã qua thì nút "Đặt phòng" kèm đúng căn, đúng ngày đó', async () => {
+    const onDatPhong = vi.fn();
+    ve(HAI_CAN, dichVu(), { onDatPhong });
+    await choLuoi();
+    fireEvent.click(screen.getByRole('button', { name: '3402' }));
+    fireEvent.click(o('2026-10-02')); // hôm nay là 07/10
+    fireEvent.click(within(screen.getByRole('banner')).getByRole('button', { name: 'Đặt phòng' }));
+    expect(onDatPhong).toHaveBeenLastCalledWith({ canId: 'c3402', ngay: '2026-10-02' });
+  });
+
+  it('YC5.1-NT10 không lọc căn, chọn đêm 1509 có khách thì lấy căn đầu tiên trống đêm đó', async () => {
+    const onDatPhong = vi.fn();
+    ve(HAI_CAN, dichVu(), { onDatPhong });
+    await choLuoi();
+    fireEvent.click(o('2026-10-10'));
+    fireEvent.click(within(screen.getByRole('banner')).getByRole('button', { name: 'Đặt phòng' }));
+    expect(onDatPhong).toHaveBeenLastCalledWith({ canId: 'c3402', ngay: '2026-10-10' });
+  });
+
   it('YC5.1 bước 1a, 1b nút "Đặt phòng" đầu màn mở CN4 không kèm căn; nút ở dòng căn trống của CN3 kèm căn và ngày đang xem', async () => {
     const onDatPhong = vi.fn();
     ve(HAI_CAN, dichVu(), { onDatPhong });

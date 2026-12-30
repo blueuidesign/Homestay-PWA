@@ -245,6 +245,17 @@ describe('YC5.1-NT9 · mở form khi lịch đang lọc một căn', () => {
   });
 });
 
+describe('YC5.1-NT11 · ngày nhận đã qua', () => {
+  it('YC5.1-NT11 mở form với ngày đã qua thì giữ ngày đó và báo ngay; đổi về hôm nay thì hết báo', async () => {
+    ve({ canId: 'c3402', ngay: '2026-10-02' });
+    await choKiem();
+    expect(oNhan().value).toBe('2026-10-02');
+    expect(screen.getByText('Ngày nhận 02/10 đã qua. Bạn đang ghi bù đặt phòng cũ.')).toBeInTheDocument();
+    fireEvent.change(oNhan(), { target: { value: '2026-10-07' } });
+    expect(screen.queryByText(/đã qua/)).toBeNull();
+  });
+});
+
 describe('YC5.1 bước 2 · đổi căn (Tùng 30/12/2026)', () => {
   const KIN: DatPhongLich = { id: 'K', canId: 'c3402', ngayNhan: '2026-10-07', ngayTra: '2026-10-09' };
   const HO: DatPhongLich = { id: 'H', canId: 'c3402', ngayNhan: '2026-10-10', ngayTra: '2026-10-12' };
