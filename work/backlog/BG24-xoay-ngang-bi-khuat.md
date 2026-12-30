@@ -14,7 +14,7 @@ uoc_luong: 0,5 ngày
 thuc_te:
 can_duyet: [gộp PR]
 based_on: 04503cb
-pr: []
+pr: [113]
 ngay_tao: 2026-12-30
 ---
 ## Mục tiêu
@@ -36,7 +36,7 @@ Tự xoay theo cảm biến (YC7.1-NT8).
 Không có.
 
 ## Task
-- [ ] BG24-TA1 Code
+- [ ] BG24-TA1 Code · PR #113
 
 ## Nhật ký
 - 2026-12-30 · Claude · khung xoay dùng 100vh nên dài hơn phần nhìn thấy; đổi sang 100dvh, thu gọn hàng đầu · chờ CI
