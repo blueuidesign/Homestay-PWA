@@ -35,12 +35,11 @@ describe('YC10.3 · S6-02 thêm căn tự nhập', () => {
     ve();
     expect(screen.getByRole('heading', { name: 'Thêm căn tự nhập' })).toBeInTheDocument();
     expect(screen.getByText(/Căn này không có lịch trống: mỗi lần khách hỏi, bạn gọi chủ/)).toBeInTheDocument();
-    for (const n of [/^Tên chủ nhà/, /^Số điện thoại/, /^Mã căn/, /^Số giường/, /^Ngày thường/, /^Cuối tuần/]) {
+    for (const n of [/^Tên chủ nhà/, /^Số điện thoại/, /^Mã căn/, /^Số người lớn/, /^Số trẻ em/, /^Đêm thường/, /^Đêm cuối tuần/]) {
       expect(screen.getByLabelText(n)).toBeInTheDocument();
     }
     expect(screen.getByText('Giá chủ báo qua điện thoại. Không bắt buộc. Dùng để điền sẵn khi đặt phòng.')).toBeInTheDocument();
-    expect(await screen.findByRole('button', { name: 'ICON40' })).toBeInTheDocument();
-    expect(nut('+ Tòa khác')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Tòa nhà: Chọn tòa nhà' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Thêm ảnh/ })).toBeInTheDocument();
   });
 
@@ -55,7 +54,7 @@ describe('YC10.3 · S6-02 thêm căn tự nhập', () => {
     expect(dv.tao).not.toHaveBeenCalled();
   });
 
-  it('YC10.3-NT2 không giá chủ, không số giường vẫn thêm được; "Còn thiếu" không nhắc hai ô đó', async () => {
+  it('YC10.3-NT2 không giá chủ, không số khách vẫn thêm được; "Còn thiếu" không nhắc hai ô đó', async () => {
     const { dv, onXong } = ve();
     dienDu();
     expect(screen.queryByText(/Còn thiếu/)).toBeNull();
@@ -64,28 +63,28 @@ describe('YC10.3 · S6-02 thêm căn tự nhập', () => {
     await waitFor(() => expect(onXong).toHaveBeenCalledWith('id-moi'));
     expect(dv.tao).toHaveBeenCalledWith(expect.objectContaining({
       tenChu: 'Chú Bình', soDienThoai: '0904123330', maCan: 'Villa Tuần Châu', soPhongNgu: 4,
-      giaThuong: null, giaCuoiTuan: null, soGiuong: null, anh: [],
+      giaThuong: null, giaCuoiTuan: null, nguoiLon: null, treEm: null, anh: [],
     }));
   });
 
-  it('YC10.3-NT5 hàng chip Loại view đúng glossary: Biển, Thành phố, Núi; ghi chú số giường "2PN · 3 giường"', () => {
+  it('YC10.3-NT5 hàng chip Loại view đúng glossary: Biển, Thành phố, Núi', () => {
     ve();
     const hang = screen.getByRole('group', { name: 'Loại view' });
     expect(within(hang).getAllByRole('button').map((b) => b.textContent)).toEqual(['Biển', 'Thành phố', 'Núi']);
-    expect(screen.getByText('Không bắt buộc. Thẻ căn ghi "2PN · 3 giường".')).toBeInTheDocument();
   });
 
-  it('YC10.3 bước 3, 4: giá chủ có dấu chấm, gửi số nguyên đồng cùng tòa, view, số giường', async () => {
+  it('YC10.3 bước 3, 4: giá chủ có dấu chấm, gửi số nguyên đồng cùng tòa, view, số khách', async () => {
     const { dv } = ve();
     dienDu();
-    fireEvent.click(await screen.findByRole('button', { name: 'ICON40' }));
+    fireEvent.click(await screen.findByRole('button', { name: /^Tòa nhà: / }));
+    fireEvent.click(within(screen.getByRole('list', { name: 'Danh sách tòa' })).getByRole('button', { name: 'ICON40' }));
     fireEvent.click(nut('Biển'));
-    go(/^Số giường/, '3');
-    go(/^Ngày thường/, '1400000');
-    expect(screen.getByLabelText(/^Ngày thường/)).toHaveValue('1.400.000');
+    go(/^Số người lớn/, '3');
+    go(/^Đêm thường/, '1400000');
+    expect(screen.getByLabelText(/^Đêm thường/)).toHaveValue('1.400.000');
     fireEvent.click(nut('Thêm căn'));
     await waitFor(() => expect(dv.tao).toHaveBeenCalledWith(expect.objectContaining({
-      toaNhaId: 't1', loaiView: 'bien', soGiuong: 3, giaThuong: 1_400_000, giaCuoiTuan: null,
+      toaNhaId: 't1', loaiView: 'bien', nguoiLon: 3, treEm: null, giaThuong: 1_400_000, giaCuoiTuan: null,
     })));
   });
 
@@ -109,7 +108,7 @@ describe('YC10.3 · S6-02 thêm căn tự nhập', () => {
 });
 
 const DAU: ChiTietCanTuNhap = {
-  canId: 'villa', maCan: 'Villa Tuần Châu', toaNhaId: null, tenToa: null, soPhongNgu: 4, soGiuong: null, loaiView: null,
+  canId: 'villa', maCan: 'Villa Tuần Châu', toaNhaId: null, tenToa: null, soPhongNgu: 4, nguoiLon: null, treEm: null, loaiView: null,
   tenChu: 'Chú Bình', soDienThoai: '0904123330', giaThuong: 1_400_000, giaCuoiTuan: null, anh: [], datPhong: [],
 };
 
@@ -117,7 +116,7 @@ describe('YC10.3 bước 12 · sửa căn tự nhập (S6-02 điền sẵn, GD23
   it('YC10.3-NT8 xóa số chủ căn rồi lưu: gửi soDienThoai null, không nhắc thiếu số', async () => {
     const { dv, onXong } = ve({}, DAU);
     expect(screen.getByRole('heading', { name: 'Sửa thông tin căn' })).toBeInTheDocument();
-    expect(screen.getByLabelText(/^Ngày thường/)).toHaveValue('1.400.000');
+    expect(screen.getByLabelText(/^Đêm thường/)).toHaveValue('1.400.000');
     go(/^Số điện thoại/, '');
     expect(screen.queryByText(/Còn thiếu/)).toBeNull();
     fireEvent.click(nut('Lưu thay đổi'));
@@ -127,7 +126,7 @@ describe('YC10.3 bước 12 · sửa căn tự nhập (S6-02 điền sẵn, GD23
 
   it('YC10.3 bước 12 sửa giá chủ, số phòng ngủ: chỉ gửi ô đã đổi', async () => {
     const { dv } = ve({}, DAU);
-    go(/^Ngày thường/, '1500000');
+    go(/^Đêm thường/, '1500000');
     fireEvent.click(nut('3PN'));
     fireEvent.click(nut('Lưu thay đổi'));
     await waitFor(() => expect(dv.sua).toHaveBeenCalledWith('villa', { giaThuong: 1_500_000, soPhongNgu: 3 }));

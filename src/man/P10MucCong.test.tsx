@@ -149,7 +149,7 @@ describe('YC7.5-NT5 · P10 và S3 cùng một bộ chip', () => {
     cleanup();
 
     const ct: ChiTietCanSale = {
-      canId: 'c1509', maCan: '1509', tenToa: 'ICON40', khuVuc: null, soPhongNgu: 2, soGiuong: 3, loaiView: null, lichDoiLuc: null,
+      canId: 'c1509', maCan: '1509', tenToa: 'ICON40', khuVuc: null, soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: null, lichDoiLuc: null,
       anh: [], chu: { ten: 'Chị Hoa', soDienThoai: null, soCan: 1 }, gioNhan: '14:00', gioTra: '12:00', tu: '2026-10-10', den: '2026-10-12',
       dem: [{ ngay: '2026-10-10', giaChu: 1_300_000, giaBan: 1_700_000 }, { ngay: '2026-10-11', giaChu: 900_000, giaBan: 1_300_000 }],
       tongGiaChu: 2_200_000, tongGiaBan: 3_000_000, mucCong: 400_000, mucCongRieng: null, mucCongMacDinh: 400_000, lamTron50k: false, lich: [],

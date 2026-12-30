@@ -1,7 +1,7 @@
 ---
 id: US54-KB
 us: US54
-rev: 1
+rev: 2
 ---
 # Kịch bản test tay US54 · Tab Căn của sale
 
@@ -11,7 +11,7 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 ### US54-KB1 · Xem tab Căn `[Chính]`
 - **Mục đích:** sale thấy hết căn mình bán được ở một chỗ.
 - **Làm:** Hùng mở tab Căn. Chạm ICON40 1509 dưới Chị Hoa, quay lại. Chạm Green Bay 0812, quay lại. Chạm Villa Tuần Châu.
-- **Mong đợi:** ba nhóm đếm 2, 2 và 1. Dòng chủ nhà có "✓ Cập nhật … trước". Dòng căn ghi "2PN · 3 giường", không có số khách. Căn tự nhập ghi "chưa dùng app", không có "Trống hôm nay". 1509 mở chi tiết căn của chủ nhà; Green Bay 0812 mở màn có ba việc Đặt phòng, Sửa căn và giá, Gửi cho khách.
+- **Mong đợi:** ba nhóm đếm 2, 2 và 1. Dòng chủ nhà có "✓ Cập nhật … trước". Dòng căn ghi "2PN · 3 người lớn", không có số khách. Căn tự nhập ghi "chưa dùng app", không có "Trống hôm nay". 1509 mở chi tiết căn của chủ nhà; Green Bay 0812 mở màn có ba việc Đặt phòng, Sửa căn và giá, Gửi cho khách.
 - **Nguồn:** YC10.1-NT1, YC10.1-NT2, YC10.1-NT3, YC10.1-NT4, YC10.1-NT5
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
@@ -36,3 +36,4 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 - **Nguồn:** YC10.1-NT4, YC10.1-NT6
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
+| r2 | 2026-12-30 | Claude | US70 | Theo app sau họp 30/12/2026 | Các kịch bản có chữ đổi |

@@ -21,9 +21,9 @@ describe('YC10.3 · căn tự nhập', () => {
     expect(dongConThieu({ ...DU, tenChu: '', maCan: '' })).toBe('Còn thiếu: tên chủ nhà, mã căn');
   });
 
-  it('YC10.3-NT2 không giá chủ, không số giường vẫn đủ; "Còn thiếu" không nhắc hai ô đó', () => {
+  it('YC10.3-NT2 không giá chủ, không số khách vẫn đủ; "Còn thiếu" không nhắc hai ô đó', () => {
     expect(dongConThieu(DU)).toBeNull();
-    expect(oThieuTuNhap({ tenChu: '', soDienThoai: '', maCan: '', soPhongNgu: null }).join(' ')).not.toMatch(/giá|giường/);
+    expect(oThieuTuNhap({ tenChu: '', soDienThoai: '', maCan: '', soPhongNgu: null }).join(' ')).not.toMatch(/giá|người lớn/);
   });
 
   it('YC10.3-NT8 form sửa xóa được số chủ căn: không nhắc số điện thoại; không có số thì nút gọi không có link', () => {
@@ -34,7 +34,7 @@ describe('YC10.3 · căn tự nhập', () => {
   });
 
   it('YC10.3-NT3 căn tự nhập ở nhóm CĂN TỰ NHẬP; ô lịch của căn tự nhập ghi "?"', () => {
-    const t = chiaTabCan([{ nhom: 'tu_nhap', canId: 'v', maCan: 'Villa Tuần Châu', tenToa: null, soPhongNgu: 4, soGiuong: null,
+    const t = chiaTabCan([{ nhom: 'tu_nhap', canId: 'v', maCan: 'Villa Tuần Châu', tenToa: null, soPhongNgu: 4, nguoiLon: null, treEm: null,
       loaiView: null, khachDen: null, ketNoiId: null, chuId: null, tenChu: null, chuDaXoa: false, capNhatLuc: null, chuCanTen: 'Chú Bình' }]);
     expect(t.tuNhap.map((c) => c.ten)).toEqual(['Villa Tuần Châu']);
     expect(t.cuaToi).toEqual([]);
@@ -42,10 +42,10 @@ describe('YC10.3 · căn tự nhập', () => {
     expect(chuO('chua_biet', 1_400_000)).toBe('?');
   });
 
-  it('YC10.3-NT5 Loại view đúng danh sách glossary; số giường thì thẻ ghi "2PN · 3 giường"', () => {
+  it('YC10.3-NT5 Loại view đúng danh sách glossary; số khách thì thẻ ghi "2PN · 3 người lớn"', () => {
     expect(CHIP_VIEW.map((v) => [v.ma, v.chu])).toEqual([['bien', 'Biển'], ['thanh_pho', 'Thành phố'], ['nui', 'Núi']]);
-    expect(phuTheTuNhap({ soPhongNgu: 2, soGiuong: 3, loaiView: null })).toBe('2PN · 3 giường');
-    expect(phuTheTuNhap({ soPhongNgu: 2, soGiuong: null, loaiView: null })).toBe('2PN');
+    expect(phuTheTuNhap({ soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: null })).toBe('2PN · 3 người lớn');
+    expect(phuTheTuNhap({ soPhongNgu: 2, nguoiLon: null, treEm: null, loaiView: null })).toBe('2PN');
   });
 
   it('YC10.3-NT6 V1: "20/09 → 22/09", "Trả chủ 2.800.000đ · Thu khách 3.400.000đ", "+600.000đ"', () => {

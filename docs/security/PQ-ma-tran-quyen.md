@@ -3,7 +3,7 @@ id: PQ
 tieu_de: Ma trận quyền
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 5
+rev: 6
 ---
 > Luật chung, sống. Ma trận quyền: nguồn duy nhất cho câu hỏi "ai được thấy, được sửa gì". YC ghi mã ô (PQ5.SALE) ở mục Quyền. Đổi một ô là đổi phân quyền: cần Tùng duyệt và một QD.
 
@@ -51,10 +51,10 @@ Ai cũng chỉ ghi được số của chính mình. Bản Zalo: số lấy từ
 - PQ2.ADMIN: xem (QD7).
 
 ## PQ3 · Thông tin và ảnh căn
-Mã căn, số phòng ngủ, số giường, tòa nhà, loại view, ảnh, mô tả gửi khách.
+Mã căn, số phòng ngủ, số khách tối đa, tòa nhà, loại view, ảnh, mô tả gửi khách.
 - PQ3.CHU: tạo, xem, sửa căn của mình; tải và xóa ảnh căn của mình (YC3, YC4). Xóa căn là ẩn căn (YC3.6). Không đọc, không ghi căn của chủ nhà khác.
 - PQ3.SALE: xem các căn được chia sẻ, dùng khi gửi khách (YC3, YC4, YC7, YC8). Được chia sẻ "tất cả căn" thì căn mới tự vào (YC6.7, QD8); chỉ được vài căn thì chỉ các căn đó (YC6.6). Không sửa. Bị ngừng: không xem căn nữa; đặt phòng cũ vẫn ghi tên căn (QD7).
-- PQ3.LINK: có link mời hợp lệ thì A10 thấy tên chủ nhà, số căn, mỗi căn có ảnh, mã căn, số phòng ngủ, số giường, loại view; không có giá (QD8, QD7). Không có link, link sai, hết hạn hay đã thu hồi thì không thấy gì (QD8). Ảnh căn không mở được bằng đường dẫn trực tiếp khi không có quyền.
+- PQ3.LINK: có link mời hợp lệ thì A10 thấy tên chủ nhà, số căn, mỗi căn có ảnh, mã căn, số phòng ngủ, số khách tối đa, loại view; không có giá (QD8, QD7). Không có link, link sai, hết hạn hay đã thu hồi thì không thấy gì (QD8). Ảnh căn không mở được bằng đường dẫn trực tiếp khi không có quyền.
 - PQ3.CTV: không áp dụng ở bản đầu (YC14).
 - PQ3.KHACH: chỉ phần sale gửi qua Zalo (YC8.1). Không gọi API.
 - PQ3.ADMIN: xem (QD7).
@@ -240,3 +240,4 @@ Người dùng xóa tài khoản, server xóa số điện thoại và đánh d�
 | 3 | 2026-11-19 | Claude (QD25) | PQ10.SALE: trả lời PQ10-H1 theo YC9-H3, YC9-H4. |
 | 4 | 2026-11-20 | Claude (QD25) | PQ2.SALE, PQ17.SALE: trả lời PQ2-H1, PQ17-H1 theo YC10-H1, YC10-H6. |
 | 5 | 2026-11-21 | Claude (QD25) | PQ21.SALE: trả lời PQ21-H1, sale không có quyền ở trang quản trị. |
+| 6 | 2026-12-30 | Claude (Tùng chốt) | PQ3: số khách tối đa thay số giường (US70). |

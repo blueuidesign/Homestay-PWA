@@ -1,7 +1,7 @@
 ---
 id: US12-KB
 us: US12
-rev: 1
+rev: 2
 ---
 # Kịch bản test tay US12 · Đặt phòng sắp tới
 
@@ -27,7 +27,7 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 ### US12-KB3 · Chưa có đặt phòng sắp tới `[Biên]`
 - **Chuẩn bị:** tài khoản chủ nhà mới có căn nhưng chưa có đặt phòng.
 - **Làm:** mở tab Lịch, kéo xuống.
-- **Mong đợi:** "Chưa có đặt phòng sắp tới. Bấm "+ Đặt phòng" để ghi khách đầu tiên."
+- **Mong đợi:** "Chưa có đặt phòng sắp tới. Bấm "Đặt phòng" để ghi khách đầu tiên."
 - **Nguồn:** YC2.4 bước 16
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
@@ -38,3 +38,4 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 - **Nguồn:** YC2.4 (YC2-H3)
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
+| r2 | 2026-12-30 | Claude | US73 | Theo app sau họp 30/12/2026 | Các kịch bản có chữ đổi |

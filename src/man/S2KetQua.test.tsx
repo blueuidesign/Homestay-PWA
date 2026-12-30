@@ -63,7 +63,8 @@ describe('YC7.3 · S2 kết quả danh sách', () => {
   it('YC7.3-NT7 thẻ căn hiện ảnh đại diện; căn không có ảnh để ô trống', async () => {
     const docAnh = vi.fn(async () => new Map([['1509', 'https://anh.vidu.test/1509.jpg']]));
     await moKetQua({ ...dv(), docAnh });
-    expect(docAnh).toHaveBeenCalledWith(KQ.can.map((c) => c.canId));
+    // Ảnh đọc trong effect sau khi danh sách đã hiện, nên phải chờ; so ngay thì máy CI chậm sẽ đỏ.
+    await waitFor(() => expect(docAnh).toHaveBeenCalledWith(KQ.can.map((c) => c.canId)));
     const the = (id: string) => document.querySelector(`[data-can="${id}"]`)!;
     await waitFor(() => expect(the('1509').querySelector('img')).toHaveAttribute('src', 'https://anh.vidu.test/1509.jpg'));
     expect(the('3402').querySelector('img')).toBeNull();

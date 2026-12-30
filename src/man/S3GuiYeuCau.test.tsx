@@ -12,7 +12,7 @@ import { S3GuiYeuCau } from './S3GuiYeuCau';
 afterEach(cleanup);
 
 const CT: ChiTietCanSale = {
-  canId: 'c1509', maCan: '1509', tenToa: 'ICON40', khuVuc: 'Bãi Cháy', soPhongNgu: 2, soGiuong: 3, loaiView: 'bien',
+  canId: 'c1509', maCan: '1509', tenToa: 'ICON40', khuVuc: 'Bãi Cháy', soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: 'bien',
   lichDoiLuc: null, anh: [], chu: { ten: 'Chị Hoa', soDienThoai: '0900000001', soCan: 2 }, gioNhan: '14:00', gioTra: '12:00',
   tu: '2026-10-10', den: '2026-10-12',
   dem: [{ ngay: '2026-10-10', giaChu: 1_300_000, giaBan: 1_500_000 }, { ngay: '2026-10-11', giaChu: 900_000, giaBan: 1_100_000 }],

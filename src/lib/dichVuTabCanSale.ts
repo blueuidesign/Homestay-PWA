@@ -31,7 +31,7 @@ export function docDong(d: Rpc): DongTabCan | null {
   if (d.nhom !== 'cua_toi' && d.nhom !== 'nguon' && d.nhom !== 'tu_nhap') return null;
   return {
     nhom: d.nhom, canId: chu(d.can_id), maCan: chu(d.ma_can), tenToa: chu(d.ten_toa),
-    soPhongNgu: so(d.so_phong_ngu), soGiuong: so(d.so_giuong), loaiView: chu(d.loai_view), khachDen: chu(d.khach_den),
+    soPhongNgu: so(d.so_phong_ngu), nguoiLon: so(d.nguoi_lon), treEm: so(d.tre_em), loaiView: chu(d.loai_view), khachDen: chu(d.khach_den),
     ketNoiId: chu(d.ket_noi_id), chuId: chu(d.chu_id), tenChu: chu(d.ten_chu), chuDaXoa: d.chu_da_xoa_tai_khoan === true,
     capNhatLuc: chu(d.cap_nhat_luc), chuCanTen: chu(d.chu_can_ten),
   };
@@ -41,7 +41,7 @@ export function docDong(d: Rpc): DongTabCan | null {
 export function docChiTietCanCuaToi(d: Rpc): ChiTietCanCuaToi {
   return {
     canId: String(d.can_id), maCan: String(d.ma_can ?? ''), tenToa: chu(d.ten_toa), soPhongNgu: so(d.so_phong_ngu),
-    soGiuong: so(d.so_giuong), loaiView: chu(d.loai_view),
+    nguoiLon: so(d.nguoi_lon), treEm: so(d.tre_em), loaiView: chu(d.loai_view),
     anh: Array.isArray(d.anh) ? (d.anh as unknown[]).filter((x): x is string => typeof x === 'string') : [],
     dem: (Array.isArray(d.dem) ? (d.dem as Rpc[]) : [])
       .filter((x) => x.o === 'kin' || x.o === 'trong')

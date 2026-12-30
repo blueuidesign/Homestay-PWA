@@ -11,6 +11,8 @@ export type DongLichSale = {
   dem: Ngay; o: 'kin' | 'trong' | 'ban' | 'chua_biet'; giaBan: number | null;
   /** YC7.1-NT9: tên của chính sale khi đêm kín là đặt phòng của mình; đêm người khác đặt thì không có. */
   tenSale?: string | null;
+  /** Số khách tối đa của căn (YC3.4), để lọc (YC7.1 bước 7a). */
+  nguoiLon?: number | null; treEm?: number | null;
 };
 
 /** Một ô ngày trên S1. */
@@ -59,7 +61,7 @@ export function tenHang(d: Pick<DongLichSale, 'maCan' | 'tenToa'>): string {
 /** YC7.1 bước 3, 4: dòng phụ. Căn của tôi "2PN · view biển"; nguồn "Chị Hoa · 1PN"; tự nhập "Chú Bình · tự nhập". */
 export function phuHang(d: Pick<DongLichSale, 'nhom' | 'tenChu' | 'soPhongNgu' | 'loaiView'>): string {
   if (d.nhom === 'tu_nhap') return [d.tenChu?.trim(), 'tự nhập'].filter(Boolean).join(' · ');
-  if (d.nhom === 'cua_toi') return dongThongTin({ soPhongNgu: d.soPhongNgu, soGiuong: null, loaiView: d.loaiView, tenToa: null });
+  if (d.nhom === 'cua_toi') return dongThongTin({ soPhongNgu: d.soPhongNgu, nguoiLon: null, treEm: null, loaiView: d.loaiView, tenToa: null });
   return [d.tenChu?.trim(), d.soPhongNgu != null ? chuPhongNgu(d.soPhongNgu) : null].filter(Boolean).join(' · ');
 }
 

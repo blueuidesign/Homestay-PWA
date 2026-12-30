@@ -1,18 +1,17 @@
 // S6-02 · Thêm căn tự nhập (YC10.3 bước 1 đến 7, YC10.3-NT1, NT2, NT4, NT5, QT6.3, QT5.5, QT5.6, PQ14.SALE, HV1, HV2, HV8).
 // Cũng là form sửa căn tự nhập (YC10.3 bước 12, YC10-H7, giả định GD23): điền sẵn, nút "Lưu thay đổi", xóa được số chủ căn (QD11).
-// Tòa nhà: chip tòa, "+ Tòa khác" như YC3.4 (CN5A1bChonToa). Ảnh: như YC3.3 (MucAnhCan, tối đa 12). Kiểu ô dùng S_FORM_CAN.
+// Tòa nhà: danh sách xổ xuống như YC3.4 (CN5A1bChonToa). Ảnh: như YC3.3 (MucAnhCan, tối đa 12). Kiểu ô dùng S_FORM_CAN.
 import { useCallback, useState } from 'react';
 import { NutGhi, THOI_GIAN_CHO_LOI_MS } from '../chung/dangTai';
-import { CAU_CHUA_TAI, CAU_LOI_CHUNG, DaiMatKetNoi, LoiNguoiDung } from '../chung/matKetNoi';
+import { CAU_LOI_CHUNG, DaiMatKetNoi, LoiNguoiDung } from '../chung/matKetNoi';
 import { useToast } from '../chung/Toast';
 import { cauBoAnh } from '../lib/anh';
-import { CAU_GIA_CHU, CAU_GIAI_THICH, CAU_SO_GIUONG, dongConThieu } from '../lib/canTuNhap';
+import { CAU_GIA_CHU, CAU_GIAI_THICH, dongConThieu } from '../lib/canTuNhap';
 import type { ChiTietCanTuNhap, DichVuCanTuNhap, SuaCanTuNhap } from '../lib/dichVuCanTuNhap';
-import { CAU_MAT_MANG, CHIP_PHONG_NGU, CHIP_VIEW, docSoGiuong } from '../lib/kiemCan';
+import { CAU_MAT_MANG, CHIP_PHONG_NGU, CHIP_VIEW, docSoKhach, kiemSoKhach } from '../lib/kiemCan';
 import { docSoTienGo, vietSo } from '../lib/tien';
-import { CHIP_TOA_KHAC, xepChipToa } from '../lib/toaNha';
-import { KhungXam } from '../chung/dangTai';
 import { CN5A1bChonToa } from './CN5A1bChonToa';
+import { OSoKhach } from './OSoKhach';
 import { choToiDa, laLoiMang, LoiHetGio, S_FORM_CAN as S } from './CN5A1ThemCan';
 import { MucAnhCan, useAnhCan } from './MucAnhCan';
 import { useDanhSachToa } from './MucThemCan';
@@ -78,13 +77,10 @@ export function S602ThemCanTuNhap(props: {
   const [toaNhaId, datToa] = useState<string | null>(dau?.toaNhaId ?? null);
   const [soPhongNgu, datSoPhongNgu] = useState<number | null>(dau?.soPhongNgu ?? null);
   const [loaiView, datView] = useState<string | null>(dau?.loaiView ?? null);
-  const [soGiuongChu, datSoGiuong] = useState(dau?.soGiuong != null ? String(dau.soGiuong) : '');
+  const [nguoiLonChu, datNguoiLon] = useState(dau?.nguoiLon != null ? String(dau.nguoiLon) : '');
+  const [treEmChu, datTreEm] = useState(dau?.treEm != null ? String(dau.treEm) : '');
   const [giaThuongChu, datGiaThuong] = useState(giaChu(dau?.giaThuong));
   const [giaCuoiTuanChu, datGiaCuoiTuan] = useState(giaChu(dau?.giaCuoiTuan));
-  const [khac, datKhac] = useState(false);
-  const [chuToa, datChuToa] = useState('');
-  const [dangThemToa, datDangThemToa] = useState(false);
-  const [loiToa, datLoiToa] = useState<string | null>(null);
   const [cauLoi, datCauLoi] = useState<string | null>(null);
   const dsToa = useDanhSachToa(dv?.layToa, true);
   const baoLoi = useCallback((cau: string) => hienToast(cau, 'loi'), [hienToast]);
@@ -98,28 +94,25 @@ export function S602ThemCanTuNhap(props: {
     dat(n == null ? '' : vietSo(n));
   };
 
-  const soGiuong = docSoGiuong(soGiuongChu);
-  const loiSoGiuong = soGiuong != null && (!Number.isInteger(soGiuong) || soGiuong < 1 || soGiuong > 50) ? 'Số giường từ 1 đến 50' : null;
+  const nguoiLon = docSoKhach(nguoiLonChu);
+  const treEm = docSoKhach(treEmChu);
+  const loiKhach = kiemSoKhach(nguoiLon, treEm);
+  const khachSai = !!(loiKhach.nguoiLon || loiKhach.treEm);
   const conThieu = dongConThieu({ tenChu, soDienThoai, maCan, soPhongNgu }, !laSua);
   const dongDuoi = anh.soDangTai > 0 ? `Đang tải ${anh.soDangTai} ảnh. Chờ tải xong mới lưu được.` : conThieu;
-  const chip = dsToa.toa ? xepChipToa(dsToa.toa.ds, dsToa.toa.daDung, toaNhaId) : [];
 
-  const themToa = async (ten: string) => {
-    datDangThemToa(true);
-    datLoiToa(null);
+  const themToa = async (ten: string): Promise<string | null> => {
     try {
       if (!dv?.themToa) throw new LoiHetGio('chưa nối database');
       const id = await choToiDa(dv.themToa(ten), THOI_GIAN_CHO_LOI_MS);
       const cu = dsToa.toa;
       if (cu && !cu.ds.some((t) => t.id === id)) dsToa.datToa({ ...cu, ds: [...cu.ds, { id, ten, khuVuc: null, home247: false }] });
       datToa(id);
-      datKhac(false);
-      datChuToa('');
+      return null;
     } catch (e) {
-      if (e instanceof LoiNguoiDung) datLoiToa(e.message);
-      else hienToast(laLoiMang(e) ? CAU_MAT_MANG : CAU_LOI_CHUNG, 'loi');
-    } finally {
-      datDangThemToa(false);
+      if (e instanceof LoiNguoiDung) return e.message;
+      hienToast(laLoiMang(e) ? CAU_MAT_MANG : CAU_LOI_CHUNG, 'loi');
+      return null;
     }
   };
 
@@ -127,7 +120,7 @@ export function S602ThemCanTuNhap(props: {
   const giaCuoiTuan = docSoTienGo(giaCuoiTuanChu) ?? null;
 
   const ghi = async () => {
-    if (conThieu || loiSoGiuong || anh.soDangTai > 0) return;
+    if (conThieu || khachSai || anh.soDangTai > 0) return;
     if (anh.soLoi > 0) { datCauLoi(`${anh.soLoi} ảnh chưa tải được. Bấm Thử lại hoặc bỏ ảnh đó.`); return; }
     datCauLoi(null);
     try {
@@ -142,7 +135,8 @@ export function S602ThemCanTuNhap(props: {
         if (toaNhaId !== dau.toaNhaId) s.toaNhaId = toaNhaId;
         if (soPhongNgu !== dau.soPhongNgu && soPhongNgu != null) s.soPhongNgu = soPhongNgu;
         if (loaiView !== dau.loaiView) s.loaiView = loaiView;
-        if (soGiuong !== dau.soGiuong) s.soGiuong = soGiuong;
+        if (nguoiLon !== dau.nguoiLon) s.nguoiLon = nguoiLon;
+        if (treEm !== dau.treEm) s.treEm = treEm;
         if (giaThuong !== dau.giaThuong) s.giaThuong = giaThuong;
         if (giaCuoiTuan !== dau.giaCuoiTuan) s.giaCuoiTuan = giaCuoiTuan;
         const idAnh = anh.idDaTai;
@@ -152,7 +146,7 @@ export function S602ThemCanTuNhap(props: {
       } else {
         const id = await choToiDa(dv.tao({
           tenChu: tenChu.trim(), soDienThoai: soDienThoai.trim(), maCan: maCan.trim(), soPhongNgu: soPhongNgu!, clientId,
-          toaNhaId, loaiView, soGiuong, giaThuong, giaCuoiTuan, anh: anh.idDaTai,
+          toaNhaId, loaiView, nguoiLon, treEm, giaThuong, giaCuoiTuan, anh: anh.idDaTai,
         }), THOI_GIAN_CHO_LOI_MS);
         props.onXong(id);
       }
@@ -186,46 +180,20 @@ export function S602ThemCanTuNhap(props: {
         <section style={S.the} aria-label="Căn">
           <h2 style={{ ...S.nhan, margin: 0, color: 'var(--ink)' }}>Căn</h2>
           <OChu id="s602-ma" nhan="Mã căn" batBuoc giaTri={maCan} onDoi={datMaCan} goiY="VD: 1509 hoặc Villa Tuần Châu" />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }} role="group" aria-labelledby="s602-toa">
-            <span id="s602-toa" style={S.nhan}>Tòa nhà</span>
-            {dsToa.toa ? (
-              <div style={S.hangChip}>
-                {chip.map((t) => (
-                  <button key={t.id} type="button" aria-pressed={toaNhaId === t.id}
-                          style={toaNhaId === t.id ? { ...S.chip, ...S.chipChon } : S.chip}
-                          onClick={() => { datKhac(false); datToa(toaNhaId === t.id ? null : t.id); }}>
-                    {t.ten}
-                  </button>
-                ))}
-                <button type="button" aria-pressed={khac} style={khac ? { ...S.chip, ...S.chipChon } : S.chip} onClick={() => datKhac((k) => !k)}>
-                  {CHIP_TOA_KHAC}
-                </button>
-              </div>
-            ) : dsToa.loi ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }} role="alert">
-                <span style={S.phu}>{CAU_CHUA_TAI}</span>
-                <button type="button" className="hh-btn hh-btn--text hh-btn--inline" onClick={() => void dsToa.tai()}>Thử lại</button>
-              </div>
-            ) : <KhungXam soDong={1} />}
-          </div>
-          {khac && dsToa.toa && (
-            <CN5A1bChonToa ds={dsToa.toa.ds} chu={chuToa} onDoiChu={(v) => { datChuToa(v); datLoiToa(null); }}
-                           onChon={(id) => { datToa(id); datKhac(false); datChuToa(''); }} onThemMoi={(ten) => void themToa(ten)}
-                           dangThem={dangThemToa} loi={loiToa} />
-          )}
+          <CN5A1bChonToa toa={dsToa.toa} loiTai={dsToa.loi} onTaiLai={() => void dsToa.tai()} toaNhaId={toaNhaId}
+                         onChon={datToa} onThemToa={themToa} />
           <HangChip id="s602-pn" nhan="Số phòng ngủ" batBuoc ds={CHIP_PHONG_NGU.map((c) => ({ ma: c.so, chu: c.chu }))}
                     chon={soPhongNgu} onChon={(v) => { if (v != null) datSoPhongNgu(v); }} />
           <HangChip id="s602-view" nhan="Loại view" ds={CHIP_VIEW.map((c) => ({ ma: c.ma as string, chu: c.chu }))}
                     chon={loaiView} onChon={datView} boChon />
-          <OChu id="s602-giuong" nhan="Số giường" giaTri={soGiuongChu} onDoi={datSoGiuong} so goiY="VD: 3" />
-          {loiSoGiuong ? <p style={S.loi} role="alert">⚠️ {loiSoGiuong}</p> : <span style={S.phu}>{CAU_SO_GIUONG}</span>}
+          <OSoKhach nguoiLon={nguoiLonChu} onDoiNguoiLon={datNguoiLon} treEm={treEmChu} onDoiTreEm={datTreEm} loi={loiKhach} />
         </section>
 
         <section style={S.the} aria-label="Giá chủ nhà mỗi đêm">
           <h2 style={{ ...S.nhan, margin: 0, color: 'var(--ink)' }}>Giá chủ nhà mỗi đêm</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            <OChu id="s602-gia-thuong" nhan="Ngày thường" giaTri={giaThuongChu} onDoi={doiGia(datGiaThuong)} so goiY="VD: 1.400.000" />
-            <OChu id="s602-gia-cuoi" nhan="Cuối tuần" giaTri={giaCuoiTuanChu} onDoi={doiGia(datGiaCuoiTuan)} so goiY="VD: 1.600.000" />
+            <OChu id="s602-gia-thuong" nhan="Đêm thường" giaTri={giaThuongChu} onDoi={doiGia(datGiaThuong)} so goiY="VD: 1.400.000" />
+            <OChu id="s602-gia-cuoi" nhan="Đêm cuối tuần" giaTri={giaCuoiTuanChu} onDoi={doiGia(datGiaCuoiTuan)} so goiY="VD: 1.600.000" />
           </div>
           <span style={S.phu}>{CAU_GIA_CHU}</span>
         </section>
@@ -238,7 +206,7 @@ export function S602ThemCanTuNhap(props: {
       <div style={S.thanhDuoi}>
         {dongDuoi && <span style={S.dongTT} role="status">{dongDuoi}</span>}
         <NutGhi chu={laSua ? 'Lưu thay đổi' : 'Thêm căn'} chuDangGhi="Đang lưu…" onGhi={ghi}
-                disabled={!!conThieu || !!loiSoGiuong || anh.soDangTai > 0} />
+                disabled={!!conThieu || khachSai || anh.soDangTai > 0} />
       </div>
     </div>
   );

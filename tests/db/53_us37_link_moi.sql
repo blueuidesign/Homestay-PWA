@@ -4,7 +4,7 @@
 --                                  Trả (ma, so_lan_gui, het_han_luc).
 --   fn_doi_link_moi()              ghi, chủ nhà: thu hồi link mời đang dùng (YC6-H10). Lần lấy sau tạo link mới.
 --   fn_xem_link_moi(ma)            đọc, anon và authenticated: jsonb {trang_thai: hop_le | khong_dung_duoc | het_han,
---                                  ten_chu, so_can, can: [{ma_can, so_phong_ngu, so_giuong, loai_view, ten_toa, anh}],
+--                                  ten_chu, so_can, can: [{ma_can, so_phong_ngu, nguoi_lon, loai_view, ten_toa, anh}],
 --                                  da_them, cua_minh, sai_vai}. Không có giá. Link hỏng chỉ có trang_thai.
 --                                  Mỗi địa chỉ (x-forwarded-for) tối đa 30 lần một phút, lần sau P0001.
 --   fn_them_lich_link_moi(ma)      ghi, sale: tạo kết nối đã kết nối, nguồn link mời, tất cả căn, cọc bật. Trả 'da_them',
@@ -13,11 +13,11 @@
 --   Kho ảnh: ảnh căn của link hợp lệ đọc được khi gửi header x-link-moi = mã link (anon và authenticated).
 select t.fixture();
 
--- Anh Tuấn có 2 căn: Sapphire 1103 (3PN · 2 giường · view thành phố), À La Carte 2208 (1PN · 1 giường · view biển),
+-- Anh Tuấn có 2 căn: Sapphire 1103 (3PN · 2 người lớn · view thành phố), À La Carte 2208 (1PN · 1 người lớn · view biển),
 -- và một căn đã xóa (không vào xem trước). Mỗi căn một ảnh.
 insert into public.toa_nha (id, ten, home247_dat_san) values ('00000000-0000-0000-0002-000000002208', 'À La Carte', true);
 update public.can set loai_view = 'view thành phố' where id = t.can('1103');
-insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, so_giuong, loai_view, toa_nha_id)
+insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, nguoi_lon, loai_view, toa_nha_id)
 values ('00000000-0000-0000-0001-000000002208', t.id('tuan'), 'co_lich', '2208', 1, 1, 'view biển',
         '00000000-0000-0000-0002-000000002208');
 insert into public.can (id, nguoi_giu, loai, ma_can, an_luc)
@@ -103,7 +103,7 @@ select t.bang(t.gt($$public.fn_xem_link_moi(pg_temp.ma('tuan1'))->>'ten_chu'$$),
 select t.bang(t.gt($$public.fn_xem_link_moi(pg_temp.ma('tuan1'))->>'so_can'$$), '2',
               'YC6.3-NT2 chưa đăng nhập: "2 căn" (căn đã xóa không tính)');
 select t.bang(t.gt($$(select string_agg(c->>'ten_toa' || ' ' || (c->>'ma_can') || ':' || (c->>'so_phong_ngu') || 'PN:'
-                                       || (c->>'so_giuong') || ':' || (c->>'loai_view') || ':' || coalesce(c->>'anh', '-'),
+                                       || (c->>'nguoi_lon') || ':' || (c->>'loai_view') || ':' || coalesce(c->>'anh', '-'),
                                        ',' order by c->>'ma_can')
                       from jsonb_array_elements(public.fn_xem_link_moi(pg_temp.ma('tuan1'))->'can') c)$$),
               'Sapphire 1103:3PN:2:view thành phố:' || t.id('tuan') || '/anh-1103.jpg,'

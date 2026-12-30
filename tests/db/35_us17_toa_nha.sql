@@ -1,4 +1,4 @@
--- US17 · Tòa nhà, loại view, số giường, mô tả (YC3.4). Lệnh thêm tòa fn_them_toa, cột khu_vuc của toa_nha.
+-- US17 · Tòa nhà, loại view, số người lớn, mô tả (YC3.4). Lệnh thêm tòa fn_them_toa, cột khu_vuc của toa_nha.
 -- YC3.4-NT3, NT4, QT6.3, YC3 "Ai được làm gì" (danh sách tòa), YC3 "Dữ liệu" (tên tòa không trùng, giả định GD21).
 -- Viết trước migration (US17-TA1, CL14.5): task sau không sửa file này.
 select t.fixture();

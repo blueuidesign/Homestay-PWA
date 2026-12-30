@@ -32,7 +32,7 @@ insert into public.toa_nha (id, ten, home247_dat_san) values
 update public.toa_nha set khu_vuc = 'Bãi Cháy' where id = '00000000-0000-4000-8000-000000000504';
 
 -- DLM.3
-insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, so_giuong, loai_view, toa_nha_id,
+insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, nguoi_lon, loai_view, toa_nha_id,
                         chu_can_ten, chu_can_sdt, gia_chu_thuong, gia_chu_cuoi_tuan) values
   ('00000000-0000-4000-8000-000000000101', '00000000-0000-4000-8000-000000000001', 'co_lich', '1509', 2, 3, 'bien', '00000000-0000-4000-8000-000000000501', null, null, null, null),
   ('00000000-0000-4000-8000-000000000102', '00000000-0000-4000-8000-000000000001', 'co_lich', '3402', null, null, null, null, null, null, null, null),

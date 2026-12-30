@@ -5,7 +5,7 @@ import type { Ngay } from './ngay';
 
 /** Một khối ở S5: chữ do database soạn, ảnh là đường dẫn có hạn 1 giờ (10 ảnh đầu), soAnh là tổng số ảnh của căn. */
 export type CanGuiKhach = {
-  canId: string; maCan: string; tenToa: string | null; soPhongNgu: number | null; soGiuong: number | null;
+  canId: string; maCan: string; tenToa: string | null; soPhongNgu: number | null; nguoiLon: number | null; treEm: number | null;
   chu: string; soAnh: number; anh: string[]; tongGiaBan: number | null;
 };
 

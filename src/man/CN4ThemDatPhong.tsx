@@ -14,6 +14,8 @@ import { KhungXam, NutGhi } from '../chung/dangTai';
 import { DaiMatKetNoi, LoiNguoiDung, ManChuaTai } from '../chung/matKetNoi';
 import { CAU_KHOI_PHUC, useQuayLaiTuNen } from '../chung/nhap';
 import { LoiHetPhien } from '../chung/phien';
+import { HoiNgayQua } from '../chung/HoiNgayQua';
+import { TamDuoi } from '../chung/TamDuoi';
 import { useToast } from '../chung/Toast';
 import {
   chipCuaSoDem, chipNguoiDat, chipNguoiDatHienTai, demTrongDauTien, docBanNhapDatPhong, ghiBanNhapDatPhong, kiemNgay, loiTienCoc, loiTienPhong,
@@ -27,6 +29,7 @@ import { CAU_CHI_GUI_NGAY, CAU_DA_GUI_XIN, CHU_GUI_XIN } from '../lib/doiNgay';
 import { homNay as homNayVN, laNgay, type Ngay } from '../lib/ngay';
 import { CN4NguoiDat } from './CN4NguoiDat';
 import { CN4TienPhong } from './CN4TienPhong';
+import { FormSale } from './FormSale';
 import { Icon } from './TabChu';
 import './CN1LichThang.css';
 import './CN4ThemDatPhong.css';
@@ -114,6 +117,10 @@ export function CN4ThemDatPhong(props: {
   /** Hôm nay theo giờ Việt Nam; test truyền ngày cố định. */
   homNay?: Ngay;
   onDong: () => void;
+  /** YC5.2 bước 5a, YC6.2 bước 4: thêm sale ngay trong form. */
+  themSaleTay?: (ten: string, so: string) => Promise<string>;
+  /** YC10.1-NT13: sale ghi đặt phòng cho căn của mình thì không có danh sách sale riêng, nên không có "+ Sale mới". */
+  khongThemSale?: boolean;
   /** YC5.3 bước 10: lưu được; ManChu về tab Lịch với toast "Đã thêm đặt phòng <người đặt> · <căn>". */
   onDaLuu?: (v: { nguoiDat: string; maCan: string; canId: string; ngayNhan: Ngay }) => void;
   /** HV7 bước 2: làm mới phiên không được; nháp đã ghi, App đưa về đăng nhập rồi quay lại đúng địa chỉ này. */
@@ -153,6 +160,8 @@ export function CN4ThemDatPhong(props: {
   // YC5.3 bước 11: database từ chối vì trùng đêm; dòng kiểm đỏ tới khi đổi căn hay ngày.
   const [loiTrung, datLoiTrung] = useState(false);
   const daSua = useRef(dau.khoiPhuc);
+  // YC5.1 bước 2 (Tùng 30/12/2026): ngày người dùng tự chọn (hay chạm ở lịch, hay của nháp, của đơn đang sửa) thì đổi căn không đụng tới.
+  const daChonNgay = useRef(!!dau.ngayNhan);
 
   const canIds = (props.ds ?? []).map((c) => c.id);
   const { ds: datPhong, loi, tai } = useDatPhong(props.dv, canIds);
@@ -180,8 +189,18 @@ export function CN4ThemDatPhong(props: {
   const soDem = laNgay(ngayNhan) && laNgay(ngayTra) ? soDemGiua(ngayNhan, ngayTra) : null;
   const chipSang: ChipDem = tuyChon ? 'tuy-chon' : chipCuaSoDem(soDem);
 
-  // YC5.1 bước 2: đổi căn giữ ngày; dòng kiểm tự chạy lại.
-  const chonCan = (id: string) => { daSua.current = true; datLoiTrung(false); datCanId(id); };
+  // YC5.1 bước 2, YC5.1-NT7, NT8: chưa tự chọn ngày thì đổi căn dời ngày nhận về chỗ trống gần nhất của căn mới, giữ số đêm;
+  // đã tự chọn thì giữ ngày, dòng kiểm tự chạy lại.
+  const chonCan = (id: string) => {
+    daSua.current = true;
+    datLoiTrung(false);
+    datCanId(id);
+    if (daChonNgay.current || !datPhong) return;
+    const n = soDem && soDem > 0 ? soDem : 1;
+    const nhan = demTrongDauTien(datPhong, id, homNay, n);
+    datNgayNhan(nhan);
+    datNgayTra(ngayTraTheoSoDem(nhan, n));
+  };
   // YC5.1 bước 3: chip số đêm đặt ngày trả; "Tùy chọn" mở ô ngày trả.
   const chonDem = (c: ChipDem) => {
     daSua.current = true;
@@ -194,12 +213,13 @@ export function CN4ThemDatPhong(props: {
   // YC5.1 bước 3b: đổi ngày nhận giữ số đêm đang chọn, dời ngày trả theo.
   const doiNhan = (v: string) => {
     daSua.current = true;
+    daChonNgay.current = true;
     datLoiTrung(false);
     datNgayNhan(v);
     if (laNgay(v)) datNgayTra(ngayTraTheoSoDem(v, soDem && soDem > 0 ? soDem : 1));
   };
   // YC5.1 bước 3: đổi ngày trả bằng tay thì chip tương ứng tự sáng.
-  const doiTra = (v: string) => { daSua.current = true; datLoiTrung(false); datTuyChon(false); datNgayTra(v); };
+  const doiTra = (v: string) => { daSua.current = true; daChonNgay.current = true; datLoiTrung(false); datTuyChon(false); datNgayTra(v); };
   // HV3 bước 5: bỏ form thì xóa nháp.
   const dong = () => { if (!sua) xoaBanNhapDatPhong(); props.onDong(); };
 
@@ -220,15 +240,27 @@ export function CN4ThemDatPhong(props: {
   }, [props.dv, sua]);
   // YC5.6 bước 24, YC5-H5: form sửa chỉ có chip người đặt hiện tại, đã chọn.
   const chipSua = useMemo(() => (sua ? chipNguoiDatHienTai(sua) : null), [sua]);
-  const chips = chipSua ? [chipSua] : nguoi && chipNguoiDat(nguoi.sale, nguoi.tenKhach);
+  const chips = chipSua ? [chipSua]
+    : nguoi && chipNguoiDat(nguoi.sale, nguoi.tenKhach).filter((c) => !props.khongThemSale || c.loai !== 'sale-moi');
   // Bước 5: chưa chip nào được chọn.
   const [chon, datChon] = useState<string | null>(chipSua?.khoa ?? null);
   const [tenKhach, datTenKhach] = useState(sua?.saleId ? '' : sua?.tenKhach ?? '');
   const [sdtKhach, datSdtKhach] = useState(sua?.saleId ? '' : sua?.sdtKhach ?? '');
   const chipChon = chips?.find((c) => c.khoa === chon);
+  const [moThemSale, datMoThemSale] = useState(false);
+  // YC5.2 bước 5a, YC5.2-NT14: sale vừa thêm chưa có tài khoản nên chưa đứng tên đặt phòng được (fn_tao_booking đòi sale đang
+  // kết nối). Tên, số của sale ghi ở phần tên khách của chủ nhà để vẫn biết ai đặt; các ô khác của form giữ nguyên.
+  const daThemSale = (ten: string, so: string) => {
+    datNguoi((n) => ({ sale: n?.sale ?? [], tenKhach: [ten, ...(n?.tenKhach ?? [])] }));
+    datChon(`khach:${ten}`);
+    datTenKhach(ten);
+    datSdtKhach(so);
+    datMoThemSale(false);
+    hienToast(`Đã thêm ${ten}`);
+  };
   const laKhachLe = chipChon?.loai === 'le' || chipChon?.loai === 'khach';
   const chonNguoi = (c: ChipNguoiDat) => {
-    if (c.loai === 'sale-moi') { hienToast('Sẽ có ở bản sau'); return; } // YC6: thêm sale mới
+    if (c.loai === 'sale-moi') { datMoThemSale(true); return; } // YC5.2 bước 5a
     datChon(c.khoa);
     if (c.loai === 'le') datTenKhach(''); // bước 6: khách lẻ không tên
     if (c.loai === 'khach') datTenKhach(c.ten); // bước 6b: ô tên điền sẵn tên đã dùng
@@ -357,6 +389,11 @@ export function CN4ThemDatPhong(props: {
     });
   };
 
+  // YC5.3 bước 9a, YC5.3-NT8: ngày nhận đã qua vẫn ghi bù được, nhưng hỏi lại. Form sửa chỉ hỏi khi đổi ngày.
+  const [hoiNgayQua, datHoiNgayQua] = useState(false);
+  const ngayQua = laNgay(ngayNhan) && ngayNhan < homNay && (!sua || ngayNhan !== sua.ngayNhan);
+  const bamLuu = async () => { if (ngayQua) datHoiNgayQua(true); else await luu(); };
+
   let dongKiem;
   if (loiTrung) dongKiem = <p className="cn4-kiem cn4-kiem--do" role="alert">{CAU_TRUNG_DEM}</p>;
   else if (loi) dongKiem = <ManChuaTai onThuLai={() => void tai()} />;
@@ -389,28 +426,31 @@ export function CN4ThemDatPhong(props: {
           )}
         </div>
 
-        <div className="cn4-dem" role="group" aria-label="Số đêm">
-          {CHIP_DEM.map((c) => (
-            <button key={c.chu} type="button" role="checkbox" aria-checked={chipSang === c.gt}
-                    className={'hh-check' + (chipSang === c.gt ? ' hh-check--on' : '')} onClick={() => chonDem(c.gt)}>
-              <span className="hh-check__box" aria-hidden="true" /><span>{c.chu}</span>
-            </button>
-          ))}
-        </div>
+        <div className="cn4-muc">
+          <span className="cn4-nhan">Ngày ở</span>
+          <div className="cn4-dem" role="group" aria-label="Số đêm">
+            {CHIP_DEM.map((c) => (
+              <button key={c.chu} type="button" role="checkbox" aria-checked={chipSang === c.gt}
+                      className={'hh-check' + (chipSang === c.gt ? ' hh-check--on' : '')} onClick={() => chonDem(c.gt)}>
+                <span className="hh-check__box" aria-hidden="true" /><span>{c.chu}</span>
+              </button>
+            ))}
+          </div>
 
-        <div className="cn4-ngay">
-          <label className="hh-field">
-            <span className="hh-field__label">Ngày nhận phòng</span>
-            <input type="date" className="hh-input" value={ngayNhan} onChange={(e) => doiNhan(e.target.value)} />
-          </label>
-          <label className="hh-field">
-            <span className="hh-field__label">Ngày trả phòng</span>
-            <input type="date" className="hh-input" value={ngayTra} disabled={!moTra}
-                   min={laNgay(ngayNhan) ? ngayTraTheoSoDem(ngayNhan, 1) : undefined} onChange={(e) => doiTra(e.target.value)} />
-          </label>
+          <div className="cn4-ngay">
+            <label className="hh-field">
+              <span className="hh-field__label">Ngày nhận phòng</span>
+              <input type="date" className="hh-input" value={ngayNhan} onChange={(e) => doiNhan(e.target.value)} />
+            </label>
+            <label className="hh-field">
+              <span className="hh-field__label">Ngày trả phòng</span>
+              <input type="date" className="hh-input" value={ngayTra} disabled={!moTra}
+                     min={laNgay(ngayNhan) ? ngayTraTheoSoDem(ngayNhan, 1) : undefined} onChange={(e) => doiTra(e.target.value)} />
+            </label>
+          </div>
+          {/* YC5.1 bước 4: báo sớm; chặn thật ở database (QD6). */}
+          <div className="cn4-dong-kiem">{dongKiem}</div>
         </div>
-        {/* YC5.1 bước 4: báo sớm; chặn thật ở database (QD6). */}
-        <div className="cn4-dong-kiem">{dongKiem}</div>
 
         <CN4NguoiDat chips={chips} chon={chon} onChon={chonNguoi} ten={tenKhach} sdt={sdtKhach}
                      onTen={datTenKhach} onSdt={datSdtKhach} khoa={!!sua} />
@@ -455,8 +495,16 @@ export function CN4ThemDatPhong(props: {
       <div className="cn4-thanh-duoi">
         {/* YC5.2-NT3, NT7, NT8, YC5.1 bước 4: chưa chọn người đặt, thiếu tiền phòng, cọc quá tiền, trùng đêm thì không bấm được. */}
         {phaiXin && <p className="cn4-khoi-phuc" role="note">{CAU_CHI_GUI_NGAY}</p>}
-        <NutGhi chu={phaiXin ? CHU_GUI_XIN : sua ? 'Lưu thay đổi' : 'Thêm đặt phòng'} disabled={!coTheLuu} onGhi={luu} />
+        <NutGhi chu={phaiXin ? CHU_GUI_XIN : sua ? 'Lưu thay đổi' : 'Thêm đặt phòng'} disabled={!coTheLuu} onGhi={bamLuu} />
       </div>
+      {hoiNgayQua && <HoiNgayQua ngayNhan={ngayNhan} onSuaLai={() => datHoiNgayQua(false)}
+                                 onOk={async () => { await luu(); datHoiNgayQua(false); }} />}
+      {moThemSale && (
+        <TamDuoi tieuDe="Thêm sale mới" onDong={() => datMoThemSale(false)}>
+          <FormSale themSaleTay={props.themSaleTay} onDaLuu={daThemSale}
+                    goiY="Sale này chưa kết nối nên chưa nhận được thông báo. Đặt phòng ghi tên và số của sale; gửi link mời ở tab Sale để sale xem được lịch." />
+        </TamDuoi>
+      )}
     </div>
   );
 }

@@ -13,7 +13,7 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 const V1 = { id: 'V1', ngayNhan: '2026-09-20', ngayTra: '2026-09-22', traChu: 2_800_000, thuKhach: 3_400_000 };
 const V2 = { id: 'V2', ngayNhan: '2026-10-08', ngayTra: '2026-10-09', traChu: 1_400_000, thuKhach: 1_600_000 };
 const VILLA: ChiTietCanTuNhap = {
-  canId: 'villa', maCan: 'Villa Tuần Châu', toaNhaId: null, tenToa: null, soPhongNgu: 2, soGiuong: 3, loaiView: null,
+  canId: 'villa', maCan: 'Villa Tuần Châu', toaNhaId: null, tenToa: null, soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: null,
   tenChu: 'Chú Bình', soDienThoai: '0904123330', giaThuong: 1_400_000, giaCuoiTuan: null, anh: [], datPhong: [V1, V2],
 };
 
@@ -61,6 +61,10 @@ describe('YC10.4 · sửa, xóa đặt phòng tự ghi', () => {
     fireEvent.click(within(tam).getByRole('button', { name: 'Ngày khác' }));
     fireEvent.change(within(tam).getByLabelText('Chọn ngày nhận'), { target: { value: '2026-09-21' } });
     fireEvent.click(within(tam).getByRole('button', { name: 'Lưu thay đổi' }));
+    // YC10.4-NT11: 21/09 đã qua (hôm nay 07/10) nên hỏi lại trước khi ghi.
+    expect(datPhong.sua).not.toHaveBeenCalled();
+    expect(screen.getByText(/ghi đặt phòng vào ngày quá khứ/)).toHaveTextContent('21/09/2026');
+    fireEvent.click(screen.getByRole('button', { name: 'OK, vẫn lưu' }));
     expect(await within(tam).findByText('Bạn đã ghi đặt phòng cho căn này đêm 21/09')).toBeInTheDocument();
     expect(datPhong.sua).toHaveBeenCalledWith('V2', expect.objectContaining({ ngayNhan: '2026-09-21', ngayTra: '2026-09-22' }));
     expect(screen.getByRole('dialog', { name: 'Sửa đặt phòng' })).toBeInTheDocument();

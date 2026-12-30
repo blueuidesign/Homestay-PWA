@@ -31,6 +31,12 @@ export interface DichVuGia {
   layNgayLe?(nam: number): Promise<NgayLeChung[]>;
   /** YC4.3 bước 7: lưu một dải giá dịp (fn_luu_gia_dip). Database từ chối thì LoiNguoiDung (QT5.5). */
   luuGiaDip?(canId: string, dai: DaiMoi): Promise<void>;
+  /** YC4.3 bước 9: sửa một dải đã lưu (fn_sua_gia_dip). */
+  suaGiaDip?(id: string, dai: DaiMoi): Promise<void>;
+  /** YC4.3 bước 10: xóa một dải đã lưu (fn_xoa_gia_dip). */
+  xoaGiaDip?(id: string): Promise<void>;
+  /** YC4.4 bước 1: khoảng giá đã đặt của từng căn từ tháng chứa homNay trở đi; căn chưa đặt thì không có trong kết quả. */
+  layKhoangGia?(canIds: string[], homNay: Ngay): Promise<Record<string, { thap: number; cao: number }>>;
 }
 
 /** YC4.5 bước 2: ba phần bật tắt "Giá theo tháng", "Giá ngày lễ", "Dịp đặc biệt". */
@@ -55,7 +61,7 @@ export function taoDichVuGiaSupabase(sb: SupabaseClient): DichVuGia {
     async layBangGia(canId, nam) {
       const [gt, dp, hs] = await Promise.all([
         sb.from('gia_thang').select('thang, gia_thuong, gia_cuoi_tuan').eq('can_id', canId)
-          .lte('thang', `${nam}-12-01`), // cả các năm trước: tháng chưa đặt thì lấy theo năm trước (QT5.3)
+          .gte('thang', `${nam}-01-01`).lte('thang', `${nam}-12-01`),
         sb.from('gia_dip').select('id, tu_ngay, den_ngay, ten, gia, la_ngay_le').eq('can_id', canId)
           .lte('tu_ngay', `${nam}-12-31`).gte('den_ngay', `${nam}-01-01`).order('tu_ngay'),
         sb.auth.getUser().then(async ({ data }) => data.user
@@ -153,6 +159,38 @@ export function taoDichVuGiaSupabase(sb: SupabaseClient): DichVuGia {
         p_can_id: canId, p_tu_ngay: dai.tuNgay, p_den_ngay: dai.denNgay, p_ten: dai.ten, p_gia: dai.gia, p_la_ngay_le: dai.laNgayLe,
       });
       if (error) throw loiGia(error);
+    },
+
+    // YC4.3 bước 9, PQ5.CHU: lệnh fn_sua_gia_dip tự kiểm người giữ căn, luật kiểm, trùng ngày với dải khác.
+    async suaGiaDip(id, dai) {
+      const { error } = await sb.rpc('fn_sua_gia_dip', {
+        p_id: id, p_tu_ngay: dai.tuNgay, p_den_ngay: dai.denNgay, p_ten: dai.ten, p_gia: dai.gia, p_la_ngay_le: dai.laNgayLe,
+      });
+      if (error) throw loiGia(error);
+    },
+
+    // YC4.3 bước 10, PQ5.CHU: lệnh fn_xoa_gia_dip tự kiểm người giữ căn.
+    async xoaGiaDip(id) {
+      const { error } = await sb.rpc('fn_xoa_gia_dip', { p_id: id });
+      if (error) throw loiGia(error);
+    },
+
+    // YC4.4 bước 1, PQ5.CHU: đọc giá tháng của căn mình qua RLS. Chia lô 40 căn để không vượt 1.000 dòng một lần đọc.
+    async layKhoangGia(canIds, homNay) {
+      const lo: string[][] = [];
+      for (let i = 0; i < canIds.length; i += 40) lo.push(canIds.slice(i, i + 40));
+      const kq: Record<string, { thap: number; cao: number }> = {};
+      const ds = await Promise.all(lo.map((ids) => sb.from('gia_thang').select('can_id, gia_thuong, gia_cuoi_tuan')
+        .in('can_id', ids).gte('thang', `${homNay.slice(0, 7)}-01`)));
+      for (const { data, error } of ds) {
+        if (error) throw loiGia(error);
+        for (const r of (data ?? []) as { can_id: string; gia_thuong: number; gia_cuoi_tuan: number }[]) {
+          const hai = [Number(r.gia_thuong), Number(r.gia_cuoi_tuan)];
+          const cu = kq[r.can_id];
+          kq[r.can_id] = { thap: Math.min(...hai, cu?.thap ?? Infinity), cao: Math.max(...hai, cu?.cao ?? 0) };
+        }
+      }
+      return kq;
     },
 
     // YC4.1 bước 1, QT5.3, PQ5.CHU: lệnh fn_gia_tuan_cua_toi.

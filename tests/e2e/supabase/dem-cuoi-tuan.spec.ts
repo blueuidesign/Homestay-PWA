@@ -20,7 +20,7 @@ test('YC4.6-NT2 YC4.6-NT4 YC4.6-NT1 luồng chính: Cá nhân mở P6, chọn T7
 
   // YC4.6 bước 1: P6, mặc định T6 và T7 sáng.
   await expect(page.getByRole('heading', { name: 'Ngày tính giá cuối tuần' })).toBeVisible();
-  await expect(page.getByText('Chọn những đêm tính giá cuối tuần. Các đêm còn lại tính giá ngày thường.')).toBeVisible();
+  await expect(page.getByText('Chọn những đêm tính giá đêm cuối tuần. Các đêm còn lại tính giá đêm thường.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'T6', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'T7', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'CN', exact: true })).toHaveAttribute('aria-pressed', 'false');
@@ -66,6 +66,6 @@ test('YC4.6-NT2 YC4.6-NT4 YC4.6-NT1 luồng chính: Cá nhân mở P6, chọn T7
   await page.getByRole('button', { name: 'Phòng 1509' }).click();
   await page.getByRole('button', { name: 'Giá', exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/can/${canId}/gia$`));
-  await expect(page.getByLabel('Cuối tuần (T7, CN)')).toBeVisible();
-  await expect(page.getByLabel('Ngày thường (T2–T6)')).toBeVisible();
+  await expect(page.getByLabel('Đêm cuối tuần (T7, CN)')).toBeVisible();
+  await expect(page.getByLabel('Đêm thường (T2–T6)')).toBeVisible();
 });

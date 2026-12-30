@@ -14,7 +14,7 @@ import { S605GhiDatPhong } from './S605GhiDatPhong';
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 const VILLA: ChiTietCanTuNhap = {
-  canId: 'villa', maCan: 'Villa Tuần Châu', toaNhaId: null, tenToa: null, soPhongNgu: 2, soGiuong: 3, loaiView: null,
+  canId: 'villa', maCan: 'Villa Tuần Châu', toaNhaId: null, tenToa: null, soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: null,
   tenChu: 'Chú Bình', soDienThoai: '0904123330', giaThuong: 1_400_000, giaCuoiTuan: null, anh: [], datPhong: [],
 };
 

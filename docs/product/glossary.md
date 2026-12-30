@@ -3,7 +3,7 @@ id: TD
 tieu_de: Từ điển
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 2
+rev: 3
 ---
 # Từ điển Home247
 
@@ -43,7 +43,7 @@ Dùng đúng các từ dưới đây trong màn, tài liệu và tên trong code
 
 **Mức cộng của sale:** Không cộng, +100k, +200k, +300k, +400k, +500k, Tùy chọn. Một bộ cho mức mặc định (P10) và mức riêng từng căn (S3).
 
-**Phòng ngủ và số giường:** số phòng ngủ bắt buộc (0 đến 4), số giường không bắt buộc. Thẻ căn ghi "2PN · 3 giường", chưa có số giường thì "2PN". Không bao giờ ghi "x khách", "x người lớn", "y trẻ em".
+**Phòng ngủ và số khách tối đa:** `[r3 · sửa]` số phòng ngủ bắt buộc (0 đến 4). Số khách tối đa gồm người lớn (1 đến 50) và trẻ em (0 đến 50), không bắt buộc, thay cho số giường (Tùng, 30/12/2026). Thẻ căn ghi "2PN · 3 người lớn", có trẻ em thì "2PN · 4 người lớn, 2 trẻ em", chưa nhập thì "2PN". Không ghi gộp "x khách".
 
 **Lý do từ chối yêu cầu:** Đã có khách đặt, Đang sửa phòng, Lý do khác.
 
@@ -53,3 +53,4 @@ Dùng đúng các từ dưới đây trong màn, tài liệu và tên trong code
 | Rev | Ngày | Người | Commit hoặc PR | Thay đổi | Mục bị đổi |
 |---|---|---|---|---|---|
 | r2 | 2026-11-19 | Claude | US21-gia-thang | Làm tròn khi viết tiền rút gọn, trả lời QT5-H1 (Claude tự quyết, QD25) | Viết số tiền |
+| r3 | 2026-12-30 | Tùng | US70 | Số khách tối đa thay số giường | Danh sách lựa chọn dùng chung |

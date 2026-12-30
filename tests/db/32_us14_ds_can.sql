@@ -21,9 +21,9 @@ select t.bang(t.so($$select * from public.v_can_cua_toi where id in (t.can('1509
               'YC3.1-NT2 hai căn của Chị Hoa là 1509 và 3402');
 select t.bang(t.so($$select * from public.v_can_cua_toi where id = t.can('1103')$$), 0::bigint,
               'YC3.1-NT2 PQ3.CHU căn 1103 của Anh Tuấn không có trong danh sách của Chị Hoa');
-select t.bang(t.gt($$(select ma_can || '|' || so_phong_ngu || '|' || so_giuong || '|' || ten_toa
+select t.bang(t.gt($$(select ma_can || '|' || so_phong_ngu || '|' || nguoi_lon || '|' || ten_toa
                       from public.v_can_cua_toi where id = t.can('1509'))$$),
-              '1509|2|3|ICON40', 'YC3.1 bước 10 thẻ 1509 có mã, số phòng ngủ, số giường, tên tòa');
+              '1509|2|3|ICON40', 'YC3.1 bước 10 thẻ 1509 có mã, số phòng ngủ, số người lớn, tên tòa');
 select t.thoat();
 
 select t.dang_nhap(t.id('tuan'));

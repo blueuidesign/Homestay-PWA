@@ -11,7 +11,7 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 ### US46-KB1 · Xem chi tiết và đổi mức cộng `[Chính]`
 - **Mục đích:** sale biết giá chủ, tự chọn giá bán cho khách.
 - **Làm:** Hùng tìm 10/10 → 12/10, chạm 1509. Chọn chip "+200k", rồi chip "Mặc định".
-- **Mong đợi:** ảnh "1/N", "ICON40 1509 · 2PN", dòng phòng ngủ, giường, view (không có số khách, không có tiện ích), "Chị Hoa · Chủ nhà", nút "Gọi" nếu chủ có số. "Giá chủ nhà 2.200.000đ". Chọn "+200k" thì giá bán thành 2.600.000đ; chọn "Mặc định" thì về 3.000.000đ. Lịch 2 tuần tô ngày khách hỏi. Giờ nhận, trả phòng.
+- **Mong đợi:** ảnh "1/N", "ICON40 1509 · 2PN", dòng phòng ngủ, số người lớn, view (không ghi gộp "x khách", không có tiện ích), "Chị Hoa · Chủ nhà", nút "Gọi" nếu chủ có số. "Giá chủ nhà 2.200.000đ". Chọn "+200k" thì giá bán thành 2.600.000đ; chọn "Mặc định" thì về 3.000.000đ. Lịch 2 tuần tô ngày khách hỏi. Giờ nhận, trả phòng.
 - **Nguồn:** YC7.4-NT1, YC7.4-NT2, YC7.4-NT4, YC7.4-NT7
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**

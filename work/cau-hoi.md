@@ -151,9 +151,10 @@ Sao chép giá sang căn khác: chép giá của năm đang xem, hay mọi năm 
 Gắn ở: YC4.5. Tới khi có câu trả lời: chép năm đang xem ở tab Giá.
 Trả lời (Claude tự chốt, 20/11/2026, chờ Tùng duyệt lại, theo QD25): chép năm đang xem ở tab Giá. Chủ nhà thấy đúng thứ mình đang xem (dòng tóm tắt ghi năm), muốn chép năm sau thì đổi năm rồi chép lại. Ghi vào YC4.5 r5.
 
-### YC4-H2 · mo
+### YC4-H2 · da-tra-loi
 Giá ngày lễ, dịp đặc biệt: sửa, xóa một dải đã lưu thế nào?
 Gắn ở: YC4.3.
+Trả lời (Claude tự chọn khi sửa giá theo họp 30/12/2026, chờ Tùng duyệt lại): chạm dải đã lưu thì mở lại màn nhập để sửa; có nút "Xóa giá này", hỏi lại một lần. Ghi vào YC4.3 r8 (US71).
 
 ### YC4-H3 · mo
 Đặt giá ngày lễ, dịp đặc biệt cho nhiều căn: chưa có màn?
@@ -178,10 +179,12 @@ Trả lời (Claude tự chốt, 20/11/2026, chờ Tùng duyệt lại, theo QD2
 Năm sau chưa đặt giá thì để trống hay lấy theo năm trước?
 Gắn ở: YC4.2, QT5.3.
 Trả lời (Tùng, 29/12/2026): "giá 2027 phải update theo 2026 chứ". Claude hiểu là: tháng chưa đặt riêng lấy giá cùng tháng của năm gần nhất trước đó, sửa giá 2026 thì 2027 đổi theo. Ghi vào QT5.3 r3, YC4.2 r7 (BG16).
+Trả lời lại (Tùng, 30/12/2026, ghi chú trên kanban họp): "giá 2027 không tự lấy theo 2026". Bỏ cách trên: tháng chưa đặt thì chưa có giá. Ghi vào QT5.3 r4, YC4 r8 (BG20).
 
-### YC4-H8 · mo
+### YC4-H8 · da-tra-loi
 Giá ngày lễ, dịp đặc biệt của năm 2026 có tự lấy sang đúng dịp đó của năm 2027 không?
 Gắn ở: YC4.3. Tới khi có câu trả lời: không lấy sang, tab Giá có dòng nhắc đặt riêng.
+Trả lời: theo YC4-H7 trả lời lại ngày 30/12/2026, năm sau không tự lấy giá nào của năm trước, giá lễ cũng vậy.
 
 ## YC5
 

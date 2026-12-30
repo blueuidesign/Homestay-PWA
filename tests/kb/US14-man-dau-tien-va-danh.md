@@ -1,7 +1,7 @@
 ---
 id: US14-KB
 us: US14
-rev: 1
+rev: 2
 ---
 # Kịch bản test tay US14 · Màn đầu tiên và danh sách căn
 
@@ -29,7 +29,7 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
   2. Xem thẻ 1509 và thẻ 3402.
 - **Mong đợi:**
   - Tiêu đề "Căn của tôi", ghi "2 căn", đúng 2 thẻ, không có căn của Anh Tuấn.
-  - Thẻ 1509 ghi "2PN · 3 giường · view biển · ICON40".
+  - Thẻ 1509 ghi "2PN · 3 người lớn · view biển · ICON40".
   - Không thẻ nào có chữ "khách", "người lớn", "trẻ em".
   - Thẻ có dưới 6 ảnh có dòng "Nên thêm ảnh: sale cần ít nhất 6 ảnh".
 - **Nguồn:** YC3.1-NT2, NT3, NT4, NT5
@@ -40,3 +40,4 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 | Rev | Ngày | Người | Commit hoặc PR | Thay đổi | Mục bị đổi |
 |---|---|---|---|---|---|
 | r1 | 2026-11-19 | Claude | main | Bản đầu (QD25) | Cả file |
+| r2 | 2026-12-30 | Claude | US70 | Theo app sau họp 30/12/2026 | Các kịch bản có chữ đổi |

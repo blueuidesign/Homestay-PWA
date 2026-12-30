@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { DatPhongLich } from './lich';
 import {
-  cacNgayTuan, chipLoc, chuOGia, dongCan, hangTuan, locCan, nhanTien, tenTuan, thuHaiTuan, tieuDeCot, tomTatTuan,
+  cacNgayTuan, chuOGia, dongCan, hangTuan, nhanTien, tenTuan, thuHaiTuan, tieuDeCot,
   type CanTuan, type GiaTuanTungDem,
 } from './lichTuan';
 
@@ -23,7 +23,6 @@ const DLM4: DatPhongLich[] = [
 
 const C1509: CanTuan = { id: 'c1509', maCan: '1509', soPhongNgu: 2, tenToa: 'ICON40' };
 const C3402: CanTuan = { id: 'c3402', maCan: '3402', soPhongNgu: null, tenToa: null };
-const HAI_CAN = [C1509, C3402];
 
 /** Giá chủ nhà DLM.3: 1509 900k / 1,3tr, 3402 800k / 1,1tr; đêm T6, T7 là cuối tuần. */
 function giaDlm(t2: string): GiaTuanTungDem {
@@ -101,47 +100,5 @@ describe('YC2.5 · ô và thanh', () => {
     const h = hangTuan(C3402, '2026-10-05', [], { c3402: { '2026-10-08': null } });
     expect(h).toHaveLength(7);
     expect(h.every((o) => o.loai === 'trong' && o.chu === '–')).toBe(true);
-  });
-});
-
-describe('YC2.5 · chip lọc', () => {
-  it('YC2.5-NT3 chạm chip "ICON40" thì bảng chỉ còn 1509', () => {
-    const chip = chipLoc(HAI_CAN);
-    expect(chip.map((c) => c.chu)).toEqual(['Tất cả', 'ICON40']);
-    const icon = chip.find((c) => c.chu === 'ICON40')!;
-    expect(locCan(HAI_CAN, icon.khoa).map((c) => c.maCan)).toEqual(['1509']);
-    expect(locCan(HAI_CAN, 'tat-ca').map((c) => c.maCan)).toEqual(['1509', '3402']);
-  });
-
-  it('YC2.5-NT5 mọi căn cùng 2PN thì không có chip theo số phòng ngủ; có một căn 3PN thì có chip "3 phòng ngủ"', () => {
-    const haiPn = [C1509, { ...C3402, soPhongNgu: 2 }, { id: 'c9', maCan: 'A1203', soPhongNgu: 2, tenToa: 'ICON40' }];
-    expect(chipLoc(haiPn).map((c) => c.chu)).toEqual(['Tất cả', 'ICON40']);
-    const coBaPn = [...haiPn, { id: 'c10', maCan: 'B1602', soPhongNgu: 3, tenToa: 'Tòa B' }];
-    const chip = chipLoc(coBaPn);
-    expect(chip.map((c) => c.chu)).toEqual(['Tất cả', 'ICON40', 'Tòa B', '2 phòng ngủ', '3 phòng ngủ']);
-    expect(locCan(coBaPn, chip.find((c) => c.chu === '3 phòng ngủ')!.khoa).map((c) => c.maCan)).toEqual(['B1602']);
-  });
-
-  it('YC2.5 bước 21 căn chưa ghi số phòng ngủ không sinh chip; Studio là "Studio"', () => {
-    expect(chipLoc(HAI_CAN).some((c) => c.chu.includes('phòng ngủ'))).toBe(false);
-    const chip = chipLoc([{ ...C1509, soPhongNgu: 0 }, C1509]);
-    expect(chip.map((c) => c.chu)).toEqual(['Tất cả', 'ICON40', 'Studio', '2 phòng ngủ']);
-  });
-});
-
-describe('YC2.5 · ba ô tóm tắt', () => {
-  it('YC2.5 bước 20 tuần 05 – 11/10, hôm nay 07/10: "Có khách hôm nay 0/2", "Trống tối T7 1 căn", "Chưa cọc 0 đặt phòng"', () => {
-    expect(tomTatTuan(HAI_CAN, '2026-10-05', DLM4, [])).toEqual({ coKhach: '0/2', trongT7: '1 căn', chuaCoc: '0 đặt phòng' });
-  });
-
-  it('YC2.5-NT4 tuần 12 – 18/10/2026 thì ô tóm tắt ghi "Chưa cọc 2 đặt phòng" (B5, B2)', () => {
-    const t = tomTatTuan(HAI_CAN, '2026-10-12', DLM4, []);
-    expect(t.chuaCoc).toBe('2 đặt phòng');
-    expect(t.trongT7).toBe('1 căn'); // T7 17/10: 3402 có B2, 1509 trống
-  });
-
-  it('YC2.5 bước 20 "Có khách hôm nay" theo danh sách căn có khách hôm nay; ô theo căn đang lọc', () => {
-    expect(tomTatTuan(HAI_CAN, '2026-10-05', DLM4, ['c1509']).coKhach).toBe('1/2');
-    expect(tomTatTuan([C1509], '2026-10-12', DLM4, ['c1509', 'c3402'])).toEqual({ coKhach: '1/1', trongT7: '1 căn', chuaCoc: '1 đặt phòng' });
   });
 });

@@ -9,8 +9,8 @@ describe('YC10.2 · dịch vụ S6-04', () => {
     const ct = docChiTietChuNha({
       trang_thai: 'da_ket_noi', ket_noi_id: 'k', chu_id: 'hoa', ten_chu: 'Chị Hoa', so_dien_thoai: '0904118772',
       ket_noi_tu: '2026-08-02', cap_nhat_luc: '2026-11-20T08:00:00+00:00', xem_coc: true, so_dat_phong: 12, tien_chenh: 6400000,
-      can: [{ can_id: 'c1', ma_can: '1509', ten_toa: 'ICON40', so_phong_ngu: 2, so_giuong: 3, loai_view: 'bien', gia_dem: 1800000 },
-            { can_id: 'c2', ma_can: '3402', ten_toa: null, so_phong_ngu: 1, so_giuong: null, loai_view: 'bien', gia_dem: null }],
+      can: [{ can_id: 'c1', ma_can: '1509', ten_toa: 'ICON40', so_phong_ngu: 2, nguoi_lon: 3, tre_em: null, loai_view: 'bien', gia_dem: 1800000 },
+            { can_id: 'c2', ma_can: '3402', ten_toa: null, so_phong_ngu: 1, nguoi_lon: null, tre_em: null, loai_view: 'bien', gia_dem: null }],
     });
     expect(ct.trangThai).toBe('da_ket_noi');
     if (ct.trangThai !== 'da_ket_noi') return;

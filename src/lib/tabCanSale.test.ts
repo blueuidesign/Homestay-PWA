@@ -6,7 +6,7 @@ import {
 } from './tabCanSale';
 
 const RONG: DongTabCan = {
-  nhom: 'cua_toi', canId: null, maCan: null, tenToa: null, soPhongNgu: null, soGiuong: null, loaiView: null, khachDen: null,
+  nhom: 'cua_toi', canId: null, maCan: null, tenToa: null, soPhongNgu: null, nguoiLon: null, treEm: null, loaiView: null, khachDen: null,
   ketNoiId: null, chuId: null, tenChu: null, chuDaXoa: false, capNhatLuc: null, chuCanTen: null,
 };
 const can = (p: Partial<DongTabCan>): DongTabCan => ({ ...RONG, ...p });
@@ -15,13 +15,13 @@ const can = (p: Partial<DongTabCan>): DongTabCan => ({ ...RONG, ...p });
 const DONG_HUNG: DongTabCan[] = [
   can({ canId: 'g0812', maCan: '0812', tenToa: 'Green Bay', soPhongNgu: 2, loaiView: 'bien' }),
   can({ canId: 'm1605', maCan: '1605', tenToa: 'Mường Thanh', soPhongNgu: 1, loaiView: 'bien', khachDen: '2026-10-12' }),
-  can({ nhom: 'nguon', canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, soGiuong: 3, loaiView: 'bien',
+  can({ nhom: 'nguon', canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: 'bien',
         ketNoiId: 'kHoa', chuId: 'hoa', tenChu: 'Chị Hoa', capNhatLuc: '2026-10-07T08:00:00+07:00' }),
   can({ nhom: 'nguon', canId: 'c3402', maCan: '3402', soPhongNgu: 1, loaiView: 'bien',
         ketNoiId: 'kHoa', chuId: 'hoa', tenChu: 'Chị Hoa', capNhatLuc: '2026-10-07T08:00:00+07:00' }),
-  can({ nhom: 'nguon', canId: 'c1103', maCan: '1103', tenToa: 'Sapphire', soPhongNgu: 3, soGiuong: 2, loaiView: 'thanh_pho',
+  can({ nhom: 'nguon', canId: 'c1103', maCan: '1103', tenToa: 'Sapphire', soPhongNgu: 3, nguoiLon: 2, treEm: null, loaiView: 'thanh_pho',
         ketNoiId: 'kTuan', chuId: 'tuan', tenChu: 'Anh Tuấn', capNhatLuc: '2026-10-06T09:00:00+07:00' }),
-  can({ nhom: 'nguon', canId: 'c2208', maCan: '2208', tenToa: 'À La Carte', soPhongNgu: 1, soGiuong: 1, loaiView: 'bien',
+  can({ nhom: 'nguon', canId: 'c2208', maCan: '2208', tenToa: 'À La Carte', soPhongNgu: 1, nguoiLon: 1, treEm: null, loaiView: 'bien',
         ketNoiId: 'kTuan', chuId: 'tuan', tenChu: 'Anh Tuấn', capNhatLuc: '2026-10-06T09:00:00+07:00' }),
   can({ nhom: 'tu_nhap', canId: 'villa', maCan: 'Villa Tuần Châu', chuCanTen: 'Chú Bình' }),
 ];
@@ -41,9 +41,9 @@ describe('YC10.1 · nhóm tab Căn', () => {
     expect(tabTrong(t)).toBe(false);
   });
 
-  it('YC10.1-NT2 căn của chủ nhà đã kết nối có số giường ghi "2PN · 3 giường", không có số khách', () => {
+  it('YC10.1-NT2 căn của chủ nhà đã kết nối có số khách ghi "2PN · 3 người lớn"', () => {
     const hoa = chiaTabCan(DONG_HUNG).chuNha[0]!;
-    expect(hoa.can.map((c) => `${c.ten}|${c.phu}`)).toEqual(['3402|1PN · view biển', 'ICON40 1509|2PN · 3 giường · view biển']);
+    expect(hoa.can.map((c) => `${c.ten}|${c.phu}`)).toEqual(['3402|1PN · view biển', 'ICON40 1509|2PN · 3 người lớn · view biển']);
     for (const c of chiaTabCan(DONG_HUNG).chuNha.flatMap((n) => n.can)) expect(c.phu).not.toMatch(/khách/);
   });
 
@@ -97,6 +97,6 @@ describe('YC10.1 · nhóm tab Căn', () => {
     expect(oBayNgay({ ngay: '2026-10-07', o: 'trong', gia: 750_000 }, '2026-10-07')).toEqual({ thu: 'Nay', ngay: '07', chu: '750k', kin: false });
     expect(oBayNgay({ ngay: '2026-10-08', o: 'kin', gia: 750_000 }, '2026-10-07')).toEqual({ thu: 'T5', ngay: '08', chu: 'Kín', kin: true });
     expect(oBayNgay({ ngay: '2026-10-10', o: 'trong', gia: 900_000 }, '2026-10-07').chu).toBe('900k');
-    expect(phuCanCuaToi({ soPhongNgu: 2, soGiuong: null, loaiView: 'bien' })).toBe('2PN · view biển');
+    expect(phuCanCuaToi({ soPhongNgu: 2, nguoiLon: null, treEm: null, loaiView: 'bien' })).toBe('2PN · view biển');
   });
 });

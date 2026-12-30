@@ -50,7 +50,7 @@ describe('YC8.2 · P11 Mẫu tin gửi khách', () => {
 
   it('YC8.2 bước 3, YC8-H8: dòng căn trong bản xem trước giống khối ở S5 (dòng tên, dòng ngày và giá bán)', async () => {
     await ve();
-    expect(xemTruoc()).toContain('1. ICON40 1509 · 2PN · 3 giường, view biển Bãi Cháy\n10/10 → 12/10 (2 đêm): 2.600.000đ');
+    expect(xemTruoc()).toContain('1. ICON40 1509 · 2PN · 3 người lớn, view biển Bãi Cháy\n10/10 → 12/10 (2 đêm): 2.600.000đ');
   });
 
   it('YC8.2-NT1 chạm "[Ngày]" thì mẫu có thêm [Ngày] ở chỗ con trỏ và bản xem trước hiện ngày thật', async () => {
@@ -176,8 +176,8 @@ describe('YC8.2-NT3 · S5 theo mẫu đã lưu', () => {
     const dvGui = {
       soan: vi.fn(async (): Promise<TinGuiKhach> => ({
         tu: '2026-10-10', den: '2026-10-12', soDem: 2, mauTin: daLuu, tenSale: 'Sale Hùng',
-        can: [{ canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, soGiuong: 3, soAnh: 0, anh: [], tongGiaBan: 2_600_000,
-                chu: 'ICON40 1509 · 2PN · 3 giường\n10/10 → 12/10 (2 đêm): 2.600.000đ' }],
+        can: [{ canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, nguoiLon: 3, treEm: null, soAnh: 0, anh: [], tongGiaBan: 2_600_000,
+                chu: 'ICON40 1509 · 2PN · 3 người lớn\n10/10 → 12/10 (2 đêm): 2.600.000đ' }],
       })),
       ghiLanGui: vi.fn(async () => undefined),
       taiAnh: vi.fn(async () => []),
@@ -193,6 +193,6 @@ describe('YC8.2-NT3 · S5 theo mẫu đã lưu', () => {
     render(<ToastProvider><S5GuiKhach dv={dvGui} canIds={['c1509']} tu="2026-10-10" den="2026-10-12" onQuayLai={vi.fn()} /></ToastProvider>);
     fireEvent.click(await screen.findByRole('button', { name: 'Sao chép chữ cả 1 căn' }));
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(
-      'Sale Hùng chào anh chị, 1 căn 10/10 → 12/10:\n1. ICON40 1509 · 2PN · 3 giường\n10/10 → 12/10 (2 đêm): 2.600.000đ\nHẹn gặp lại.'));
+      'Sale Hùng chào anh chị, 1 căn 10/10 → 12/10:\n1. ICON40 1509 · 2PN · 3 người lớn\n10/10 → 12/10 (2 đêm): 2.600.000đ\nHẹn gặp lại.'));
   });
 });

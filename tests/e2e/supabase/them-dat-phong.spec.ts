@@ -53,8 +53,9 @@ test('YC5.2-NT1 YC5.2-NT12 YC5.3-NT1 lưu khách lẻ có tên: tiền phòng đ
   const nguoi = sql(`select id from auth.users where email = '${chu.email}'`);
   const c1509 = sql(`insert into public.can (nguoi_giu, ma_can, so_phong_ngu) values ('${nguoi}', '1509', 2) returning id`).split('\n')[0]!;
   sql(`insert into public.gia_thang (can_id, thang, gia_thuong, gia_cuoi_tuan)
-       values ('${c1509}', date_trunc('month', public.local_today())::date, 900000, 1300000)`);
-  const [nam, thang] = sql(`select to_char(public.local_today(), 'YYYY|FMMM')`).split('|').map(Number) as [number, number];
+       values ('${c1509}', (date_trunc('month', public.local_today()) + interval '1 month')::date, 900000, 1300000)`);
+  // Ghi vào tháng sau: ngày 20 tháng này có thể đã qua, khi đó app hỏi lại (YC5.3-NT8).
+  const [nam, thang] = sql(`select to_char(date_trunc('month', public.local_today()) + interval '1 month', 'YYYY|FMMM')`).split('|').map(Number) as [number, number];
   const ng = (n: number) => `${nam}-${String(thang).padStart(2, '0')}-${String(n).padStart(2, '0')}`;
   const t2 = String(thang).padStart(2, '0');
   // DLM.3: hai đêm 20, 21 theo giá tháng (đêm T6, T7 là cuối tuần).
@@ -62,7 +63,6 @@ test('YC5.2-NT1 YC5.2-NT12 YC5.3-NT1 lưu khách lẻ có tên: tiền phòng đ
                            from unnest(array['${ng(20)}'::date, '${ng(21)}'::date]) d`));
 
   await dangNhapBangMa(page, chu.email);
-  await expect(page.getByRole('heading', { name: `Tháng ${thang}/${nam}` })).toBeVisible();
   await page.getByRole('banner').getByRole('button', { name: 'Đặt phòng' }).click();
   await expect(page.getByRole('heading', { name: 'Thêm đặt phòng' })).toBeVisible();
 
@@ -70,7 +70,7 @@ test('YC5.2-NT1 YC5.2-NT12 YC5.3-NT1 lưu khách lẻ có tên: tiền phòng đ
   await page.getByRole('checkbox', { name: '2 đêm' }).click();
   await expect(page.getByText(`✓ 20/${t2} → 22/${t2} (2 đêm) · không trùng lịch`)).toBeVisible();
   // YC5.2-NT1: ô tiền phòng điền sẵn tổng giá chủ nhà; mỗi đêm một dòng.
-  await expect(page.getByLabel('Tiền phòng (đ)')).toHaveValue(tong.toLocaleString('de-DE'));
+  await expect(page.getByLabel('Tổng tiền (đ)')).toHaveValue(tong.toLocaleString('de-DE'));
   await expect(page.getByLabel('Giá từng đêm').getByRole('listitem')).toHaveCount(2);
   // YC5.2-NT8: chưa chọn người đặt thì nút không bấm được.
   await expect(page.getByRole('button', { name: 'Thêm đặt phòng' })).toBeDisabled();
@@ -112,7 +112,7 @@ test('YC5.3-NT1 CN4-03 lưu khách lẻ tháng sau: về tab Lịch đúng thán
   await page.getByLabel('Ngày nhận phòng').fill(ng(5));
   await expect(page.getByText(`✓ 05/${t2} → 06/${t2} (1 đêm) · không trùng lịch`)).toBeVisible();
   await page.getByRole('group', { name: 'Khách / Sale' }).getByRole('button', { name: 'Khách lẻ' }).click();
-  await page.getByLabel('Tiền phòng (đ)').fill('900000');
+  await page.getByLabel('Tổng tiền (đ)').fill('900000');
   await page.getByRole('button', { name: 'Thêm đặt phòng' }).click();
 
   // YC5.3-NT1, bước 10: toast; lịch ở tháng của ngày nhận, ô ngày nhận tô màu và đang chọn, chi tiết ngày đó mở sẵn.
@@ -129,7 +129,7 @@ test('YC5.3-NT1 CN4-03 lưu khách lẻ tháng sau: về tab Lịch đúng thán
   await page.getByRole('checkbox', { name: '2 đêm' }).click();
   await expect(page.getByText(`✓ 10/${t2} → 12/${t2} (2 đêm) · không trùng lịch`)).toBeVisible();
   await page.getByRole('group', { name: 'Khách / Sale' }).getByRole('button', { name: 'Khách lẻ' }).click();
-  await page.getByLabel('Tiền phòng (đ)').fill('1800000');
+  await page.getByLabel('Tổng tiền (đ)').fill('1800000');
   sql(`with b as (
          insert into public.booking (can_id, ngay_nhan, ngay_tra, nguon, tao_boi, tien_phong, trang_thai_tien)
          values ('${c1509}', '${ng(11)}', '${ng(12)}', 'chu_ghi', '${nguoi}', 900000, 'chua_coc') returning id)
@@ -138,7 +138,7 @@ test('YC5.3-NT1 CN4-03 lưu khách lẻ tháng sau: về tab Lịch đúng thán
   await expect(page.getByRole('alert').filter({ hasText: 'Căn đã có đặt phòng trong những đêm này' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Thêm đặt phòng' })).toBeVisible();
   await expect(page.getByLabel('Ngày nhận phòng')).toHaveValue(ng(10));
-  await expect(page.getByLabel('Tiền phòng (đ)')).toHaveValue('1.800.000');
+  await expect(page.getByLabel('Tổng tiền (đ)')).toHaveValue('1.800.000');
   await expect(page.getByRole('button', { name: 'Thêm đặt phòng' })).toBeDisabled();
   expect(sql(`select count(*) from public.booking where can_id = '${c1509}'`)).toBe('2');
 });
@@ -161,7 +161,7 @@ test('HV7-NT2 làm mới phiên không được: đăng nhập lại thì form C
   await page.getByRole('checkbox', { name: '3 đêm' }).click();
   await expect(page.getByText(`✓ 10/${t2} → 13/${t2} (3 đêm) · không trùng lịch`)).toBeVisible();
   await page.getByRole('group', { name: 'Khách / Sale' }).getByRole('button', { name: 'Khách lẻ' }).click();
-  await page.getByLabel('Tiền phòng (đ)').fill('2700000');
+  await page.getByLabel('Tổng tiền (đ)').fill('2700000');
 
   // Phiên hết: PostgREST từ chối vì JWT hết hạn; phiên trên máy chủ đã bị thu hồi nên làm mới không được.
   await page.route('**/rest/v1/rpc/fn_tao_booking', (r) => r.fulfill({
@@ -190,7 +190,7 @@ test('HV7-NT2 làm mới phiên không được: đăng nhập lại thì form C
 
   // Lưu tiếp được, đúng một đặt phòng.
   await page.getByRole('group', { name: 'Khách / Sale' }).getByRole('button', { name: 'Khách lẻ' }).click();
-  await page.getByLabel('Tiền phòng (đ)').fill('2700000');
+  await page.getByLabel('Tổng tiền (đ)').fill('2700000');
   await page.getByRole('button', { name: 'Thêm đặt phòng' }).click();
   await expect(page.getByText('Đã thêm đặt phòng Khách lẻ · 1509')).toBeVisible();
   expect(sql(`select count(*) from public.booking where can_id = '${c1509}'`)).toBe('1');

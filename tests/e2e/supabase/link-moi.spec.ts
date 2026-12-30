@@ -43,7 +43,7 @@ test('YC6.3-NT2 YC6.3-NT1 chưa đăng nhập mở link mời: A1-link không gi
   await expect(page.getByRole('heading', { name: 'Thêm lịch' })).toBeVisible();
   await expect(page.getByText('Chủ nhà · 2 căn')).toBeVisible();
   await expect(page.getByText('Sapphire 1103')).toBeVisible();
-  await expect(page.getByText('3PN · 2 giường · view thành phố')).toBeVisible();
+  await expect(page.getByText('3PN · 2 người lớn · view thành phố')).toBeVisible();
   // YC6.3-NT2: ảnh từng căn là đường dẫn có hạn kho ký cho mã link (policy anh_can_xem_truoc_link).
   await expect(page.getByRole('img', { name: 'Ảnh À La Carte 2208' })).toHaveAttribute('src', /\/storage\/v1\/object\/sign\/anh-can\//);
   await expect(page.getByRole('button', { name: 'Thêm lịch của Anh Tuấn' })).toBeVisible();

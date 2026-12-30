@@ -1,5 +1,5 @@
 // A4, A4-01 · Chủ nhà chưa có căn (YC3.1 bước 7, 8). A4-01 là A4 có dải xanh khi vừa cho một sale xem lịch (YC6).
-import { Icon, ICON_LICH, ICON_THEM, ICON_TOI, KhungTabChu } from './TabChu';
+import { Icon, ICON_TOA_NHA, ICON_THEM, ICON_TOI, KhungTabChu } from './TabChu';
 
 export function A4ChuaCoCan(props: { onThemCan: () => void; tieuDe?: string; tenSaleVuaChoXem?: string }) {
   const sale = props.tenSaleVuaChoXem?.trim();
@@ -11,7 +11,7 @@ export function A4ChuaCoCan(props: { onThemCan: () => void; tieuDe?: string; ten
       ) : undefined}
     >
       <section className="the-chu a4-trong">
-        <span className="a4-icon"><Icon co={32}>{ICON_LICH}</Icon></span>
+        <span className="a4-icon"><Icon co={32}>{ICON_TOA_NHA}</Icon></span>
         <span className="a4-tieu-de">Chưa có căn nào</span>
         <span className="a4-mo">Thêm căn đầu tiên để bắt đầu ghi lịch và mời sale xem phòng trống.</span>
         <button type="button" className="hh-btn hh-btn--primary hh-btn--block" onClick={props.onThemCan}>
@@ -29,7 +29,7 @@ export function A4ChuaCoCan(props: { onThemCan: () => void; tieuDe?: string; ten
         <div className="a4-dong">
           <span className="a4-so">2</span>
           <span className="a4-chu"><span className="a4-dong-ten a4-dong-ten--mo">Đặt giá</span>
-            <span className="a4-dong-mo">Ngày thường, cuối tuần, ngày lễ</span></span>
+            <span className="a4-dong-mo">Đêm thường, đêm cuối tuần, ngày lễ</span></span>
         </div>
         <div className="a4-dong a4-dong--cuoi">
           <span className="a4-so">3</span>

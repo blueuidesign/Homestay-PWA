@@ -202,7 +202,7 @@ export function CN302ChiTietDatPhong(props: {
         {ct.saleId ? <TheSale d={ct} /> : <TheKhach d={ct} />}
         <section className="cn302-the" aria-label="Tiền">
           <h2 className="cn302-muc">Tiền</h2>
-          <div className="cn302-hang"><span>Tiền phòng</span><b>{vietTien(ct.tienPhong)}</b></div>
+          <div className="cn302-hang"><span>Tổng tiền</span><b>{vietTien(ct.tienPhong)}</b></div>
           {ct.tienCoc !== null && <div className="cn302-hang"><span>Đã cọc</span><b>{vietTien(ct.tienCoc)}</b></div>}
           {lech && <div className="cn302-hang"><span>Khách đã trả</span><b>{vietTien(ct.daThu!)}</b></div>}
           <div className="cn302-hang cn302-hang--con"><span>{conLai < 0 ? 'Khách trả thừa' : 'Còn lại'}</span><b className="cn302-con-lai">{vietTien(Math.abs(conLai))}</b></div>

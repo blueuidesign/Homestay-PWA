@@ -2,12 +2,10 @@
 import { congNgay, laDemCuoiTuan, thuTrongTuan, type Ngay, type Thu } from './ngay';
 import { vietKhoangGia } from './tien';
 
-/** Giá một tháng: ngày thường và cuối tuần (YC4 Quy tắc "Giá hai loại đêm"). */
+/** Giá một tháng: đêm thường và đêm cuối tuần (YC4 Quy tắc "Giá hai loại đêm"). */
 export type GiaThang = {
   thuong: number;
   cuoiTuan: number;
-  /** Có khi tháng này chưa đặt riêng và đang lấy giá cùng tháng của năm `theoNam` (QT5.3 bước 3). */
-  theoNam?: number;
 };
 
 /** Một dải giá ngày lễ hay dịp đặc biệt của căn (YC4.3). */
@@ -18,11 +16,11 @@ export type DemGia = { dem: Ngay; gia: number | null; loai: 'thuong' | 'cuoi_tua
 
 /** YC4.2 Luật kiểm: giá mỗi đêm tối đa 100.000.000đ. */
 export const GIA_TOI_DA = 100_000_000;
-export const CAU_CAN_NHAP_GIA = 'Cần nhập giá ngày thường và giá cuối tuần';
+export const CAU_CAN_NHAP_GIA = 'Cần nhập giá đêm thường và đêm cuối tuần';
 export const CAU_GIA_LON_HON_0 = 'Giá phải lớn hơn 0';
 export const CAU_GIA_TOI_DA = 'Giá mỗi đêm tối đa 100.000.000đ';
 export const CAU_CHUA_CHON_THANG = 'Chưa chọn tháng nào. Chọn một tháng bên trên sau đó nhập giá.';
-export const CAU_CHUA_CO_GIA = 'Căn này chưa có giá. Chọn tháng, nhập giá ngày thường và cuối tuần rồi bấm Áp dụng. Sale chỉ thấy giá sau khi bạn đặt.';
+export const CAU_CHUA_CO_GIA = 'Căn này chưa có giá. Chọn tháng, nhập giá đêm thường và đêm cuối tuần rồi bấm Áp dụng. Sale chỉ thấy giá sau khi bạn đặt.';
 
 /** Thứ theo cách của database (isodow): 1 là T2, ..., 6 là T7, 7 là CN. */
 export type ThuIso = 1 | 2 | 3 | 4 | 5 | 6 | 7;
@@ -55,14 +53,22 @@ function chuCacThu(tap: ThuIso[]): string {
   return doanLien(tap).map((d) => (d.length >= 3 ? `${TEN_THU[d[0]!]}–${TEN_THU[d[d.length - 1]!]}` : d.map((x) => TEN_THU[x]).join(', '))).join(', ');
 }
 
-/** YC4.2 bước 3: tên hai ô giá theo đêm cuối tuần của chủ nhà (YC4.6). Mặc định "Ngày thường (CN–T5)", "Cuối tuần (T6, T7)". */
+/** YC4.2 bước 3: tên hai ô giá theo đêm cuối tuần của chủ nhà (YC4.6). Mặc định "Đêm thường (CN–T5)", "Đêm cuối tuần (T6, T7)". */
 export function tenOGia(demCuoiTuan: readonly number[] = DEM_CUOI_TUAN_MAC_DINH_ISO): { thuong: string; cuoiTuan: string } {
   const cuoi = ([1, 2, 3, 4, 5, 6, 7] as ThuIso[]).filter((d) => demCuoiTuan.includes(d));
   const thuong = ([1, 2, 3, 4, 5, 6, 7] as ThuIso[]).filter((d) => !demCuoiTuan.includes(d));
   return {
-    thuong: thuong.length ? `Ngày thường (${chuCacThu(thuong)})` : 'Ngày thường',
-    cuoiTuan: `Cuối tuần (${chuCacThu(cuoi)})`,
+    thuong: thuong.length ? `Đêm thường (${chuCacThu(thuong)})` : 'Đêm thường',
+    cuoiTuan: `Đêm cuối tuần (${chuCacThu(cuoi)})`,
   };
+}
+
+/**
+ * YC4.2 bước 3 (Tùng 30/12/2026): dòng nhỏ dưới hai ô giá, nói rõ thứ được tính theo đêm. Người mới hay hỏi vì sao Chủ nhật là
+ * đêm thường, nên lấy Chủ nhật làm ví dụ.
+ */
+export function cauGiaTheoDem(demCuoiTuan: readonly number[] = DEM_CUOI_TUAN_MAC_DINH_ISO): string {
+  return `Giá tính theo đêm. Đêm Chủ nhật là từ chiều Chủ nhật tới sáng thứ Hai, nên tính giá ${demCuoiTuan.includes(7) ? 'đêm cuối tuần' : 'đêm thường'}.`;
 }
 
 /** YC4.2 bước 2, 4: "Tháng 11 – 12", "Tháng 11", tháng rời nhau "Tháng 1, 3 – 5". */
@@ -117,26 +123,10 @@ export function chuOThang(nam: number, thang: number, giaThang: GiaThang | null 
 /** Một dòng của bảng gia_thang. */
 export type DongGiaThang = { thang: Ngay; gia_thuong: number; gia_cuoi_tuan: number };
 
-/**
- * QT5.3 bước 3, YC4.2-NT9: giá áp dụng cho một tháng, cùng cách tính với gia_thang_ap_dung ở database: giá đặt cho đúng
- * tháng đó, không có thì cùng tháng của năm gần nhất trước đó; chưa năm nào có thì null.
- */
+/** QT5.3 bước 3, YC4.2-NT9: giá đặt cho đúng tháng của năm đó, cùng cách tính với gia_thang_ap_dung; chưa đặt thì null. */
 export function giaThangApDung(dong: readonly DongGiaThang[], nam: number, thang: number): GiaThang | null {
-  const dich = dauThang(nam, thang);
-  let chon: DongGiaThang | null = null;
-  for (const d of dong) {
-    if (d.thang.slice(5, 7) === dich.slice(5, 7) && d.thang <= dich && (!chon || d.thang > chon.thang)) chon = d;
-  }
-  if (!chon) return null;
-  const gia = { thuong: Number(chon.gia_thuong), cuoiTuan: Number(chon.gia_cuoi_tuan) };
-  return chon.thang === dich ? gia : { ...gia, theoNam: Number(chon.thang.slice(0, 4)) };
-}
-
-/** YC4.2-NT11: dòng báo ở tab Giá khi năm đang xem có tháng lấy theo năm trước; không có thì null. */
-export function cauTheoNamTruoc(nam: number, thang: readonly (GiaThang | null)[]): string | null {
-  const theo = [...new Set(thang.flatMap((g) => (g?.theoNam ? [g.theoNam] : [])))].sort((a, b) => a - b);
-  if (!theo.length) return null;
-  return `Tháng chưa đặt giá riêng cho năm ${nam} đang lấy theo giá năm ${theo.join(', ')}. Giá ngày lễ và dịp đặc biệt không tự lấy theo, cần đặt riêng.`;
+  const d = dong.find((x) => x.thang === dauThang(nam, thang));
+  return d ? { thuong: Number(d.gia_thuong), cuoiTuan: Number(d.gia_cuoi_tuan) } : null;
 }
 
 /** Đọc số tiền người dùng gõ: bỏ dấu chấm, khoảng trắng. Trống thì null, có chữ khác số thì NaN. */
@@ -307,6 +297,12 @@ export function tomTatGiaNguon(thang: readonly (GiaThang | null)[], dip: readonl
   const soThang = thang.filter(Boolean).length;
   const le = dip.filter((d) => d.laNgayLe).length;
   return `Giá ${soThang} tháng · ${le} ngày lễ · ${dip.length - le} dịp đặc biệt`;
+}
+
+/** YC4.5 bước 1 (Tùng 30/12/2026): ghi rõ đang chép các tháng nào, năm nào: "Tháng 1 – 3 năm 2027". */
+export function chuThangChep(thang: readonly (GiaThang | null)[], nam: number): string {
+  const t = thang.flatMap((g, i) => (g ? [i + 1] : []));
+  return t.length ? `${chuThang(t)} năm ${nam}` : `Năm ${nam} chưa đặt giá tháng nào`;
 }
 
 /** YC4.5 bước 4, YC4.5-NT1: chữ nút sao chép. */

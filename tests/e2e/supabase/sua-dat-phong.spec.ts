@@ -40,7 +40,7 @@ test('YC5.6-NT1 YC5.6-NT7 YC5.6-NT11 mở sửa từ chi tiết ngày 13, đổi
   await expect(page.getByRole('heading', { name: 'Sửa đặt phòng · Sale Hùng' })).toBeVisible();
   await expect(page.getByLabel('Ngày nhận phòng')).toHaveValue(ng(13));
   await expect(page.getByLabel('Ngày trả phòng')).toHaveValue(ng(15));
-  await expect(page.getByLabel('Tiền phòng (đ)')).toHaveValue('2.200.000');
+  await expect(page.getByLabel('Tổng tiền (đ)')).toHaveValue('2.200.000');
   await expect(page.getByLabel('Số tiền cọc (đ)')).toHaveValue('1.000.000');
   await expect(page.getByRole('group', { name: 'Khách / Sale' }).getByRole('button', { name: 'Sale Hùng' })).toBeDisabled();
   await expect(page.getByText(`✓ 13/${t2} → 15/${t2} (2 đêm) · không trùng lịch`)).toBeVisible();
@@ -49,8 +49,8 @@ test('YC5.6-NT1 YC5.6-NT7 YC5.6-NT11 mở sửa từ chi tiết ngày 13, đổi
   await page.getByLabel('Ngày nhận phòng').fill(ng(16));
   await expect(page.getByText(`✓ 16/${t2} → 18/${t2} (2 đêm) · không trùng lịch`)).toBeVisible();
   // Bước 7c: đổi ngày thì tiền điền lại theo bảng giá; căn này chưa đặt giá nên ô trống, gõ lại tiền phòng.
-  await expect(page.getByLabel('Tiền phòng (đ)')).toHaveValue('');
-  await page.getByLabel('Tiền phòng (đ)').fill('2200000');
+  await expect(page.getByLabel('Tổng tiền (đ)')).toHaveValue('');
+  await page.getByLabel('Tổng tiền (đ)').fill('2200000');
   // BG15 (YC5-H23): đơn của sale thì gửi lời xin, đặt phòng cũ giữ nguyên tới khi sale đồng ý.
   await page.getByRole('button', { name: 'Gửi sale xin đổi ngày' }).click();
   await expect(page.getByText('Đã gửi lời xin đổi ngày, chờ sale trả lời')).toBeVisible();
@@ -83,14 +83,14 @@ test('YC5.6-NT1 BG2 mở thẳng địa chỉ chi tiết đặt phòng rồi S�
   await expect(page.getByRole('heading', { name: 'Đặt phòng · Sale Hùng' })).toBeVisible();
   await page.getByRole('button', { name: 'Sửa đặt phòng' }).click();
   await expect(page.getByRole('button', { name: '1509' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByLabel('Tiền phòng (đ)')).toHaveValue('2.200.000');
-  await page.getByLabel('Tiền phòng (đ)').fill('2400000');
+  await expect(page.getByLabel('Tổng tiền (đ)')).toHaveValue('2.200.000');
+  await page.getByLabel('Tổng tiền (đ)').fill('2400000');
   await page.getByRole('button', { name: 'Lưu thay đổi' }).click();
   await expect(page.getByText('Đã lưu đặt phòng')).toBeVisible();
   expect(sql(`select tien_phong from public.booking where id = '${b}'`)).toBe('2400000');
 
   // Tải lại ngay ở màn sửa cũng vậy.
   await page.goto(`/dat-phong/${b}/sua`);
-  await expect(page.getByLabel('Tiền phòng (đ)')).toHaveValue('2.400.000');
+  await expect(page.getByLabel('Tổng tiền (đ)')).toHaveValue('2.400.000');
   await expect(page.getByRole('button', { name: '1509' })).toHaveAttribute('aria-pressed', 'true');
 });

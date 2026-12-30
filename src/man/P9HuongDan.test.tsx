@@ -24,7 +24,7 @@ describe('YC1.7 · P9 Hướng dẫn sử dụng', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Đặt giá theo tháng' }));
     const ds = document.querySelectorAll('ol.p9-buoc > li');
     expect([...ds].map((l) => l.textContent)).toEqual([
-      'Mở căn, chọn tab Giá.', 'Chạm tháng bắt đầu rồi tháng kết thúc.', 'Nhập giá ngày thường, cuối tuần, bấm Áp dụng.',
+      'Mở căn, chọn tab Giá.', 'Chạm tháng bắt đầu rồi tháng kết thúc.', 'Nhập giá đêm thường, đêm cuối tuần, bấm Áp dụng.',
     ]);
     fireEvent.click(screen.getByRole('button', { name: 'Đặt giá theo tháng' }));
     expect(document.querySelectorAll('ol.p9-buoc')).toHaveLength(0);

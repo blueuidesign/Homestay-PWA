@@ -1,0 +1,20 @@
+.loc { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.loc-nut { min-height: 44px; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 8px; background: var(--surface); border: 1px solid var(--border-input); border-radius: var(--radius-md, 12px); font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-secondary); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.loc-nut .hh-icon { flex: 0 0 auto; }
+.loc-nut-chu { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.loc-nut--on { border-color: var(--action); color: var(--action); }
+.loc-nut:focus-visible, .loc-dong:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.loc-nen { position: fixed; inset: 0; z-index: 29; }
+.loc-xo { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 30; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg, 16px); box-shadow: 0 12px 28px rgba(17, 24, 39, 0.18); overflow: hidden; }
+.loc-xo-ds { max-height: 44vh; overflow-y: auto; }
+.loc-dong { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--border-subtle); background: none; font: inherit; font-size: 15px; line-height: 20px; color: var(--ink); text-align: left; cursor: pointer; }
+.loc-xo-ds .loc-dong:last-child { border-bottom: 0; }
+.loc-dong[aria-checked='true'] { background: var(--action-tint); font-weight: 600; }
+.loc-tich { color: var(--action); font-weight: 700; }
+.loc-dong--bo { border-top: 1px solid var(--border); border-bottom: 0; color: var(--action); font-weight: 600; }
+.loc-nhom { display: flex; flex-direction: column; gap: 10px; }
+.loc-nhom-ten { margin: 0; font-size: 15px; line-height: 20px; font-weight: 700; color: var(--ink); }
+.loc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.loc-chip { min-height: 44px; }
+.loc-chip--on { background: var(--ink); border-color: var(--ink); color: var(--on-action); }
+.loc-khong { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md, 12px); font-size: 14px; line-height: 20px; color: var(--ink-secondary); }

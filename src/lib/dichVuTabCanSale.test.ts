@@ -5,12 +5,12 @@ import { LoiNguoiDung } from '../chung/matKetNoi';
 import { docChiTietCanCuaToi, docDong, taoDichVuTabCanSaleSupabase } from './dichVuTabCanSale';
 
 const DONG = [
-  { nhom: 'cua_toi', can_id: 'g0812', ma_can: '0812', ten_toa: 'Green Bay', so_phong_ngu: 2, so_giuong: null, loai_view: 'bien',
+  { nhom: 'cua_toi', can_id: 'g0812', ma_can: '0812', ten_toa: 'Green Bay', so_phong_ngu: 2, nguoi_lon: null, tre_em: null, loai_view: 'bien',
     khach_den: null, ket_noi_id: null, chu_id: null, ten_chu: null, chu_da_xoa_tai_khoan: null, cap_nhat_luc: null, chu_can_ten: null },
-  { nhom: 'nguon', can_id: 'c1509', ma_can: '1509', ten_toa: 'ICON40', so_phong_ngu: 2, so_giuong: 3, loai_view: 'bien',
+  { nhom: 'nguon', can_id: 'c1509', ma_can: '1509', ten_toa: 'ICON40', so_phong_ngu: 2, nguoi_lon: 3, tre_em: null, loai_view: 'bien',
     khach_den: null, ket_noi_id: 'kTuan', chu_id: 'tuan', ten_chu: 'Anh Tuấn', chu_da_xoa_tai_khoan: false,
     cap_nhat_luc: '2026-10-07T08:00:00+07:00', chu_can_ten: null },
-  { nhom: 'nguon', can_id: null, ma_can: null, ten_toa: null, so_phong_ngu: null, so_giuong: null, loai_view: null, khach_den: null,
+  { nhom: 'nguon', can_id: null, ma_can: null, ten_toa: null, so_phong_ngu: null, nguoi_lon: null, tre_em: null, loai_view: null, khach_den: null,
     ket_noi_id: 'kHoa', chu_id: 'hoa', ten_chu: 'Chị Hoa', chu_da_xoa_tai_khoan: true, cap_nhat_luc: null, chu_can_ten: null },
   { nhom: 'la' },
 ];
@@ -53,7 +53,7 @@ describe('YC10.1 · dịch vụ tab Căn', () => {
   });
 
   it('YC10.1-NT5 chi tiết căn của tôi: 7 đêm, ảnh có hạn; ô lạ bỏ đi', async () => {
-    const d = { can_id: 'g0812', ma_can: '0812', ten_toa: 'Green Bay', so_phong_ngu: 2, so_giuong: null, loai_view: 'bien',
+    const d = { can_id: 'g0812', ma_can: '0812', ten_toa: 'Green Bay', so_phong_ngu: 2, nguoi_lon: null, tre_em: null, loai_view: 'bien',
       anh: ['hung/a.jpg'], dem: [{ ngay: '2026-10-07', o: 'trong', gia: '750000' }, { ngay: '2026-10-08', o: 'kin', gia: 750000 }, { ngay: 'x', o: 'la' }] };
     expect(docChiTietCanCuaToi(d).dem).toEqual([{ ngay: '2026-10-07', o: 'trong', gia: 750000 }, { ngay: '2026-10-08', o: 'kin', gia: 750000 }]);
     const g = sbGia({ fn_chi_tiet_can_cua_toi: { data: d } });

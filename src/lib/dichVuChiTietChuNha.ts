@@ -23,7 +23,7 @@ export function docChiTietChuNha(d: Rpc): ChiTietChuNha {
   }
   const can: CanCuaChuNha[] = (Array.isArray(d.can) ? (d.can as Rpc[]) : []).map((c) => ({
     canId: String(c.can_id), maCan: String(c.ma_can ?? ''), tenToa: chu(c.ten_toa), soPhongNgu: so(c.so_phong_ngu),
-    soGiuong: so(c.so_giuong), loaiView: chu(c.loai_view), giaDem: so(c.gia_dem),
+    nguoiLon: so(c.nguoi_lon), treEm: so(c.tre_em), loaiView: chu(c.loai_view), giaDem: so(c.gia_dem),
   }));
   return {
     trangThai: 'da_ket_noi', ...chung, soDienThoai: chu(d.so_dien_thoai), ketNoiTu: chu(d.ket_noi_tu),

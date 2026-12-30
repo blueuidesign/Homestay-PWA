@@ -6,6 +6,8 @@ import { KhungXam } from '../chung/dangTai';
 import { DaiMatKetNoi, LoiNguoiDung, ManChuaTai } from '../chung/matKetNoi';
 import { useQuayLaiTuNen } from '../chung/nhap';
 import type { DichVuTabCanSale } from '../lib/dichVuTabCanSale';
+import type { DichVuDatPhong } from '../lib/dichVuDatPhong';
+import { chuNguoiDat, khoangNgay, type DatPhongLich } from '../lib/lich';
 import type { Ngay } from '../lib/ngay';
 import { oBayNgay, phuCanCuaToi, tenCanCuaToi, type ChiTietCanCuaToi } from '../lib/tabCanSale';
 import { ICON_QUAY_LAI } from './CN704ChiTietSale';
@@ -35,6 +37,9 @@ export function S607CanCuaToi(props: {
   dv: Pick<DichVuTabCanSale, 'docCanCuaToi'>;
   homNay: Ngay;
   onQuayLai: () => void;
+  /** YC10.1 bước 7a: đặt phòng của căn, để mục "Đặt phòng sắp tới". Thiếu thì không có mục này. */
+  dvDatPhong?: Pick<DichVuDatPhong, 'layDatPhong'>;
+  onMoDatPhong?: (id: string) => void;
   onDatPhong: (c: ChiTietCanCuaToi) => void;
   onSuaCan: (c: ChiTietCanCuaToi) => void;
   onGuiKhach: (c: ChiTietCanCuaToi) => void;
@@ -51,7 +56,17 @@ export function S607CanCuaToi(props: {
     }
   }, [dv, canId, homNay]);
   useEffect(() => { void tai(); }, [tai]);
-  useQuayLaiTuNen(() => { void tai(); });
+  // YC10.1 bước 7a: đặt phòng chưa trả phòng, gần nhất trước. Đọc lỗi thì không có mục, màn vẫn dùng được.
+  const { dvDatPhong } = props;
+  const [datPhong, datDatPhong] = useState<DatPhongLich[]>([]);
+  const taiDatPhong = useCallback(async () => {
+    try {
+      const ds = await dvDatPhong?.layDatPhong([canId]);
+      datDatPhong((ds ?? []).filter((b) => b.ngayTra >= homNay).sort((a, b) => (a.ngayNhan < b.ngayNhan ? -1 : 1)));
+    } catch { /* giữ danh sách cũ */ }
+  }, [dvDatPhong, canId, homNay]);
+  useEffect(() => { void taiDatPhong(); }, [taiDatPhong]);
+  useQuayLaiTuNen(() => { void tai(); void taiDatPhong(); });
 
   let than: ReactNode;
   if (!ct) {
@@ -82,6 +97,24 @@ export function S607CanCuaToi(props: {
             })}
           </ol>
         </section>
+        {datPhong.length > 0 && (
+          <section aria-label="Đặt phòng sắp tới">
+            <h2 className="s607-muc">Đặt phòng sắp tới</h2>
+            <ul className="s607-ds">
+              {datPhong.map((b) => (
+                <li key={b.id}>
+                  <button type="button" className="s607-viec" onClick={() => props.onMoDatPhong?.(b.id)}>
+                    <span className="s607-viec-chu">
+                      <span className="s607-viec-ten">{chuNguoiDat(b.nguoiDat)}</span>
+                      <span className="s607-viec-phu">{khoangNgay(b.ngayNhan, b.ngayTra)}</span>
+                    </span>
+                    <span className="s607-toi"><Icon co={16}>{ICON_TOI}</Icon></span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <ul className="s607-ds" aria-label="Việc với căn này">
           <Viec icon={ICON_THEM} chu="Đặt phòng" phu="Khách đã chốt cho căn này" onBam={() => props.onDatPhong(ct)} />
           <Viec icon={ICON_SUA} chu="Sửa căn và giá" phu="Ảnh, thông tin, giá theo tháng" onBam={() => props.onSuaCan(ct)} />

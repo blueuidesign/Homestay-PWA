@@ -12,7 +12,7 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 - **Mục đích:** chủ nhà không phải tự cộng giá từng đêm.
 - **Chuẩn bị:** đăng nhập Chị Hoa, mở form Thêm đặt phòng.
 - **Làm:** chọn 1509, nhận 31/10/2026, chip "2 đêm".
-- **Mong đợi:** ô "Tiền phòng (đ)" ghi 2.200.000; dưới ô có "31/10: 1.300.000đ" và "01/11: 900.000đ".
+- **Mong đợi:** ô "Tổng tiền (đ)" ghi 2.200.000; dưới ô có "31/10: 1.300.000đ" và "01/11: 900.000đ".
 - **Nguồn:** YC5.2-NT1
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
@@ -39,7 +39,7 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
   1. Xóa trống ô tiền phòng.
   2. Gõ lại 2.200.000, chọn "Đã cọc · còn thu", gõ cọc 3.000.000.
 - **Mong đợi:**
-  - Bước 1: ô viền đỏ, dòng "Nhập tiền phòng trước khi lưu", nút không bấm được.
+  - Bước 1: ô viền đỏ, dòng "Nhập tổng tiền trước khi lưu", nút không bấm được.
   - Bước 2: dòng "Tiền cọc không được lớn hơn tiền phòng", không lưu được.
 - **Nguồn:** YC5.2-NT3, YC5.2-NT7
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:

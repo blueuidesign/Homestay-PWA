@@ -20,7 +20,7 @@ test('YC7.4-NT1 YC7.4-NT2 YC7.4-NT3 YC7.4-NT4 Sale Hùng mở 1509 từ kết qu
   const nhan = cong(homNay(), 3);
   const tra = cong(nhan, 2);
 
-  // 1509 của Chị Hoa: ICON40, 2PN, 3 giường, view biển, một ảnh; 1.100.000đ mỗi đêm. 3402 chưa nhập số giường.
+  // 1509 của Chị Hoa: ICON40, 2PN, 3 người lớn, view biển, một ảnh; 1.100.000đ mỗi đêm. 3402 chưa nhập số người lớn.
   const c1509 = taoCanCoAnh(hoaId, '1509', 'ICON40', 2, 3, 'bien');
   const c3402 = sql(`insert into public.can (nguoi_giu, ma_can, so_phong_ngu) values ('${hoaId}', '3402', 2) returning id`).split('\n')[0]!;
   for (const id of [c1509, c3402]) {
@@ -39,10 +39,10 @@ test('YC7.4-NT1 YC7.4-NT2 YC7.4-NT3 YC7.4-NT4 Sale Hùng mở 1509 từ kết qu
   await page.getByRole('button', { name: 'Tìm phòng trống' }).click();
   await page.getByRole('button', { name: 'ICON40 1509 · 2PN' }).click();
 
-  // YC7.4-NT4: "2PN · 3 giường", không số khách, không tiện ích. Ảnh "1/1", chủ nhà, Gọi.
+  // YC7.4-NT4: "2PN · 3 người lớn", không tiện ích. Ảnh "1/1", chủ nhà, Gọi.
   const s3 = page.locator('[data-man="S3"]');
   await expect(s3.getByRole('heading', { name: 'ICON40 1509 · 2PN' })).toBeVisible();
-  await expect(page.getByTestId('thong-tin')).toHaveText('2PN · 3 giường · view biển');
+  await expect(page.getByTestId('thong-tin')).toHaveText('2PN · 3 người lớn · view biển');
   await expect(s3).not.toContainText('Tiện ích');
   await expect(s3).not.toContainText(/\d+ khách/);
   await expect(page.getByTestId('so-anh')).toHaveText('1/1');
@@ -78,7 +78,7 @@ test('YC7.4-NT1 YC7.4-NT2 YC7.4-NT3 YC7.4-NT4 Sale Hùng mở 1509 từ kết qu
   await page.getByRole('button', { name: 'Quay lại' }).click();
   await page.getByRole('button', { name: 'Quay lại' }).first().click();
 
-  // YC7.4-NT4: 3402 chưa nhập số giường thì chỉ "2PN".
+  // YC7.4-NT4: 3402 chưa nhập số người lớn thì chỉ "2PN".
   await page.getByRole('button', { name: '3402 · 2PN' }).click();
   await expect(page.getByTestId('thong-tin')).toHaveText('2PN');
 });

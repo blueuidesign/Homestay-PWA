@@ -1,7 +1,7 @@
 ---
 id: US15-KB
 us: US15
-rev: 1
+rev: 2
 ---
 # Kịch bản test tay US15 · Thêm căn
 
@@ -15,7 +15,7 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
   1. Ở màn "Chưa có căn nào", bấm "Thêm căn đầu tiên".
   2. Chưa nhập gì, nhìn thanh dưới.
   3. Nhập mã căn "2105". Nhìn thanh dưới.
-  4. Chọn "1PN". Không nhập số giường, không thêm ảnh.
+  4. Chọn "1PN". Không nhập số người lớn, không thêm ảnh.
   5. Bấm "Thêm căn".
 - **Mong đợi:**
   - Bước 2: nút "Thêm căn" mờ, dòng "Còn thiếu: mã căn, số phòng ngủ".
@@ -83,3 +83,4 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 | Rev | Ngày | Người | Commit hoặc PR | Thay đổi | Mục bị đổi |
 |---|---|---|---|---|---|
 | r1 | 2026-11-19 | Claude | main | Bản đầu (QD25) | Cả file |
+| r2 | 2026-12-30 | Claude | US70 | Theo app sau họp 30/12/2026 | Các kịch bản có chữ đổi |

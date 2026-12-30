@@ -2,10 +2,10 @@
 -- Hợp đồng database (YC8 "Dữ liệu", "Ai được làm gì", "Quy tắc của nhóm", thiet-ke-db.md mục 3 bất biến 3, 5, 6, 7):
 --   fn_soan_tin_gui_khach(p_can_ids uuid[], p_tu date, p_den date) returns jsonb. Không ghi gì.
 --     {"tu", "den", "so_dem", "mau_tin" (mẫu của người gọi, không có thì mẫu mặc định), "ten_sale",
---      "can": [{can_id, ma_can, ten_toa, so_phong_ngu, so_giuong, "chu" (chữ gửi khách của căn),
+--      "can": [{can_id, ma_can, ten_toa, so_phong_ngu, nguoi_lon, "chu" (chữ gửi khách của căn),
 --               "so_anh" (tổng số ảnh), "anh": [đường dẫn trong kho anh-can, theo thu_tu, tối đa 10],
 --               "tong_gia_ban" (null khi có đêm chưa có giá)}] theo thứ tự p_can_ids}.
---     Chữ một căn: dòng 1 "<tòa> <mã> · 2PN · 3 giường, view biển Bãi Cháy" (phần chưa nhập thì bỏ), dòng 2
+--     Chữ một căn: dòng 1 "<tòa> <mã> · 2PN · 3 người lớn, view biển Bãi Cháy" (phần chưa nhập thì bỏ), dòng 2
 --     "10/10 → 12/10 (2 đêm): 2.600.000đ"; có đêm chưa có giá thì dòng 2 ghi "Giá: hỏi lại", không số tiền nào.
 --     Không có giá chủ nhà, mức cộng, số khách, tiện ích.
 --   fn_ghi_lan_gui(p_can_ids uuid[], p_tu date, p_den date) returns integer: mỗi căn một lần gửi (căn, đêm p_tu tới trước
@@ -33,7 +33,7 @@ select t.can('1509'), t.id('hoa'), t.id('hoa') || '/1509-' || lpad(i::text, 2, '
 from generate_series(11, 0, -1) i;
 
 -- Căn 1510 của Chị Hoa chỉ có giá đêm 10/10 (dịp đặc biệt một đêm), chưa có giá đêm 11/10.
-insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, so_giuong, toa_nha_id)
+insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, nguoi_lon, toa_nha_id)
 values ('00000000-0000-0000-0001-000000001510', t.id('hoa'), 'co_lich', '1510', 1, 1, t.toa('icon40'));
 insert into public.gia_dip (can_id, tu_ngay, den_ngay, ten, gia, la_ngay_le)
 values ('00000000-0000-0000-0001-000000001510', '2026-10-10', '2026-10-10', 'Dịp một đêm', 1000000, false);
@@ -106,8 +106,8 @@ select t.dang_nhap(t.id('hung'));
 
 -- YC8.1-NT4: chữ có giá bán 2.600.000đ, dữ liệu trả về không có giá chủ 2.200.000đ (hay giá từng đêm của chủ).
 select t.bang(pg_temp.khoi(pg_temp.st(array[t.can('1509')]), t.can('1509')) ->> 'chu',
-              'ICON40 1509 · 2PN · 3 giường, view biển Bãi Cháy' || chr(10) || '10/10 → 12/10 (2 đêm): 2.600.000đ',
-              'YC8.1-NT4 YC8.1-NT5 chữ 1509 của Hùng: 2PN · 3 giường, giá bán 2.600.000đ');
+              'ICON40 1509 · 2PN · 3 người lớn, view biển Bãi Cháy' || chr(10) || '10/10 → 12/10 (2 đêm): 2.600.000đ',
+              'YC8.1-NT4 YC8.1-NT5 chữ 1509 của Hùng: 2PN · 3 người lớn, giá bán 2.600.000đ');
 select t.bang((pg_temp.khoi(pg_temp.st(array[t.can('1509')]), t.can('1509')) ->> 'tong_gia_ban')::bigint, 2600000::bigint,
               'YC8.1-NT4 tổng giá bán 1509 là 2.600.000đ');
 select t.ok((select v::text not like '%2200000%' and v::text not like '%2.200.000%'
@@ -122,7 +122,7 @@ select t.ok((select k ->> 'chu' not ilike '%khách%' and k ->> 'chu' not ilike '
             'YC8.1-NT5 chữ không có số khách, không có tiện ích');
 -- Căn của Anh Tuấn: không mức cộng riêng, dùng mặc định +400k: 700.000đ x 2 + 800.000đ = 2.200.000đ.
 select t.bang(pg_temp.khoi(pg_temp.st(array[t.can('1103')]), t.can('1103')) ->> 'chu',
-              'Sapphire 1103 · 3PN · 2 giường' || chr(10) || '10/10 → 12/10 (2 đêm): 2.200.000đ',
+              'Sapphire 1103 · 3PN · 2 người lớn' || chr(10) || '10/10 → 12/10 (2 đêm): 2.200.000đ',
               'YC8.1-NT5 QT5.4 chữ 1103: mức cộng mặc định của Hùng, phần chưa nhập (view) thì bỏ');
 -- Căn tự nhập của Hùng: 1.400.000đ x 2 + 400.000đ x 2 = 3.600.000đ.
 select t.bang(pg_temp.khoi(pg_temp.st(array[t.can('villa')]), t.can('villa')) ->> 'chu',

@@ -10,7 +10,7 @@ export type OLichChiTiet = { ngay: Ngay; o: 'kin' | 'trong'; tenSale?: string | 
 
 /** Dữ liệu fn_sale_chi_tiet_can khi sale được xem căn; ảnh đã đổi sang đường dẫn có hạn 1 giờ. */
 export type ChiTietCanSale = {
-  canId: string; maCan: string; tenToa: string | null; khuVuc: string | null; soPhongNgu: number | null; soGiuong: number | null;
+  canId: string; maCan: string; tenToa: string | null; khuVuc: string | null; soPhongNgu: number | null; nguoiLon: number | null; treEm: number | null;
   loaiView: string | null; lichDoiLuc: string | null; anh: string[];
   chu: { ten: string; soDienThoai: string | null; soCan: number };
   gioNhan: string; gioTra: string; tu: Ngay; den: Ngay; dem: DemChiTiet[];
@@ -28,9 +28,9 @@ export function tieuDeCan(c: Pick<ChiTietCanSale, 'maCan' | 'tenToa' | 'soPhongN
   return c.soPhongNgu != null ? `${ten} · ${chuPhongNgu(c.soPhongNgu)}` : ten;
 }
 
-/** YC7.4 bước 1, YC7.4-NT4: "2PN · 3 giường · view biển · Bãi Cháy"; không có số khách, phần chưa nhập thì bỏ. */
-export function dongThongTinCan(c: Pick<ChiTietCanSale, 'soPhongNgu' | 'soGiuong' | 'loaiView' | 'khuVuc'>): string {
-  return dongThongTin({ soPhongNgu: c.soPhongNgu, soGiuong: c.soGiuong, loaiView: c.loaiView, tenToa: c.khuVuc });
+/** YC7.4 bước 1, YC7.4-NT4: "2PN · 3 người lớn · view biển · Bãi Cháy", phần chưa nhập thì bỏ. */
+export function dongThongTinCan(c: Pick<ChiTietCanSale, 'soPhongNgu' | 'nguoiLon' | 'treEm' | 'loaiView' | 'khuVuc'>): string {
+  return dongThongTin({ soPhongNgu: c.soPhongNgu, nguoiLon: c.nguoiLon, treEm: c.treEm, loaiView: c.loaiView, tenToa: c.khuVuc });
 }
 
 /** YC7.4 bước 2: "Chủ nhà · 2 căn". */

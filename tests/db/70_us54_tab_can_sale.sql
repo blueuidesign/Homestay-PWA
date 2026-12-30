@@ -1,7 +1,7 @@
 -- US54 · Tab Căn của sale (YC10.1). Viết trước migration (US54-TA1, CL14.5): task sau không sửa file này.
 -- Hợp đồng database cho màn S6, S6-00, S6-07, S6-08:
 --   fn_tab_can_sale() returns table (nhom text, can_id uuid, ma_can text, ten_toa text, so_phong_ngu smallint,
---     so_giuong smallint, loai_view text, khach_den date, ket_noi_id uuid, chu_id uuid, ten_chu text,
+--     nguoi_lon smallint, loai_view text, khach_den date, ket_noi_id uuid, chu_id uuid, ten_chu text,
 --     chu_da_xoa_tai_khoan boolean, cap_nhat_luc timestamptz, chu_can_ten text)
 --     nhom 'cua_toi': căn có lịch, chưa ẩn của người gọi; khach_den = ngày trả của đặt phòng có đêm hôm nay (null là trống).
 --     nhom 'nguon': mỗi căn trong my_shared_can_ids() một dòng kèm chủ nhà; cap_nhat_luc = lần đổi lịch hay giá gần nhất
@@ -10,7 +10,7 @@
 --     nhom 'tu_nhap': căn tự nhập của người gọi, chu_can_ten; không có khach_den.
 --     Không có cột giá, số điện thoại, số khách.
 --   fn_chi_tiet_can_cua_toi(p_can_id uuid, p_tu date) returns jsonb: căn có lịch, chưa ẩn của người gọi:
---     {can_id, ma_can, ten_toa, so_phong_ngu, so_giuong, loai_view, anh: [đường dẫn], dem: [{ngay, o: 'kin'|'trong', gia}]}
+--     {can_id, ma_can, ten_toa, so_phong_ngu, nguoi_lon, loai_view, anh: [đường dẫn], dem: [{ngay, o: 'kin'|'trong', gia}]}
 --     7 đêm từ p_tu. Căn không phải căn có lịch của người gọi: 42501.
 --   fn_sale_bo_dong_chu(p_ket_noi_id uuid) returns void: sale bỏ dòng chủ đã xóa tài khoản (YC10.1 bước 10): kết nối sang
 --     'sale_bo'. Không phải kết nối của người gọi (với vai sale): 42501. Chủ chưa xóa tài khoản: P0001.
@@ -19,7 +19,7 @@ select t.fixture();
 -- Bộ mẫu của S6 (du-lieu-mau.md): căn của Hùng Green Bay 0812, Mường Thanh 1605; Anh Tuấn kết nối Hùng với 1103, 2208.
 insert into public.toa_nha (ten, home247_dat_san) values ('Green Bay', true), ('Mường Thanh', true), ('À La Carte', true)
   on conflict do nothing;
-insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, so_giuong, loai_view, toa_nha_id)
+insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, nguoi_lon, loai_view, toa_nha_id)
 values ('00000000-0000-0000-0001-000000000812', t.id('hung'), 'co_lich', '0812', 2, null, 'bien',
         (select id from public.toa_nha where lower(ten) = 'green bay')),
        ('00000000-0000-0000-0001-000000001605', t.id('hung'), 'co_lich', '1605', 1, null, 'bien',
@@ -74,10 +74,10 @@ select t.bang(t.gt($$select string_agg(ten_toa || ' ' || ma_can || ':' || coales
               'Green Bay 0812:trong,Mường Thanh 1605:' || (public.local_today() + 5),
               'YC10.1-NT1 bước 1 căn của tôi: Green Bay 0812 trống hôm nay, Mường Thanh 1605 có khách tới ngày trả');
 select t.bang(t.gt($$select string_agg(ten_chu || ':' || coalesce(ten_toa || ' ', '') || ma_can || ':' || so_phong_ngu || ':'
-                                       || coalesce(so_giuong::text, '-'), ',' order by ten_chu, ma_can)
+                                       || coalesce(nguoi_lon::text, '-'), ',' order by ten_chu, ma_can)
                      from public.fn_tab_can_sale() where nhom = 'nguon'$$),
               'Anh Tuấn:Sapphire 1103:3:2,Anh Tuấn:À La Carte 2208:1:1,Chị Hoa:ICON40 1509:2:3,Chị Hoa:3402:1:-',
-              'YC10.1-NT1 YC10.1-NT2 bước 2 các căn theo chủ nhà, có số phòng ngủ và số giường');
+              'YC10.1-NT1 YC10.1-NT2 bước 2 các căn theo chủ nhà, có số phòng ngủ và số người lớn');
 select t.ok(t.gt($$select bool_and(cap_nhat_luc between now() - interval '2 hours 1 minute' and now() - interval '119 minutes')
                    from public.fn_tab_can_sale() where nhom = 'nguon' and ten_chu = 'Chị Hoa'$$) = 'true',
             'YC10.1 bước 2 YC10-H2 Chị Hoa "Cập nhật 2 giờ trước": lần đổi gần nhất các căn chia sẻ cho Hùng');
@@ -167,7 +167,7 @@ select t.bang(t.gt($$select count(*) from public.fn_tab_can_sale() where chu_id 
               'YC10.1-NT7 S6-08 Chị Hoa còn đúng một dòng');
 select t.bang(t.gt($$select ten_chu || '|' || chu_da_xoa_tai_khoan || '|' || ket_noi_id from public.fn_tab_can_sale() where chu_id = t.id('hoa')$$),
               'Chị Hoa|true|' || t.kn('hoa', 'hung'), 'YC10.1-NT7 S6-08 dòng Chị Hoa: tên cũ và cờ đã xóa tài khoản');
-select t.ok(t.gt($$select bool_and(can_id is null and ma_can is null and ten_toa is null and so_phong_ngu is null and so_giuong is null
+select t.ok(t.gt($$select bool_and(can_id is null and ma_can is null and ten_toa is null and so_phong_ngu is null and nguoi_lon is null
                                    and loai_view is null and khach_den is null and cap_nhat_luc is null)
                    from public.fn_tab_can_sale() where chu_id = t.id('hoa')$$) = 'true',
             'YC10.1-NT7 PQ23.SALE dữ liệu trả về dòng Chị Hoa không có căn, lịch, giá, lần cập nhật');

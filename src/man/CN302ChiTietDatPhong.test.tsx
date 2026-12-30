@@ -61,7 +61,7 @@ describe('YC5.5 · CN3-02 Chi tiết đặt phòng', () => {
   it('YC5.5-NT1 tiền phòng 2.200.000đ, đã cọc 1.000.000đ thì "Còn lại 1.200.000đ" và nút "Đã thu đủ 1.200.000đ"', async () => {
     ve(dichVu(B1));
     await screen.findByRole('region', { name: 'Tiền' });
-    expect(tien().getByText('Tiền phòng').nextSibling).toHaveTextContent('2.200.000đ');
+    expect(tien().getByText('Tổng tiền').nextSibling).toHaveTextContent('2.200.000đ');
     expect(tien().getByText('Đã cọc').nextSibling).toHaveTextContent('1.000.000đ');
     expect(tien().getByText('Còn lại').nextSibling).toHaveTextContent('1.200.000đ');
     expect(screen.getByRole('button', { name: 'Đã thu đủ 1.200.000đ' })).toBeInTheDocument();

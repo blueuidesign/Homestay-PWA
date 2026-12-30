@@ -105,7 +105,7 @@ export function taoDatPhongCuaSale(canId: string, chuId: string, saleId: string,
 /** US37: tạo một căn có lịch của chủ (tòa tạo nếu chưa có), kèm một dòng ảnh đại diện trong kho (không cần file thật). Trả id căn. */
 export function taoCanCoAnh(chuId: string, maCan: string, toa: string, pn: number, giuong: number, view: string): string {
   sql(`insert into public.toa_nha (ten, home247_dat_san) values ('${toa}', true) on conflict do nothing`);
-  const id = sql(`insert into public.can (nguoi_giu, ma_can, so_phong_ngu, so_giuong, loai_view, toa_nha_id)
+  const id = sql(`insert into public.can (nguoi_giu, ma_can, so_phong_ngu, nguoi_lon, loai_view, toa_nha_id)
                   select '${chuId}', '${maCan}', ${pn}, ${giuong}, '${view}', t.id from public.toa_nha t
                   where lower(btrim(t.ten)) = lower('${toa}') returning id`).split('\n')[0]!;
   const duongDan = `${chuId}/${id}.jpg`;
@@ -132,6 +132,6 @@ export async function vaoQuanTri(page: Page, email: string, thuThu = 1): Promise
 /** YC13: ghi quản trị viên đầu tiên bằng SQL như Tùng làm ở mỗi môi trường (Phat_hanh.md mục 5). */
 export function datQuanTriGoc(): string {
   const email = emailMoi('qt');
-  sql(`delete from public.admins; insert into public.admins (email, la_goc) values ('${email}', true)`);
+  sql(`delete from public.admins where la_goc; insert into public.admins (email, la_goc) values ('${email}', true)`);
   return email;
 }

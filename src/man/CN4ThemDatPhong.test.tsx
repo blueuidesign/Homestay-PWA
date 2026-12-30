@@ -222,6 +222,43 @@ describe('HV3 · CN4 quay lại từ nền', () => {
   });
 });
 
+describe('YC5.1 bước 2 · đổi căn (Tùng 30/12/2026)', () => {
+  const KIN: DatPhongLich = { id: 'K', canId: 'c3402', ngayNhan: '2026-10-07', ngayTra: '2026-10-09' };
+  const HO: DatPhongLich = { id: 'H', canId: 'c3402', ngayNhan: '2026-10-10', ngayTra: '2026-10-12' };
+
+  it('YC5.1-NT7 chưa tự chọn ngày thì đổi căn dời ngày nhận về chỗ trống gần nhất của căn mới, giữ số đêm', async () => {
+    ve({ dv: dichVu([B1, KIN, HO]) });
+    await choKiem();
+    expect(oNhan().value).toBe('2026-10-07');
+    fireEvent.click(chipCan('3402'));
+    expect(oNhan().value).toBe('2026-10-09');
+    expect(oTra().value).toBe('2026-10-10');
+    // 2 đêm thì đêm lẻ 09/10 không đủ, nhảy tiếp tới 12/10.
+    fireEvent.click(chipCan('1509'));
+    fireEvent.click(chipDem('2 đêm'));
+    fireEvent.click(chipCan('3402'));
+    expect(oNhan().value).toBe('2026-10-12');
+    expect(oTra().value).toBe('2026-10-14');
+    expect(screen.getByText(/không trùng lịch/)).toBeInTheDocument();
+  });
+
+  it('YC5.1-NT8 đã tự chọn ngày thì đổi căn giữ ngày đã chọn, kể cả khi trùng', async () => {
+    ve({ dv: dichVu([B1, KIN]) });
+    await choKiem();
+    fireEvent.change(oNhan(), { target: { value: '2026-10-08' } });
+    fireEvent.click(chipCan('3402'));
+    expect(oNhan().value).toBe('2026-10-08');
+    expect(screen.getByText(/Trùng đêm 08\/10/)).toBeInTheDocument();
+  });
+
+  it('YC5.1-NT8 mở từ một ngày ở lịch (CN3) thì đổi căn cũng giữ ngày đó', async () => {
+    ve({ dv: dichVu([B1, KIN]), canId: 'c1509', ngay: '2026-10-08' });
+    await choKiem();
+    fireEvent.click(chipCan('3402'));
+    expect(oNhan().value).toBe('2026-10-08');
+  });
+});
+
 // ===== US27 · YC5.2 người đặt, tiền phòng, trạng thái tiền. Giá theo DLM.3: 1509 ngày thường 900.000đ, cuối tuần (đêm T6, T7)
 // 1.300.000đ, tháng 10 tới 12/2026; tháng 1/2027 chưa đặt giá. =====
 function giaDLM3(canId: string, nhan: string, tra: string) {
@@ -248,7 +285,7 @@ function dichVuDu(them: Partial<DichVuDatPhong> = {}) {
   };
 }
 
-const oTien = () => screen.getByLabelText('Tiền phòng (đ)') as HTMLInputElement;
+const oTien = () => screen.getByLabelText('Tổng tiền (đ)') as HTMLInputElement;
 const chipNguoi = (chu: string) => within(screen.getByRole('group', { name: 'Khách / Sale' })).getByRole('button', { name: chu });
 const chipTien = (chu: string) => within(screen.getByRole('group', { name: 'Trạng thái tiền' })).getByRole('button', { name: chu });
 const choGia = async () => { await screen.findByRole('group', { name: 'Khách / Sale' }); await screen.findByLabelText('Giá từng đêm'); };
@@ -283,12 +320,12 @@ describe('YC5.2 · CN4 người đặt, tiền phòng, trạng thái tiền', ()
     await waitFor(() => expect(oTien().value).toBe('1.300.000'));
   });
 
-  it('YC5.2-NT3 ô "Tiền phòng (đ)" trống thì nút "Thêm đặt phòng" không bấm được, ô viền đỏ với dòng "Nhập tiền phòng trước khi lưu", không lưu', async () => {
+  it('YC5.2-NT3 ô "Tổng tiền (đ)" trống thì nút "Thêm đặt phòng" không bấm được, ô viền đỏ với dòng "Nhập tổng tiền trước khi lưu", không lưu', async () => {
     const { dv } = await chon3110Hai();
     fireEvent.click(chipNguoi('Khách lẻ'));
     expect(nutLuu()).not.toBeDisabled();
     fireEvent.change(oTien(), { target: { value: '' } });
-    expect(screen.getByText('Nhập tiền phòng trước khi lưu')).toBeInTheDocument();
+    expect(screen.getByText('Nhập tổng tiền trước khi lưu')).toBeInTheDocument();
     expect(oTien()).toHaveClass('hh-input--loi');
     expect(oTien()).toHaveAttribute('aria-invalid', 'true');
     expect(nutLuu()).toBeDisabled();
@@ -305,7 +342,7 @@ describe('YC5.2 · CN4 người đặt, tiền phòng, trạng thái tiền', ()
     expect(await screen.findByText('01/01: chưa đặt giá')).toBeInTheDocument();
     expect(screen.getByText('30/12: 900.000đ')).toBeInTheDocument();
     expect(oTien().value).toBe('');
-    expect(screen.getByText('Nhập tiền phòng trước khi lưu')).toBeInTheDocument();
+    expect(screen.getByText('Nhập tổng tiền trước khi lưu')).toBeInTheDocument();
   });
 
   it('YC5.2-NT6 chọn "Đã cọc · còn thu" thì hiện ô "Số tiền cọc (đ)"; chọn "Chưa cọc" hay "Đã thanh toán" thì ô ẩn (mở form "Chưa cọc" chọn sẵn, GD19)', async () => {
@@ -329,7 +366,7 @@ describe('YC5.2 · CN4 người đặt, tiền phòng, trạng thái tiền', ()
     fireEvent.click(chipTien('Đã cọc · còn thu'));
     const oCoc = screen.getByLabelText('Số tiền cọc (đ)');
     fireEvent.change(oCoc, { target: { value: '3000000' } });
-    expect(screen.getByText('Tiền cọc không được lớn hơn tiền phòng')).toBeInTheDocument();
+    expect(screen.getByText('Tiền cọc không được lớn hơn tổng tiền')).toBeInTheDocument();
     expect(oCoc).toHaveClass('hh-input--loi');
     expect(nutLuu()).toBeDisabled();
     fireEvent.change(oCoc, { target: { value: '' } });
@@ -669,7 +706,7 @@ describe('YC5.6 · về màn đã mở', () => {
     const ct: ChiTietDatPhong = { ...CT_B5, ngayNhan: ng(13), ngayTra: ng(15) };
     const sua = vi.fn(async () => 'moi');
     const dvCan: DichVuCan = {
-      layCanCuaToi: vi.fn(async () => [{ id: 'c1509', maCan: '1509', soPhongNgu: 2, soGiuong: null, loaiView: null, tenToa: null, soAnh: 0, anhDaiDien: null, moiThem: false, khachDen: null }]),
+      layCanCuaToi: vi.fn(async () => [{ id: 'c1509', maCan: '1509', soPhongNgu: 2, nguoiLon: null, treEm: null, loaiView: null, tenToa: null, soAnh: 0, anhDaiDien: null, moiThem: false, khachDen: null }]),
       lich: { layThang: vi.fn(async () => ({ datPhong: [b5], coDatPhong: true })) },
       datPhong: {
         layDatPhong: vi.fn(async () => [b5]), layChiTiet: vi.fn(async () => ct), suaDatPhong: sua,
@@ -697,5 +734,67 @@ describe('YC5.6 · về màn đã mở', () => {
     expect(await screen.findByText('Đã lưu đặt phòng')).toBeInTheDocument();
     expect(await screen.findByRole('region', { name: new RegExp(`${ng(13).slice(8)}/${ng(13).slice(5, 7)}`) })).toBeInTheDocument();
     expect(container.querySelector(`[data-ngay="${ng(13)}"]`)).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
+describe('US72 · thêm sale tại chỗ, ngày đã qua (Tùng 30/12/2026)', () => {
+  const veDu = async (dv = dichVuDu(), themSaleTay = vi.fn(async () => 'tay-1'), onDaLuu = vi.fn()) => {
+    render(<ToastProvider><CN4ThemDatPhong ds={HAI_CAN} dv={dv} homNay="2026-10-07" onDong={vi.fn()} onDaLuu={onDaLuu} themSaleTay={themSaleTay} /></ToastProvider>);
+    await choKiem();
+    await choGia();
+    return { dv, themSaleTay, onDaLuu };
+  };
+
+  it('YC5.2-NT14 "+ Sale mới" mở tấm thêm sale ngay trong form; lưu xong form giữ nguyên, sale mới được chọn', async () => {
+    const { dv, themSaleTay } = await veDu();
+    fireEvent.change(oNhan(), { target: { value: '2026-10-20' } });
+    await screen.findByText('20/10: 900.000đ');
+    fireEvent.click(chipNguoi('+ Sale mới'));
+    const tam = screen.getByRole('dialog', { name: 'Thêm sale mới' });
+    fireEvent.change(within(tam).getByLabelText('Tên sale *'), { target: { value: 'Sale Phương' } });
+    fireEvent.change(within(tam).getByLabelText('Số điện thoại *'), { target: { value: '0901 234 567' } });
+    fireEvent.click(within(tam).getByRole('button', { name: 'Lưu sale' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(themSaleTay).toHaveBeenCalledWith('Sale Phương', '0901234567');
+    expect(oNhan().value).toBe('2026-10-20');
+    expect(chipNguoi('Sale Phương')).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(nutLuu());
+    await waitFor(() => expect(dv.taoDatPhong).toHaveBeenCalled());
+    // Sale chưa có tài khoản: không đứng tên bằng id, tên và số ở phần khách của chủ nhà.
+    expect(vi.mocked(dv.taoDatPhong).mock.calls[0]![0]).toMatchObject({ saleId: null, tenKhach: 'Sale Phương', sdtKhach: '0901234567' });
+  });
+
+  it('YC5.2-NT14 đóng tấm thêm sale thì không thêm, form còn nguyên', async () => {
+    const { themSaleTay } = await veDu();
+    fireEvent.click(chipNguoi('+ Sale mới'));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Đóng' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(themSaleTay).not.toHaveBeenCalled();
+    expect(screen.getByRole('heading', { name: 'Thêm đặt phòng' })).toBeInTheDocument();
+  });
+
+  it('YC5.3-NT8 ngày nhận đã qua thì hỏi lại; "Sửa lại ngày" không lưu, "OK, vẫn lưu" thì lưu', async () => {
+    const { dv, onDaLuu } = await veDu();
+    fireEvent.click(chipNguoi('Khách lẻ'));
+    fireEvent.change(oNhan(), { target: { value: '2026-10-05' } });
+    await screen.findByText('05/10: 900.000đ');
+    fireEvent.click(nutLuu());
+    expect(await screen.findByText(/Bạn đang ghi đặt phòng vào ngày quá khứ/)).toHaveTextContent('05/10/2026');
+    expect(dv.taoDatPhong).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Sửa lại ngày' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(dv.taoDatPhong).not.toHaveBeenCalled();
+    fireEvent.click(nutLuu());
+    fireEvent.click(await screen.findByRole('button', { name: 'OK, vẫn lưu' }));
+    await waitFor(() => expect(onDaLuu).toHaveBeenCalled());
+    expect(dv.taoDatPhong).toHaveBeenCalledTimes(1);
+  });
+
+  it('YC5.3-NT8 ngày nhận là hôm nay thì lưu luôn, không hỏi', async () => {
+    const { dv } = await veDu();
+    fireEvent.click(chipNguoi('Khách lẻ'));
+    fireEvent.click(nutLuu());
+    await waitFor(() => expect(dv.taoDatPhong).toHaveBeenCalledTimes(1));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

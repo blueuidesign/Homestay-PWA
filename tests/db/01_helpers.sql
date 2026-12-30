@@ -160,7 +160,7 @@ begin
   values (t.toa('icon40'), 'ICON40', true, null),
          (t.toa('sapphire'), 'Sapphire', true, null);
 
-  insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, so_giuong, toa_nha_id,
+  insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, nguoi_lon, toa_nha_id,
                           chu_can_ten, chu_can_sdt, gia_chu_thuong, gia_chu_cuoi_tuan)
   values (t.can('1509'),  hoa,  'co_lich', '1509', 2, 3, t.toa('icon40'),   null, null, null, null),
          (t.can('3402'),  hoa,  'co_lich', '3402', null, null, null,          null, null, null, null),

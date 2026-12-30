@@ -12,7 +12,7 @@ test('YC1.7-NT1 YC1.7-NT2 luồng chính: Cá nhân mở P9, mở "Đặt giá t
   await expect(p9.getByRole('heading', { name: 'Chủ nhà' })).toBeVisible();
   await p9.getByRole('button', { name: 'Đặt giá theo tháng' }).click();
   await expect(p9.locator('ol.p9-buoc > li')).toHaveText([
-    'Mở căn, chọn tab Giá.', 'Chạm tháng bắt đầu rồi tháng kết thúc.', 'Nhập giá ngày thường, cuối tuần, bấm Áp dụng.',
+    'Mở căn, chọn tab Giá.', 'Chạm tháng bắt đầu rồi tháng kết thúc.', 'Nhập giá đêm thường, đêm cuối tuần, bấm Áp dụng.',
   ]);
 
   // NT2: chặn tab ngoài để không phụ thuộc mạng, chỉ kiểm địa chỉ.

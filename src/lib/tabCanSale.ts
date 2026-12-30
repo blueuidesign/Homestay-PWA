@@ -1,5 +1,5 @@
 // Chữ và nhóm của tab Căn của sale (YC10.1, S6, S6-00, S6-07, S6-08; YC10 "Quy tắc của nhóm", QT6.4, glossary
-// "Phòng ngủ và số giường"). Không bao giờ ghi số khách; căn tự nhập không có "Trống hôm nay".
+// "Phòng ngủ", "Số khách tối đa"). Căn tự nhập không có "Trống hôm nay".
 import { dongThongTin, ngayThang } from './can';
 import { chuDoTuoi } from './ketQuaTim';
 import { chuO, tenHang } from './lichSale';
@@ -9,7 +9,7 @@ import { thuTrongTuan, type Ngay } from './ngay';
 export type DongTabCan = {
   nhom: 'cua_toi' | 'nguon' | 'tu_nhap';
   canId: string | null; maCan: string | null; tenToa: string | null;
-  soPhongNgu: number | null; soGiuong: number | null; loaiView: string | null;
+  soPhongNgu: number | null; nguoiLon: number | null; treEm: number | null; loaiView: string | null;
   /** Căn của tôi: ngày trả của đặt phòng có đêm hôm nay; null là trống hôm nay. */
   khachDen: Ngay | null;
   ketNoiId: string | null; chuId: string | null; tenChu: string | null; chuDaXoa: boolean;
@@ -74,8 +74,8 @@ export function chuCaiDau(ten: string): string {
   return (ten2[0] ?? '?').toUpperCase();
 }
 
-function the(d: DongTabCan, phuCoGiuong: boolean): TheCanTab {
-  const phu = dongThongTin({ soPhongNgu: d.soPhongNgu, soGiuong: phuCoGiuong ? d.soGiuong : null, loaiView: d.loaiView, tenToa: null });
+function the(d: DongTabCan, phuCoKhach: boolean): TheCanTab {
+  const phu = dongThongTin({ soPhongNgu: d.soPhongNgu, nguoiLon: phuCoKhach ? d.nguoiLon : null, treEm: phuCoKhach ? d.treEm : null, loaiView: d.loaiView, tenToa: null });
   return { canId: d.canId!, ten: tenHang({ maCan: d.maCan ?? '', tenToa: d.tenToa }), phu, anh: d.anh ?? null };
 }
 
@@ -91,7 +91,7 @@ export function chiaTabCan(dong: readonly DongTabCan[]): TabCan {
   const chu = new Map<string, NhomChuNha>();
   for (const d of dong) {
     if (d.nhom === 'cua_toi' && d.canId) {
-      // S6: căn của tôi "2PN · view biển"; số giường có thì ghi như thẻ căn (YC3.1).
+      // S6: căn của tôi "2PN · view biển"; số khách có thì ghi như thẻ căn (YC3.1).
       cuaToi.push({ ...the(d, true), tinhTrang: chuTinhTrang(d.khachDen) });
     } else if (d.nhom === 'tu_nhap' && d.canId) {
       tuNhap.push({ ...the(d, true), phu: phuTuNhap(d.chuCanTen), tenChuCan: d.chuCanTen });
@@ -125,7 +125,7 @@ export function tabTrong(t: TabCan): boolean {
 
 /** Chi tiết căn của tôi (fn_chi_tiet_can_cua_toi); ảnh đã đổi sang đường dẫn có hạn. */
 export type ChiTietCanCuaToi = {
-  canId: string; maCan: string; tenToa: string | null; soPhongNgu: number | null; soGiuong: number | null; loaiView: string | null;
+  canId: string; maCan: string; tenToa: string | null; soPhongNgu: number | null; nguoiLon: number | null; treEm: number | null; loaiView: string | null;
   anh: string[]; dem: { ngay: Ngay; o: 'kin' | 'trong'; gia: number | null }[];
 };
 
@@ -133,8 +133,8 @@ export type ChiTietCanCuaToi = {
 export function tenCanCuaToi(c: Pick<ChiTietCanCuaToi, 'maCan' | 'tenToa'>): string {
   return tenHang(c);
 }
-export function phuCanCuaToi(c: Pick<ChiTietCanCuaToi, 'soPhongNgu' | 'soGiuong' | 'loaiView'>): string {
-  return dongThongTin({ soPhongNgu: c.soPhongNgu, soGiuong: c.soGiuong, loaiView: c.loaiView, tenToa: null });
+export function phuCanCuaToi(c: Pick<ChiTietCanCuaToi, 'soPhongNgu' | 'nguoiLon' | 'treEm' | 'loaiView'>): string {
+  return dongThongTin({ soPhongNgu: c.soPhongNgu, nguoiLon: c.nguoiLon, treEm: c.treEm, loaiView: c.loaiView, tenToa: null });
 }
 
 const THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] as const;

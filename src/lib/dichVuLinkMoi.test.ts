@@ -9,16 +9,16 @@ describe('YC6.3 · dịch vụ link mời', () => {
   it('YC6.3-NT2 đọc xem trước hợp lệ: tên chủ nhà, số căn, sơ lược căn, cờ', () => {
     const x = docXemTruoc({
       trang_thai: 'hop_le', ten_chu: 'Anh Tuấn', so_can: 2, da_them: false, cua_minh: false, sai_vai: false,
-      can: [{ ma_can: '1103', so_phong_ngu: 3, so_giuong: 2, loai_view: 'view thành phố', ten_toa: 'Sapphire', anh: 'u/1.jpg' }],
+      can: [{ ma_can: '1103', so_phong_ngu: 3, nguoi_lon: 2, tre_em: null, loai_view: 'view thành phố', ten_toa: 'Sapphire', anh: 'u/1.jpg' }],
     });
     expect(x).toMatchObject({ trangThai: 'hop_le', tenChu: 'Anh Tuấn', soCan: 2, daThem: false });
     if (x.trangThai !== 'hop_le') throw new Error('sai');
     expect(tenCanXemTruoc(x.can[0]!)).toBe('Sapphire 1103');
-    expect(moTaCanXemTruoc(x.can[0]!)).toBe('3PN · 2 giường · view thành phố');
+    expect(moTaCanXemTruoc(x.can[0]!)).toBe('3PN · 2 người lớn · view thành phố');
     // BG17: database lưu mã 'bien', 'thanh_pho', 'nui' (kiemCan.ts), màn phải ghi chữ.
-    expect(moTaCanXemTruoc({ ...x.can[0]!, loaiView: 'thanh_pho' })).toBe('3PN · 2 giường · view thành phố');
-    expect(moTaCanXemTruoc({ ...x.can[0]!, soGiuong: 1, loaiView: 'bien' })).toBe('3PN · 1 giường · view biển');
-    expect(moTaCanXemTruoc({ ...x.can[0]!, loaiView: null })).toBe('3PN · 2 giường');
+    expect(moTaCanXemTruoc({ ...x.can[0]!, loaiView: 'thanh_pho' })).toBe('3PN · 2 người lớn · view thành phố');
+    expect(moTaCanXemTruoc({ ...x.can[0]!, nguoiLon: 1, treEm: null, loaiView: 'bien' })).toBe('3PN · 1 người lớn · view biển');
+    expect(moTaCanXemTruoc({ ...x.can[0]!, loaiView: null })).toBe('3PN · 2 người lớn');
   });
 
   it('YC6.3 YC6-H10 link hỏng: chỉ có trạng thái và câu A1-link-01', () => {
@@ -44,7 +44,7 @@ describe('YC6.3 · dịch vụ link mời', () => {
 
   it('YC6.3-NT2 ảnh xem trước xin đường dẫn có hạn kèm mã link; kho không trả thì không có ảnh', async () => {
     const sb = { rpc: vi.fn(async () => ({ data: { trang_thai: 'hop_le', ten_chu: 'Anh Tuấn', so_can: 1,
-      can: [{ ma_can: '1103', so_phong_ngu: 3, so_giuong: 2, loai_view: null, ten_toa: 'Sapphire', anh: 'u/1.jpg' }] }, error: null })) };
+      can: [{ ma_can: '1103', so_phong_ngu: 3, nguoi_lon: 2, tre_em: null, loai_view: null, ten_toa: 'Sapphire', anh: 'u/1.jpg' }] }, error: null })) };
     const fetchGia = vi.fn(async () => new Response(JSON.stringify([{ path: 'u/1.jpg', signedURL: '/object/sign/anh-can/u/1.jpg?token=t' }])));
     vi.stubGlobal('fetch', fetchGia);
     const dv = taoDichVuLinkMoiSupabase(sb as never, { url: 'http://sb.vidu.test', khoa: 'khoa-anon' });

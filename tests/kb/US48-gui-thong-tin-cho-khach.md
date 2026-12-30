@@ -1,7 +1,7 @@
 ---
 id: US48-KB
 us: US48
-rev: 1
+rev: 2
 ---
 # Kịch bản test tay US48 · Gửi thông tin cho khách
 
@@ -11,7 +11,7 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 ### US48-KB1 · Gửi 3 căn qua Zalo `[Chính]`
 - **Mục đích:** sale gửi chữ và ảnh của vài căn cho khách, khách chỉ thấy giá bán.
 - **Làm:** Hùng tìm 10/10 → 12/10, tích 1509, Sapphire 1103, À La Carte 2208, bấm "Gửi cho khách". Ở khối 1509 bấm "Chia sẻ chữ", chọn Zalo, gửi cho một tài khoản thử. Bấm "Gửi 6 ảnh".
-- **Mong đợi:** màn ghi "3 căn · 10/10 → 12/10" và 3 khối, mỗi khối một nút chữ và một nút ảnh. Chữ 1509 có "2PN · 3 giường", có giá bán của Hùng, không có giá chủ nhà, không có "x khách", không có tiện ích. Ảnh gửi được qua bảng chia sẻ; máy không cho gửi ảnh thì ảnh tải về máy và có toast "Đã lưu 6 ảnh vào máy. Mở Zalo để gửi ảnh." Quay lại từ Zalo, màn giữ nguyên.
+- **Mong đợi:** màn ghi "3 căn · 10/10 → 12/10" và 3 khối, mỗi khối một nút chữ và một nút ảnh. Chữ 1509 có "2PN · 3 người lớn", có giá bán của Hùng, không có giá chủ nhà, không có "x khách", không có tiện ích. Ảnh gửi được qua bảng chia sẻ; máy không cho gửi ảnh thì ảnh tải về máy và có toast "Đã lưu 6 ảnh vào máy. Mở Zalo để gửi ảnh." Quay lại từ Zalo, màn giữ nguyên.
 - **Nguồn:** YC8.1-NT1, YC8.1-NT2, YC8.1-NT4, YC8.1-NT5
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
@@ -57,3 +57,4 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 - **Nguồn:** HV6-NT2, YC8.1-NT6, YC8.1-NT7
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
+| r2 | 2026-12-30 | Claude | US70 | Theo app sau họp 30/12/2026 | Các kịch bản có chữ đổi |

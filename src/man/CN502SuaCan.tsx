@@ -10,7 +10,7 @@ import { useToast } from '../chung/Toast';
 import { cauBoAnh } from '../lib/anh';
 import { tenCanGiuaCau } from '../lib/can';
 import { LoiKhongConCan, type CanSua, type SuaCan, type TaiAnh } from '../lib/dichVuCan';
-import { CAU_MAT_MANG, docSoGiuong, kiemFormCan, oCuaCau, thayDoiCan, type GiaTriCan, type LoiCan, type OCan } from '../lib/kiemCan';
+import { CAU_MAT_MANG, docSoKhach, kiemFormCan, oCuaCau, thayDoiCan, type GiaTriCan, type LoiCan, type OCan } from '../lib/kiemCan';
 import type { DanhSachToa } from '../lib/toaNha';
 import { choToiDa, LoiHetGio, laLoiMang, S_FORM_CAN as S, TheMaVaPhongNgu } from './CN5A1ThemCan';
 import { KhungCan } from './CN6GiaCan';
@@ -132,7 +132,8 @@ function FormSua(props: Props & { can: CanSua }) {
   const [soPhongNgu, datSoPhongNgu] = useState<number | null>(can.soPhongNgu);
   const [toaNhaId, datToaNhaId] = useState<string | null>(can.toaNhaId);
   const [loaiView, datLoaiView] = useState<string | null>(can.loaiView);
-  const [soGiuongChu, datSoGiuongChu] = useState(can.soGiuong == null ? '' : String(can.soGiuong));
+  const [nguoiLonChu, datNguoiLonChu] = useState(can.nguoiLon == null ? '' : String(can.nguoiLon));
+  const [treEmChu, datTreEmChu] = useState(can.treEm == null ? '' : String(can.treEm));
   const [moTa, datMoTa] = useState(can.moTa ?? '');
   // CN5-02: phần thêm mở sẵn như canvas; Thu gọn chỉ ẩn, giữ giá trị.
   const [moRong, datMoRong] = useState(true);
@@ -149,18 +150,21 @@ function FormSua(props: Props & { can: CanSua }) {
   const sua = <T,>(o: OCan, dat: (v: T) => void) => (v: T) => { dat(v); datLoi((l) => ({ ...l, [o]: undefined })); };
 
   const dau = useMemo<GiaTriCan>(() => ({
-    maCan: can.maCan, soPhongNgu: can.soPhongNgu, soGiuong: can.soGiuong, loaiView: can.loaiView,
+    maCan: can.maCan, soPhongNgu: can.soPhongNgu, nguoiLon: can.nguoiLon, treEm: can.treEm, loaiView: can.loaiView,
     toaNhaId: can.toaNhaId, moTa: can.moTa, anh: can.anh.map((a) => a.id),
   }), [can]);
-  const soGiuong = docSoGiuong(soGiuongChu);
-  const nay: GiaTriCan = { maCan, soPhongNgu, soGiuong: Number.isNaN(soGiuong) ? null : soGiuong, loaiView, toaNhaId,
+  const nguoiLon = docSoKhach(nguoiLonChu);
+  const treEm = docSoKhach(treEmChu);
+  const nay: GiaTriCan = { maCan, soPhongNgu, nguoiLon: Number.isNaN(nguoiLon) ? null : nguoiLon,
+                           treEm: Number.isNaN(treEm) ? null : treEm, loaiView, toaNhaId,
                            moTa, anh: anh.idDaTai };
   const thayDoi = thayDoiCan(dau, nay);
-  // Ảnh đang tải, tải lỗi hay số giường gõ sai cũng là đã sửa (chưa nằm trong danh sách gửi đi).
-  const daSua = Object.keys(thayDoi).length > 0 || anh.ds.some((o) => o.tt !== 'xong') || Number.isNaN(soGiuong);
+  // Ảnh đang tải, tải lỗi hay số khách gõ sai cũng là đã sửa (chưa nằm trong danh sách gửi đi).
+  const daSua = Object.keys(thayDoi).length > 0 || anh.ds.some((o) => o.tt !== 'xong') || Number.isNaN(nguoiLon) || Number.isNaN(treEm);
 
-  const loiPhanThem = kiemFormCan({ maCan: 'x', soPhongNgu: 0, soGiuong, moTa });
-  const loiHien: LoiCan = { ...loi, soGiuong: loi.soGiuong ?? loiPhanThem.soGiuong, moTa: loi.moTa ?? loiPhanThem.moTa };
+  const loiPhanThem = kiemFormCan({ maCan: 'x', soPhongNgu: 0, nguoiLon, treEm, moTa });
+  const loiHien: LoiCan = { ...loi, nguoiLon: loi.nguoiLon ?? loiPhanThem.nguoiLon,
+                           treEm: loi.treEm ?? loiPhanThem.treEm, moTa: loi.moTa ?? loiPhanThem.moTa };
 
   /** YC3.5 bước 41: đã sửa mà chưa lưu thì hỏi trước khi rời form. */
   const roi = (di: () => void) => { if (daSua) datHoi(() => di); else di(); };
@@ -182,10 +186,10 @@ function FormSua(props: Props & { can: CanSua }) {
 
   // YC3.5 bước 39, 40.
   const ghi = async () => {
-    const l = kiemFormCan({ maCan, soPhongNgu, soGiuong, loaiView, moTa });
+    const l = kiemFormCan({ maCan, soPhongNgu, nguoiLon, treEm, loaiView, moTa });
     if (Object.keys(l).length) {
       datLoi(l);
-      if (l.soGiuong || l.moTa || l.loaiView) datMoRong(true);
+      if (l.nguoiLon || l.treEm || l.moTa || l.loaiView) datMoRong(true);
       return;
     }
     if (anh.soDangTai > 0) return;
@@ -230,7 +234,7 @@ function FormSua(props: Props & { can: CanSua }) {
   };
 
   const tieuDe = `Sửa ${tenCanGiuaCau(can.maCan)}`;
-  const khoaNut = anh.soDangTai > 0 || !!loiPhanThem.soGiuong || !!loiPhanThem.moTa;
+  const khoaNut = anh.soDangTai > 0 || !!loiPhanThem.nguoiLon || !!loiPhanThem.treEm || !!loiPhanThem.moTa;
 
   return (
     <KhungCan tieuDe={tieuDe} tab="thong-tin" onQuayLai={() => roi(props.onQuayLai)}
@@ -243,10 +247,11 @@ function FormSua(props: Props & { can: CanSua }) {
           <MucAnhCan ds={anh.ds} soDangTai={anh.soDangTai} soLoi={anh.soLoi}
                      onChon={chonAnh} onThuLai={anh.thuLai} onBo={anh.bo} onDoiCho={anh.doiCho} />
           {moRong ? (
-            <MucThemCan toa={dsToa.toa} dangTaiToa={dsToa.dangTai} loiTaiToa={dsToa.loi} onTaiLaiToa={() => void dsToa.tai()}
+            <MucThemCan toa={dsToa.toa} loiTaiToa={dsToa.loi} onTaiLaiToa={() => void dsToa.tai()}
                         toaNhaId={toaNhaId} onChonToa={sua('toaNha', datToaNhaId)} onThemToa={themToa}
                         loaiView={loaiView} onChonView={sua('loaiView', datLoaiView)}
-                        soGiuong={soGiuongChu} onDoiSoGiuong={sua('soGiuong', datSoGiuongChu)}
+                        nguoiLon={nguoiLonChu} onDoiNguoiLon={sua('nguoiLon', datNguoiLonChu)}
+                        treEm={treEmChu} onDoiTreEm={sua('treEm', datTreEmChu)}
                         moTa={moTa} onDoiMoTa={sua('moTa', datMoTa)} loi={loiHien} onThuGon={() => datMoRong(false)} />
           ) : (
             <button type="button" className="hh-btn hh-btn--text" style={{ justifyContent: 'flex-start', padding: 0 }}

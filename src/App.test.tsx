@@ -20,8 +20,8 @@ import type { DichVuXacThuc } from './lib/xacThuc';
 
 const XT: XemTruocHopLe = {
   trangThai: 'hop_le', tenChu: 'Anh Tuấn', soCan: 2, daThem: false, cuaMinh: false, saiVai: false,
-  can: [{ maCan: '1103', soPhongNgu: 3, soGiuong: 2, loaiView: null, tenToa: 'Sapphire', anh: null },
-        { maCan: '2208', soPhongNgu: 1, soGiuong: 1, loaiView: null, tenToa: 'À La Carte', anh: null }],
+  can: [{ maCan: '1103', soPhongNgu: 3, nguoiLon: 2, treEm: null, loaiView: null, tenToa: 'Sapphire', anh: null },
+        { maCan: '2208', soPhongNgu: 1, nguoiLon: 1, treEm: null, loaiView: null, tenToa: 'À La Carte', anh: null }],
 };
 
 function dichVuDaDangNhap(hoSo: HoSo): DichVuXacThuc {

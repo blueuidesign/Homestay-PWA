@@ -73,7 +73,7 @@ export type TheCan = {
 export function theCan(c: CanTim, dk: Pick<DieuKienTim, 'nhan' | 'tra'>, bayGio?: Date): TheCan {
   const pn = c.soPhongNgu != null ? chuPhongNgu(c.soPhongNgu) : null;
   const ten = tenHang(c);
-  const view = dongThongTin({ soPhongNgu: null, soGiuong: null, loaiView: c.loaiView, tenToa: null });
+  const view = dongThongTin({ soPhongNgu: null, nguoiLon: null, treEm: null, loaiView: c.loaiView, tenToa: null });
   const dem = dk.nhan && dk.tra ? soDem(dk.nhan, dk.tra) : null;
   if (c.nhom === 'tu_nhap') {
     return { canId: c.canId, nhom: c.nhom, ten, phu: [pn, view].filter(Boolean).join(' · '), gia: null, doTuoi: chuTuNhap(c.tenChu) };

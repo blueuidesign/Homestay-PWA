@@ -36,10 +36,10 @@ function dichVu(ds: DatPhongLich[] = DLM4): DichVuLich & { layThang: ReturnType<
   };
 }
 
-function ve(ds: CanLich[], dv: DichVuLich = dichVu(), them: { boNho?: Map<string, ThangLich>; onDatPhong?: () => void } = {}) {
+function ve(ds: CanLich[], dv: DichVuLich = dichVu(), them: { boNho?: Map<string, ThangLich>; onDatPhong?: () => void; onGuiLich?: () => void } = {}) {
   return render(
     <ToastProvider>
-      <CN1LichThang ds={ds} dv={dv} homNay="2026-10-07" boNho={them.boNho} onDatPhong={them.onDatPhong ?? vi.fn()} />
+      <CN1LichThang ds={ds} dv={dv} homNay="2026-10-07" boNho={them.boNho} onDatPhong={them.onDatPhong ?? vi.fn()} onGuiLich={them.onGuiLich} />
     </ToastProvider>,
   );
 }
@@ -57,7 +57,7 @@ describe('YC2.1 · CN1 Lịch tháng', () => {
     ve(HAI_CAN);
     await choLuoi();
     expect(screen.getByRole('heading', { name: 'Lịch' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Đặt phòng' })).toBeInTheDocument();
+    expect(within(screen.getByRole('banner')).getByRole('button', { name: 'Đặt phòng' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Tháng 10/2026' })).toBeInTheDocument(); // tháng của hôm nay
     expect(screen.getByRole('button', { name: 'T09' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'T11' })).toBeInTheDocument();
@@ -146,7 +146,7 @@ describe('YC2.1 · CN1 Lịch tháng', () => {
     expect(screen.getByText('Bấm "Đặt phòng" để thêm khách đầu tiên. Ngày có khách sẽ tô màu theo phòng.')).toBeInTheDocument();
     expect(screen.getByText('💡 Mời sale xem lịch để sale tự biết ngày trống, không phải gọi hỏi. Vào tab Sale.')).toBeInTheDocument();
     const nut = screen.getAllByRole('button', { name: 'Đặt phòng' });
-    expect(nut).toHaveLength(2); // nút ở đầu màn và nút trong khối CN1-00
+    expect(nut).toHaveLength(2); // nút ở đầu màn và nút dưới lịch
     fireEvent.click(nut[1]!);
     expect(dat).toHaveBeenCalledTimes(1);
     expect(screen.queryByText(/Doanh thu/)).toBeNull();
@@ -156,11 +156,26 @@ describe('YC2.1 · CN1 Lịch tháng', () => {
     expect(screen.getByRole('group', { name: 'Lọc theo căn' })).toBeInTheDocument();
   });
 
+  it('YC2.1-NT7 dưới lịch có hai nút cạnh nhau: "Đặt phòng" nền xanh, "Gửi lịch cho sale" viền xanh; bấm mở đúng màn', async () => {
+    const dat = vi.fn();
+    const gui = vi.fn();
+    ve(HAI_CAN, dichVu(), { onDatPhong: dat, onGuiLich: gui });
+    await choLuoi();
+    const nutGui = screen.getByRole('button', { name: 'Gửi lịch cho sale' });
+    const nutDat = within(nutGui.parentElement!).getByRole('button', { name: 'Đặt phòng' });
+    expect(nutDat).toHaveClass('hh-btn--primary');
+    expect(nutGui).toHaveClass('hh-btn--vien');
+    fireEvent.click(nutDat);
+    expect(dat).toHaveBeenCalledWith();
+    fireEvent.click(nutGui);
+    expect(gui).toHaveBeenCalledTimes(1);
+  });
+
   it('YC2.1 bước 5 bấm "Đặt phòng" ở đầu màn thì mở form ghi đặt phòng', async () => {
     const dat = vi.fn();
     ve(HAI_CAN, dichVu(), { onDatPhong: dat });
     await choLuoi();
-    fireEvent.click(screen.getByRole('button', { name: 'Đặt phòng' }));
+    fireEvent.click(within(screen.getByRole('banner')).getByRole('button', { name: 'Đặt phòng' }));
     expect(dat).toHaveBeenCalledTimes(1);
   });
 
@@ -268,7 +283,7 @@ describe('YC2.2 · CN3 chi tiết ngày dưới lưới CN1', () => {
     const onDatPhong = vi.fn();
     ve(HAI_CAN, dichVu(), { onDatPhong });
     await choLuoi();
-    fireEvent.click(screen.getByRole('button', { name: 'Đặt phòng' }));
+    fireEvent.click(within(screen.getByRole('banner')).getByRole('button', { name: 'Đặt phòng' }));
     expect(onDatPhong).toHaveBeenLastCalledWith();
     fireEvent.click(o('2026-10-10'));
     fireEvent.click(within(screen.getByRole('listitem', { name: 'Phòng 3402' })).getByRole('button', { name: 'Đặt phòng' }));
@@ -464,7 +479,7 @@ describe('YC2.4 · Đặt phòng sắp tới dưới lịch CN1', () => {
       </ToastProvider>,
     );
     const k = await khoi();
-    expect(within(k).getByText('Chưa có đặt phòng sắp tới. Bấm "+ Đặt phòng" để ghi khách đầu tiên.')).toBeInTheDocument();
+    expect(within(k).getByText('Chưa có đặt phòng sắp tới. Bấm "Đặt phòng" để ghi khách đầu tiên.')).toBeInTheDocument();
     expect(within(k).queryAllByRole('button')).toHaveLength(0);
   });
 

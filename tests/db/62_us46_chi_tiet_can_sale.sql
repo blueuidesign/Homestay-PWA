@@ -1,7 +1,7 @@
 -- US46 · Chi tiết căn của chủ nhà và giá bán (YC7.4, HV5). Viết trước migration (US46-TA1, CL14.5): task sau không sửa file này.
 -- Hợp đồng database (YC7 "Dữ liệu", "Ai được làm gì", thiet-ke-db.md mục 3 bất biến 3, 4, 5, 6):
 --   fn_sale_chi_tiet_can(p_can_id uuid, p_tu date, p_den date) returns jsonb. Căn trong my_shared_can_ids() của người gọi:
---     {"khong_con_quyen": false, can_id, ma_can, ten_toa, khu_vuc, so_phong_ngu, so_giuong, loai_view, lich_doi_luc,
+--     {"khong_con_quyen": false, can_id, ma_can, ten_toa, khu_vuc, so_phong_ngu, nguoi_lon, loai_view, lich_doi_luc,
 --      "anh": [đường dẫn trong kho anh-can, theo thu_tu], "chu": {ten, so_dien_thoai (null khi chưa cho số), so_can},
 --      gio_nhan, gio_tra ('HH:MI'), tu, den, "dem": [{ngay, gia_chu, gia_ban}], tong_gia_chu, tong_gia_ban (null khi có đêm
 --      chưa có giá), muc_cong (đang áp), muc_cong_rieng (null khi dùng mặc định), muc_cong_mac_dinh, lam_tron_50k,
@@ -63,9 +63,9 @@ select t.ok(exists (select 1 from pg_proc p where p.proname = 'fn_sale_chi_tiet_
 -- ===== YC7.4 bước 1, 2, 3, 5, 6: Hùng mở 1509 cho 10/10 → 12/10 =====
 select t.dang_nhap(t.id('hung'));
 select t.bang(pg_temp.ct(t.can('1509')) ->> 'khong_con_quyen', 'false', 'YC7.4 bước 1 Sale Hùng xem được chi tiết 1509');
-select t.bang((select concat_ws('|', j ->> 'ma_can', j ->> 'ten_toa', j ->> 'khu_vuc', j ->> 'so_phong_ngu', j ->> 'so_giuong', j ->> 'loai_view')
+select t.bang((select concat_ws('|', j ->> 'ma_can', j ->> 'ten_toa', j ->> 'khu_vuc', j ->> 'so_phong_ngu', j ->> 'nguoi_lon', j ->> 'loai_view')
                from pg_temp.ct(t.can('1509')) j),
-              '1509|ICON40|Bãi Cháy|2|3|bien', 'YC7.4 bước 1 YC7.4-NT4 1509: tòa, khu vực, 2 phòng ngủ, 3 giường, view');
+              '1509|ICON40|Bãi Cháy|2|3|bien', 'YC7.4 bước 1 YC7.4-NT4 1509: tòa, khu vực, 2 phòng ngủ, 3 người lớn, view');
 select t.ok(pg_temp.ct(t.can('1509')) ->> 'lich_doi_luc' is not null, 'YC7.4 bước 1 YC7 Độ tươi lịch: có lúc lịch đổi');
 select t.bang(pg_temp.ct(t.can('1509')) -> 'anh',
               jsonb_build_array(t.id('hoa') || '/1509-a.jpg', t.id('hoa') || '/1509-b.jpg'),

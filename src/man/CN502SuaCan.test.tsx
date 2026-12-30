@@ -19,7 +19,7 @@ const TOA: DanhSachToa = {
 };
 
 const CAN_1509: CanSua = {
-  id: 'can-1509', maCan: '1509', soPhongNgu: 2, soGiuong: 3, loaiView: 'bien', toaNhaId: 'toa-icon40',
+  id: 'can-1509', maCan: '1509', soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: 'bien', toaNhaId: 'toa-icon40',
   moTa: 'Căn góc tầng 15, view biển Bãi Cháy.',
   anh: [{ id: 'anh-1', url: 'https://anh.test/1.jpg' }, { id: 'anh-2', url: 'https://anh.test/2.jpg' }, { id: 'anh-3', url: 'https://anh.test/3.jpg' }],
 };
@@ -40,7 +40,7 @@ function ve(o: { can?: CanSua | null; suaCan?: (id: string, s: SuaCan) => Promis
 }
 
 const oMa = () => screen.getByLabelText(/Mã căn \(tên căn hộ\)/) as HTMLInputElement;
-const oSoGiuong = () => screen.getByLabelText('Số giường') as HTMLInputElement;
+const oNguoiLon = () => screen.getByLabelText('Số người lớn') as HTMLInputElement;
 const oMoTa = () => screen.getByLabelText(/Mô tả gửi khách/) as HTMLTextAreaElement;
 const nutLuu = () => screen.getByRole('button', { name: /^(Lưu thay đổi|Đang lưu…)$/ });
 const oAnh = () => within(screen.getByRole('list', { name: 'Ảnh căn' })).getAllByRole('listitem').filter((li) => li.hasAttribute('data-tt'));
@@ -48,7 +48,7 @@ const nguonAnh = () => oAnh().map((li) => li.querySelector('img')?.getAttribute(
 const moXong = async () => { await screen.findByDisplayValue('1509'); };
 
 describe('YC3.5 · CN5-02 Sửa căn, tab Thông tin', () => {
-  it('YC3.5-NT1 mở sửa 1509 thì các ô hiện đúng mã căn, số phòng ngủ, ảnh theo thứ tự, tòa, loại view, số giường, mô tả', async () => {
+  it('YC3.5-NT1 mở sửa 1509 thì các ô hiện đúng mã căn, số phòng ngủ, ảnh theo thứ tự, tòa, loại view, số khách, mô tả', async () => {
     const { layCan } = ve();
     await moXong();
     expect(layCan).toHaveBeenCalledWith('can-1509');
@@ -60,18 +60,18 @@ describe('YC3.5 · CN5-02 Sửa căn, tab Thông tin', () => {
     expect(screen.getByText('Ảnh (3)')).toBeInTheDocument();
     expect(nguonAnh()).toEqual(['https://anh.test/1.jpg', 'https://anh.test/2.jpg', 'https://anh.test/3.jpg']);
     expect(oAnh()[0]).toHaveTextContent('Ảnh đại diện');
-    expect(await screen.findByRole('button', { name: 'ICON40' })).toHaveAttribute('aria-pressed', 'true');
+    expect(await screen.findByRole('button', { name: 'Tòa nhà: ICON40' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Biển' })).toHaveAttribute('aria-pressed', 'true');
-    expect(oSoGiuong().value).toBe('3');
+    expect(oNguoiLon().value).toBe('3');
     expect(oMoTa().value).toBe('Căn góc tầng 15, view biển Bãi Cháy.');
     expect(nutLuu()).toBeInTheDocument();
   });
 
   it('YC3.5-NT1 căn chưa có phần thêm thì các ô đó để trống, mục Ảnh trống', async () => {
-    ve({ can: { id: 'can-1509', maCan: '1509', soPhongNgu: 0, soGiuong: null, loaiView: null, toaNhaId: null, moTa: null, anh: [] } });
+    ve({ can: { id: 'can-1509', maCan: '1509', soPhongNgu: 0, nguoiLon: null, treEm: null, loaiView: null, toaNhaId: null, moTa: null, anh: [] } });
     await moXong();
     expect(screen.getByRole('button', { name: 'Studio' })).toHaveAttribute('aria-pressed', 'true');
-    expect(oSoGiuong().value).toBe('');
+    expect(oNguoiLon().value).toBe('');
     expect(oMoTa().value).toBe('');
     expect(screen.getByRole('button', { name: 'Biển' })).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByText('Bạn có thể thêm sau')).toBeInTheDocument();
@@ -107,30 +107,30 @@ describe('YC3.5 · CN5-02 Sửa căn, tab Thông tin', () => {
     expect(suaCan.mock.calls[0]![1]).toEqual({ anh: ['anh-2', 'anh-1'] });
   });
 
-  it('YC3.5-NT4 sửa số giường 1509 từ 3 thành 2 rồi lưu thì chỉ gửi số giường 2; thẻ ghi "2PN · 2 giường"', async () => {
+  it('YC3.5-NT4 sửa số người lớn 1509 từ 3 thành 2 rồi lưu thì chỉ gửi số người lớn 2; thẻ ghi "2PN · 2 người lớn"', async () => {
     const { suaCan, onDaLuu } = ve();
     await moXong();
-    fireEvent.change(oSoGiuong(), { target: { value: '2' } });
+    fireEvent.change(oNguoiLon(), { target: { value: '2' } });
     fireEvent.click(nutLuu());
     await waitFor(() => expect(onDaLuu).toHaveBeenCalled());
-    expect(suaCan.mock.calls[0]![1]).toEqual({ soGiuong: 2 });
-    expect(dongThongTin({ soPhongNgu: 2, soGiuong: 2, loaiView: null, tenToa: null })).toBe('2PN · 2 giường');
+    expect(suaCan.mock.calls[0]![1]).toEqual({ nguoiLon: 2 });
+    expect(dongThongTin({ soPhongNgu: 2, nguoiLon: 2, treEm: null, loaiView: null, tenToa: null })).toBe('2PN · 2 người lớn');
   });
 
-  it('YC3.5-NT4 xóa trống ô số giường rồi lưu thì gửi bỏ số giường; thẻ ghi "2PN"', async () => {
+  it('YC3.5-NT4 xóa trống ô người lớn rồi lưu thì gửi bỏ số đó; thẻ ghi "2PN"', async () => {
     const { suaCan, onDaLuu } = ve();
     await moXong();
-    fireEvent.change(oSoGiuong(), { target: { value: '' } });
+    fireEvent.change(oNguoiLon(), { target: { value: '' } });
     fireEvent.click(nutLuu());
     await waitFor(() => expect(onDaLuu).toHaveBeenCalled());
-    expect(suaCan.mock.calls[0]![1]).toEqual({ soGiuong: null });
-    expect(dongThongTin({ soPhongNgu: 2, soGiuong: null, loaiView: null, tenToa: null })).toBe('2PN');
+    expect(suaCan.mock.calls[0]![1]).toEqual({ nguoiLon: null });
+    expect(dongThongTin({ soPhongNgu: 2, nguoiLon: null, treEm: null, loaiView: null, tenToa: null })).toBe('2PN');
   });
 
   it('YC3.5-NT4 thayDoiCan chỉ trả ô đã đổi; ô trống là null; mã bỏ khoảng trắng', () => {
-    const dau = { maCan: '1509', soPhongNgu: 2, soGiuong: 3, loaiView: 'bien', toaNhaId: 't1', moTa: 'Mô tả', anh: ['a', 'b'] };
+    const dau = { maCan: '1509', soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: 'bien', toaNhaId: 't1', moTa: 'Mô tả', anh: ['a', 'b'] };
     expect(thayDoiCan(dau, { ...dau })).toEqual({});
-    expect(thayDoiCan(dau, { ...dau, soGiuong: null })).toEqual({ soGiuong: null });
+    expect(thayDoiCan(dau, { ...dau, nguoiLon: null, treEm: 2 })).toEqual({ nguoiLon: null, treEm: 2 });
     expect(thayDoiCan(dau, { ...dau, maCan: ' 1510 ', moTa: '  ' })).toEqual({ maCan: '1510', moTa: null });
     expect(thayDoiCan(dau, { ...dau, maCan: ' 1509 ' })).toEqual({});
     expect(thayDoiCan(dau, { ...dau, anh: ['b', 'a'] })).toEqual({ anh: ['b', 'a'] });
@@ -141,19 +141,19 @@ describe('YC3.5 · CN5-02 Sửa căn, tab Thông tin', () => {
     const { onDaLuu } = ve({ suaCan: async () => { throw new LoiNguoiDung('Đã có căn 3402. Kiểm tra lại mã căn.'); } });
     await moXong();
     fireEvent.change(oMa(), { target: { value: '3402' } });
-    fireEvent.change(oSoGiuong(), { target: { value: '2' } });
+    fireEvent.change(oNguoiLon(), { target: { value: '2' } });
     fireEvent.click(nutLuu());
     expect(await screen.findByText('⚠️ Đã có căn 3402. Kiểm tra lại mã căn.')).toBeInTheDocument();
     expect(oMa()).toHaveAttribute('aria-invalid', 'true');
     expect(oMa().value).toBe('3402');
-    expect(oSoGiuong().value).toBe('2');
+    expect(oNguoiLon().value).toBe('2');
     expect(onDaLuu).not.toHaveBeenCalled();
   });
 
   it('YC3.5 bước 39 HV5 căn đã bị xóa hay mất quyền thì lưu bị từ chối, báo không còn xem được', async () => {
     const { onDaLuu } = ve({ suaCan: async () => { throw new LoiKhongConCan(); } });
     await moXong();
-    fireEvent.change(oSoGiuong(), { target: { value: '2' } });
+    fireEvent.change(oNguoiLon(), { target: { value: '2' } });
     fireEvent.click(nutLuu());
     expect(await screen.findByText('Bạn không còn xem được mục này')).toBeInTheDocument();
     expect(onDaLuu).not.toHaveBeenCalled();
@@ -209,8 +209,8 @@ describe('YC3.5 · CN5-02 Sửa căn, tab Thông tin', () => {
 });
 
 // ===== US19 · YC3.6 Xóa căn: nút "Xóa phòng" và hộp hỏi lại ở cuối tab Thông tin (YC3-H3, YC3-H8, QT5.5, HV8) =====
-const CAN_2105: CanSua = { id: 'can-2105', maCan: '2105', soPhongNgu: 1, soGiuong: null, loaiView: null, toaNhaId: null, moTa: null, anh: [] };
-const CAN_3402: CanSua = { id: 'can-3402', maCan: '3402', soPhongNgu: null, soGiuong: null, loaiView: null, toaNhaId: null, moTa: null, anh: [] };
+const CAN_2105: CanSua = { id: 'can-2105', maCan: '2105', soPhongNgu: 1, nguoiLon: null, treEm: null, loaiView: null, toaNhaId: null, moTa: null, anh: [] };
+const CAN_3402: CanSua = { id: 'can-3402', maCan: '3402', soPhongNgu: null, nguoiLon: null, treEm: null, loaiView: null, toaNhaId: null, moTa: null, anh: [] };
 
 function veXoa(can: CanSua, xoaCan?: (id: string) => Promise<void>) {
   const xoa = vi.fn(xoaCan ?? (async (_id: string) => {}));

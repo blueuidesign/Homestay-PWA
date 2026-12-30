@@ -25,7 +25,7 @@ test('YC4.1-NT1 YC4.1-NT2 tab Căn: căn có giá ghi khoảng giá tuần này,
   await expect(page.getByText('2 căn')).toBeVisible();
 
   const the1509 = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: 'Phòng 1509' }) });
-  await expect(the1509.getByText('Giá tuần này 900.000đ – 1.300.000đ')).toBeVisible();
+  await expect(the1509.getByText('Tuần này 900k – 1,3tr')).toBeVisible();
   // PQ5.CHU: giá căn của chủ nhà khác không lộ.
   await expect(page.getByText(/700\.000đ/)).toHaveCount(0);
 

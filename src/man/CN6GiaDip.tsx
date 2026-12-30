@@ -1,13 +1,14 @@
 // CN6-02 · Giá ngày lễ, dịp đặc biệt (YC4.3): CN6-02 chọn nhanh ngày lễ, CN6-03 chọn quá 10 ngày, CN6-03-01 bỏ trống tên.
 // Trạng thái: HV2 mất mạng thì toast "Chưa lưu được", giữ dải đang nhập; HV5 căn mất quyền thì câu "Không tìm thấy căn" của database;
-// HV8 toast. Sửa, xóa dải đã lưu chưa làm ([MỞ: YC4-H2]).
+// HV8 toast. US71: chạm một dải đã lưu thì mở màn này điền sẵn để sửa hay xóa (YC4.3 bước 9, 10).
 import { useEffect, useState } from 'react';
 import { NutGhi } from '../chung/dangTai';
 import { cauBaoLoi, DaiMatKetNoi, LoiNguoiDung } from '../chung/matKetNoi';
+import { TamDuoi } from '../chung/TamDuoi';
 import { useToast } from '../chung/Toast';
 import type { DichVuGia } from '../lib/dichVuGia';
 import {
-  DIP_CHON_NHANH, cauTrungDip, dinhDangOGia, docSoTien, dongDaiNgay, kiemDip, luoiTuanDai, noiDai, soNgayDai,
+  DIP_CHON_NHANH, cauTrungDip, dinhDangOGia, docSoTien, dongDaiNgay, kiemDip, luoiTuanDai, chuDai, noiDai, soNgayDai, tenDip,
   SO_NGAY_DIP_TOI_DA, tenTuDat, type DipGia, type NgayLeChung,
 } from '../lib/gia';
 import type { Ngay } from '../lib/ngay';
@@ -27,16 +28,23 @@ export function CN6GiaDip(props: {
   dip: readonly DipGia[];
   /** Ngày điền sẵn (chạm một ngày trên lịch giá). */
   ngayDau: Ngay;
+  /** YC4.3 bước 9: dải đang sửa; không có là thêm dải mới. */
+  sua?: DipGia;
+  /** YC4.3 bước 10: đã xóa dải đang sửa. */
+  onDaXoa?: (ten: string) => void;
   onQuayLai: () => void;
   /** Lưu xong: tab Giá hiện toast, chuyển sang năm của dải và đọc lại giá. */
   onDaLuu: (ten: string, nam: number) => void;
 }) {
   const hienToast = useToast();
-  const [tu, datTu] = useState<Ngay>(props.ngayDau);
-  const [den, datDen] = useState<Ngay>(props.ngayDau);
-  const [ten, datTen] = useState('');
-  const [gia, datGia] = useState('');
-  const [laNgayLe, datLaNgayLe] = useState(false);
+  const { sua } = props;
+  const dipKhac = sua ? props.dip.filter((d) => d.id !== sua.id) : props.dip; // dải đang sửa không tự báo trùng với chính nó
+  const [tu, datTu] = useState<Ngay>(sua?.tuNgay ?? props.ngayDau);
+  const [den, datDen] = useState<Ngay>(sua?.denNgay ?? props.ngayDau);
+  const [ten, datTen] = useState(sua?.ten ?? '');
+  const [gia, datGia] = useState(sua ? dinhDangOGia(String(sua.gia)) : '');
+  const [laNgayLe, datLaNgayLe] = useState(sua?.laNgayLe ?? false);
+  const [hoiXoa, datHoiXoa] = useState(false);
   const [chip, datChip] = useState<string | null>(null);
   const [ngayLe, datNgayLe] = useState<NgayLeChung[] | undefined>(undefined);
   const [loi, datLoi] = useState<string | null>(null);
@@ -75,13 +83,19 @@ export function CN6GiaDip(props: {
 
   const luu = async () => {
     if (thieuNgay) return;
-    const loiKiem = kiemDip(tu, den, ten, gia) ?? cauTrungDip(props.dip, tu, den);
+    const loiKiem = kiemDip(tu, den, ten, gia) ?? cauTrungDip(dipKhac, tu, den);
     if (loiKiem) { datLoi(loiKiem); return; }
     datLoi(null);
     const tenLuu = ten.trim();
     try {
-      if (!props.dv?.luuGiaDip) throw new TypeError('chưa nối database');
-      await props.dv.luuGiaDip(props.canId, { tuNgay: tu, denNgay: den, ten: tenLuu, gia: docSoTien(gia)!, laNgayLe });
+      const dai = { tuNgay: tu, denNgay: den, ten: tenLuu, gia: docSoTien(gia)!, laNgayLe };
+      if (sua) {
+        if (!props.dv?.suaGiaDip) throw new TypeError('chưa nối database');
+        await props.dv.suaGiaDip(sua.id, dai);
+      } else {
+        if (!props.dv?.luuGiaDip) throw new TypeError('chưa nối database');
+        await props.dv.luuGiaDip(props.canId, dai);
+      }
     } catch (e) {
       // YC4.3 bước 8: câu trùng ngày của database hiện dòng đỏ, ở lại màn. Lỗi khác: toast, giữ dải đang nhập (HV2, HV5).
       if (e instanceof LoiNguoiDung && e.message.startsWith('Trùng ngày')) datLoi(e.message);
@@ -89,6 +103,20 @@ export function CN6GiaDip(props: {
       return;
     }
     props.onDaLuu(tenLuu || tenTuDat(tu, den, laNgayLe), Number(tu.slice(0, 4)));
+  };
+
+  // YC4.3 bước 10: xóa dải đang sửa, sau khi hỏi lại.
+  const xoa = async () => {
+    if (!sua) return;
+    try {
+      if (!props.dv?.xoaGiaDip) throw new TypeError('chưa nối database');
+      await props.dv.xoaGiaDip(sua.id);
+    } catch (e) {
+      datHoiXoa(false);
+      hienToast(cauBaoLoi(e), 'loi');
+      return;
+    }
+    props.onDaXoa?.(tenDip(sua));
   };
 
   return (
@@ -166,10 +194,20 @@ export function CN6GiaDip(props: {
           </button>
           {loi && !quaMuoi && <p className="hh-field__loi" role="alert">{loi}</p>}
         </section>
+        {sua && <button type="button" className="hh-btn hh-btn--text cn6-xoa-dip" onClick={() => datHoiXoa(true)}>Xóa giá này</button>}
       </div>
       <div className="cn6-day">
         <NutGhi chu="Lưu giá" onGhi={luu} disabled={quaMuoi || !props.dv} />
       </div>
+      {hoiXoa && sua && (
+        <TamDuoi tieuDe={`Xóa giá ${tenDip(sua)}?`} onDong={() => datHoiXoa(false)}
+                 chan={<>
+                   <button type="button" className="hh-btn hh-btn--secondary" onClick={() => datHoiXoa(false)}>Không xóa</button>
+                   <NutGhi chu="Xóa giá" onGhi={xoa} />
+                 </>}>
+          <p className="tam-chu">Các đêm {chuDai(sua.tuNgay, sua.denNgay)} trở về giá của tháng. Đặt phòng đã ghi giữ nguyên tiền.</p>
+        </TamDuoi>
+      )}
     </div>
   );
 }

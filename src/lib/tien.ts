@@ -38,6 +38,11 @@ export function vietKhoangGia(thap: number, cao: number): string {
   return a === b ? a : `${a}–${b}`;
 }
 
+/** YC4.1 bước 1, YC4.4 bước 1: khoảng giá trong một dòng chữ, có khoảng trắng quanh gạch: "500k – 1tr". */
+export function vietKhoangGiaDai(thap: number, cao: number): string {
+  return vietKhoangGia(thap, cao).replace('–', ' – ');
+}
+
 /** YC5.2 bước 7: số trong ô tiền có dấu chấm ngăn nghìn, không có "đ", ví dụ 2200000 thành "2.200.000". QT5.2 */
 export function vietSo(soTien: number): string {
   return vietTien(soTien).slice(0, -1);

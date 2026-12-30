@@ -24,7 +24,7 @@ select pg_temp.hom_nay('2026-10-07');
 -- DLM.3, DLM.6: À La Carte 2208 của Anh Tuấn; Anh Tuấn chia sẻ hai căn cho Hùng (bộ rút gọn chưa có).
 insert into public.toa_nha (id, ten, home247_dat_san, tao_boi)
 values ('00000000-0000-0000-0002-000000002208', 'À La Carte', true, null);
-insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, so_giuong, toa_nha_id)
+insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, nguoi_lon, toa_nha_id)
 values ('00000000-0000-0000-0001-000000002208', t.id('tuan'), 'co_lich', '2208', 1, 1,
         '00000000-0000-0000-0002-000000002208');
 insert into public.ket_noi (chu_id, sale_id, trang_thai, nguon, pham_vi)

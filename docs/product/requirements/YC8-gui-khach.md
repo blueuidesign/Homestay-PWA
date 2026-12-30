@@ -3,7 +3,7 @@ id: YC8
 tieu_de: Gửi khách
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 5
+rev: 6
 ban: 2
 ---
 # YC8 · Gửi khách
@@ -17,7 +17,7 @@ Vì sao quan trọng: gửi khách là việc sale làm nhiều lần mỗi ngà
 ## Luồng chính
 `[r3 · sửa]`
 
-Ngày 06/10/2026, Sale Hùng đã tích 3 căn ở kết quả tìm 10/10 → 12/10 (YC7.3) và bấm "Gửi cho khách". Màn "Gửi cho khách" ghi "3 căn · 10/10 → 12/10". Khối 1: "ICON40 1509 · 2PN · 3 giường, view biển Bãi Cháy / 10/10 → 12/10 (2 đêm): 2.600.000đ", nút "Chia sẻ chữ" và "Gửi 6 ảnh". Hùng bấm "Chia sẻ chữ": bảng chia sẻ của điện thoại mở với đoạn chữ; Hùng chọn Zalo, chọn khách, gửi. Rồi bấm "Gửi 6 ảnh". Làm tiếp với Sapphire 1103 (1.600.000đ) và À La Carte 2208 (3.600.000đ).
+Ngày 06/10/2026, Sale Hùng đã tích 3 căn ở kết quả tìm 10/10 → 12/10 (YC7.3) và bấm "Gửi cho khách". Màn "Gửi cho khách" ghi "3 căn · 10/10 → 12/10". Khối 1: "ICON40 1509 · 2PN · 3 người lớn, view biển Bãi Cháy / 10/10 → 12/10 (2 đêm): 2.600.000đ", nút "Chia sẻ chữ" và "Gửi 6 ảnh". Hùng bấm "Chia sẻ chữ": bảng chia sẻ của điện thoại mở với đoạn chữ; Hùng chọn Zalo, chọn khách, gửi. Rồi bấm "Gửi 6 ảnh". Làm tiếp với Sapphire 1103 (1.600.000đ) và À La Carte 2208 (3.600.000đ).
 
 Lúc 14:20 Hùng gửi yêu cầu đặt 1509 (YC9), Chị Hoa chấp nhận lúc 15:05. Hùng không có thông báo "vừa có người đặt" cho 1509, vì chính Hùng đặt. Nếu Anh Tuấn ghi một đặt phòng cho Sapphire 1103 đêm 11/10, Hùng có thông báo "Sapphire 1103 · 10/10 → 12/10 vừa có người đặt", không có tên người đặt và giá.
 
@@ -40,7 +40,7 @@ Không thuộc YC này (dễ tưởng là có):
 | Mẫu tin gửi khách | `[r5 · sửa]` Tin tạo từ mẫu của sale với các ô điền sẵn: [Ngày], [Số đêm], [Số căn], [Danh sách căn], [Tên sale]. Mẫu dùng cho "Sao chép chữ cả N căn"; chia sẻ hay sao chép một khối chỉ gửi chữ của căn đó. [Danh sách căn] là các dòng căn đánh số theo thứ tự trên màn, mỗi dòng đúng chữ của khối ở S5. [Ngày] "10/10 → 12/10", [Số đêm] "2 đêm", [Tên sale] tên trong hồ sơ. Mẫu mặc định: "Em gửi anh chị [Số căn] căn còn trống [Ngày] ([Số đêm]):" xuống dòng "[Danh sách căn]" xuống dòng "Anh chị ưng căn nào báo em giữ phòng nhé." (YC8-H8, Claude tự chốt QD25) | "Em gửi anh chị 3 căn còn trống 10/10 → 12/10 (2 đêm):" |
 | Báo căn đã gửi có người đặt | `[r4 · sửa]` Gửi chữ, gửi ảnh hay sao chép chữ của một căn thì database ghi lần gửi (căn, các đêm, lúc gửi). Đặt phòng mới của người khác, hay chủ nhà đổi ngày một đặt phòng sang ít nhất một đêm đó, thì báo sale một lần cho mỗi căn của mỗi lần gửi. Không báo khi chính sale đặt. Ngừng báo sau ngày nhận phòng của lần gửi. Chỉ ghi căn và ngày (QD11) | "Sapphire 1103 · 10/10 → 12/10 vừa có người đặt" |
 
-Quy tắc dùng chung: Phòng ngủ và số giường (`docs/product/glossary.md`), chia sẻ trên PWA (`docs/external/pwa.md` mục P3).
+Quy tắc dùng chung: Phòng ngủ và số khách tối đa (`docs/product/glossary.md`), chia sẻ trên PWA (`docs/external/pwa.md` mục P3).
 
 ## Ai được làm gì
 
@@ -85,7 +85,7 @@ Tiêu chí:
 - **YC8.1-NT2** Khi sale bấm "Chia sẻ chữ" ở khối 1509, thì bảng chia sẻ mở với chữ của 1509 và database có một lần gửi 1509 cho đêm 10/10, 11/10. · unit, database
 - **YC8.1-NT3** Khi sale bấm "Sao chép chữ cả 3 căn", thì bộ nhớ tạm có chữ của 3 căn theo thứ tự trên màn. · unit
 - **YC8.1-NT4** Khi Hùng soạn tin 1509 cho 10/10 → 12/10 với mức cộng +200k, thì chữ có "2.600.000đ" và dữ liệu trả về không có 2.200.000đ. · database, unit
-- **YC8.1-NT5** Khi căn có số giường, thì chữ ghi "2PN · 3 giường"; chữ không có "x khách" và không có tiện ích. · unit
+- `[r6 · sửa]` **YC8.1-NT5** Khi căn có số khách tối đa, thì chữ ghi "2PN · 3 người lớn"; không ghi gộp "x khách" và không có tiện ích. · unit
 - **YC8.1-NT6** Khi Sale Lan gửi lệnh soạn tin có Villa Tuần Châu của Hùng hay một căn đã xóa, thì database từ chối cả lệnh. · database
 - **YC8.1-NT7** Khi Chị Hoa đọc lần gửi khách của Hùng, thì không được. · database
 - **YC8.1-NT8** Khi Hùng đã gửi Sapphire 1103 cho 10/10 → 12/10 và Anh Tuấn ghi một đặt phòng cho 1103 đêm 11/10, thì Hùng có đúng một thông báo "Sapphire 1103 · 10/10 → 12/10 vừa có người đặt", không có tên người đặt, không có giá; Anh Tuấn không có thông báo này. · database
@@ -134,3 +134,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r3 | 2026-11-19 | Claude | TKE-canvas-pwa-sua-yc | Nút "Chia sẻ chữ" theo canvas PWA (YC8-H5) | YC8.1 |
 | r4 | 2026-11-19 | Claude (QD25) | main | Claude tự chốt YC8-H1, H2, H3, H4, H6, H7; thêm YC8.1-NT12 đến NT16 | Phạm vi, Quy tắc của nhóm, Dữ liệu, YC8.1 |
 | r5 | 2026-11-19 | Claude (QD25) | main | Claude tự chốt YC8-H8 (mẫu tin dùng ở đâu, dòng căn), H9 (mẫu không hợp lệ); thêm YC8.2-NT5 | Quy tắc của nhóm, YC8.2, Màn hình |
+| r6 | 2026-12-30 | Tùng | US70 | Số khách tối đa thay số giường (Tùng, 30/12/2026) | YC8.1 |

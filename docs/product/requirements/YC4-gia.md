@@ -3,7 +3,7 @@ id: YC4
 tieu_de: Giá
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 7
+rev: 8
 ban: 1
 ---
 # YC4 · Giá
@@ -16,7 +16,7 @@ Vì sao quan trọng: giá là thứ sale hỏi nhiều nhất sau "còn trống
 
 ## Luồng chính
 
-Hôm nay là 07/10/2026. Chị Hoa mở căn 3402, chọn tab "Giá". Mục "Giá theo tháng" của năm 2026 có 12 ô; ô "Tháng 10" ghi "800k–1,3tr", ô "Tháng 11" và "Tháng 12" ghi "Chưa đặt". Chị chạm "Tháng 11" và "Tháng 12": dòng "Đang chọn: Tháng 11 – 12 (2 tháng)". Chị gõ 800.000 ở ô "Ngày thường (CN–T5)", 1.100.000 ở ô "Cuối tuần (T6, T7)", bấm "Áp dụng cho Tháng 11 – 12". Toast "Đã áp dụng giá cho Tháng 11 – 12", hai ô tháng đổi thành "800k–1,1tr".
+Hôm nay là 07/10/2026. Chị Hoa mở căn 3402, chọn tab "Giá". Mục "Giá theo tháng" của năm 2026 có 12 ô; ô "Tháng 10" ghi "800k–1,3tr", ô "Tháng 11" và "Tháng 12" ghi "Chưa đặt". Chị chạm "Tháng 11" và "Tháng 12": dòng "Đang chọn: Tháng 11 – 12 (2 tháng)". Chị gõ 800.000 ở ô "Đêm thường (CN–T5)", 1.100.000 ở ô "Đêm cuối tuần (T6, T7)", bấm "Áp dụng cho Tháng 11 – 12". Toast "Đã áp dụng giá cho Tháng 11 – 12", hai ô tháng đổi thành "800k–1,1tr".
 
 Chị bấm "Đặt giá ngày lễ, dịp đặc biệt", chạm "Lễ 30/4 – 1/5": ô ngày tự điền dải nghỉ lễ năm 2027 do Home247 đặt sẵn. Chị gõ giá 2.500.000, bật "Là ngày lễ", bấm "Lưu giá". Dải hiện ở mục "Giá ngày lễ".
 
@@ -39,7 +39,7 @@ Không thuộc YC này (dễ tưởng là có):
 |---|---|---|
 | Giá hai loại đêm | Mỗi tháng có hai giá: ngày thường và cuối tuần, cả hai bắt buộc. Đêm nào là cuối tuần theo lựa chọn ở YC4.6 (mặc định đêm T6, T7), áp cho mọi căn của chủ nhà. Tính theo đêm ở: nhận T6, trả CN là 2 đêm cuối tuần | Nhận T6 trả CN: 2 đêm cuối tuần |
 | Giá theo tháng và năm | Giá đặt theo tháng, chọn nhiều tháng một lần, cho năm nay hoặc năm sau | Tháng 11 – 12 cùng 800k / 1,1tr |
-| Tháng chưa đặt lấy theo năm trước | `[r7 · thêm]` Tháng chưa đặt giá thì dùng giá cùng tháng của năm gần nhất trước đó (QT5.3). Sửa giá 2026 thì tháng 2027 chưa đặt riêng đổi theo; đặt riêng 2027 thì thôi theo. Giá ngày lễ, dịp đặc biệt không lấy theo vì ngày nghỉ mỗi năm một khác | Tháng 10/2026 giá 900k / 1,3tr, tháng 10/2027 chưa đặt thì cũng 900k / 1,3tr |
+| Tháng chưa đặt là chưa có giá | `[r8 · sửa]` Tháng chưa đặt giá thì chưa có giá, không tự lấy của năm trước (Tùng, 30/12/2026: "giá 2027 không tự lấy theo 2026"; thay YC4-H7). Muốn dùng lại giá cũ thì chọn tháng rồi nhập lại | Tháng 10/2026 giá 900k / 1,3tr, tháng 10/2027 chưa đặt thì "Chưa đặt" |
 | Giá dịp thay giá tháng | Đêm nằm trong một dải ngày lễ hay dịp đặc biệt của căn thì lấy giá của dải đó | 24/10 – 25/10 giá 1.300.000đ, lịch giá hiện 1,3tr |
 | Giá dịp không chồng ngày | Hai dải của cùng một căn không có ngày chung. Hai dải liền nhau thì được. Chặn ở database | 24/10 – 25/10 và 25/10 – 26/10 chồng ngày 25/10 |
 | Dải tối đa 10 ngày | Một dải ngày lễ hay dịp đặc biệt dài tối đa 10 ngày | 30/4 → 3/5 là 4 ngày; 13 ngày là quá |
@@ -84,7 +84,7 @@ Bản 1 · rủi ro: thấp · Màn: CN5
 
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
-| 1 | Xem thẻ một căn ở tab Căn (YC3.1) | Căn có giá: dòng "Giá tuần này 900.000đ – 1.300.000đ" (giá đêm thấp nhất và cao nhất từ thứ Hai tới Chủ nhật của tuần này). Căn chưa có giá đêm nào trong tuần: "Chưa đặt giá" và nút "Đặt giá cho căn này" | Lệnh giá từng đêm của chủ nhà (YC2) cho 7 đêm của tuần |
+| 1 | Xem thẻ một căn ở tab Căn (YC3.1) | Căn có giá: `[r8 · sửa]` ngay dưới tên căn, dòng "Tuần này 900.000đ – 1.300.000đ" (giá đêm thấp nhất và cao nhất từ thứ Hai tới Chủ nhật của tuần này). Căn chưa có giá đêm nào trong tuần: "Chưa đặt giá" và nút "Đặt giá cho căn này" | Lệnh giá từng đêm của chủ nhà (YC2) cho 7 đêm của tuần |
 | 2 | Bấm "Đặt giá cho căn này" | Mở tab Giá của căn đó (YC4.2) | Không |
 | 3 | Bấm "Đặt giá nhiều căn" ở đầu tab Căn | Mở YC4.4 | Không |
 
@@ -100,7 +100,7 @@ Bản 1 · rủi ro: cao · Màn: CN6, CN6-00, CN6-04, CN6-09
 |---|---|---|---|
 | 1 | Mở tab "Giá" của căn (từ CN5-02 hay nút ở YC4.1) | Tiêu đề "Phòng 3402", tab "Thông tin" / "Giá". Mục "Giá theo tháng" với "Năm 2026" và 12 ô tháng; mỗi ô ghi khoảng giá ("800k–1,3tr", viết rút gọn theo Tu_dien) hoặc "Chưa đặt". Dưới là mục "Giá ngày lễ", "Dịp đặc biệt", "Lịch giá tháng 10", nút "Sao chép giá sang căn khác" | Đọc giá tháng của năm và các dải giá dịp của căn |
 | 2 | Chạm một hay nhiều ô tháng | Ô được chọn đổi màu. Dòng "Đang chọn: Tháng 11 – 12 (2 tháng)". Chưa chọn ô nào: "Chưa chọn tháng nào. Chọn một tháng bên trên sau đó nhập giá." | Không |
-| 3 | Nhập giá | Hai ô "Ngày thường (CN–T5)" và "Cuối tuần (T6, T7)". Tên trong ngoặc theo các đêm cuối tuần đã chọn ở YC4.6 | Không |
+| 3 | Nhập giá | `[r8 · sửa]` Hai ô "Đêm thường (CN–T5)" và "Đêm cuối tuần (T6, T7)". Trong ngoặc theo các đêm cuối tuần đã chọn ở YC4.6. Dưới hai ô có dòng "Giá tính theo đêm. Đêm Chủ nhật là từ chiều Chủ nhật tới sáng thứ Hai, nên tính giá đêm thường." (Tùng, 30/12/2026) | Không |
 | 4 | Bấm "Áp dụng cho Tháng 11 – 12" | Nút đang lưu. Lưu được: toast "Đã áp dụng giá cho Tháng 11 – 12", ô tháng đổi theo (CN6-04) | Ghi đè giá các tháng đã chọn trong một giao dịch; cập nhật lúc lịch đổi của căn |
 | 5 | Bấm "Năm 2026" | CN6-09: chọn "Năm 2026 · Năm nay" hoặc "Năm 2027 · Năm sau" | Đọc giá của năm đã chọn |
 | 6 | Xem "Lịch giá tháng 10" | Lưới tháng (Tuần bắt đầu thứ hai), mỗi ô ghi giá đêm rút gọn, ô ngày lễ, dịp, có khách có màu riêng. Chú thích: Dịp đặc biệt, Ngày lễ, Có khách. Chuyển tháng bằng "T09", "T11" | Lệnh lịch giá một tháng |
@@ -115,7 +115,7 @@ Luật kiểm:
 | Ô | Bắt buộc | Luật | Câu lỗi khi sai |
 |---|---|---|---|
 | Tháng | có | Ít nhất một tháng, thuộc năm nay hoặc năm sau | "Chưa chọn tháng nào" |
-| Giá ngày thường, giá cuối tuần | có | Số nguyên đồng, lớn hơn 0, tối đa 100.000.000 | "Cần nhập giá ngày thường và giá cuối tuần" · "Giá phải lớn hơn 0" · "Giá mỗi đêm tối đa 100.000.000đ" |
+| Giá ngày thường, giá cuối tuần | có | Số nguyên đồng, lớn hơn 0, tối đa 100.000.000 | app: "Cần nhập giá đêm thường và đêm cuối tuần", database: "Cần nhập giá ngày thường và giá cuối tuần" · "Giá phải lớn hơn 0" · "Giá mỗi đêm tối đa 100.000.000đ" |
 
 Tiêu chí:
 - **YC4.2-NT1** Khi Chị Hoa chọn Tháng 11 và Tháng 12 của 3402, nhập 800.000đ và 1.100.000đ rồi bấm áp dụng, thì đêm 06/11 (T6) có giá 1.100.000đ, đêm 09/11 (T2) có giá 800.000đ, và hai ô tháng ghi "800k–1,1tr". · database, unit
@@ -126,9 +126,10 @@ Tiêu chí:
 - **YC4.2-NT6** Khi Anh Tuấn hay Sale Hùng gửi lệnh đặt giá tháng cho 3402, thì database từ chối và giá 3402 không đổi. · database
 - **YC4.2-NT7** Khi 1509 đã có B1 (2.200.000đ) và Chị Hoa đổi giá tháng 10 của 1509, thì B1 vẫn 2.200.000đ và doanh thu tháng 10 không đổi vì B1. · database
 - **YC4.2-NT8** Khi lệnh đặt giá có giá cuối tuần trống hoặc bằng 0, thì database từ chối với câu "Cần nhập giá ngày thường và giá cuối tuần" hay "Giá phải lớn hơn 0". · database
-- **YC4.2-NT9** `[r7 · thêm]` Khi 1509 có giá tháng 10/2026 (900.000đ / 1.300.000đ) mà chưa đặt giá tháng 10/2027, thì đêm T2 04/10/2027 có giá 900.000đ, đêm T6 01/10/2027 có giá 1.300.000đ, cả với chủ nhà, sale và ô tiền phòng điền sẵn; tháng 3 chưa năm nào có giá thì vẫn chưa có giá. · database, unit
-- **YC4.2-NT10** `[r7 · thêm]` Khi chủ nhà sửa giá tháng 11/2026, thì tháng 11/2027 chưa đặt riêng đổi theo; đã đặt riêng thì giữ giá riêng. · database
-- **YC4.2-NT11** `[r7 · thêm]` Khi xem năm 2027 mà có tháng đang lấy theo năm 2026, thì ô tháng hiện giá đó và có dòng "Tháng chưa đặt giá riêng cho năm 2027 đang lấy theo giá năm 2026. Giá ngày lễ và dịp đặc biệt không tự lấy theo, cần đặt riêng." · unit
+- **YC4.2-NT9** `[r8 · sửa]` Khi 1509 có giá tháng 10/2026 mà chưa đặt giá tháng 10/2027, thì các đêm tháng 10/2027 chưa có giá, cả với chủ nhà, sale và ô tiền điền sẵn; ô tháng ghi "Chưa đặt". · database, unit
+- **YC4.2-NT10** `[r8 · bỏ]` Bỏ theo BG20.
+- **YC4.2-NT11** `[r8 · bỏ]` Bỏ theo BG20.
+- **YC4.2-NT12** `[r8 · thêm]` Khi chủ nhà nhập giá theo tháng, thì hai ô ghi "Đêm thường (CN–T5)", "Đêm cuối tuần (T6, T7)" và có dòng giải thích đêm Chủ nhật tính giá nào; Chủ nhật là đêm cuối tuần (YC4.6) thì dòng đổi theo. · unit
 
 ## YC4.3 · Giá ngày lễ và dịp đặc biệt
 
@@ -144,8 +145,10 @@ Bản 1 · rủi ro: cao · Màn: CN6-02, CN6-03, CN6-03-01
 | 6 | Chọn quá 10 ngày | CN6-03: "Tối đa 10 ngày. Đang chọn 13 ngày, hãy rút ngắn ngày kết thúc.", nút lưu không bấm được | Không |
 | 7 | Bấm "Lưu giá" | Lưu được: về tab Giá, toast "Đã lưu giá Lễ 30/4 – 1/5", dải hiện ở mục tương ứng và trên lịch giá | Thêm dải cho căn; kiểm luật; tên trống thì đặt tên theo quy tắc Tên dịp tự đặt; cập nhật lúc lịch đổi |
 | 8 | (dải chồng ngày với dải đã có của cùng căn) | Ở lại, dòng đỏ "Trùng ngày với Lễ hội Carnaval (24/10 – 25/10). Đổi ngày rồi lưu lại.", không lưu | Từ chối, dữ liệu không đổi |
+| 9 | Chạm một dải đã lưu ở mục "Giá ngày lễ" hay "Dịp đặc biệt" | `[r8 · thêm]` Mở lại màn này, điền sẵn dải đó; sửa rồi "Lưu giá" như bước 7. Quay lại mà chưa lưu thì dải giữ như cũ | Sửa dải của căn, luật kiểm như khi thêm (không tính trùng với chính nó) |
+| 10 | Bấm "Xóa giá này", rồi "Xóa giá" | `[r8 · thêm]` Hỏi lại một lần: "Các đêm … trở về giá của tháng. Đặt phòng đã ghi giữ nguyên tiền." Xóa xong về tab Giá, toast "Đã xóa giá <tên>" | Xóa dải của căn |
 
-`[r4 · sửa]` Tên tự đặt khi bật "Là ngày lễ" mà bỏ trống tên: "Ngày lễ <ngày đầu> – <ngày cuối>", ví dụ "Ngày lễ 01/01" (trả lời YC4-H6, Claude tự quyết QD25). Sửa, xóa một dải đã lưu: [MỞ: YC4-H2]; bản đầu chưa làm.
+`[r4 · sửa]` Tên tự đặt khi bật "Là ngày lễ" mà bỏ trống tên: "Ngày lễ <ngày đầu> – <ngày cuối>", ví dụ "Ngày lễ 01/01" (trả lời YC4-H6, Claude tự quyết QD25). Sửa, xóa một dải đã lưu: bước 9, 10 (trả lời YC4-H2, Claude tự chọn cách làm khi sửa giá theo họp 30/12/2026).
 
 Luật kiểm:
 
@@ -166,6 +169,8 @@ Tiêu chí:
 - **YC4.3-NT8** Khi 3402 có dịp 24/10 – 25/10 và chủ nhà lưu dải 26/10 – 27/10, thì lưu được. · database
 - **YC4.3-NT9** Khi Chị Hoa lưu dải "Lễ 30/4 – 1/5" cho 3402 với ngày khác dải chung, thì dải chung của Home247 không đổi; khi Anh Tuấn hay Sale Hùng gửi lệnh thêm dải cho 3402, thì database từ chối. · database
 - **YC4.3-NT10** `[r6 · thêm]` Khi chủ nhà đang ở năm 2026 của tab Giá và lưu dải thuộc năm 2027, thì tab Giá chuyển sang 2027 và thấy dải vừa lưu. · unit
+- **YC4.3-NT11** `[r8 · thêm]` Khi chủ nhà sửa dải 24/10 – 25/10 của 3402 thành 24/10 – 26/10 giá mới, thì lịch giá theo dải mới; sửa đè lên dải khác thì bị từ chối và dải cũ giữ nguyên; người khác gửi lệnh sửa thì bị từ chối. · unit, database
+- **YC4.3-NT12** `[r8 · thêm]` Khi chủ nhà xóa một dải, thì các đêm đó trở về giá tháng, đặt phòng đã ghi giữ nguyên tiền; người khác gửi lệnh xóa thì bị từ chối. · unit, database
 
 ## YC4.4 · Đặt giá nhiều căn
 
@@ -173,7 +178,7 @@ Bản 1 · rủi ro: cao · Màn: CN6-05, CN6-05-00, CN6-06
 
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
-| 1 | Bấm "Đặt giá nhiều căn" ở tab Căn | CN6-05: "Chọn căn · đã chọn 0/2", nút "Chọn tất cả", danh sách căn chưa xóa của mình. Chưa chọn căn nào: CN6-05-00, nút dưới đáy không bấm được | Đọc căn của mình |
+| 1 | Bấm "Đặt giá nhiều căn" ở tab Căn | CN6-05: "Chọn căn · đã chọn 0/2", nút "Chọn tất cả", danh sách căn chưa xóa của mình, `[r8 · sửa]` mỗi căn ghi khoảng giá đã đặt từ tháng này trở đi, chưa có thì "Chưa có giá". Chưa chọn căn nào: CN6-05-00, nút dưới đáy không bấm được | Đọc căn của mình |
 | 2 | Chọn căn | Nút dưới đáy "Đặt giá cho 1 căn", dòng đếm "1/2" | Không |
 | 3 | Bấm "Đặt giá cho 1 căn" | CN6-06: tiêu đề "Đặt giá · 1 căn", khối "Căn áp dụng" kèm nút "Đổi căn", rồi chọn tháng, nhập giá như YC4.2 bước 2 đến 4 | Không |
 | 4 | Bấm "Áp dụng" | Toast "Đã áp dụng giá cho 2 căn" | Ghi giá tháng cho mọi căn đã chọn trong một giao dịch; có một căn không hợp lệ thì không ghi căn nào |
@@ -188,6 +193,7 @@ Tiêu chí:
 - **YC4.4-NT5** Khi danh sách căn của lệnh đặt giá nhiều căn có một căn Chị Hoa đã xóa, thì database từ chối và không căn nào đổi giá. · database
 - **YC4.4-NT6** Khi Chị Hoa gửi lệnh đặt giá nhiều căn gồm 1509 và Sapphire 1103 của Anh Tuấn, thì database từ chối và cả hai căn không đổi giá. · database
 - **YC4.4-NT7** Khi Sale Hùng gửi lệnh đặt giá nhiều căn gồm 1509, thì database từ chối. · database
+- **YC4.4-NT8** `[r8 · thêm]` Khi chủ nhà mở "Đặt giá nhiều căn", thì mỗi căn ghi khoảng giá thấp nhất tới cao nhất đã đặt từ tháng này trở đi; căn chưa có thì "Chưa có giá". · unit
 
 ## YC4.5 · Sao chép giá sang căn khác
 
@@ -195,10 +201,10 @@ Bản 1 · rủi ro: cao · Màn: CN6-07, CN6-08
 
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
-| 1 | Bấm "Sao chép giá sang căn khác" ở cuối tab Giá | CN6-07: "Từ căn" Phòng 3402 với tóm tắt "Giá 7 tháng · 0 ngày lễ · 1 dịp đặc biệt" | Đọc giá của căn nguồn |
+| 1 | Bấm "Sao chép giá sang căn khác" ở cuối tab Giá | CN6-07: "Từ căn" Phòng 3402 với tóm tắt "Giá 7 tháng · 0 ngày lễ · 1 dịp đặc biệt". `[r8 · sửa]` Có dòng "Đang chép giá: Tháng 6 – 12 năm 2026" và "Chỉ chép giá của năm 2026." | Đọc giá của căn nguồn |
 | 2 | Chọn "Sao chép gì" | Ba lựa chọn bật tắt: "Giá theo tháng", "Giá ngày lễ", "Dịp đặc biệt" | Không |
 | 3 | Chọn "Sang căn" | Danh sách căn khác chưa xóa của mình, nút "Chọn tất cả", đếm "Sang căn · đã chọn 0" | Không |
-| 4 | Chưa chọn căn nào | Dòng cảnh báo "Giá đang có của căn được chọn sẽ được thay bằng giá của Phòng 3402."; nút ghi "Chọn căn để sao chép", không bấm được | Không |
+| 4 | Chưa chọn căn nào | Dòng cảnh báo "Giá đang có của căn được chọn trong năm 2026 sẽ được thay bằng giá của Phòng 3402."; nút ghi "Chọn căn để sao chép", không bấm được | Không |
 | 5 | Chọn căn và bấm sao chép | Có chỗ giữ lại: popup liệt kê từng căn, tháng và dịp đã giữ giá cũ, nút "Tôi đã hiểu". Sau đó về tab Giá, toast "Đã sao chép giá sang 1 căn" (CN6-08) | Thay giá có sẵn của căn đích theo từng phần đã chọn, theo quy tắc Sao chép thay giá có sẵn, trong một giao dịch; trả danh sách chỗ đã giữ |
 
 `[r5 · sửa]` Sao chép chép năm đang xem ở tab Giá (trả lời YC4-H1, Claude tự quyết QD25). Popup "Tôi đã hiểu" mỗi chỗ giữ lại một dòng, ví dụ "1509 · Tháng 1".
@@ -211,7 +217,8 @@ Tiêu chí:
 - **YC4.5-NT5** Khi 1509 có dịp 25/10 – 26/10 và chủ nhà sao chép dịp 24/10 – 25/10 của 3402 sang 1509, thì 1509 giữ dịp 25/10 – 26/10, không có dịp 24/10 – 25/10, và popup liệt kê dịp bị bỏ. · database, unit
 - **YC4.5-NT6** Khi Chị Hoa gửi lệnh sao chép giá từ 3402 sang Sapphire 1103 hay từ 1103 sang 3402, hoặc Sale Hùng gửi lệnh sao chép từ 1509, thì database từ chối, không căn nào đổi và không đọc được giá 1103. · database
 - **YC4.5-NT7** Khi sao chép xong sang 1 căn, thì thấy toast "Đã sao chép giá sang 1 căn". · unit
-- **YC4.5-NT8** `[r7 · thêm]` Khi sao chép giá tháng năm 2027 từ 3402 mà 3402 đang lấy theo giá 2026, thì 1509 nhận đúng giá đang áp dụng đó cho năm 2027; giá 2026 của 1509 không đổi. · database
+- **YC4.5-NT8** `[r8 · sửa]` Khi sao chép giá tháng năm 2027 từ 3402 mà 3402 chưa đặt giá 2027, thì không chép giá 2026 thay vào; giá 2027 của 1509 giữ nguyên. · database
+- **YC4.5-NT9** `[r8 · thêm]` Khi chủ nhà mở "Sao chép giá sang căn khác", thì thấy rõ các tháng và năm đang chép; đổi năm ở tab Giá thì dòng này đổi theo. · unit
 
 ## YC4.6 · Những đêm tính giá cuối tuần
 
@@ -219,7 +226,7 @@ Bản 1 · rủi ro: cao · Màn: P6
 
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
-| 1 | Vào Cá nhân, chạm "Ngày tính giá cuối tuần" (YC1) | P6: "Chọn những đêm tính giá cuối tuần. Các đêm còn lại tính giá ngày thường.", hàng chip "Đêm cuối tuần" T2 đến CN, đêm đang chọn sáng | Đọc cài đặt đêm cuối tuần của chủ nhà |
+| 1 | Vào Cá nhân, chạm "Ngày tính giá cuối tuần" (YC1) | P6: "Chọn những đêm tính giá đêm cuối tuần. Các đêm còn lại tính giá đêm thường.", hàng chip "Đêm cuối tuần" T2 đến CN, đêm đang chọn sáng | Đọc cài đặt đêm cuối tuần của chủ nhà |
 | 2 | Chạm chip | Bật, tắt đêm đó. Ghi chú "Tính theo đêm ở. VD: nhận phòng T6, trả phòng CN là 2 đêm cuối tuần." Chỉ còn một đêm thì chip đó không tắt được | Không |
 | 3 | Xem mẫu | "Một tuần của phòng 1509" ghi giá từng đêm; ô xanh là đêm cuối tuần. Ghi chú "Tên ô giá ở mục Giá của căn đổi theo lựa chọn này." | Không |
 | 4 | Bấm "Lưu thay đổi" | `[r3 · sửa]` Về Cá nhân, toast "Đã lưu ngày tính giá cuối tuần" (trả lời YC4-H4, Claude tự quyết QD25) | Ghi đêm cuối tuần của chủ nhà; từ chối khi không còn đêm nào |
@@ -251,3 +258,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r5 | 2026-11-20 | Claude | US24-sao-chep-gia | Trả lời YC4-H1: chép năm đang xem (Claude tự quyết, QD25) | YC4.5 |
 | r6 | 2026-12-29 | Tùng | BG11 | "khi ấn vào ngày lễ thì bên dưới phải tự nhảy ra đúng dải ngày chứ, sau khi đúng dải ngày người dùng muốn chỉnh sao thì chỉnh": chọn nhanh lấy lần sắp tới; lưu xong chuyển sang năm của dải | YC4.3 |
 | r7 | 2026-12-29 | Tùng | BG16 | Tháng chưa đặt giá lấy theo cùng tháng năm trước (YC4-H7) | Quy tắc của nhóm, YC4.2, YC4.5 |
+| r8 | 2026-12-30 | Tùng | BG20, US71 | Bỏ tự lấy giá năm trước ("giá 2027 không tự lấy theo 2026"); chữ đêm thường, đêm cuối tuần; sửa, xóa dải dịp (YC4-H2); khoảng giá khi đặt nhiều căn; tháng và năm khi sao chép | Quy tắc của nhóm, YC4.2, YC4.3, YC4.4, YC4.5, YC4.6 |

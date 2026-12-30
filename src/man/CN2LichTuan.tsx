@@ -9,9 +9,11 @@ import { useQuayLaiTuNen } from '../chung/nhap';
 import { useToast } from '../chung/Toast';
 import type { DichVuLich, TuanLich } from '../lib/dichVuLich';
 import {
-  cacNgayTuan, chipLoc, dongCan, hangTuan, locCan, tenTuan, thuHaiTuan, tieuDeCot, tomTatTuan, type CanTuan,
+  cacNgayTuan, dongCan, hangTuan, tenTuan, thuHaiTuan, tieuDeCot, type CanTuan,
 } from '../lib/lichTuan';
+import { donLoc, khopLoc, LOC_TRONG, TRANG_THAI_CHU, trangThaiTuan } from '../lib/locLich';
 import { congNgay, homNay as homNayVN, type Ngay } from '../lib/ngay';
+import { KhongCanKhop, LocLich } from './LocLich';
 import { Icon, ICON_THEM, KhungTabChu } from './TabChu';
 import './CN2LichTuan.css';
 
@@ -90,7 +92,7 @@ export function CN2LichTuan(props: {
   const canIdsChu = props.ds.map((c) => c.id).join(',');
   const canIds = useMemo(() => (canIdsChu ? canIdsChu.split(',') : []), [canIdsChu]);
   const [muon, datMuon] = useState<Ngay>(() => thuHaiTuan(props.ngayDau));
-  const [chip, datChip] = useState('tat-ca');
+  const [locMuon, datLoc] = useState(LOC_TRONG);
   const { hien, dangTai, loi, tai } = useTuan(props.dv, canIds, muon, homNay, (dangHien) => {
     hienToast(CAU_CHUA_TAI, 'loi');
     datMuon(dangHien);
@@ -108,16 +110,18 @@ export function CN2LichTuan(props: {
   doiTuan.current = props.onDoiTuan;
   useEffect(() => { doiTuan.current?.(muon); }, [muon]);
 
-  const dsChip = chipLoc(props.ds);
-  // Chip không còn (căn bị xóa ở máy khác) thì về "Tất cả".
-  useEffect(() => { if (!dsChip.some((c) => c.khoa === chip)) datChip('tat-ca'); }, [dsChip, chip]);
-
   const t2 = hien?.t2 ?? muon;
   const ngay = cacNgayTuan(t2);
-  const canHien = locCan(props.ds, chip);
   const duLieu = hien?.duLieu;
+  // YC2.5 bước 21: lọc ra căn; căn khớp vẫn hiện đủ cả tuần.
+  const canLoc = props.ds.map((c) => ({
+    id: c.id, ten: c.maCan, soPhongNgu: c.soPhongNgu, tenToa: c.tenToa, nguoiLon: c.nguoiLon ?? null, treEm: c.treEm ?? null,
+    trangThai: trangThaiTuan(c.id, t2, duLieu?.datPhong ?? []),
+  }));
+  const loc = donLoc(locMuon, canLoc);
+  const khop = new Set(canLoc.filter((c) => khopLoc(c, loc)).map((c) => c.id));
+  const canHien = props.ds.filter((c) => khop.has(c.id));
   const chuaCoDatPhong = !!duLieu && duLieu.datPhong.length === 0; // CN2-00
-  const tom = duLieu ? tomTatTuan(canHien, t2, duLieu.datPhong, duLieu.coKhachHomNay) : null;
   const hang = duLieu ? canHien.map((c) => ({ can: c, o: hangTuan(c, t2, duLieu.datPhong, duLieu.gia) })) : [];
   const coChuaGia = hang.some((h) => h.o.some((o) => o.loai === 'trong' && o.gia === null));
 
@@ -146,25 +150,11 @@ export function CN2LichTuan(props: {
         </button>
       </div>
 
-      {dsChip.length > 1 && (
-        <div className="cn2-chips" role="group" aria-label="Lọc căn">
-          {dsChip.map((c) => (
-            <button key={c.khoa} type="button" aria-pressed={chip === c.khoa}
-                    className={'hh-chip hh-chip--neutral' + (chip === c.khoa ? ' hh-chip--on' : '')} onClick={() => datChip(c.khoa)}>
-              {c.chu}
-            </button>
-          ))}
-        </div>
-      )}
+      {props.ds.length > 1 && <LocLich ds={canLoc} trangThai={TRANG_THAI_CHU} loc={loc} onDoi={datLoc} soKhop={canHien.length} />}
 
       {!duLieu ? (loi ? <ManChuaTai onThuLai={() => void tai()} /> : <KhungXam soDong={5} />) : (
         <>
-          <div className="cn2-tom-tat" role="group" aria-label="Tóm tắt tuần">
-            <div className="cn2-o-tom"><span className="cn2-o-tom-nhan">Có khách hôm nay</span><span className="cn2-o-tom-so">{tom!.coKhach}</span></div>
-            <div className="cn2-o-tom"><span className="cn2-o-tom-nhan">Trống tối T7</span><span className="cn2-o-tom-so">{tom!.trongT7}</span></div>
-            <div className="cn2-o-tom"><span className="cn2-o-tom-nhan">Chưa cọc</span><span className="cn2-o-tom-so">{tom!.chuaCoc}</span></div>
-          </div>
-
+          {canHien.length === 0 && <KhongCanKhop loc={loc} onDoi={datLoc} />}
           <div className="cn2-cuon">
             <div className="cn2-bang" role="table" aria-label={`Lịch tuần ${tenTuan(t2)}`}>
               <div className="cn2-hang cn2-hang--dau" role="row">

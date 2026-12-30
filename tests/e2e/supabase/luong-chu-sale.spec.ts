@@ -556,8 +556,8 @@ test('Luồng 11 · YC5.6-NT5 YC12.1-NT1 YC5.9-NT1 chủ sửa tiền phòng c�
   await chu.goto(`/dat-phong/${b}`);
   await expect(chu.getByRole('heading', { name: 'Đặt phòng · Sale Hùng' })).toBeVisible();
   await chu.getByRole('button', { name: 'Sửa đặt phòng' }).click();
-  await expect(chu.getByLabel('Tiền phòng (đ)')).toHaveValue('2.200.000');
-  await chu.getByLabel('Tiền phòng (đ)').fill('2400000');
+  await expect(chu.getByLabel('Tổng tiền (đ)')).toHaveValue('2.200.000');
+  await chu.getByLabel('Tổng tiền (đ)').fill('2400000');
   await chu.getByRole('button', { name: 'Lưu thay đổi' }).click();
   await expect(chu.getByText('Đã lưu đặt phòng')).toBeVisible();
 

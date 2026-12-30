@@ -9,7 +9,7 @@ afterEach(cleanup);
 
 const GIA = [750_000, null, null, 900_000, 750_000, 750_000, 750_000];
 const CT: ChiTietCanCuaToi = {
-  canId: 'g0812', maCan: '0812', tenToa: 'Green Bay', soPhongNgu: 2, soGiuong: null, loaiView: 'bien', anh: ['https://kho/a.jpg'],
+  canId: 'g0812', maCan: '0812', tenToa: 'Green Bay', soPhongNgu: 2, nguoiLon: null, treEm: null, loaiView: 'bien', anh: ['https://kho/a.jpg'],
   dem: GIA.map((g, i) => ({ ngay: `2026-10-${String(7 + i).padStart(2, '0')}`, o: g == null ? 'kin' as const : 'trong' as const, gia: g ?? 750_000 })),
 };
 

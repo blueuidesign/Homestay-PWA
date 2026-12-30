@@ -7,9 +7,9 @@ import { docTin, taoDichVuGuiKhachSupabase } from './dichVuGuiKhach';
 const JSON_TIN = {
   tu: '2026-10-10', den: '2026-10-12', so_dem: 2, mau_tin: 'Mẫu [Danh sách căn]', ten_sale: 'Sale Hùng',
   can: [{
-    can_id: 'c1509', ma_can: '1509', ten_toa: 'ICON40', so_phong_ngu: 2, so_giuong: 3, so_anh: 12,
+    can_id: 'c1509', ma_can: '1509', ten_toa: 'ICON40', so_phong_ngu: 2, nguoi_lon: 3, tre_em: null, so_anh: 12,
     anh: ['hoa/1509-00.jpg', 'hoa/1509-01.jpg'], tong_gia_ban: '2600000',
-    chu: 'ICON40 1509 · 2PN · 3 giường, view biển Bãi Cháy\n10/10 → 12/10 (2 đêm): 2.600.000đ',
+    chu: 'ICON40 1509 · 2PN · 3 người lớn, view biển Bãi Cháy\n10/10 → 12/10 (2 đêm): 2.600.000đ',
   }],
 };
 
