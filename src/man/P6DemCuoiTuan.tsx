@@ -74,7 +74,7 @@ export function P6DemCuoiTuan(props: { dv?: DichVuGia; homNay?: Ngay; onQuayLai:
 
   return khung(
     <>
-      <p className="p6-gioi-thieu">Chọn những đêm tính giá cuối tuần. Các đêm còn lại tính giá ngày thường.</p>
+      <p className="p6-gioi-thieu">Chọn những đêm tính giá đêm cuối tuần. Các đêm còn lại tính giá đêm thường.</p>
       <section className="p6-the" aria-labelledby="p6-dem">
         <h2 className="p6-nhan-the" id="p6-dem">Đêm cuối tuần</h2>
         <div className="p6-chips">

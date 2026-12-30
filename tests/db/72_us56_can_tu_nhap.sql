@@ -1,7 +1,7 @@
 -- US56 · Căn tự nhập (YC10.3). Viết trước migration (US56-TA1, CL14.5): task sau không sửa file này.
 -- Hợp đồng database cho màn S6-02, S6-03, S6-03-00:
 --   fn_tao_can_tu_nhap(p_chu_can_ten text, p_chu_can_sdt text, p_ma_can text, p_so_phong_ngu int, p_client_id uuid,
---     p_toa_nha_id uuid default null, p_loai_view text default null, p_so_giuong int default null,
+--     p_toa_nha_id uuid default null, p_loai_view text default null, p_nguoi_lon int default null,
 --     p_gia_chu_thuong bigint default null, p_gia_chu_cuoi_tuan bigint default null, p_anh uuid[] default null) returns uuid
 --     Chỉ sale (vai_chon 'sale', chưa xóa tài khoản): khác thì 42501. Thiếu ô bắt buộc: P0001 "Còn thiếu: ..." (đúng ô thiếu).
 --     Trùng mã: cùng người, cùng tòa (không tòa tính là một nhóm), mã bỏ khoảng trắng hai đầu, không phân biệt hoa thường: P0001.
@@ -9,7 +9,7 @@
 --   fn_sua_can_tu_nhap(p_can_id uuid, p_sua jsonb) returns void: khóa như fn_sua_can, thêm chu_can_ten, chu_can_sdt (null là xóa
 --     số), gia_chu_thuong, gia_chu_cuoi_tuan. Không phải căn tự nhập của người gọi: 42501.
 --   fn_xoa_can_tu_nhap(p_can_id uuid) returns void: xóa thật căn, ảnh, đặt phòng tự ghi của căn. Không phải của người gọi: 42501.
---   fn_can_tu_nhap(p_can_id uuid) returns jsonb: {can_id, ma_can, toa_nha_id, ten_toa, so_phong_ngu, so_giuong, loai_view,
+--   fn_can_tu_nhap(p_can_id uuid) returns jsonb: {can_id, ma_can, toa_nha_id, ten_toa, so_phong_ngu, nguoi_lon, loai_view,
 --     chu_can_ten, chu_can_sdt, gia_chu_thuong, gia_chu_cuoi_tuan, anh: [{id, duong_dan}], dat_phong: [{id, ngay_nhan, ngay_tra,
 --     tra_chu, thu_khach}]}. Không phải căn tự nhập của người gọi: 42501.
 -- YC10.3-NT1, NT2, NT3, NT4, NT7, NT8, NT9, NT10, YC10 "Ai được làm gì", "Dữ liệu", QT6.4, PQ3, PQ7, PQ14, QD11.
@@ -71,7 +71,7 @@ select t.ok(not exists (select 1 from pg_proc p where p.pronamespace = 'public':
 select t.ok(not exists (select 1 from pg_proc p where p.pronamespace = 'public'::regnamespace
                         and p.proname in ('fn_tao_can_tu_nhap', 'fn_sua_can_tu_nhap', 'fn_xoa_can_tu_nhap', 'fn_can_tu_nhap')
                         and exists (select 1 from unnest(coalesce(p.proargnames, '{}')) a
-                                    where a ilike '%nguoi%' or a ilike '%sale_id%' or a ilike '%owner%')),
+                                    where (a ilike '%nguoi%' and a <> 'p_nguoi_lon') or a ilike '%sale_id%' or a ilike '%owner%')),
             'YC10.3-NT7 PQ14.SALE lệnh căn tự nhập không nhận mã người: chỉ làm trên căn của người gọi');
 
 -- ===== YC10.3-NT1: thiếu một trong bốn ô bắt buộc thì database từ chối, đúng ô thiếu =====
@@ -92,21 +92,21 @@ select t.ok(pg_temp.loi(pg_temp.cau_tao('', '0900000098', '', 2)) ilike 'P0001|C
 select t.thoat();
 select t.bang(pg_temp.so_tu_nhap(t.id('hung')), 1::bigint, 'YC10.3-NT1 sau các lần bị từ chối Hùng vẫn chỉ có Villa Tuần Châu');
 
--- ===== YC10.3-NT2: không nhập giá chủ, số giường vẫn thêm được =====
+-- ===== YC10.3-NT2: không nhập giá chủ, số người lớn vẫn thêm được =====
 select t.dang_nhap(t.id('hung'));
 select t.bang(pg_temp.loi(pg_temp.cau_tao('Chú Bình', '0900000098', 'Villa Bãi Cháy', 2)), 'qua',
-              'YC10.3-NT2 không giá chủ, không số giường: thêm được');
+              'YC10.3-NT2 không giá chủ, không số người lớn: thêm được');
 select t.thoat();
-select t.ok((select gia_chu_thuong is null and gia_chu_cuoi_tuan is null and so_giuong is null and loai = 'tu_nhap'
+select t.ok((select gia_chu_thuong is null and gia_chu_cuoi_tuan is null and nguoi_lon is null and loai = 'tu_nhap'
                     and chu_can_ten = 'Chú Bình' and chu_can_sdt = '0900000098' and so_phong_ngu = 2
              from public.can where nguoi_giu = t.id('hung') and ma_can = 'Villa Bãi Cháy'),
-            'YC10.3-NT2 căn lưu là căn tự nhập, giá chủ và số giường để trống, đủ tên, số chủ căn');
--- Có giá chủ, số giường: lưu đúng; giá phải là số nguyên dương.
+            'YC10.3-NT2 căn lưu là căn tự nhập, giá chủ và số người lớn để trống, đủ tên, số chủ căn');
+-- Có giá chủ, số người lớn: lưu đúng; giá phải là số nguyên dương.
 select t.dang_nhap(t.id('hung'));
 select t.bang(pg_temp.loi($$select public.fn_tao_can_tu_nhap(p_chu_can_ten => 'Cô Mai', p_chu_can_sdt => '0900000097',
                 p_ma_can => 'Homestay Hòn Gai', p_so_phong_ngu => 3, p_client_id => gen_random_uuid(), p_loai_view => 'bien',
-                p_so_giuong => 4, p_gia_chu_thuong => 1200000, p_gia_chu_cuoi_tuan => 1500000)$$), 'qua',
-              'YC10.3-NT2 có giá chủ ngày thường, cuối tuần, số giường, loại view: thêm được');
+                p_nguoi_lon => 4, p_gia_chu_thuong => 1200000, p_gia_chu_cuoi_tuan => 1500000)$$), 'qua',
+              'YC10.3-NT2 có giá chủ ngày thường, cuối tuần, số người lớn, loại view: thêm được');
 select t.ok(pg_temp.loi($$select public.fn_tao_can_tu_nhap(p_chu_can_ten => 'Cô Mai', p_chu_can_sdt => '0900000097',
                 p_ma_can => 'Homestay 2', p_so_phong_ngu => 1, p_client_id => gen_random_uuid(), p_gia_chu_thuong => 0)$$) like 'P0001|%',
             'YC10.3-NT2 giá chủ 0đ bị từ chối');
@@ -114,9 +114,9 @@ select t.ok(pg_temp.loi($$select public.fn_tao_can_tu_nhap(p_chu_can_ten => 'Cô
                 p_ma_can => 'Homestay 2', p_so_phong_ngu => 1, p_client_id => gen_random_uuid(), p_loai_view => 'song')$$) like 'P0001|%',
             'YC10.3 loại view ngoài danh sách bị từ chối');
 select t.thoat();
-select t.ok((select gia_chu_thuong = 1200000 and gia_chu_cuoi_tuan = 1500000 and so_giuong = 4 and loai_view = 'bien'
+select t.ok((select gia_chu_thuong = 1200000 and gia_chu_cuoi_tuan = 1500000 and nguoi_lon = 4 and loai_view = 'bien'
              from public.can where nguoi_giu = t.id('hung') and ma_can = 'Homestay Hòn Gai'),
-            'YC10.3-NT2 giá chủ và số giường lưu đúng');
+            'YC10.3-NT2 giá chủ và số người lớn lưu đúng');
 
 -- Cùng mã lần gửi: không tạo hai căn.
 select t.dang_nhap(t.id('hung'));

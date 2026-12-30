@@ -1,4 +1,4 @@
-// Phần tính của lịch tuần nhiều căn CN2 (YC2.5): khung tuần, hàng căn, ô giá, thanh đặt phòng, chip lọc, ba ô tóm tắt.
+// Phần tính của lịch tuần nhiều căn CN2 (YC2.5): khung tuần, hàng căn, ô giá, thanh đặt phòng. Bộ lọc ở locLich.ts.
 // QT2.1 (đêm có khách), QT6.1 (trạng thái tiền), YC2 Quy tắc "Tuần bắt đầu thứ hai", glossary "Viết số tiền".
 import { chuPhongNgu, thuHaiCuaTuan } from './can';
 import { chuLechDaThu, chuNguoiDat, type DatPhongLich, type TrangThaiTien } from './lich';
@@ -6,7 +6,11 @@ import { congNgay, thuTrongTuan, type Ngay } from './ngay';
 import { vietTienGon } from './tien';
 
 /** Căn trên lịch tuần, theo thứ tự hiện (căn thêm trước đứng trước). */
-export type CanTuan = { id: string; maCan: string; soPhongNgu: number | null; tenToa: string | null };
+export type CanTuan = {
+  id: string; maCan: string; soPhongNgu: number | null; tenToa: string | null;
+  /** Số khách tối đa (YC3.4), để lọc theo số khách. */
+  nguoiLon?: number | null; treEm?: number | null;
+};
 
 /** YC2.5 bước 17: giá chủ nhà từng đêm theo căn (fn_gia_tung_dem_cua_toi); null là đêm chưa đặt giá. */
 export type GiaTuanTungDem = Record<string, Record<Ngay, number | null>>;
@@ -88,47 +92,4 @@ export function hangTuan(can: CanTuan, t2: Ngay, datPhong: readonly DatPhongLich
     i = j;
   }
   return kq;
-}
-
-/** Chip lọc: khoá 'tat-ca', 'toa:<tên>', 'pn:<số>'. */
-export type ChipTuan = { khoa: string; chu: string };
-
-/**
- * YC2.5 bước 21: "Tất cả", một chip cho mỗi tòa có căn (theo thứ tự căn), và một chip cho mỗi số phòng ngủ (tăng dần)
- * khi các căn có từ hai số phòng ngủ khác nhau. Căn chưa ghi tòa, chưa ghi số phòng ngủ không sinh chip.
- */
-export function chipLoc(ds: readonly CanTuan[]): ChipTuan[] {
-  const chip: ChipTuan[] = [{ khoa: 'tat-ca', chu: 'Tất cả' }];
-  const toa: string[] = [];
-  for (const c of ds) {
-    const t = c.tenToa?.trim();
-    if (t && !toa.includes(t)) toa.push(t);
-  }
-  for (const t of toa) chip.push({ khoa: `toa:${t}`, chu: t });
-  const pn = [...new Set(ds.map((c) => c.soPhongNgu).filter((x): x is number => x != null))].sort((a, b) => a - b);
-  if (pn.length >= 2) for (const p of pn) chip.push({ khoa: `pn:${p}`, chu: p === 0 ? 'Studio' : `${p} phòng ngủ` });
-  return chip;
-}
-
-/** YC2.5 bước 21: căn khớp chip đang chọn. */
-export function locCan<T extends CanTuan>(ds: readonly T[], khoa: string): T[] {
-  if (khoa.startsWith('toa:')) return ds.filter((c) => c.tenToa?.trim() === khoa.slice(4));
-  if (khoa.startsWith('pn:')) return ds.filter((c) => c.soPhongNgu === Number(khoa.slice(3)));
-  return [...ds];
-}
-
-/**
- * YC2.5 bước 20 (YC2-H5): ba ô tóm tắt trên các căn đang hiện. "Có khách hôm nay": căn có khách hôm nay (giờ Việt Nam,
- * `coKhachHomNay` do dịch vụ đọc) trên số căn. "Trống tối T7": căn không có khách đêm thứ Bảy của tuần đang xem.
- * "Chưa cọc": đặt phòng còn hiệu lực có ít nhất một đêm trong tuần, trạng thái Chưa cọc.
- */
-export function tomTatTuan(canHien: readonly CanTuan[], t2: Ngay, datPhong: readonly DatPhongLich[], coKhachHomNay: readonly string[]):
-  { coKhach: string; trongT7: string; chuaCoc: string } {
-  const ids = new Set(canHien.map((c) => c.id));
-  const coKhach = canHien.filter((c) => coKhachHomNay.includes(c.id)).length;
-  const t7 = congNgay(t2, 5);
-  const trongT7 = canHien.filter((c) => !datPhong.some((b) => b.canId === c.id && b.ngayNhan <= t7 && t7 < b.ngayTra)).length;
-  const den = congNgay(t2, 7);
-  const chuaCoc = datPhong.filter((b) => ids.has(b.canId) && b.trangThaiTien === 'chua_coc' && b.ngayNhan < den && b.ngayTra > t2).length;
-  return { coKhach: `${coKhach}/${canHien.length}`, trongT7: `${trongT7} căn`, chuaCoc: `${chuaCoc} đặt phòng` };
 }

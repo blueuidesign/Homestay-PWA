@@ -19,8 +19,8 @@ const HOA: ChiTietChuNha = {
   trangThai: 'da_ket_noi', ketNoiId: 'kHoa', chuId: 'hoa', tenChu: 'Chị Hoa', soDienThoai: '0904118772',
   ketNoiTu: '2026-08-02', capNhatLuc: HAI_GIO_TRUOC, xemCoc: true,
   can: [
-    { canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, soGiuong: 3, loaiView: 'bien', giaDem: 1_800_000 },
-    { canId: 'c3402', maCan: '3402', tenToa: null, soPhongNgu: 1, soGiuong: null, loaiView: 'bien', giaDem: 1_100_000 },
+    { canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: 'bien', giaDem: 1_800_000 },
+    { canId: 'c3402', maCan: '3402', tenToa: null, soPhongNgu: 1, nguoiLon: null, treEm: null, loaiView: 'bien', giaDem: 1_100_000 },
   ],
   soDatPhong: 12, tienChenh: 6_400_000,
 };
@@ -53,7 +53,7 @@ describe('YC10.2 · S6-04 Chi tiết chủ nhà', () => {
   it('YC10.2-NT1 S6-04 ghi giá đêm của cả hai căn; căn chưa đặt giá thì không có giá', async () => {
     ve(dvCt());
     const ds = await screen.findByRole('region', { name: 'Căn · 2' });
-    expect(within(ds).getByText('2PN · 3 giường · view biển · 1.800.000đ/đêm')).toBeInTheDocument();
+    expect(within(ds).getByText('2PN · 3 người lớn · view biển · 1.800.000đ/đêm')).toBeInTheDocument();
     expect(within(ds).getByText('1PN · view biển · 1.100.000đ/đêm')).toBeInTheDocument();
     cleanup();
     ve(dvCt({ ...HOA, can: [HOA.can[0]!, { ...HOA.can[1]!, giaDem: null }] } as ChiTietChuNha));
@@ -141,11 +141,11 @@ describe('YC10.2 · S6-04 Chi tiết chủ nhà', () => {
 
 // ===== Tab Căn: dòng chủ nhà đã ngừng (YC10.2-NT6) =====
 const RONG: DongTabCan = {
-  nhom: 'nguon', canId: null, maCan: null, tenToa: null, soPhongNgu: null, soGiuong: null, loaiView: null, khachDen: null,
+  nhom: 'nguon', canId: null, maCan: null, tenToa: null, soPhongNgu: null, nguoiLon: null, treEm: null, loaiView: null, khachDen: null,
   ketNoiId: null, chuId: null, tenChu: null, chuDaXoa: false, capNhatLuc: null, chuCanTen: null,
 };
 const DONG: DongTabCan[] = [
-  { ...RONG, canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, soGiuong: 3, loaiView: 'bien', ketNoiId: 'kHoa', chuId: 'hoa', tenChu: 'Chị Hoa', capNhatLuc: HAI_GIO_TRUOC },
+  { ...RONG, canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: 'bien', ketNoiId: 'kHoa', chuId: 'hoa', tenChu: 'Chị Hoa', capNhatLuc: HAI_GIO_TRUOC },
   { ...RONG, canId: 'c3402', maCan: '3402', soPhongNgu: 1, loaiView: 'bien', ketNoiId: 'kHoa', chuId: 'hoa', tenChu: 'Chị Hoa', capNhatLuc: HAI_GIO_TRUOC },
   { ...RONG, canId: 'c1103', maCan: '1103', tenToa: 'Sapphire', soPhongNgu: 3, ketNoiId: 'kTuan', chuId: 'tuan', tenChu: 'Anh Tuấn', capNhatLuc: HAI_GIO_TRUOC },
 ];

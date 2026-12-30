@@ -44,7 +44,7 @@ select t.ok(not has_table_privilege('authenticated', 'public.can', 'insert')
             and not has_table_privilege('anon', 'public.can', 'insert'),
             'YC3.2-NT7 danh mục: app không ghi thẳng bảng can (ghi qua fn_tao_can)');
 select t.ok(not exists (select 1 from pg_proc p where p.proname = 'fn_tao_can' and p.pronamespace = 'public'::regnamespace
-                        and exists (select 1 from unnest(coalesce(p.proargnames, '{}')) a where a ilike '%nguoi%' or a ilike 'p_chu%' or a ilike '%owner%')),
+                        and exists (select 1 from unnest(coalesce(p.proargnames, '{}')) a where (a ilike '%nguoi%' and a <> 'p_nguoi_lon') or a ilike 'p_chu%' or a ilike '%owner%')),
             'YC3.2-NT7 PQ3.CHU lệnh tạo căn không nhận mã người giữ: căn luôn của người gọi');
 
 -- ===== YC3.2-NT2: chỉ mã căn "2105" và "1PN", không phần thêm, không ảnh, thì thêm được =====
@@ -56,7 +56,7 @@ select t.ok(nullif(current_setting('t.ma_can2105', true), '') is not null,
             'YC3.2-NT2 Chị Hoa thêm căn 2105, 1PN (không phần thêm, không ảnh) thì lệnh trả mã căn');
 select t.thoat();
 select t.bang((select nguoi_giu::text || '|' || loai || '|' || ma_can || '|' || so_phong_ngu
-                      || '|' || coalesce(so_giuong::text, '-') || '|' || coalesce(loai_view, '-')
+                      || '|' || coalesce(nguoi_lon::text, '-') || '|' || coalesce(loai_view, '-')
                       || '|' || coalesce(toa_nha_id::text, '-') || '|' || coalesce(mo_ta, '-') || '|' || (an_luc is null)::text
                from public.can where id = nullif(current_setting('t.ma_can2105', true), '')::uuid),
               t.id('hoa')::text || '|co_lich|2105|1|-|-|-|-|true',
@@ -86,14 +86,14 @@ select t.bang((select ma_can || '|' || so_phong_ngu from public.can where nguoi_
 select t.dang_nhap(t.id('hoa'));
 select t.khong_loi($$select public.fn_tao_can(p_ma_can => '1203', p_so_phong_ngu => 2,
                                              p_client_id => '00000000-0000-0000-00aa-000000000004',
-                                             p_so_giuong => 3, p_loai_view => 'bien', p_toa_nha_id => t.toa('icon40'),
+                                             p_nguoi_lon => 3, p_loai_view => 'bien', p_toa_nha_id => t.toa('icon40'),
                                              p_mo_ta => 'Căn góc, ban công nhìn ra vịnh')$$,
-                   'YC3.2-NT2 thêm căn kèm số giường, view, tòa nhà, mô tả hợp lệ thì qua');
+                   'YC3.2-NT2 thêm căn kèm số người lớn, view, tòa nhà, mô tả hợp lệ thì qua');
 select t.thoat();
-select t.bang((select so_giuong || '|' || loai_view || '|' || toa_nha_id::text || '|' || mo_ta
+select t.bang((select nguoi_lon || '|' || loai_view || '|' || toa_nha_id::text || '|' || mo_ta
                from public.can where nguoi_giu = t.id('hoa') and ma_can = '1203'),
               '3|bien|' || t.toa('icon40')::text || '|Căn góc, ban công nhìn ra vịnh',
-              'YC3.2 căn 1203 lưu đủ số giường, loại view, tòa nhà, mô tả');
+              'YC3.2 căn 1203 lưu đủ số người lớn, loại view, tòa nhà, mô tả');
 
 -- ===== YC3.2-NT4: mã trùng căn chưa xóa của chính người gọi thì từ chối, không có căn mới =====
 select t.dang_nhap(t.id('hoa'));
@@ -192,12 +192,12 @@ select t.loi_cau($$select public.fn_tao_can(p_ma_can => '7001', p_so_phong_ngu =
 select t.loi_cau($$select public.fn_tao_can(p_ma_can => '7001', p_so_phong_ngu => null,
                                            p_client_id => '00000000-0000-0000-00dd-000000000003')$$,
                  'P0001', 'Cần chọn số phòng ngủ', 'YC3.2-NT8 chưa chọn số phòng ngủ thì từ chối "Cần chọn số phòng ngủ"');
-select t.loi_cau($$select public.fn_tao_can(p_ma_can => '7001', p_so_phong_ngu => 2, p_so_giuong => 0,
+select t.loi_cau($$select public.fn_tao_can(p_ma_can => '7001', p_so_phong_ngu => 2, p_nguoi_lon => 0,
                                            p_client_id => '00000000-0000-0000-00dd-000000000004')$$,
-                 'P0001', 'Số giường từ 1 đến 50', 'YC3.2-NT8 số giường 0 thì từ chối "Số giường từ 1 đến 50"');
-select t.loi_cau($$select public.fn_tao_can(p_ma_can => '7001', p_so_phong_ngu => 2, p_so_giuong => 51,
+                 'P0001', 'Số người lớn từ 1 đến 50', 'YC3.2-NT8 số người lớn 0 thì từ chối "Số người lớn từ 1 đến 50"');
+select t.loi_cau($$select public.fn_tao_can(p_ma_can => '7001', p_so_phong_ngu => 2, p_nguoi_lon => 51,
                                            p_client_id => '00000000-0000-0000-00dd-000000000005')$$,
-                 'P0001', 'Số giường từ 1 đến 50', 'YC3.2-NT8 số giường 51 thì từ chối "Số giường từ 1 đến 50"');
+                 'P0001', 'Số người lớn từ 1 đến 50', 'YC3.2-NT8 số người lớn 51 thì từ chối "Số người lớn từ 1 đến 50"');
 select t.loi_cau($$select public.fn_tao_can(p_ma_can => '7001', p_so_phong_ngu => 2, p_loai_view => 'vinh',
                                            p_client_id => '00000000-0000-0000-00dd-000000000006')$$,
                  'P0001', 'Loại view không hợp lệ', 'YC3.2-NT8 loại view "vinh" thì từ chối "Loại view không hợp lệ"');
@@ -224,18 +224,18 @@ select t.thoat();
 select t.bang((select count(*) from public.can where client_id::text like '00000000-0000-0000-00dd-%'), 0::bigint,
               'YC3.2-NT8 các lệnh sai luật kiểm không để lại căn nào');
 
--- Biên đúng luật thì qua: mã 50 ký tự (có dấu), số giường 1 và 50, mô tả 2.000 ký tự, view thành phố, núi.
+-- Biên đúng luật thì qua: mã 50 ký tự (có dấu), số người lớn 1 và 50, mô tả 2.000 ký tự, view thành phố, núi.
 select t.dang_nhap(t.id('hoa'));
 select t.khong_loi($$select public.fn_tao_can(p_ma_can => repeat('Ă', 50), p_so_phong_ngu => 2,
                                              p_client_id => '00000000-0000-0000-00ee-000000000001')$$,
                    'YC3.2-NT8 mã căn đúng 50 ký tự có dấu thì qua');
-select t.khong_loi($$select public.fn_tao_can(p_ma_can => '7002', p_so_phong_ngu => 2, p_so_giuong => 1, p_loai_view => 'thanh_pho',
+select t.khong_loi($$select public.fn_tao_can(p_ma_can => '7002', p_so_phong_ngu => 2, p_nguoi_lon => 1, p_loai_view => 'thanh_pho',
                                              p_client_id => '00000000-0000-0000-00ee-000000000002')$$,
-                   'YC3.2-NT8 số giường 1, view thành phố thì qua');
-select t.khong_loi($$select public.fn_tao_can(p_ma_can => '7003', p_so_phong_ngu => 2, p_so_giuong => 50, p_loai_view => 'nui',
+                   'YC3.2-NT8 số người lớn 1, view thành phố thì qua');
+select t.khong_loi($$select public.fn_tao_can(p_ma_can => '7003', p_so_phong_ngu => 2, p_nguoi_lon => 50, p_loai_view => 'nui',
                                              p_mo_ta => repeat('a', 2000),
                                              p_client_id => '00000000-0000-0000-00ee-000000000003')$$,
-                   'YC3.2-NT8 số giường 50, view núi, mô tả đúng 2.000 ký tự thì qua');
+                   'YC3.2-NT8 số người lớn 50, view núi, mô tả đúng 2.000 ký tự thì qua');
 select t.thoat();
 
 -- ===== YC3.2-NT9: gửi hai lần cùng mã lần gửi thì trả cùng một căn, chỉ có một căn =====

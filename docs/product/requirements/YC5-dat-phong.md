@@ -3,7 +3,7 @@ id: YC5
 tieu_de: Đặt phòng
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 11
+rev: 12
 ban: 1
 ---
 # YC5 · Đặt phòng
@@ -18,7 +18,7 @@ Vì sao quan trọng: chủ nhà hiện ghi lịch bằng sổ tay hoặc nhóm 
 
 ## Luồng chính
 
-Hôm nay là 07/10/2026. Chị Hoa có khách lẻ gọi đặt căn 1509 từ 31/10 tới 02/11. Chị mở tab Lịch, bấm "Đặt phòng". Form "Thêm đặt phòng" mở ra. Chị chạm chip "1509", chọn ngày nhận 31/10, chạm chip "2 đêm": ngày trả tự thành 02/11 và dòng "✓ 31/10 → 02/11 (2 đêm) · không trùng lịch" hiện ra. Ô "Tiền phòng (đ)" đã điền sẵn 2.200.000, bên dưới tách "31/10: 1.300.000đ" và "01/11: 900.000đ" (đêm 31/10 là thứ Bảy nên tính giá cuối tuần). Chị chạm chip "Khách lẻ", giữ "Chưa cọc", bấm "Thêm đặt phòng". App về tab Lịch, toast "Đã thêm đặt phòng Khách lẻ · 1509" hiện ở đầu màn, ngày 31/10 mở sẵn chi tiết. Từ lúc đó mọi sale được chia sẻ căn 1509 thấy đêm 31/10 và 01/11 là "Kín".
+Hôm nay là 07/10/2026. Chị Hoa có khách lẻ gọi đặt căn 1509 từ 31/10 tới 02/11. Chị mở tab Lịch, bấm "Đặt phòng". Form "Thêm đặt phòng" mở ra. Chị chạm chip "1509", chọn ngày nhận 31/10, chạm chip "2 đêm": ngày trả tự thành 02/11 và dòng "✓ 31/10 → 02/11 (2 đêm) · không trùng lịch" hiện ra. Ô "Tổng tiền (đ)" đã điền sẵn 2.200.000, bên dưới tách "31/10: 1.300.000đ" và "01/11: 900.000đ" (đêm 31/10 là thứ Bảy nên tính giá cuối tuần). Chị chạm chip "Khách lẻ", giữ "Chưa cọc", bấm "Thêm đặt phòng". App về tab Lịch, toast "Đã thêm đặt phòng Khách lẻ · 1509" hiện ở đầu màn, ngày 31/10 mở sẵn chi tiết. Từ lúc đó mọi sale được chia sẻ căn 1509 thấy đêm 31/10 và 01/11 là "Kín".
 
 Nếu Chị Hoa chọn 1509 từ 11/10 tới 13/10, dòng kiểm hiện báo trùng vì đêm 11/10 đã thuộc đặt phòng B1 của Sale Hùng. Dù app có lỗi để lọt lệnh lưu, database vẫn từ chối.
 
@@ -106,7 +106,7 @@ Chủ nhà chưa có căn nào thì không có nút "Đặt phòng" (màn trốn
 
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
-| 2 | Chạm một chip ở hàng "Phòng" | Chọn căn đó. Hàng chip chỉ có căn của chính chủ nhà, chưa ẩn. Đổi căn thì giữ ngày, chạy lại bước 4 và tiền phòng | Không |
+| 2 | Chạm một chip ở hàng "Phòng" | Chọn căn đó. Hàng chip chỉ có căn của chính chủ nhà, chưa ẩn. `[r12 · sửa]` Chưa tự chọn ngày thì ngày nhận dời về chỗ trống gần nhất của căn mới đủ số đêm đang chọn; đã tự chọn ngày (hay mở từ một ngày trên lịch) thì giữ ngày đó (Tùng, 30/12/2026: "Người dùng đã tự chọn ngày thì nên giữ ngày họ chọn"). Chạy lại bước 4 và tiền phòng | Không |
 | 3 | Chạm chip "1 đêm", "2 đêm" hoặc "3 đêm" | Ngày trả = ngày nhận cộng số đêm. Chạm "Tùy chọn" thì ô "Ngày trả phòng" mở để chọn tự do; đổi ngày trả bằng tay thì chip số đêm tương ứng tự sáng (1, 2, 3) hoặc "Tùy chọn" | Không |
 | 3b | Đổi ô "Ngày nhận phòng" | Giữ số đêm đang chọn, dời ngày trả theo | Không |
 | 4 | (tự động sau mỗi lần đổi căn hoặc ngày) | Dòng kiểm dưới ô ngày: không trùng thì "✓ 31/10 → 02/11 (2 đêm) · không trùng lịch"; trùng thì dòng đỏ "Trùng đêm 11/10 với đặt phòng của Sale Hùng (10/10 → 12/10)" và nút "Thêm đặt phòng" không bấm được | Không gọi riêng: app so với các đặt phòng đã đọc ở bước 1. Đây chỉ là báo sớm; chặn thật ở bước 9 |
@@ -122,6 +122,8 @@ Tiêu chí:
 - **YC5.1-NT4** Khi chủ nhà bấm "Đặt phòng" ở tab Lịch, căn đầu tiên là 1509 và 1509 chỉ có B1 (10/10 → 12/10), thì form mở với 1509, nhận 07/10, trả 08/10. Khi 1509 có thêm một đặt phòng 07/10 → 10/10, thì ngày nhận điền sẵn là 12/10 (đêm trống đầu tiên sau B1). · unit
 - **YC5.1-NT5** Khi chủ nhà xem chi tiết ngày 10/10 và căn 3402 trống ngày đó, thì dòng 3402 ghi "Trống" và có nút "Đặt phòng"; bấm nút thì CN4 mở với căn 3402 và ngày nhận 10/10. · E2E
 - **YC5.1-NT6** Khi lệnh ghi có ngày trả không sau ngày nhận, hoặc dài hơn 365 đêm, thì database từ chối với câu "Ngày trả phải sau ngày nhận" hoặc "Một đặt phòng dài tối đa 365 đêm". · database
+- **YC5.1-NT7** `[r12 · thêm]` Khi chưa tự chọn ngày và đổi sang căn đang kín, thì ngày nhận dời về chỗ trống gần nhất của căn mới, số đêm giữ nguyên. · unit
+- **YC5.1-NT8** `[r12 · thêm]` Khi đã tự chọn ngày, hay mở form từ một ngày trên lịch, rồi đổi căn, thì ngày giữ nguyên, kể cả khi trùng (báo trùng như bước 4). · unit
 
 ## YC5.2 · Người đặt, tiền phòng, trạng thái tiền
 
@@ -130,20 +132,21 @@ Bản 2 · rủi ro: cao · Màn: CN4, CN4-01
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
 | 5 | Xem hàng chip "Khách / Sale" | Thứ tự chip: "+ Sale mới", "Khách lẻ", các sale đang kết nối (YC6), rồi các tên khách lẻ chủ nhà đã nhập trước đây (mới nhất trước, tối đa 10). Chưa chip nào được chọn | Đọc tên khách chủ nhà đã nhập trong phần riêng của chính chủ nhà |
+| 5a | Chạm "+ Sale mới" | `[r12 · thêm]` Mở tấm "Thêm sale mới" ngay trong form (tên, số điện thoại như YC6.3), không rời form. Lưu xong tấm đóng, mọi ô đã nhập còn nguyên, sale mới được chọn. Sale này chưa kết nối nên chưa đứng tên đặt phòng: tên và số ghi vào phần khách riêng của chủ nhà (QD11), dòng nhỏ nhắc gửi link mời (Tùng, 30/12/2026: chức năng "sẽ có ở bản sau" thì "code luôn đi") | Thêm sale như YC6.3 |
 | 6 | Chạm "Khách lẻ" | Chọn khách lẻ không tên | Không |
 | 6b | Chạm một tên khách đã dùng (ví dụ "Dung Đỗ") | Chọn khách lẻ có tên đó | Không |
 | 6c | Chạm một chip sale (ví dụ "Sale Hùng") | Chọn sale đó làm người đặt. Dòng nhỏ dưới hàng chip: "Đặt phòng của Sale Hùng: Hùng được báo và thấy đặt phòng này như của mình." | Không |
 
 Chưa chọn người đặt thì nút "Thêm đặt phòng" không bấm được. `[r2 · sửa]` Chọn "Khách lẻ" thì dưới hàng chip hiện ô "Tên khách (không bắt buộc)" và ô "Số điện thoại khách (không bắt buộc)". Chạm chip tên đã dùng thì ô tên điền sẵn tên đó; gõ tên mới rồi lưu thì lần sau tên đó thành chip. Tên và số điện thoại ghi vào phần riêng của chủ nhà, chỉ chủ nhà thấy (QD11) (Claude tự chốt, QD25, trả lời YC5-H1, YC5-H2).
 
-`[r2 · sửa]` Chọn sale thì không có ô tên, số điện thoại khách: khách của đặt phòng có sale do sale giữ (QD11); chủ nhà cần ghi gì thì dùng ô "Ghi chú" (Claude tự chốt, QD25, trả lời YC5-H12). Chip "+ Sale mới": YC6.
+`[r2 · sửa]` Chọn sale thì không có ô tên, số điện thoại khách: khách của đặt phòng có sale do sale giữ (QD11); chủ nhà cần ghi gì thì dùng ô "Ghi chú" (Claude tự chốt, QD25, trả lời YC5-H12). Chip "+ Sale mới": bước 5a.
 
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
-| 7 | (tự động sau khi có căn và ngày) | Ô "Tiền phòng (đ)" điền sẵn tổng giá chủ nhà của các đêm. Dưới ô, mỗi đêm một dòng "31/10: 1.300.000đ". Đêm nào chưa có giá thì dòng ghi "01/12: chưa đặt giá" và ô tiền phòng để trống | Hàm trả giá chủ nhà từng đêm của căn (QT4.1, QT5.3: giá dịp, rồi giá tháng ngày thường hoặc cuối tuần) |
+| 7 | (tự động sau khi có căn và ngày) | Ô "Tổng tiền (đ)" điền sẵn tổng giá chủ nhà của các đêm. Dưới ô, mỗi đêm một dòng "31/10: 1.300.000đ". Đêm nào chưa có giá thì dòng ghi "01/12: chưa đặt giá" và ô tiền phòng để trống | Hàm trả giá chủ nhà từng đêm của căn (QT4.1, QT5.3: giá dịp, rồi giá tháng ngày thường hoặc cuối tuần) |
 | 7b | Gõ số khác vào ô | Giữ số chủ nhà gõ. Các dòng từng đêm vẫn hiện giá bảng giá để chủ nhà so | Không |
 | 7c | Đổi căn hay ngày sau khi đã gõ số | Điền lại theo bảng giá mới, bỏ số đã gõ | Không |
-| 7d | Xóa trống ô | CN4-01: viền đỏ, dòng "Nhập tiền phòng trước khi lưu", nút "Thêm đặt phòng" không bấm được | Không |
+| 7d | Xóa trống ô | CN4-01: viền đỏ, dòng "Nhập tổng tiền trước khi lưu", nút "Thêm đặt phòng" không bấm được | Không |
 
 Ô nhận số nguyên đồng, hiện có dấu chấm ngăn nghìn khi gõ ("2.200.000"). Không nhận số âm, số lẻ.
 
@@ -160,7 +163,7 @@ Tiền cọc lớn hơn tiền phòng thì không lưu được, ô cọc viền
 Tiêu chí:
 - **YC5.2-NT1** Khi chủ nhà chọn 1509, nhận 31/10 trả 02/11, thì ô tiền phòng điền sẵn 2.200.000đ, dưới ô có "31/10: 1.300.000đ" và "01/11: 900.000đ" (QT4.1-VD1). · database (hàm giá từng đêm), unit (hiển thị)
 - **YC5.2-NT2** Khi chủ nhà giữ 2.200.000đ và lưu, thì tiền đêm 31/10 là 1.300.000đ, đêm 01/11 là 900.000đ (QT4.2-VD3). Khi gõ 2.000.000đ và lưu, thì mỗi đêm 1.000.000đ (QT4.2-VD1). Khi 3 đêm và gõ 1.000.000đ, thì 333.333đ, 333.333đ, 333.334đ (QT4.2-VD2). · database
-- **YC5.2-NT3** Khi ô "Tiền phòng (đ)" trống, thì nút "Thêm đặt phòng" không bấm được, ô viền đỏ với dòng "Nhập tiền phòng trước khi lưu", và đặt phòng không được lưu (CN4-01, QT4.1-VD3). · unit
+- **YC5.2-NT3** Khi ô "Tổng tiền (đ)" trống, thì nút "Thêm đặt phòng" không bấm được, ô viền đỏ với dòng "Nhập tổng tiền trước khi lưu", và đặt phòng không được lưu (CN4-01, QT4.1-VD3). · unit
 - **YC5.2-NT4** Khi lệnh tạo đặt phòng không có tiền phòng gửi thẳng tới database, thì database từ chối với câu "Cần nhập tiền phòng" và lịch không đổi. · database
 - **YC5.2-NT5** Khi một đêm trong khoảng đã chọn chưa có giá (ví dụ 1509 nhận 30/12/2026 trả 02/01/2027, tháng 1 chưa đặt giá), thì dòng của đêm đó ghi "chưa đặt giá" và ô tiền phòng để trống. · unit
 - **YC5.2-NT6** Khi chủ nhà chọn "Đã cọc · còn thu", thì hiện ô "Số tiền cọc (đ)"; chọn "Chưa cọc" hoặc "Đã thanh toán" thì ô này ẩn. · unit
@@ -171,6 +174,7 @@ Tiêu chí:
 - **YC5.2-NT11** Khi chủ nhà không mở "Thêm chi tiết" và lưu, thì giờ nhận, giờ trả của đặt phòng lấy theo cài đặt của chủ nhà lúc lưu. · database
 - `[r2 · thêm]` **YC5.2-NT12** Khi chủ nhà chọn "Khách lẻ", gõ tên "Bà Lan" rồi lưu, thì lần mở form sau hàng chip có "Bà Lan"; chọn sale thì không có ô tên khách. · unit, database
 - `[r2 · thêm]` **YC5.2-NT13** Khi lệnh ghi có số điện thoại khách "0912 345" (7 chữ số), thì database từ chối với câu "Số điện thoại khách không hợp lệ"; số "0912.345.678" thì lưu được và chỉ chủ nhà đọc được. · database
+- `[r12 · thêm]` **YC5.2-NT14** Khi chủ nhà bấm "+ Sale mới" trong form và lưu, thì vẫn ở form với mọi ô đã nhập, sale mới được chọn; đóng tấm thì không thêm sale. · unit
 
 ## YC5.3 · Lưu và chặn trùng
 
@@ -179,6 +183,7 @@ Bản 2 · rủi ro: cao · Màn: CN4, CN4-03
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
 | 9 | Bấm "Thêm đặt phòng" | Nút chuyển trạng thái đang lưu, không bấm lại được. Gửi kèm một mã lần gửi app tự sinh khi mở form | Lệnh ghi đặt phòng: kiểm người gọi giữ căn đó; kiểm dữ liệu (mục Luật kiểm); ghi đặt phòng; ràng buộc chặn trùng từ chối nếu trùng đêm; ghi tiền từng đêm theo QT4.2; ghi tên, số khách vào phần riêng của chủ nhà; yêu cầu đặt phòng đang chờ có đêm trùng thành bị từ chối (QT1.4, giả định GD11); cập nhật giờ lịch đổi của căn. Trigger ghi thông báo cho sale có căn đã gửi khách trùng đêm. Người đặt là sale: kiểm sale đang kết nối và được chia sẻ căn này; ghi giá bán điền sẵn của sale vào phần riêng của sale (mục Ghi đặt phòng cho sale); trigger ghi thông báo "chủ ghi đặt phòng cho bạn" cho sale đó |
+| 9a | (ngày nhận trước hôm nay) | `[r12 · thêm]` Trước khi gửi, hỏi "Ngày nhận đã qua": "Bạn đang ghi đặt phòng vào ngày quá khứ: nhận phòng <ngày>. Bạn có chắc không?" với "Sửa lại ngày" và "OK, vẫn lưu" (Tùng, 30/12/2026: "ok có thể ghi bù. Nên có thêm 1 thông báo"). Hôm nay thì không hỏi | Không |
 | 10 | (lưu được) | Về tab Lịch (CN4-03), tháng chứa ngày nhận, ngày nhận đang chọn và chi tiết ngày mở sẵn. Toast "Đã thêm đặt phòng Khách lẻ · 1509" (có tên khách hay sale thì thay "Khách lẻ" bằng tên đó) | Không |
 | 11 | (database từ chối vì trùng) | Ở lại form, giữ mọi ô đã nhập. Dòng kiểm ngày thành đỏ "Căn đã có đặt phòng trong những đêm này". Đọc lại đặt phòng của căn để dòng kiểm ở bước 4 đúng với dữ liệu mới | Trả lỗi P0001 với câu trên |
 | 12 | (lỗi khác do dữ liệu) | Ở lại form, toast đỏ là câu database trả về (ví dụ "Ngày trả phải sau ngày nhận") | Trả lỗi P0001 kèm câu tiếng Việt |
@@ -215,6 +220,7 @@ Tiêu chí:
 - **YC5.3-NT5** Khi Sale Lan đang có yêu cầu chờ cho 1509 từ 17/10 tới 19/10 và Chị Hoa tự ghi 1509 từ 18/10 tới 19/10, thì yêu cầu của Sale Lan thành bị từ chối (giả định GD11). · database
 - **YC5.3-NT6** Khi Anh Tuấn gửi lệnh ghi đặt phòng vào căn 1509 của Chị Hoa, hoặc Sale Hùng gửi lệnh này (dù được chia sẻ căn 1509), thì database từ chối và lịch 1509 không đổi. · database
 - **YC5.3-NT7** Khi Sale Hùng đọc đặt phòng khách lẻ Chị Hoa vừa ghi, thì Hùng chỉ thấy đêm kín qua lịch của sale, không thấy tên khách, số khách, tiền phòng, tiền cọc. · database
+- **YC5.3-NT8** `[r12 · thêm]` Khi ngày nhận trước hôm nay và chủ nhà bấm "Thêm đặt phòng", thì app hỏi lại; "Sửa lại ngày" thì chưa lưu, "OK, vẫn lưu" thì lưu; ngày nhận là hôm nay thì lưu luôn. · unit
 
 ## YC5.4 · Ghi đặt phòng cho sale
 
@@ -248,7 +254,7 @@ Mở từ dòng căn có khách ở chi tiết ngày, từ danh sách đặt ph�
 | 17 | Xem người đặt (đặt phòng có sale) | Tên sale, số điện thoại, số khách (nếu chủ nhà đã nhập), nút "Gọi sale", dòng "Khách do sale Hùng bán. Tên và số điện thoại khách chỉ sale giữ; cần gì về khách thì gọi sale." | Số điện thoại sale của sale đang kết nối. Khách do sale nhập không bao giờ trả về cho chủ nhà (QD11) |
 | 17b | Xem người đặt (khách lẻ) | Tên khách chủ nhà đã nhập, hoặc "Khách lẻ". `[r3 · thêm]` Có số điện thoại khách chủ nhà đã nhập (YC5-H2) thì hiện số và nút "Gọi khách" (`tel:`) (Claude tự quyết, QD25) | Như bước 16 |
 | 18 | Bấm "Gọi sale" | Mở cuộc gọi tới số của sale (`tel:`) | Không |
-| 19 | Xem mục "Tiền" | "Tiền phòng 2.200.000đ", "Đã cọc 1.000.000đ", "Còn lại 1.200.000đ" (tiền phòng trừ cọc, tính lúc hiện, không lưu). Mục "Ghi chú" nếu có | Không |
+| 19 | Xem mục "Tiền" | "Tổng tiền 2.200.000đ", "Đã cọc 1.000.000đ", "Còn lại 1.200.000đ" (tiền phòng trừ cọc, tính lúc hiện, không lưu). Mục "Ghi chú" nếu có | Không |
 | 20 | Bấm "Đã thu đủ 1.200.000đ" (chỉ có khi chưa "Đã thanh toán") | Nhãn thành "Đã thanh toán", nút thành "Hoàn tác: chưa thu đủ" | Lệnh ghi đã thu đủ: trạng thái tiền thành đã thanh toán, nhớ trạng thái trước. Tiền cọc giữ nguyên |
 | 21 | Bấm "Hoàn tác: chưa thu đủ" | Nhãn về trạng thái trước ("Đã cọc · còn thu") | Lệnh hoàn tác thu đủ |
 | 22 | Mở đặt phòng của sale đã xóa tài khoản | CN3-02-01: tên cũ của sale kèm chữ đỏ nhỏ "đã xóa tài khoản", dòng "Sale Hùng đã xóa tài khoản. Đặt phòng vẫn giữ trong lịch của bạn; app không còn số điện thoại của sale này." Không có số, không có nút "Gọi sale". Đặt phòng và các đêm vẫn kín | Hồ sơ của sale ghi đã xóa tài khoản, số điện thoại đã xóa (QD13) |
@@ -377,7 +383,7 @@ Tiêu chí:
 Hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệch YC thì YC đúng.
 
 - **CN4 · Thêm đặt phòng.** Hình đúng bố cục. Lệch với story: hàng "Phòng" trên hình có chip "2501" (bộ mẫu chỉ có 1509, 3402); dòng kiểm ngày trên hình là ví dụ 09/10.
-- **CN4-01 · Tiền phòng bỏ trống.** Như CN4, ô tiền phòng viền đỏ, dòng "Nhập tiền phòng trước khi lưu".
+- **CN4-01 · Tiền phòng bỏ trống.** Như CN4, ô tiền phòng viền đỏ, dòng "Nhập tổng tiền trước khi lưu".
 - **CN4-03 · Đã lưu.** Tab Lịch sau khi lưu, chi tiết ngày mở sẵn, toast. Vị trí toast trên hình là của bản Zalo (dưới cụm "··· ✕"); bản PWA đặt ngay dưới thanh tiêu đề của app (HV8).
 - **CN3 · Chi tiết một ngày.** Chỉ phần nút trên dòng căn trống (bước 1b); phần còn lại thuộc YC2. Chữ trên nút: "Đặt phòng", không phải "Thêm khách" như hình.
 - Màn báo trùng (dòng đỏ ở bước 4, 11) chưa có hình: dùng kiểu dòng lỗi của CN4-01 tại vị trí dòng kiểm ngày.
@@ -400,3 +406,4 @@ Hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệch Y
 | r9 | 2026-12-29 | Claude (Tùng chốt) | BG13 | Đang chờ hủy thì khóa sửa và thu tiền, hết hạn sau 7 ngày, bên kia xóa tài khoản thì hủy ngay (YC5-H18) | YC5.8 |
 | r10 | 2026-12-29 | Claude (Tùng chốt) | BG14 | Hủy đơn đã nhận tiền thì ghi trả hay giữ; khách đã ở thì không hủy, không dời ngày nhận ra sau; sửa đơn tháng cũ có báo trước và ghi người sửa | YC5.6, YC5.7, YC5.8 |
 | r11 | 2026-12-29 | Claude (Tùng chốt) | BG15 | Chủ nhà đổi ngày đặt phòng của sale phải được sale đồng ý: gửi lời xin, đơn cũ giữ nguyên, đêm mới giữ tạm 7 ngày, sale nhập giá bán mới rồi đồng ý hoặc từ chối (YC5-H23). Thay bước sửa ngày trực tiếp ở YC5.6 | YC5.6 |
+| r12 | 2026-12-30 | Tùng | US72 | Đổi căn dời ngày, "Tổng tiền", thêm sale tại chỗ, hỏi lại khi ghi vào ngày đã qua (ghi chú kanban họp 30/12) | YC5.1, YC5.2, YC5.3, YC5.5 |

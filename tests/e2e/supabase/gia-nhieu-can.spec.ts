@@ -21,8 +21,8 @@ test('YC4.4-NT1 YC4.4-NT2 YC4.4-NT4 chọn tất cả hai căn, đặt giá thá
   await page.getByRole('button', { name: 'Đặt giá cho 2 căn' }).click();
   await expect(page.getByRole('heading', { name: 'Đặt giá · 2 căn' })).toBeVisible();
   await page.getByRole('button', { name: 'Tháng 12' }).click();
-  await page.getByLabel(/Ngày thường/).fill('800000');
-  await page.getByLabel(/Cuối tuần/).fill('1100000');
+  await page.getByLabel(/Đêm thường/).fill('800000');
+  await page.getByLabel(/Đêm cuối tuần/).fill('1100000');
   await page.getByRole('button', { name: 'Áp dụng cho Tháng 12' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Đã áp dụng giá cho 2 căn' })).toBeVisible();
 

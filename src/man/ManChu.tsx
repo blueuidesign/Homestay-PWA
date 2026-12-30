@@ -256,6 +256,7 @@ export function ManChu(props: {
     return (
       <CN4ThemDatPhong key={`${man.canId ?? ''}|${man.ngay ?? ''}`} ds={ds && [...ds].reverse().map((c) => ({ id: c.id, maCan: c.maCan }))}
                        dv={props.dichVuCan?.datPhong} canIdBanDau={man.canId} ngayBanDau={man.ngay}
+                       themSaleTay={props.dichVuCan?.sale ? (ten, so) => props.dichVuCan!.sale!.themSaleTay(ten, so) : undefined}
                        onDong={() => window.history.back()}
                        onHetPhien={props.onHetPhien}
                        onDaLuu={(v) => {
@@ -402,7 +403,7 @@ export function ManChu(props: {
   } else if (xemTuan) {
     // YC2.5: CN2. Ô trống mở CN4 với căn và ngày (bước 23), thanh mở CN3-02. "Tháng" về CN1 tháng chứa thứ Hai của tuần.
     than = (
-      <CN2LichTuan ds={[...ds].reverse().map((c) => ({ id: c.id, maCan: c.maCan, soPhongNgu: c.soPhongNgu, tenToa: c.tenToa }))}
+      <CN2LichTuan ds={[...ds].reverse().map((c) => ({ id: c.id, maCan: c.maCan, soPhongNgu: c.soPhongNgu, tenToa: c.tenToa, nguoiLon: c.nguoiLon, treEm: c.treEm }))}
                    dv={props.dichVuCan?.lich} ngayDau={xemTuan} onDoiTuan={datXemTuan}
                    onDatPhong={(c) => props.den(duongDanDatPhongMoi(c))}
                    onMoDatPhong={(id) => { chiTietTuLich.current = true; props.den(duongDanDatPhong(id)); }}

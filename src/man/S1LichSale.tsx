@@ -10,7 +10,9 @@ import { DaiMatKetNoi } from '../chung/matKetNoi';
 import {
   bayNgay, CACH_XEP, chiaNhom, cotNgay, dungHang, tenKhoang, type CachXep, type DongLichSale, type HangLichSale, type OLichSale,
 } from '../lib/lichSale';
+import { canLocSale, donLoc, khopLoc, LOC_TRONG, TRANG_THAI_SALE } from '../lib/locLich';
 import type { Ngay } from '../lib/ngay';
+import { KhongCanKhop, LocLich } from './LocLich';
 import { Icon, ICON_LICH } from './TabChu';
 import './S1LichSale.css';
 import './S2KetQua.css';
@@ -79,7 +81,12 @@ export function S1LichSale(props: {
   const [moXep, datMoXep] = useState(false);
   const [ngang, datNgang] = useState(false);
   const ngay = useMemo(() => bayNgay(props.tu), [props.tu]);
-  const nhom = useMemo(() => chiaNhom(dungHang(props.dong), cach), [props.dong, cach]);
+  const [locMuon, datLoc] = useState(LOC_TRONG);
+  // YC7.1 bước 7a: lọc ra căn; căn khớp vẫn hiện đủ bảy ngày, số đếm của nhóm theo căn đang hiện.
+  const canLoc = useMemo(() => canLocSale(props.dong), [props.dong]);
+  const loc = useMemo(() => donLoc(locMuon, canLoc), [locMuon, canLoc]);
+  const khop = useMemo(() => new Set(canLoc.filter((c) => khopLoc(c, loc)).map((c) => c.id)), [canLoc, loc]);
+  const nhom = useMemo(() => chiaNhom(dungHang(props.dong.filter((d) => khop.has(d.canId))), cach), [props.dong, khop, cach]);
   const chuCach = CACH_XEP.find((c) => c.ma === cach)!.chu;
 
   const { onXoay } = props;
@@ -199,7 +206,9 @@ export function S1LichSale(props: {
           {khoang}
           <div className="s1-thanh-duoi">{nutXep}{nutXoay}</div>
         </div>
+        {canLoc.length > 1 && <LocLich ds={canLoc} trangThai={TRANG_THAI_SALE} loc={loc} onDoi={datLoc} soKhop={khop.size} />}
         {props.dangTai && <DongDangCapNhat />}
+        {canLoc.length > 0 && khop.size === 0 && <KhongCanKhop loc={loc} onDoi={datLoc} />}
         {bang}
         {chuThich}
       </div>

@@ -11,8 +11,8 @@ afterEach(cleanup);
 const XEM_TRUOC_TUAN: XemTruocHopLe = {
   trangThai: 'hop_le', tenChu: 'Anh Tuấn', soCan: 2, daThem: false, cuaMinh: false, saiVai: false,
   can: [
-    { maCan: '1103', soPhongNgu: 3, soGiuong: 2, loaiView: 'view thành phố', tenToa: 'Sapphire', anh: 'https://anh.vidu.test/1103.jpg' },
-    { maCan: '2208', soPhongNgu: 1, soGiuong: 1, loaiView: 'view biển', tenToa: 'À La Carte', anh: 'https://anh.vidu.test/2208.jpg' },
+    { maCan: '1103', soPhongNgu: 3, nguoiLon: 2, treEm: null, loaiView: 'view thành phố', tenToa: 'Sapphire', anh: 'https://anh.vidu.test/1103.jpg' },
+    { maCan: '2208', soPhongNgu: 1, nguoiLon: 1, treEm: null, loaiView: 'view biển', tenToa: 'À La Carte', anh: 'https://anh.vidu.test/2208.jpg' },
   ],
 };
 
@@ -30,9 +30,9 @@ describe('YC6.3 · A10 Thêm lịch', () => {
     expect(screen.getByText('Anh Tuấn')).toBeInTheDocument();
     expect(screen.getByText('Chủ nhà · 2 căn')).toBeInTheDocument();
     expect(screen.getByText('Sapphire 1103')).toBeInTheDocument();
-    expect(screen.getByText('3PN · 2 giường · view thành phố')).toBeInTheDocument();
+    expect(screen.getByText('3PN · 2 người lớn · view thành phố')).toBeInTheDocument();
     expect(screen.getByText('À La Carte 2208')).toBeInTheDocument();
-    expect(screen.getByText('1PN · 1 giường · view biển')).toBeInTheDocument();
+    expect(screen.getByText('1PN · 1 người lớn · view biển')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Ảnh Sapphire 1103' })).toHaveAttribute('src', 'https://anh.vidu.test/1103.jpg');
     expect(screen.getByRole('img', { name: 'Ảnh À La Carte 2208' })).toHaveAttribute('src', 'https://anh.vidu.test/2208.jpg');
     expect(screen.getByRole('button', { name: 'Thêm lịch của Anh Tuấn' })).toBeInTheDocument();

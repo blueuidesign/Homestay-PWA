@@ -19,12 +19,12 @@ const ICON_QUAY_LAI = <path d="m15 18-6-6 6-6" />;
 
 /** YC8.2 bước 3, YC8-H8: ba căn ví dụ, chữ khối đúng dạng S5 soạn (giá bán đã cộng). */
 const CAN_VI_DU: CanGuiKhach[] = [
-  { canId: 'vd1', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, soGiuong: 3, soAnh: 0, anh: [], tongGiaBan: 2_600_000,
-    chu: 'ICON40 1509 · 2PN · 3 giường, view biển Bãi Cháy\n10/10 → 12/10 (2 đêm): 2.600.000đ' },
-  { canId: 'vd2', maCan: '1103', tenToa: 'Sapphire', soPhongNgu: 3, soGiuong: 2, soAnh: 0, anh: [], tongGiaBan: 1_600_000,
-    chu: 'Sapphire 1103 · 3PN · 2 giường, view thành phố\n10/10 → 12/10 (2 đêm): 1.600.000đ' },
-  { canId: 'vd3', maCan: '2208', tenToa: 'À La Carte', soPhongNgu: 1, soGiuong: 1, soAnh: 0, anh: [], tongGiaBan: 3_600_000,
-    chu: 'À La Carte 2208 · 1PN · 1 giường, view biển\n10/10 → 12/10 (2 đêm): 3.600.000đ' },
+  { canId: 'vd1', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, nguoiLon: 3, treEm: null, soAnh: 0, anh: [], tongGiaBan: 2_600_000,
+    chu: 'ICON40 1509 · 2PN · 3 người lớn, view biển Bãi Cháy\n10/10 → 12/10 (2 đêm): 2.600.000đ' },
+  { canId: 'vd2', maCan: '1103', tenToa: 'Sapphire', soPhongNgu: 3, nguoiLon: 2, treEm: null, soAnh: 0, anh: [], tongGiaBan: 1_600_000,
+    chu: 'Sapphire 1103 · 3PN · 2 người lớn, view thành phố\n10/10 → 12/10 (2 đêm): 1.600.000đ' },
+  { canId: 'vd3', maCan: '2208', tenToa: 'À La Carte', soPhongNgu: 1, nguoiLon: 1, treEm: null, soAnh: 0, anh: [], tongGiaBan: 3_600_000,
+    chu: 'À La Carte 2208 · 1PN · 1 người lớn, view biển\n10/10 → 12/10 (2 đêm): 3.600.000đ' },
 ];
 
 function tinViDu(mau: string, tenSale: string): TinGuiKhach {

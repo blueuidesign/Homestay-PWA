@@ -1,5 +1,5 @@
 // CN5-A1 Thêm căn, CN5-A2 đang tải ảnh, CN5-A3 lỗi khi lưu (YC3.2 bước 15 đến 21, YC3.3, QT5.5, QT5.6, QT5.7, HV1, HV2, HV3, HV8).
-// Phần thêm tòa nhà, view, số giường, mô tả (CN5-A1 phần mở rộng, CN5-A1b; YC3.4 bước 29 đến 34) ở MucThemCan.
+// Phần thêm tòa nhà, view, số khách, mô tả (CN5-A1 phần mở rộng, CN5-A1b; YC3.4 bước 29 đến 34) ở MucThemCan.
 // Kiểu chip, dải lỗi, thanh dưới viết tại chỗ bằng biến màu chung (styles.css ngoài phạm vi US15).
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { NutGhi, THOI_GIAN_CHO_LOI_MS } from '../chung/dangTai';
@@ -8,7 +8,7 @@ import { CAU_LOI_CHUNG, DaiMatKetNoi, LoiNguoiDung } from '../chung/matKetNoi';
 import { useToast } from '../chung/Toast';
 import { cauBoAnh } from '../lib/anh';
 import type { CanMoi, TaiAnh } from '../lib/dichVuCan';
-import { CAU_MAT_MANG, CHIP_PHONG_NGU, cauDauLoi, docSoGiuong, dongTrangThai, kiemFormCan, oCuaCau, type LoiCan, type OCan } from '../lib/kiemCan';
+import { CAU_MAT_MANG, CHIP_PHONG_NGU, cauDauLoi, docSoKhach, dongTrangThai, kiemFormCan, oCuaCau, type LoiCan, type OCan } from '../lib/kiemCan';
 import type { DanhSachToa } from '../lib/toaNha';
 import { docBanNhapThemCan, ghiBanNhapThemCan, xoaBanNhapThemCan } from './banNhap';
 import { MucAnhCan, useAnhCan } from './MucAnhCan';
@@ -108,11 +108,11 @@ export function CN5A1ThemCan(props: {
   const [dau] = useState(() => {
     const n = docBanNhapThemCan();
     const coNoiDung = !!n && (n.maCan.trim() !== '' || n.soPhongNgu != null || !!n.toaNhaId || !!n.loaiView
-                              || !!n.soGiuong?.trim() || !!n.moTa?.trim());
+                              || !!n.nguoiLon?.trim() || !!n.treEm?.trim() || !!n.moTa?.trim());
     const g = coNoiDung ? n! : null;
     return { maCan: g?.maCan ?? '', soPhongNgu: g?.soPhongNgu ?? null,
              clientId: g?.clientId || taoMaLanGui(), khoiPhuc: coNoiDung,
-             toaNhaId: g?.toaNhaId ?? null, loaiView: g?.loaiView ?? null, soGiuong: g?.soGiuong ?? '',
+             toaNhaId: g?.toaNhaId ?? null, loaiView: g?.loaiView ?? null, nguoiLon: g?.nguoiLon ?? '', treEm: g?.treEm ?? '',
              moTa: g?.moTa ?? '', moRong: !!g?.moRong };
   });
   const [maCan, datMaCan] = useState(dau.maCan);
@@ -121,7 +121,8 @@ export function CN5A1ThemCan(props: {
   const [moRong, datMoRong] = useState(dau.moRong);
   const [toaNhaId, datToaNhaId] = useState<string | null>(dau.toaNhaId);
   const [loaiView, datLoaiView] = useState<string | null>(dau.loaiView);
-  const [soGiuongChu, datSoGiuongChu] = useState(dau.soGiuong);
+  const [nguoiLonChu, datNguoiLonChu] = useState(dau.nguoiLon);
+  const [treEmChu, datTreEmChu] = useState(dau.treEm);
   const [moTa, datMoTa] = useState(dau.moTa);
   const dsToa = useDanhSachToa(props.layToa, moRong);
   const [loi, datLoi] = useState<LoiCan>({});
@@ -136,8 +137,8 @@ export function CN5A1ThemCan(props: {
   // HV3 bước 1: lưu nháp mỗi lần sửa.
   useEffect(() => {
     if (!daSua.current) return;
-    ghiBanNhapThemCan({ maCan, soPhongNgu, clientId, toaNhaId, loaiView, soGiuong: soGiuongChu, moTa, moRong });
-  }, [maCan, soPhongNgu, clientId, toaNhaId, loaiView, soGiuongChu, moTa, moRong]);
+    ghiBanNhapThemCan({ maCan, soPhongNgu, clientId, toaNhaId, loaiView, nguoiLon: nguoiLonChu, treEm: treEmChu, moTa, moRong });
+  }, [maCan, soPhongNgu, clientId, toaNhaId, loaiView, nguoiLonChu, treEmChu, moTa, moRong]);
 
   const doiMa = (v: string) => { daSua.current = true; datMaCan(v); datLoi((l) => ({ ...l, maCan: undefined })); };
   const chonPhong = (so: number) => { daSua.current = true; datSoPhongNgu(so); datLoi((l) => ({ ...l, soPhongNgu: undefined })); };
@@ -163,11 +164,14 @@ export function CN5A1ThemCan(props: {
     }
   };
 
-  const soGiuong = docSoGiuong(soGiuongChu);
-  // YC3.4: số giường, mô tả sai thì câu dưới ô ngay khi gõ, chưa bấm được "Thêm căn".
-  const loiPhanThem = kiemFormCan({ maCan: 'x', soPhongNgu: 0, soGiuong, moTa });
-  const loiHien: LoiCan = { ...loi, soGiuong: loi.soGiuong ?? loiPhanThem.soGiuong, moTa: loi.moTa ?? loiPhanThem.moTa };
-  const phanThemSai = !!(loiPhanThem.soGiuong || loiPhanThem.moTa);
+  const nguoiLon = docSoKhach(nguoiLonChu);
+  const treEm = docSoKhach(treEmChu);
+  // YC3.4: số khách, mô tả sai thì câu dưới ô ngay khi gõ, chưa bấm được "Thêm căn".
+  const loiPhanThem = kiemFormCan({ maCan: 'x', soPhongNgu: 0, nguoiLon, treEm, moTa });
+  const loiHien: LoiCan = { ...loi, nguoiLon: loi.nguoiLon ?? loiPhanThem.nguoiLon,
+                           treEm: loi.treEm ?? loiPhanThem.treEm, moTa: loi.moTa ?? loiPhanThem.moTa };
+  const cauPhanThem = loiPhanThem.nguoiLon ?? loiPhanThem.treEm ?? loiPhanThem.moTa;
+  const phanThemSai = !!cauPhanThem;
 
   const tt = dongTrangThai({ maCan, soPhongNgu });
   // YC3.3 bước 23, YC3.3-NT1: còn ảnh đang tải thì chưa thêm được căn.
@@ -176,7 +180,7 @@ export function CN5A1ThemCan(props: {
     : { chu: tt.chu, mau: undefined };
 
   const ghi = async () => {
-    const l = kiemFormCan({ maCan, soPhongNgu, soGiuong, loaiView, moTa });
+    const l = kiemFormCan({ maCan, soPhongNgu, nguoiLon, treEm, loaiView, moTa });
     // YC3.3-NT2, CN5-A3: ảnh tải lỗi là một chỗ phải sửa; căn chưa thêm được tới khi ảnh đó tải lại được hay bị bỏ.
     const soCho = Object.keys(l).length + (anh.soLoi > 0 ? 1 : 0);
     if (soCho) { datLoi(l); datCauDau(cauDauLoi(soCho)); return; }
@@ -184,9 +188,9 @@ export function CN5A1ThemCan(props: {
     const ma = maCan.trim();
     try {
       if (!props.taoCan) throw new LoiHetGio('chưa nối database');
-      // YC3.4 bước 32: tòa, view, số giường, mô tả lưu cùng căn.
+      // YC3.4 bước 32: tòa, view, số khách, mô tả lưu cùng căn.
       const id = await choToiDa(props.taoCan({ maCan: ma, soPhongNgu: soPhongNgu!, clientId, anh: anh.idDaTai,
-                                               toaNhaId, loaiView, soGiuong, moTa: moTa.trim() || null }), THOI_GIAN_CHO_LOI_MS);
+                                               toaNhaId, loaiView, nguoiLon, treEm, moTa: moTa.trim() || null }), THOI_GIAN_CHO_LOI_MS);
       xoaBanNhapThemCan(); // HV3 bước 5
       props.onXong(ma, id);
     } catch (e) {
@@ -232,10 +236,11 @@ export function CN5A1ThemCan(props: {
                    onChon={chonAnh} onThuLai={anh.thuLai} onBo={anh.bo} />
 
         {moRong ? (
-          <MucThemCan toa={dsToa.toa} dangTaiToa={dsToa.dangTai} loiTaiToa={dsToa.loi} onTaiLaiToa={() => void dsToa.tai()}
+          <MucThemCan toa={dsToa.toa} loiTaiToa={dsToa.loi} onTaiLaiToa={() => void dsToa.tai()}
                       toaNhaId={toaNhaId} onChonToa={sua('toaNha', datToaNhaId)} onThemToa={themToa}
                       loaiView={loaiView} onChonView={sua('loaiView', datLoaiView)}
-                      soGiuong={soGiuongChu} onDoiSoGiuong={sua('soGiuong', datSoGiuongChu)}
+                      nguoiLon={nguoiLonChu} onDoiNguoiLon={sua('nguoiLon', datNguoiLonChu)}
+                        treEm={treEmChu} onDoiTreEm={sua('treEm', datTreEmChu)}
                       moTa={moTa} onDoiMoTa={sua('moTa', datMoTa)} loi={loiHien} onThuGon={() => moPhanThem(false)} />
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '0 4px' }}>
@@ -244,8 +249,8 @@ export function CN5A1ThemCan(props: {
               <Icon>{ICON_THEM}</Icon>Thêm tòa nhà, mô tả gửi khách, view...
             </button>
             <span style={S.phu}>Không bắt buộc. Chỉ cần mã căn và số phòng ngủ là dùng được lịch.</span>
-            {/* Thu gọn khi số giường, mô tả đang sai: vẫn nói vì sao chưa bấm được "Thêm căn". */}
-            {phanThemSai && <p style={S.loi} role="alert">⚠️ {loiPhanThem.soGiuong ?? loiPhanThem.moTa}</p>}
+            {/* Thu gọn khi số khách, mô tả đang sai: vẫn nói vì sao chưa bấm được "Thêm căn". */}
+            {phanThemSai && <p style={S.loi} role="alert">⚠️ {cauPhanThem}</p>}
           </div>
         )}
       </div>

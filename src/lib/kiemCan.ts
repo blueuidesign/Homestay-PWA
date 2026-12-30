@@ -7,12 +7,13 @@ export type FormCan = {
   maCan: string;
   /** 0 là Studio, 4 là 4PN+ (glossary). null là chưa chọn. */
   soPhongNgu: number | null;
-  soGiuong?: number | null;
+  nguoiLon?: number | null;
+  treEm?: number | null;
   loaiView?: string | null;
   moTa?: string | null;
 };
 
-export type OCan = 'maCan' | 'soPhongNgu' | 'soGiuong' | 'loaiView' | 'toaNha' | 'moTa';
+export type OCan = 'maCan' | 'soPhongNgu' | 'nguoiLon' | 'treEm' | 'loaiView' | 'toaNha' | 'moTa';
 export type LoiCan = Partial<Record<OCan, string>>;
 
 /** YC3.2 bước 15: hàng chip "Số phòng ngủ". */
@@ -49,7 +50,9 @@ export function kiemFormCan(f: FormCan): LoiCan {
   else if ([...ma].length > MA_CAN_TOI_DA) l.maCan = 'Mã căn dài quá 50 ký tự';
   if (f.soPhongNgu == null) l.soPhongNgu = 'Cần chọn số phòng ngủ';
   else if (!Number.isInteger(f.soPhongNgu) || f.soPhongNgu < 0 || f.soPhongNgu > 4) l.soPhongNgu = 'Số phòng ngủ không hợp lệ';
-  if (f.soGiuong != null && (!Number.isInteger(f.soGiuong) || f.soGiuong < 1 || f.soGiuong > 50)) l.soGiuong = 'Số giường từ 1 đến 50';
+  const loiKhach = kiemSoKhach(f.nguoiLon ?? null, f.treEm ?? null);
+  if (loiKhach.nguoiLon) l.nguoiLon = loiKhach.nguoiLon;
+  if (loiKhach.treEm) l.treEm = loiKhach.treEm;
   if (f.loaiView && !(LOAI_VIEW as readonly string[]).includes(f.loaiView)) l.loaiView = 'Loại view không hợp lệ';
   if (f.moTa && [...f.moTa.trim()].length > MO_TA_TOI_DA) l.moTa = 'Mô tả dài tối đa 2.000 ký tự';
   return l;
@@ -60,8 +63,17 @@ export const CHIP_VIEW: { ma: (typeof LOAI_VIEW)[number]; chu: string }[] = [
   { ma: 'bien', chu: 'Biển' }, { ma: 'thanh_pho', chu: 'Thành phố' }, { ma: 'nui', chu: 'Núi' },
 ];
 
-/** YC3.4 bước 29: ô "Số giường" là chữ người gõ. Trống là null; không phải số nguyên dương thì NaN (kiemFormCan báo lỗi). */
-export function docSoGiuong(chu: string): number | null {
+/** Glossary "Số khách tối đa": người lớn 1 đến 50, trẻ em 0 đến 50; trống là chưa nhập. Giống câu của database. */
+export function kiemSoKhach(nguoiLon: number | null, treEm: number | null): { nguoiLon?: string; treEm?: string } {
+  const sai = (n: number | null, it: number) => n != null && (!Number.isInteger(n) || n < it || n > 50);
+  return {
+    ...(sai(nguoiLon, 1) ? { nguoiLon: 'Số người lớn từ 1 đến 50' } : {}),
+    ...(sai(treEm, 0) ? { treEm: 'Số trẻ em từ 0 đến 50' } : {}),
+  };
+}
+
+/** YC3.4 bước 29: ô người lớn, trẻ em là chữ người gõ. Trống là null; không phải số nguyên dương thì NaN (kiemFormCan báo lỗi). */
+export function docSoKhach(chu: string): number | null {
   const t = chu.trim();
   if (!t) return null;
   return /^\d+$/.test(t) ? Number(t) : Number.NaN;
@@ -71,7 +83,8 @@ export function docSoGiuong(chu: string): number | null {
 export function oCuaCau(cau: string): OCan | null {
   if (/^(Mã căn|Đã có căn)/.test(cau)) return 'maCan';
   if (/số phòng ngủ/i.test(cau)) return 'soPhongNgu';
-  if (/^Số giường/.test(cau)) return 'soGiuong';
+  if (/^Số người lớn/.test(cau)) return 'nguoiLon';
+  if (/^Số trẻ em/.test(cau)) return 'treEm';
   if (/^Loại view/.test(cau)) return 'loaiView';
   if (/tòa nhà/i.test(cau)) return 'toaNha';
   if (/^Mô tả/.test(cau)) return 'moTa';
@@ -91,9 +104,9 @@ export function loiTuTaoCan(e: { code?: string; message?: string }): Error {
   return loi;
 }
 
-/** YC3.5 bước 35, 39: giá trị các ô của form sửa căn (số giường đã đọc ra số; anh là id ảnh theo thứ tự). */
+/** YC3.5 bước 35, 39: giá trị các ô của form sửa căn (số khách đã đọc ra số; anh là id ảnh theo thứ tự). */
 export type GiaTriCan = {
-  maCan: string; soPhongNgu: number | null; soGiuong: number | null; loaiView: string | null;
+  maCan: string; soPhongNgu: number | null; nguoiLon: number | null; treEm: number | null; loaiView: string | null;
   toaNhaId: string | null; moTa: string | null; anh: string[];
 };
 
@@ -103,7 +116,8 @@ export function thayDoiCan(dau: GiaTriCan, nay: GiaTriCan): SuaCan {
   const ma = nay.maCan.trim();
   if (ma !== dau.maCan.trim()) s.maCan = ma;
   if (nay.soPhongNgu !== dau.soPhongNgu && nay.soPhongNgu != null) s.soPhongNgu = nay.soPhongNgu;
-  if ((nay.soGiuong ?? null) !== (dau.soGiuong ?? null)) s.soGiuong = nay.soGiuong ?? null;
+  if ((nay.nguoiLon ?? null) !== (dau.nguoiLon ?? null)) s.nguoiLon = nay.nguoiLon ?? null;
+  if ((nay.treEm ?? null) !== (dau.treEm ?? null)) s.treEm = nay.treEm ?? null;
   if ((nay.loaiView ?? null) !== (dau.loaiView ?? null)) s.loaiView = nay.loaiView ?? null;
   if ((nay.toaNhaId ?? null) !== (dau.toaNhaId ?? null)) s.toaNhaId = nay.toaNhaId ?? null;
   const moTa = nay.moTa?.trim() || null;

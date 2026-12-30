@@ -9,8 +9,8 @@ afterEach(cleanup);
 const XEM_TRUOC_TUAN: XemTruocHopLe = {
   trangThai: 'hop_le', tenChu: 'Anh Tuấn', soCan: 2, daThem: false, cuaMinh: false, saiVai: false,
   can: [
-    { maCan: '1103', soPhongNgu: 3, soGiuong: 2, loaiView: 'view thành phố', tenToa: 'Sapphire', anh: 'https://anh.vidu.test/1103.jpg' },
-    { maCan: '2208', soPhongNgu: 1, soGiuong: 1, loaiView: 'view biển', tenToa: 'À La Carte', anh: 'https://anh.vidu.test/2208.jpg' },
+    { maCan: '1103', soPhongNgu: 3, nguoiLon: 2, treEm: null, loaiView: 'view thành phố', tenToa: 'Sapphire', anh: 'https://anh.vidu.test/1103.jpg' },
+    { maCan: '2208', soPhongNgu: 1, nguoiLon: 1, treEm: null, loaiView: 'view biển', tenToa: 'À La Carte', anh: 'https://anh.vidu.test/2208.jpg' },
   ],
 };
 

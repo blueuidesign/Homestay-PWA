@@ -1,13 +1,13 @@
-// Chữ trên thẻ căn (YC3.1 bước 10 đến 12, glossary "Phòng ngủ và số giường", GD14). Không bao giờ ghi số khách.
+// Chữ trên thẻ căn (YC3.1 bước 10 đến 12, glossary "Phòng ngủ", "Số khách tối đa", GD14).
 import { congNgay, thuTrongTuan, type Ngay } from './ngay';
-import { vietTien } from './tien';
+import { vietKhoangGiaDai } from './tien';
 
 /** Một dòng của v_can_cua_toi, đã đổi ảnh đại diện sang đường dẫn có hạn (QT5.7). */
 export type CanTomTat = {
   id: string;
   maCan: string;
   soPhongNgu: number | null;
-  soGiuong: number | null;
+  nguoiLon: number | null; treEm: number | null;
   loaiView: string | null;
   tenToa: string | null;
   soAnh: number;
@@ -36,11 +36,17 @@ export function chuPhongNgu(so: number): string {
   return so === 0 ? 'Studio' : `${so}PN`;
 }
 
-/** YC3.1 bước 10, YC3.1-NT3, NT4: "2PN · 3 giường · view biển · ICON40", phần chưa nhập thì bỏ. */
-export function dongThongTin(c: Pick<CanTomTat, 'soPhongNgu' | 'soGiuong' | 'loaiView' | 'tenToa'>): string {
+/** Glossary "Số khách tối đa": "4 người lớn, 2 trẻ em"; ô chưa nhập hay bằng 0 thì bỏ. Giống chu_so_khach ở database. */
+export function chuSoKhach(nguoiLon: number | null, treEm: number | null): string {
+  return [nguoiLon ? `${nguoiLon} người lớn` : '', treEm ? `${treEm} trẻ em` : ''].filter(Boolean).join(', ');
+}
+
+/** YC3.1 bước 10, YC3.1-NT3, NT4: "2PN · 3 người lớn · view biển · ICON40", phần chưa nhập thì bỏ. */
+export function dongThongTin(c: Pick<CanTomTat, 'soPhongNgu' | 'nguoiLon' | 'treEm' | 'loaiView' | 'tenToa'>): string {
   const phan: string[] = [];
   if (c.soPhongNgu != null) phan.push(chuPhongNgu(c.soPhongNgu));
-  if (c.soGiuong != null && c.soGiuong > 0) phan.push(`${c.soGiuong} giường`);
+  const khach = chuSoKhach(c.nguoiLon, c.treEm);
+  if (khach) phan.push(khach);
   if (c.loaiView && c.loaiView.trim()) phan.push(chuView(c.loaiView));
   if (c.tenToa && c.tenToa.trim()) phan.push(c.tenToa.trim());
   return phan.join(' · ');
@@ -77,12 +83,10 @@ export function tinhTrangHomNay(c: Pick<CanTomTat, 'khachDen'>): { co: boolean; 
 /** YC4.1 bước 1: giá đêm thấp nhất, cao nhất của 7 đêm trong tuần; cả hai null khi không đêm nào có giá. */
 export type GiaTuan = { thap: number | null; cao: number | null };
 
-/** YC4.1 bước 1, YC4.1-NT2, QT5.2: "Giá tuần này 900.000đ – 1.300.000đ"; thấp bằng cao thì một số; chưa có giá thì null (YC4.1-NT1). */
+/** YC4.1 bước 1, YC4.1-NT2: "Tuần này 500k – 1tr"; thấp bằng cao thì một số; chưa có giá thì null (YC4.1-NT1). */
 export function chuGiaTuan(g: GiaTuan): string | null {
   if (g.thap === null || g.cao === null) return null;
-  const a = vietTien(Math.min(g.thap, g.cao));
-  const b = vietTien(Math.max(g.thap, g.cao));
-  return a === b ? `Giá tuần này ${a}` : `Giá tuần này ${a} – ${b}`;
+  return `Tuần này ${vietKhoangGiaDai(Math.min(g.thap, g.cao), Math.max(g.thap, g.cao))}`;
 }
 
 /** YC4.1 bước 1: thứ Hai của tuần chứa ngày đã cho (tuần từ thứ Hai tới Chủ nhật). */

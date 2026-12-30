@@ -13,7 +13,7 @@ const lich = Array.from({ length: 14 }, (_, i) => {
   return { ngay, o: ['2026-10-05', '2026-10-13', '2026-10-14'].includes(ngay) ? 'kin' as const : 'trong' as const };
 });
 const CT: ChiTietCanSale = {
-  canId: 'c1509', maCan: '1509', tenToa: 'ICON40', khuVuc: 'Bãi Cháy', soPhongNgu: 2, soGiuong: 3, loaiView: 'bien',
+  canId: 'c1509', maCan: '1509', tenToa: 'ICON40', khuVuc: 'Bãi Cháy', soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: 'bien',
   lichDoiLuc: new Date(Date.now() - 2 * 3_600_000).toISOString(), anh: ['https://kho/a.jpg', 'https://kho/b.jpg'],
   chu: { ten: 'Chị Hoa', soDienThoai: '0900000001', soCan: 2 }, gioNhan: '14:00', gioTra: '12:00',
   tu: '2026-10-10', den: '2026-10-12',
@@ -156,14 +156,14 @@ describe('YC7.4 · S3 chi tiết căn', () => {
     expect(screen.getByText('Gửi cho khách sẽ có ở bản sau')).toBeInTheDocument();
   });
 
-  it('YC7.4-NT4 đã nhập số giường: "2PN · 3 giường"; không có "x khách", không có mục tiện ích', async () => {
+  it('YC7.4-NT4 đã nhập số khách: "2PN · 3 người lớn"; không có mục tiện ích', async () => {
     ve();
-    expect(await screen.findByTestId('thong-tin')).toHaveTextContent(/^2PN · 3 giường · view biển · Bãi Cháy$/);
+    expect(await screen.findByTestId('thong-tin')).toHaveTextContent(/^2PN · 3 người lớn · view biển · Bãi Cháy$/);
     expect(document.body.textContent).not.toMatch(/\d+ khách|Tiện ích/);
   });
 
-  it('YC7.4-NT4 chưa nhập số giường thì chỉ "2PN"', async () => {
-    ve(dv({ khongConQuyen: false, ...CT, soGiuong: null, loaiView: null, khuVuc: null }));
+  it('YC7.4-NT4 chưa nhập số khách thì chỉ "2PN"', async () => {
+    ve(dv({ khongConQuyen: false, ...CT, nguoiLon: null, treEm: null, loaiView: null, khuVuc: null }));
     expect(await screen.findByTestId('thong-tin')).toHaveTextContent(/^2PN$/);
   });
 

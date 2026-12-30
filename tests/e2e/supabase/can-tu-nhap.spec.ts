@@ -16,7 +16,7 @@ test('YC10.3-NT2 YC10.3-NT3 YC10.3-NT6 YC10.3-NT9 Sale Hùng thêm căn tự nh�
   await expect(page.getByRole('status')).toHaveText('Còn thiếu: tên chủ nhà, số điện thoại, mã căn, số phòng ngủ');
   await expect(page.getByRole('button', { name: 'Thêm căn' })).toBeDisabled();
 
-  // YC10.3-NT2: không nhập giá chủ, số giường vẫn thêm được.
+  // YC10.3-NT2: không nhập giá chủ, số người lớn vẫn thêm được.
   await page.getByLabel(/^Tên chủ nhà/).fill('Chú Bình');
   await page.getByLabel(/^Số điện thoại/).fill('0900000099');
   await page.getByLabel(/^Mã căn/).fill('Villa Tuần Châu');
@@ -28,7 +28,7 @@ test('YC10.3-NT2 YC10.3-NT3 YC10.3-NT6 YC10.3-NT9 Sale Hùng thêm căn tự nh�
   await expect(page.getByRole('heading', { name: 'Căn tự nhập · 1' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Villa Tuần Châu' })).toContainText('Chú Bình · chưa dùng app · gọi hỏi lịch');
   const canId = sql(`select id from public.can where nguoi_giu = '${hungId}' and loai = 'tu_nhap'`).split('\n')[0]!;
-  expect(sql(`select coalesce(gia_chu_thuong::text, 'null') || ',' || coalesce(so_giuong::text, 'null') from public.can where id = '${canId}'`))
+  expect(sql(`select coalesce(gia_chu_thuong::text, 'null') || ',' || coalesce(nguoi_lon::text, 'null') from public.can where id = '${canId}'`))
     .toBe('null,null');
 
   // S6-03-00: chưa có đặt phòng.

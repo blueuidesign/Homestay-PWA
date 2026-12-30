@@ -9,7 +9,7 @@ import { S603CanTuNhap } from './S603CanTuNhap';
 afterEach(cleanup);
 
 const VILLA: ChiTietCanTuNhap = {
-  canId: 'villa', maCan: 'Villa Tuần Châu', toaNhaId: null, tenToa: null, soPhongNgu: 2, soGiuong: 3, loaiView: null,
+  canId: 'villa', maCan: 'Villa Tuần Châu', toaNhaId: null, tenToa: null, soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: null,
   tenChu: 'Chú Bình', soDienThoai: '0904123330', giaThuong: 1_400_000, giaCuoiTuan: null, anh: [],
   datPhong: [{ id: 'V1', ngayNhan: '2026-09-20', ngayTra: '2026-09-22', traChu: 2_800_000, thuKhach: 3_400_000 }],
 };
@@ -30,7 +30,7 @@ describe('YC10.3 · S6-03 chi tiết căn tự nhập', () => {
     expect(screen.getByText('0904 *** 330 · chưa dùng app')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Gọi hỏi lịch' })).toHaveAttribute('href', 'tel:0904123330');
     expect(screen.getByText('Căn này không có lịch trống. Khách hỏi ngày nào, bạn gọi chú Bình hỏi ngày đó.')).toBeInTheDocument();
-    expect(screen.getByText('2PN · 3 giường')).toBeInTheDocument();
+    expect(screen.getByText('2PN · 3 người lớn')).toBeInTheDocument();
   });
 
   it('YC10.3-NT6 V1: "20/09 → 22/09", "Trả chủ 2.800.000đ · Thu khách 3.400.000đ", "+600.000đ", không ghi "trống" ngày nào', async () => {

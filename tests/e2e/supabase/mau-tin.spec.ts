@@ -19,7 +19,7 @@ test('YC8.2-NT1 YC8.2-NT2 YC8.2-NT3 YC8.2-NT5 luồng chính: P11 sửa mẫu, c
   const nhan = cong(homNay(), 3);
   const tra = cong(nhan, 2);
 
-  // 1509 (ICON40, 2PN, 3 giường, view biển) của Chị Hoa: 1.100.000đ mỗi đêm, chia sẻ cho Hùng; Hùng không cộng.
+  // 1509 (ICON40, 2PN, 3 người lớn, view biển) của Chị Hoa: 1.100.000đ mỗi đêm, chia sẻ cho Hùng; Hùng không cộng.
   const c1509 = taoCanCoAnh(hoaId, '1509', 'ICON40', 2, 3, 'bien');
   sql(`insert into public.gia_thang (can_id, thang, gia_thuong, gia_cuoi_tuan)
        values ('${c1509}', '${dauThang(nhan)}', 1100000, 1100000), ('${c1509}', '${dauThang(nhan, 1)}', 1100000, 1100000)`);
@@ -92,5 +92,5 @@ test('YC8.2-NT1 YC8.2-NT2 YC8.2-NT3 YC8.2-NT5 luồng chính: P11 sửa mẫu, c
   await expect.poll(() => page.evaluate(() => (window as unknown as { daSaoChep: string[] }).daSaoChep.length)).toBe(1);
   const tin = await page.evaluate(() => (window as unknown as { daSaoChep: string[] }).daSaoChep[0]!);
   expect(tin).toBe(`Sale Hùng gửi anh chị căn trống ${dm(nhan)} → ${dm(tra)}:\n`
-    + `1. ICON40 1509 · 2PN · 3 giường, view biển\n${dm(nhan)} → ${dm(tra)} (2 đêm): 2.200.000đ`);
+    + `1. ICON40 1509 · 2PN · 3 người lớn, view biển\n${dm(nhan)} → ${dm(tra)} (2 đêm): 2.200.000đ`);
 });

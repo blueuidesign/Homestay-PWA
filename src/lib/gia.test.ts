@@ -1,7 +1,7 @@
 // Test unit cho giá theo tháng (YC4.2, QT5.3): chữ ô tháng, tháng đã chọn, tên ô giá, luật kiểm giá, lưới lịch.
 import { describe, expect, it } from 'vitest';
 import {
-  cauTheoNamTruoc, giaThangApDung, CAU_CAN_NHAP_GIA, CAU_CHUA_CHON_THANG, CAU_GIA_LON_HON_0, CAU_GIA_TOI_DA, chuDai, chuOThang, chuThang, congThang,
+  cauGiaTheoDem, chuThangChep, giaThangApDung, CAU_CAN_NHAP_GIA, CAU_CHUA_CHON_THANG, CAU_GIA_LON_HON_0, CAU_GIA_TOI_DA, chuDai, chuOThang, chuThang, congThang,
   dinhDangOGia, docSoTien, doiDemCuoiTuan, dongDangChon, giaDem, kiemGia, mauMotTuan, soOTrongDau, tenDemIso, tenDip, tenOGia, tenThangNgan, type DipGia,
 } from './gia';
 
@@ -48,14 +48,14 @@ describe('YC4.2 bước 2 · tháng đang chọn', () => {
 });
 
 describe('YC4.2 bước 3 · tên hai ô giá theo đêm cuối tuần', () => {
-  it('YC4.2 bước 3 mặc định "Ngày thường (CN–T5)", "Cuối tuần (T6, T7)"', () => {
-    expect(tenOGia([5, 6])).toEqual({ thuong: 'Ngày thường (CN–T5)', cuoiTuan: 'Cuối tuần (T6, T7)' });
+  it('YC4.2 bước 3 mặc định "Đêm thường (CN–T5)", "Đêm cuối tuần (T6, T7)"', () => {
+    expect(tenOGia([5, 6])).toEqual({ thuong: 'Đêm thường (CN–T5)', cuoiTuan: 'Đêm cuối tuần (T6, T7)' });
   });
   it('YC4.2 bước 3 cuối tuần chỉ đêm T7', () => {
-    expect(tenOGia([6])).toEqual({ thuong: 'Ngày thường (CN–T6)', cuoiTuan: 'Cuối tuần (T7)' });
+    expect(tenOGia([6])).toEqual({ thuong: 'Đêm thường (CN–T6)', cuoiTuan: 'Đêm cuối tuần (T7)' });
   });
   it('YC4.2 bước 3 cuối tuần T6, T7, CN', () => {
-    expect(tenOGia([5, 6, 7])).toEqual({ thuong: 'Ngày thường (T2–T5)', cuoiTuan: 'Cuối tuần (T6–CN)' });
+    expect(tenOGia([5, 6, 7])).toEqual({ thuong: 'Đêm thường (T2–T5)', cuoiTuan: 'Đêm cuối tuần (T6–CN)' });
   });
   it('YC4.2 Quy tắc giá hai loại đêm: đêm cuối tuần theo cài đặt chủ nhà', () => {
     expect(giaDem('2026-11-06', GIA_3402, [], [6])).toBe(800_000);
@@ -64,7 +64,7 @@ describe('YC4.2 bước 3 · tên hai ô giá theo đêm cuối tuần', () => {
 });
 
 describe('YC4.2 Luật kiểm · hai ô giá', () => {
-  it('YC4.2-NT8 ô trống thì "Cần nhập giá ngày thường và giá cuối tuần"', () => {
+  it('YC4.2-NT8 ô trống thì "Cần nhập giá đêm thường và đêm cuối tuần"', () => {
     expect(kiemGia('800.000', '')).toBe(CAU_CAN_NHAP_GIA);
     expect(kiemGia('', '1.100.000')).toBe(CAU_CAN_NHAP_GIA);
   });
@@ -100,11 +100,11 @@ describe('YC4.2 bước 6 · lưới lịch giá', () => {
 });
 
 describe('YC4.6 · đêm cuối tuần của chủ nhà', () => {
-  it('YC4.6-NT1 chọn T6 và T7 thì ô giá ghi "Cuối tuần (T6, T7)" và "Ngày thường (CN–T5)"', () => {
-    expect(tenOGia([5, 6])).toEqual({ thuong: 'Ngày thường (CN–T5)', cuoiTuan: 'Cuối tuần (T6, T7)' });
+  it('YC4.6-NT1 chọn T6 và T7 thì ô giá ghi "Đêm cuối tuần (T6, T7)" và "Đêm thường (CN–T5)"', () => {
+    expect(tenOGia([5, 6])).toEqual({ thuong: 'Đêm thường (CN–T5)', cuoiTuan: 'Đêm cuối tuần (T6, T7)' });
   });
-  it('YC4.6-NT2 chọn T7 và CN thì ô giá ghi "Cuối tuần (T7, CN)" và "Ngày thường (T2–T6)"', () => {
-    expect(tenOGia([6, 7])).toEqual({ thuong: 'Ngày thường (T2–T6)', cuoiTuan: 'Cuối tuần (T7, CN)' });
+  it('YC4.6-NT2 chọn T7 và CN thì ô giá ghi "Đêm cuối tuần (T7, CN)" và "Đêm thường (T2–T6)"', () => {
+    expect(tenOGia([6, 7])).toEqual({ thuong: 'Đêm thường (T2–T6)', cuoiTuan: 'Đêm cuối tuần (T7, CN)' });
   });
   it('YC4.6-NT2 đêm 11/10 (CN) của 1509 có giá 1.300.000đ khi cuối tuần là T7, CN; đêm 09/10 (T6) về 900.000đ', () => {
     const g = { thuong: 900_000, cuoiTuan: 1_300_000 };
@@ -145,22 +145,28 @@ describe('YC4.6 · đêm cuối tuần của chủ nhà', () => {
   });
 });
 
-// YC4.2-NT9, QT5.3 bước 3: tháng chưa đặt thì lấy cùng tháng của năm gần nhất trước đó.
-describe('giaThangApDung, cauTheoNamTruoc', () => {
+// YC4.2-NT9, QT5.3 bước 3 (Tùng 30/12/2026): tháng nào chưa đặt thì chưa có giá, không lấy của năm khác.
+describe('giaThangApDung', () => {
   const D = (thang: string, a: number, b: number) => ({ thang, gia_thuong: a, gia_cuoi_tuan: b });
   const DONG = [D('2027-11-01', 1_000_000, 1_500_000), D('2026-11-01', 900_000, 1_300_000), D('2026-10-01', 900_000, 1_300_000)];
-  it('YC4.2-NT9 tháng 10/2027 chưa đặt thì lấy giá tháng 10/2026', () => {
-    expect(giaThangApDung(DONG, 2027, 10)).toEqual({ thuong: 900_000, cuoiTuan: 1_300_000, theoNam: 2026 });
+  it('YC4.2-NT9 tháng 10/2027 chưa đặt thì null dù tháng 10/2026 có giá', () => {
+    expect(giaThangApDung(DONG, 2027, 10)).toBeNull();
+    expect(giaThangApDung(DONG, 2028, 11)).toBeNull();
   });
-  it('YC4.2-NT9 tháng đã đặt riêng thì dùng giá riêng; năm 2028 lấy 2027 là năm gần nhất', () => {
+  it('YC4.2-NT9 tháng đã đặt thì dùng đúng giá của tháng, năm đó', () => {
     expect(giaThangApDung(DONG, 2027, 11)).toEqual({ thuong: 1_000_000, cuoiTuan: 1_500_000 });
-    expect(giaThangApDung(DONG, 2028, 11)?.theoNam).toBe(2027);
+    expect(giaThangApDung(DONG, 2026, 11)).toEqual({ thuong: 900_000, cuoiTuan: 1_300_000 });
   });
-  it('YC4.2-NT9 không lấy ngược từ năm sau, tháng chưa năm nào có giá thì null', () => {
-    expect(giaThangApDung([D('2027-03-01', 1, 1)], 2026, 3)).toBeNull();
-    expect(giaThangApDung(DONG, 2027, 1)).toBeNull();
+});
+
+describe('Chữ về đêm và tháng chép (US71)', () => {
+  it('YC4.2-NT12 dòng giải thích lấy đêm Chủ nhật làm ví dụ, theo đêm cuối tuần của chủ nhà', () => {
+    expect(cauGiaTheoDem([5, 6])).toBe('Giá tính theo đêm. Đêm Chủ nhật là từ chiều Chủ nhật tới sáng thứ Hai, nên tính giá đêm thường.');
+    expect(cauGiaTheoDem([6, 7])).toContain('nên tính giá đêm cuối tuần.');
   });
-  it('YC4.2-NT11 không tháng nào lấy theo năm trước thì không có dòng báo', () => {
-    expect(cauTheoNamTruoc(2026, [null, { thuong: 1, cuoiTuan: 1 }])).toBeNull();
+  it('YC4.5-NT9 ghi rõ tháng và năm đang chép; năm chưa có tháng nào thì nói rõ', () => {
+    const g = { thuong: 1, cuoiTuan: 1 };
+    expect(chuThangChep([g, g, g, ...Array(9).fill(null)], 2027)).toBe('Tháng 1 – 3 năm 2027');
+    expect(chuThangChep(Array(12).fill(null), 2026)).toBe('Năm 2026 chưa đặt giá tháng nào');
   });
 });

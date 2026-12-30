@@ -10,12 +10,7 @@
 .cn2-chuyen { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 4px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-secondary); -webkit-tap-highlight-color: transparent; }
 .cn2-chuyen .hh-icon { color: var(--ink-body); }
 .cn2-ten-tuan { font-size: 16px; line-height: 24px; font-weight: 700; color: var(--ink); }
-.cn2-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 
-.cn2-tom-tat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.cn2-o-tom { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md, 12px); padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.cn2-o-tom-nhan { font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cn2-o-tom-so { font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); }
 
 .cn2-cuon { margin: 0 -12px; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow-x: auto; }
 .cn2-bang { min-width: 390px; }

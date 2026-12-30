@@ -13,7 +13,7 @@ import { S6TabCan } from './S6TabCan';
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 const RONG: DongTabCan = {
-  nhom: 'cua_toi', canId: null, maCan: null, tenToa: null, soPhongNgu: null, soGiuong: null, loaiView: null, khachDen: null,
+  nhom: 'cua_toi', canId: null, maCan: null, tenToa: null, soPhongNgu: null, nguoiLon: null, treEm: null, loaiView: null, khachDen: null,
   ketNoiId: null, chuId: null, tenChu: null, chuDaXoa: false, capNhatLuc: null, chuCanTen: null,
 };
 const can = (p: Partial<DongTabCan>): DongTabCan => ({ ...RONG, ...p });
@@ -21,10 +21,10 @@ const HAI_GIO_TRUOC = new Date(Date.now() - 2 * 3_600_000 - 60_000).toISOString(
 const DONG: DongTabCan[] = [
   can({ canId: 'g0812', maCan: '0812', tenToa: 'Green Bay', soPhongNgu: 2, loaiView: 'bien' }),
   can({ canId: 'm1605', maCan: '1605', tenToa: 'Mường Thanh', soPhongNgu: 1, loaiView: 'bien', khachDen: '2026-10-12' }),
-  can({ nhom: 'nguon', canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, soGiuong: 3, loaiView: 'bien',
+  can({ nhom: 'nguon', canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: 'bien',
         ketNoiId: 'kHoa', chuId: 'hoa', tenChu: 'Chị Hoa', capNhatLuc: HAI_GIO_TRUOC }),
   can({ nhom: 'nguon', canId: 'c3402', maCan: '3402', soPhongNgu: 1, loaiView: 'bien', ketNoiId: 'kHoa', chuId: 'hoa', tenChu: 'Chị Hoa', capNhatLuc: HAI_GIO_TRUOC }),
-  can({ nhom: 'nguon', canId: 'c1103', maCan: '1103', tenToa: 'Sapphire', soPhongNgu: 3, soGiuong: 2, loaiView: 'thanh_pho',
+  can({ nhom: 'nguon', canId: 'c1103', maCan: '1103', tenToa: 'Sapphire', soPhongNgu: 3, nguoiLon: 2, treEm: null, loaiView: 'thanh_pho',
         ketNoiId: 'kTuan', chuId: 'tuan', tenChu: 'Anh Tuấn', capNhatLuc: '2026-01-01T00:00:00Z' }),
   can({ nhom: 'tu_nhap', canId: 'villa', maCan: 'Villa Tuần Châu', chuCanTen: 'Chú Bình' }),
 ];
@@ -39,7 +39,7 @@ function dvTab(dong: DongTabCan[] = DONG): DichVuTabCanSale & { [k in keyof Dich
   return {
     doc: vi.fn(async () => structuredClone(tab)),
     docCanCuaToi: vi.fn(async () => ({
-      canId: 'g0812', maCan: '0812', tenToa: 'Green Bay', soPhongNgu: 2, soGiuong: null, loaiView: 'bien', anh: [],
+      canId: 'g0812', maCan: '0812', tenToa: 'Green Bay', soPhongNgu: 2, nguoiLon: null, treEm: null, loaiView: 'bien', anh: [],
       dem: [750_000, null, null, 900_000, 750_000, 750_000, 750_000].map((g, i) => ({
         ngay: new Date(Date.parse(homNay() + 'T00:00:00Z') + i * 86_400_000).toISOString().slice(0, 10),
         o: g == null ? ('kin' as const) : ('trong' as const), gia: g ?? 750_000,
@@ -70,10 +70,10 @@ describe('YC10.1 · S6 tab Căn', () => {
     expect(within(hoa).getByText('✓ Cập nhật 2 giờ trước')).toBeInTheDocument();
   });
 
-  it('YC10.1-NT2 dòng căn chủ nhà ghi "2PN · 3 giường", không có số khách', async () => {
+  it('YC10.1-NT2 dòng căn chủ nhà ghi "2PN · 3 người lớn", không có số khách', async () => {
     ve(dvTab());
     const the = await screen.findByRole('button', { name: 'ICON40 1509' });
-    expect(within(the).getByText('2PN · 3 giường · view biển')).toBeInTheDocument();
+    expect(within(the).getByText('2PN · 3 người lớn · view biển')).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Chủ nhà đã kết nối · 2' }).textContent).not.toMatch(/khách/);
   });
 

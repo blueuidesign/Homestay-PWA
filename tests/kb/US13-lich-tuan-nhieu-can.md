@@ -1,7 +1,7 @@
 ---
 id: US13-KB
 us: US13
-rev: 1
+rev: 2
 ---
 # Kịch bản test tay US13 · Lịch tuần nhiều căn
 
@@ -24,16 +24,16 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
 
-### US13-KB3 · Ba ô tóm tắt `[Chính]`
-- **Làm:** xem tuần 12 – 18/10/2026.
-- **Mong đợi:** ô "Chưa cọc 2 đặt phòng"; "Có khách hôm nay" đếm theo hôm nay; "Trống tối T7" đếm theo thứ Bảy 17/10.
-- **Nguồn:** YC2.5-NT4, YC2.5 bước 20
+### US13-KB3 · Lọc theo trạng thái `[Chính]`
+- **Làm:** xem tuần 12 – 18/10/2026, bấm "Trạng thái", chọn "Chưa cọc".
+- **Mong đợi:** không có ba ô tóm tắt; bảng chỉ còn căn có đặt phòng chưa cọc trong tuần, căn đó hiện đủ bảy ngày.
+- **Nguồn:** YC2.5-NT4, YC2.5-NT9
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
 
-### US13-KB4 · Chip lọc `[Biên]`
-- **Làm:** chạm chip "ICON40", rồi chip "Tất cả".
-- **Mong đợi:** bảng chỉ còn 1509, rồi hiện lại mọi căn. Mọi căn cùng 2PN thì không có chip số phòng ngủ; thêm một căn 3PN thì có chip "3 phòng ngủ".
+### US13-KB4 · Lọc mã căn, thêm lọc `[Biên]`
+- **Làm:** bấm "Mã căn", chọn 1509, rồi "Bỏ chọn". Mở "Thêm lọc".
+- **Mong đợi:** bảng chỉ còn 1509, rồi hiện lại mọi căn. Mọi căn cùng 2PN thì "Thêm lọc" không có mục số phòng ngủ; thêm một căn 3PN thì có "3 phòng ngủ".
 - **Nguồn:** YC2.5-NT3, YC2.5-NT5
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
@@ -51,3 +51,4 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 - **Nguồn:** YC2.5 (CN2-00)
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
+| r2 | 2026-12-30 | Claude | US73 | Theo app sau họp 30/12/2026 | Các kịch bản có chữ đổi |

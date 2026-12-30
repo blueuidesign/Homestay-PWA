@@ -7,12 +7,12 @@ import { CN5DanhSachCan } from './CN5DanhSachCan';
 afterEach(cleanup);
 
 const can = (ghiDe: Partial<CanTomTat> = {}): CanTomTat => ({
-  id: 'c1509', maCan: '1509', soPhongNgu: 2, soGiuong: 3, loaiView: 'bien', tenToa: 'ICON40',
+  id: 'c1509', maCan: '1509', soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: 'bien', tenToa: 'ICON40',
   soAnh: 12, anhDaiDien: 'https://anh.vidu.test/1509.jpg', moiThem: false, khachDen: null, ...ghiDe,
 });
 
 // Bộ của Chị Hoa (DLM): 1509 và 3402.
-const CUA_HOA = [can(), can({ id: 'c3402', maCan: '3402', soPhongNgu: 1, soGiuong: null, tenToa: 'Sapphire', soAnh: 3 })];
+const CUA_HOA = [can(), can({ id: 'c3402', maCan: '3402', soPhongNgu: 1, nguoiLon: null, treEm: null, tenToa: 'Sapphire', soAnh: 3 })];
 
 function ve(ds: CanTomTat[], mo = vi.fn(), them = vi.fn()) {
   render(<CN5DanhSachCan ds={ds} onMoCan={mo} onThemCan={them} />);
@@ -29,19 +29,23 @@ describe('YC3.1 · CN5 Danh sách căn', () => {
     expect(screen.queryByText(/1103/)).toBeNull();
   });
 
-  it('YC3.1-NT3 thẻ 1509 có 3 giường ghi "2PN · 3 giường"; căn 2PN chưa nhập số giường ghi "2PN" không có "giường"', () => {
-    ve([can(), can({ id: 'c2', maCan: '2208', soGiuong: null, loaiView: null, tenToa: null })]);
-    expect(screen.getByText('2PN · 3 giường · view biển · ICON40')).toBeInTheDocument();
+  it('YC3.1-NT3 thẻ 1509 có 3 người lớn ghi "2PN · 3 người lớn"; căn 2PN chưa nhập số khách ghi "2PN"', () => {
+    ve([can(), can({ id: 'c2', maCan: '2208', nguoiLon: null, treEm: null, loaiView: null, tenToa: null })]);
+    expect(screen.getByText('2PN · 3 người lớn · view biển · ICON40')).toBeInTheDocument();
     const the2208 = screen.getByRole('button', { name: /Phòng 2208/ });
     expect(within(the2208).getByText('2PN')).toBeInTheDocument();
-    expect(the2208.textContent).not.toContain('giường');
   });
 
-  it('YC3.1-NT4 không thẻ nào có "x khách", "x người lớn", "y trẻ em"', () => {
-    ve([...CUA_HOA, can({ id: 'c0', maCan: 'Greenbay', soPhongNgu: 3, soGiuong: 4, soAnh: 0, anhDaiDien: null, khachDen: '2026-10-14' })]);
-    for (const t of screen.getAllByRole('listitem')) {
-      expect(t.textContent).not.toMatch(/\d+\s*khách|người lớn|trẻ em/);
-    }
+  it('YC3.1-NT4 thẻ ghi đủ người lớn và trẻ em', () => {
+    ve([can({ nguoiLon: 4, treEm: 2 })]);
+    expect(screen.getByText('2PN · 4 người lớn, 2 trẻ em · view biển · ICON40')).toBeInTheDocument();
+  });
+
+  it('YC3.1-NT7 giá đứng ngay dưới tên căn, trước dòng thông tin; thẻ không có mũi tên', () => {
+    render(<CN5DanhSachCan ds={[can()]} onMoCan={vi.fn()} onThemCan={vi.fn()} giaTuan={{ [can().id]: { thap: 500000, cao: 1000000 } }} />);
+    const the = screen.getByRole('button', { name: 'Phòng 1509' });
+    expect(the.textContent).toMatch(/Phòng 1509Tuần này 500k – 1tr2PN/);
+    expect(the.querySelector('svg')).toBeNull();
   });
 
   it('YC3.1-NT5 căn có 5 ảnh thì có gợi ý thêm ảnh; có 6 ảnh thì không', () => {
@@ -74,13 +78,19 @@ describe('YC3.1 · CN5 Danh sách căn', () => {
     const { mo, them } = ve(CUA_HOA);
     fireEvent.click(screen.getByRole('button', { name: /Phòng 3402/ }));
     expect(mo).toHaveBeenCalledWith('c3402');
-    fireEvent.click(screen.getByRole('button', { name: 'Thêm căn' }));
-    expect(them).toHaveBeenCalledTimes(1);
+    const nut = screen.getAllByRole('button', { name: 'Thêm căn' });
+    expect(nut).toHaveLength(2);
+    nut.forEach((n) => fireEvent.click(n));
+    expect(them).toHaveBeenCalledTimes(2);
   });
 
-  it('YC3.1 bước 9 vùng bấm thẻ và nút đủ lớn: nút "Thêm căn" là nút khối', () => {
-    ve(CUA_HOA);
-    expect(screen.getByRole('button', { name: 'Thêm căn' }).className).toContain('hh-btn--block');
+  it('YC3.1-NT6 nút "Thêm căn" có ở đầu màn (cạnh tiêu đề) và cuối danh sách; nút cuối viền xanh, khác nút "Đặt giá cho căn này"', () => {
+    render(<CN5DanhSachCan ds={CUA_HOA} onMoCan={vi.fn()} onThemCan={vi.fn()} giaTuan={{ c1509: { thap: null, cao: null } }} />);
+    const [tren, duoi] = screen.getAllByRole('button', { name: 'Thêm căn' });
+    expect(tren!.closest('header')).toContainElement(screen.getByRole('heading', { name: 'Căn của tôi' }));
+    expect(duoi!.className).toContain('hh-btn--vien');
+    expect(duoi!.className).toContain('hh-btn--block');
+    expect(screen.getByRole('button', { name: 'Đặt giá cho căn này' }).className).not.toContain('hh-btn--vien');
   });
 });
 
@@ -88,10 +98,10 @@ describe('YC4.1 · CN5 giá trên thẻ căn', () => {
   const theCua = (ma: string) => screen.getByRole('button', { name: new RegExp(`^(Phòng )?${ma}$`) }).closest('li') as HTMLElement;
   const GIA = { c1509: { thap: 900000, cao: 1300000 }, c3402: { thap: 800000, cao: 1100000 } };
 
-  it('YC4.1-NT2 xem tuần 05/10 – 11/10/2026 thì thẻ 1509 ghi "900.000đ – 1.300.000đ", thẻ 3402 ghi "800.000đ – 1.100.000đ"', () => {
+  it('YC4.1-NT2 xem tuần 05/10 – 11/10/2026 thì thẻ 1509 ghi "Tuần này 900k – 1,3tr", thẻ 3402 ghi "Tuần này 800k – 1,1tr"', () => {
     render(<CN5DanhSachCan ds={CUA_HOA} onMoCan={vi.fn()} onThemCan={vi.fn()} giaTuan={GIA} />);
-    expect(within(theCua('1509')).getByText('Giá tuần này 900.000đ – 1.300.000đ')).toBeInTheDocument();
-    expect(within(theCua('3402')).getByText('Giá tuần này 800.000đ – 1.100.000đ')).toBeInTheDocument();
+    expect(within(theCua('1509')).getByText('Tuần này 900k – 1,3tr')).toBeInTheDocument();
+    expect(within(theCua('3402')).getByText('Tuần này 800k – 1,1tr')).toBeInTheDocument();
     expect(screen.queryByText('Chưa đặt giá')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Đặt giá cho căn này' })).toBeNull();
   });
@@ -118,7 +128,7 @@ describe('YC4.1 · CN5 giá trên thẻ căn', () => {
   it('YC4.1 đọc giá tuần lỗi (chưa có số) thì thẻ vẫn hiện, không ghi giá, không ghi "Chưa đặt giá"', () => {
     render(<CN5DanhSachCan ds={CUA_HOA} onMoCan={vi.fn()} onThemCan={vi.fn()} />);
     expect(screen.getAllByRole('button', { name: /^Phòng / })).toHaveLength(2);
-    expect(screen.queryByText(/Giá tuần này/)).toBeNull();
+    expect(screen.queryByText(/Tuần này/)).toBeNull();
     expect(screen.queryByText('Chưa đặt giá')).toBeNull();
   });
 

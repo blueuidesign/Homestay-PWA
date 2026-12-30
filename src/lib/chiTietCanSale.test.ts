@@ -52,13 +52,13 @@ describe('YC7.4 · chip mức cộng', () => {
 });
 
 describe('YC7.4 · chữ trên S3', () => {
-  it('YC7.4-NT4 chủ nhà đã nhập số giường: "2PN · 3 giường"; không có số khách', () => {
-    const d = dongThongTinCan({ soPhongNgu: 2, soGiuong: 3, loaiView: 'bien', khuVuc: 'Bãi Cháy' });
-    expect(d).toBe('2PN · 3 giường · view biển · Bãi Cháy');
+  it('YC7.4-NT4 chủ nhà đã nhập số khách: "2PN · 3 người lớn"', () => {
+    const d = dongThongTinCan({ soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: 'bien', khuVuc: 'Bãi Cháy' });
+    expect(d).toBe('2PN · 3 người lớn · view biển · Bãi Cháy');
     expect(d).not.toMatch(/khách/);
   });
-  it('YC7.4-NT4 chưa nhập số giường thì chỉ "2PN"', () => {
-    expect(dongThongTinCan({ soPhongNgu: 2, soGiuong: null, loaiView: null, khuVuc: null })).toBe('2PN');
+  it('YC7.4-NT4 chưa nhập số khách thì chỉ "2PN"', () => {
+    expect(dongThongTinCan({ soPhongNgu: 2, nguoiLon: null, treEm: null, loaiView: null, khuVuc: null })).toBe('2PN');
   });
   it('YC7.4 bước 1 tên căn "ICON40 1509 · 2PN"', () => {
     expect(tieuDeCan({ maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2 })).toBe('ICON40 1509 · 2PN');

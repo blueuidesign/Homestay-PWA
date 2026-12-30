@@ -9,7 +9,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 const anhPng = (ten: string) => ({ name: ten, mimeType: 'image/png', buffer: PNG });
 const thoat = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Thêm căn 1509, 2PN, 3 giường, view biển, mô tả và 3 ảnh qua form Thêm căn (YC3.2 đến YC3.4). */
+/** Thêm căn 1509, 2PN, 3 người lớn, view biển, mô tả và 3 ảnh qua form Thêm căn (YC3.2 đến YC3.4). */
 async function themCan1509(page: Page) {
   await page.getByRole('button', { name: 'Căn', exact: true }).click();
   await page.getByRole('button', { name: /^Thêm căn( đầu tiên| khác)?$/ }).first().click();
@@ -19,7 +19,7 @@ async function themCan1509(page: Page) {
   await expect(page.locator('li[data-tt="xong"]')).toHaveCount(3);
   await page.getByRole('button', { name: /Thêm tòa nhà, mô tả gửi khách, view\.\.\./ }).click();
   await page.getByRole('button', { name: 'Biển', exact: true }).click();
-  await page.getByLabel('Số giường').fill('3');
+  await page.getByLabel('Số người lớn').fill('3');
   await page.getByLabel(/Mô tả gửi khách/).fill('Căn góc tầng 15, view biển Bãi Cháy.');
   await page.getByRole('button', { name: 'Thêm căn', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Đã thêm phòng 1509' })).toBeVisible();
@@ -45,7 +45,7 @@ test('YC3.5-NT1 YC3.5-NT2 chủ nhà mở sửa 1509 thấy đủ các ô; đưa
   for (let i = 0; i < 3; i++) await expect(o.nth(i).locator('img')).toHaveAttribute('src', new RegExp(thoat(anh[i]!)));
   await expect(o.first()).toContainText('Ảnh đại diện');
   await expect(page.getByRole('button', { name: 'Biển', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByLabel('Số giường')).toHaveValue('3');
+  await expect(page.getByLabel('Số người lớn')).toHaveValue('3');
   await expect(page.getByLabel(/Mô tả gửi khách/)).toHaveValue('Căn góc tầng 15, view biển Bãi Cháy.');
 
   // YC3.5-NT2: "Đổi thứ tự", đưa ảnh 2 lên trước, lưu.
@@ -61,29 +61,29 @@ test('YC3.5-NT1 YC3.5-NT2 chủ nhà mở sửa 1509 thấy đủ các ô; đưa
   await expect(the.locator('img')).toHaveAttribute('src', new RegExp(thoat(anh[1]!)));
 });
 
-test('YC3.5-NT4 sửa số giường 1509 từ 3 thành 2 thì thẻ "2PN · 2 giường"; xóa trống ô rồi lưu thì thẻ "2PN"', async ({ page }) => {
-  const chu = taoTaiKhoan('chu_nha', 'Chủ Sửa Giường');
+test('YC3.5-NT4 sửa số người lớn 1509 từ 3 thành 2 thì thẻ "2PN · 2 người lớn"; xóa trống ô rồi lưu thì thẻ "2PN"', async ({ page }) => {
+  const chu = taoTaiKhoan('chu_nha', 'Chủ Sửa Khách');
   const uid = idCua(chu.email);
   await dangNhapBangMa(page, chu.email);
   await themCan1509(page);
   const the = page.getByRole('button', { name: 'Phòng 1509' });
-  await expect(the).toContainText('2PN · 3 giường · view biển');
+  await expect(the).toContainText('2PN · 3 người lớn · view biển');
 
   await the.click();
-  await expect(page.getByLabel('Số giường')).toHaveValue('3');
-  await page.getByLabel('Số giường').fill('2');
+  await expect(page.getByLabel('Số người lớn')).toHaveValue('3');
+  await page.getByLabel('Số người lớn').fill('2');
   await page.getByRole('button', { name: 'Lưu thay đổi' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Đã lưu phòng 1509' })).toBeVisible();
-  await expect(the).toContainText('2PN · 2 giường · view biển');
+  await expect(the).toContainText('2PN · 2 người lớn · view biển');
 
   await the.click();
-  await expect(page.getByLabel('Số giường')).toHaveValue('2');
-  await page.getByLabel('Số giường').fill('');
+  await expect(page.getByLabel('Số người lớn')).toHaveValue('2');
+  await page.getByLabel('Số người lớn').fill('');
   await page.getByRole('button', { name: 'Lưu thay đổi' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Đã lưu phòng 1509' })).toBeVisible();
   await expect(the).toContainText('2PN · view biển');
-  await expect(the).not.toContainText('giường');
-  expect(sql(`select coalesce(so_giuong::text, '-') || '|' || mo_ta from public.can where nguoi_giu = '${uid}' and ma_can = '1509'`))
+  await expect(the).not.toContainText('người lớn');
+  expect(sql(`select coalesce(nguoi_lon::text, '-') || '|' || mo_ta from public.can where nguoi_giu = '${uid}' and ma_can = '1509'`))
     .toBe('-|Căn góc tầng 15, view biển Bãi Cháy.');
 });
 

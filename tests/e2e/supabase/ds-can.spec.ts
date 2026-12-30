@@ -16,7 +16,7 @@ const idCua = (email: string) => sql(`select id from auth.users where email = '$
 
 /** Thêm căn có lịch cho người giữ, kèm n ảnh (đường dẫn giả trong thư mục của người đó). */
 function themCan(nguoi: string, ma: string, phongNgu: number, giuong: number | null, soAnh: number) {
-  sql(`with c as (insert into public.can (nguoi_giu, ma_can, so_phong_ngu, so_giuong)
+  sql(`with c as (insert into public.can (nguoi_giu, ma_can, so_phong_ngu, nguoi_lon)
                   values ('${nguoi}', '${ma}', ${phongNgu}, ${giuong ?? 'null'}) returning id)
        insert into public.anh_can (can_id, nguoi_tai, duong_dan, thu_tu)
        select c.id, '${nguoi}', '${nguoi}/' || c.id || '-' || i || '.jpg', i from c, generate_series(1, ${soAnh}) i`);
@@ -48,17 +48,18 @@ test('YC3.1-NT2 chủ nhà có 2 căn thì tab Căn ghi "2 căn" và có đúng 
   await expect(page.getByRole('button', { name: /^Phòng / })).toHaveCount(2);
   await expect(page.getByText(/1103/)).toHaveCount(0);
 
-  // YC3.1-NT3: 3 giường thì "2PN · 3 giường"; chưa nhập số giường thì "2PN". YC3.1-NT5: 5 ảnh có gợi ý, 6 ảnh không.
+  // YC3.1-NT3: 3 người lớn thì "2PN · 3 người lớn"; chưa nhập số người lớn thì "2PN". YC3.1-NT5: 5 ảnh có gợi ý, 6 ảnh không.
   const the1509 = page.getByRole('button', { name: 'Phòng 1509' });
   const the2208 = page.getByRole('button', { name: 'Phòng 2208' });
-  await expect(the1509).toContainText('2PN · 3 giường');
+  await expect(the1509).toContainText('2PN · 3 người lớn');
   await expect(the2208.getByText('2PN', { exact: true })).toBeVisible();
-  await expect(the2208).not.toContainText('giường');
+  await expect(the2208).not.toContainText('người lớn');
   await expect(the2208).toContainText('Nên thêm ảnh: sale cần ít nhất 6 ảnh');
   await expect(the1509).not.toContainText('Nên thêm ảnh');
   await expect(the1509).toContainText('Trống hôm nay ✓');
   await expect(the1509).toContainText('Mới thêm');
-  await expect(page.locator('.cn5-ds')).not.toContainText(/khách|người lớn|trẻ em/);
+  // YC3.1-NT4: ghi người lớn, trẻ em, không ghi chung "x khách".
+  await expect(page.locator('.cn5-ds')).not.toContainText(/\d khách/);
 
   await the1509.click();
   await expect(page.getByRole('heading', { name: 'Phòng 1509' })).toBeVisible();

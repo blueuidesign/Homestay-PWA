@@ -47,6 +47,14 @@ describe('CN6-05 Đặt giá nhiều căn (YC4.4)', () => {
     expect(screen.getByRole('button', { name: 'Đặt giá cho 2 căn' })).toBeEnabled();
   });
 
+  it('YC4.4-NT8 căn đã có giá ghi khoảng giá, căn chưa có ghi "Chưa có giá"', async () => {
+    const layKhoangGia = vi.fn(async () => ({ c1509: { thap: 500_000, cao: 1_000_000 } }));
+    ve(dichVu({ layKhoangGia }));
+    expect(await screen.findByRole('checkbox', { name: 'Phòng 1509 500k – 1tr' })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Phòng 3402 Chưa có giá' })).toBeInTheDocument();
+    expect(layKhoangGia).toHaveBeenCalledWith(['c1509', 'c3402'], '2026-10-07');
+  });
+
   it('YC4.4 bước 3, 4: CN6-06 "Đặt giá · 2 căn", chọn tháng 12, nhập giá, Áp dụng thì gửi một lệnh cho cả hai căn', async () => {
     const dv = dichVu();
     const xong = ve(dv);
@@ -56,8 +64,8 @@ describe('CN6-05 Đặt giá nhiều căn (YC4.4)', () => {
     expect(screen.getByText('Phòng 1509, Phòng 3402')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Đổi căn' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Tháng 12' }));
-    fireEvent.change(screen.getByLabelText(/Ngày thường/), { target: { value: '800000' } });
-    fireEvent.change(screen.getByLabelText(/Cuối tuần/), { target: { value: '1100000' } });
+    fireEvent.change(screen.getByLabelText(/Đêm thường/), { target: { value: '800000' } });
+    fireEvent.change(screen.getByLabelText(/Đêm cuối tuần/), { target: { value: '1100000' } });
     fireEvent.click(screen.getByRole('button', { name: 'Áp dụng cho Tháng 12' }));
     await vi.waitFor(() => expect(xong).toHaveBeenCalledWith(2));
     expect(dv.datGiaThangNhieu).toHaveBeenCalledWith(['c1509', 'c3402'], ['2026-12-01'], 800_000, 1_100_000);
@@ -69,11 +77,11 @@ describe('CN6-05 Đặt giá nhiều căn (YC4.4)', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Phòng 1509' }));
     fireEvent.click(screen.getByRole('button', { name: 'Đặt giá cho 1 căn' }));
     fireEvent.click(screen.getByRole('button', { name: 'Tháng 12' }));
-    fireEvent.change(screen.getByLabelText(/Ngày thường/), { target: { value: '800000' } });
-    fireEvent.change(screen.getByLabelText(/Cuối tuần/), { target: { value: '1100000' } });
+    fireEvent.change(screen.getByLabelText(/Đêm thường/), { target: { value: '800000' } });
+    fireEvent.change(screen.getByLabelText(/Đêm cuối tuần/), { target: { value: '1100000' } });
     fireEvent.click(screen.getByRole('button', { name: 'Áp dụng cho Tháng 12' }));
     expect(await screen.findByText('Không tìm thấy căn')).toBeInTheDocument();
     expect(xong).not.toHaveBeenCalled();
-    expect((screen.getByLabelText(/Ngày thường/) as HTMLInputElement).value).toBe('800.000');
+    expect((screen.getByLabelText(/Đêm thường/) as HTMLInputElement).value).toBe('800.000');
   });
 });

@@ -1,11 +1,10 @@
 // Test e2e Q3 Ngày lễ (YC13.2) và phần "sửa được dải ngày lễ" của YC13.1-NT2. Email giả, đuôi vidu.test.
 import { expect, test } from '@playwright/test';
-import { datQuanTriGoc, emailMoi, sql, vaoQuanTri } from './hoTro';
+import { emailMoi, sql, vaoQuanTri } from './hoTro';
 
 test.describe.configure({ mode: 'serial' });
 
 test('YC13.1-NT2 người đồng quản trị vừa được thêm đăng nhập bằng mã và thêm được dải ngày lễ', async ({ page }) => {
-  datQuanTriGoc();
   const dong = emailMoi('dongqt');
   sql(`insert into public.admins (email, la_goc) values ('${dong}', false); delete from public.ngay_le where nam = 2031`);
   await vaoQuanTri(page, dong);

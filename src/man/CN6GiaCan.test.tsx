@@ -6,7 +6,7 @@ import { ToastProvider } from '../chung/Toast';
 import type { BangGiaNam, DichVuGia } from '../lib/dichVuGia';
 import { cacDemCuaThang, giaDem, type DemGia, type DipGia, type GiaThang } from '../lib/gia';
 import { laDemCuoiTuan } from '../lib/ngay';
-import { CAU_SE_CO, CN6GiaCan } from './CN6GiaCan';
+import { CN6GiaCan } from './CN6GiaCan';
 
 afterEach(cleanup);
 
@@ -83,9 +83,9 @@ describe('YC4.2 · CN6 tab Giá', () => {
     fireEvent.click(oThang(12));
     expect(screen.getByText('Đang chọn: Tháng 11 – 12 (2 tháng)')).toBeInTheDocument();
     expect(oThang(11)).toHaveAttribute('aria-pressed', 'true');
-    fireEvent.change(screen.getByLabelText('Ngày thường (CN–T5)'), { target: { value: '800000' } });
-    fireEvent.change(screen.getByLabelText('Cuối tuần (T6, T7)'), { target: { value: '1100000' } });
-    expect(screen.getByLabelText('Ngày thường (CN–T5)')).toHaveValue('800.000');
+    fireEvent.change(screen.getByLabelText('Đêm thường (CN–T5)'), { target: { value: '800000' } });
+    fireEvent.change(screen.getByLabelText('Đêm cuối tuần (T6, T7)'), { target: { value: '1100000' } });
+    expect(screen.getByLabelText('Đêm thường (CN–T5)')).toHaveValue('800.000');
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Áp dụng cho Tháng 11 – 12' })); });
     expect(dv.datGiaThang).toHaveBeenCalledTimes(1);
     expect(dv.datGiaThang).toHaveBeenCalledWith('c3402', ['2026-11-01', '2026-12-01'], 800_000, 1_100_000);
@@ -94,7 +94,7 @@ describe('YC4.2 · CN6 tab Giá', () => {
     expect(oThang(12)).toHaveTextContent('800k–1,1tr');
     // YC4-H5: ở lại tab Giá, giữ tháng đang chọn và giá vừa nhập như CN6-04.
     expect(screen.getByText('Đang chọn: Tháng 11 – 12 (2 tháng)')).toBeInTheDocument();
-    expect(screen.getByLabelText('Cuối tuần (T6, T7)')).toHaveValue('1.100.000');
+    expect(screen.getByLabelText('Đêm cuối tuần (T6, T7)')).toHaveValue('1.100.000');
   });
 
   it('YC4.2-NT2 chưa chọn tháng nào thì có câu nhắc và nút áp dụng không bấm được', async () => {
@@ -112,7 +112,7 @@ describe('YC4.2 · CN6 tab Giá', () => {
   it('YC4.2-NT3 căn chưa có giá nào thì CN6-00: câu gợi ý, 12 ô "Chưa đặt", mục lễ và dịp trống', async () => {
     await ve(dichVu({}, []), '2105');
     expect(screen.getByRole('heading', { name: 'Phòng 2105' })).toBeInTheDocument();
-    expect(screen.getByText(/Căn này chưa có giá\. Chọn tháng, nhập giá ngày thường và cuối tuần rồi bấm Áp dụng\. Sale chỉ thấy giá sau khi bạn đặt\./)).toBeInTheDocument();
+    expect(screen.getByText(/Căn này chưa có giá\. Chọn tháng, nhập giá đêm thường và đêm cuối tuần rồi bấm Áp dụng\. Sale chỉ thấy giá sau khi bạn đặt\./)).toBeInTheDocument();
     for (let t = 1; t <= 12; t++) expect(oThang(t)).toHaveTextContent('Chưa đặt');
     expect(screen.getByText('Chưa có giá ngày lễ. Bấm "Đặt giá ngày lễ, dịp đặc biệt" để thêm, VD: Lễ 30/4 – 1/5.')).toBeInTheDocument();
     expect(screen.getByText('Chưa có dịp đặc biệt.')).toBeInTheDocument();
@@ -149,17 +149,17 @@ describe('YC4.2 · CN6 tab Giá', () => {
     expect(await screen.findByRole('region', { name: 'Lịch giá tháng 9' })).toBeInTheDocument();
   });
 
-  it('YC4.2-NT11 năm 2027 lấy theo 2026 thì ô tháng hiện giá 2026 kèm dòng báo; tháng chưa năm nào có giá vẫn "Chưa đặt"', async () => {
-    const theo: Record<string, GiaThang> = Object.fromEntries(
-      Object.entries(GIA_3402).map(([k, g]) => [k.replace('2026', '2027'), { ...g, theoNam: 2026 }]));
-    const dv = dichVu({ ...GIA_3402, ...theo });
-    await ve(dv);
-    expect(screen.queryByText(/đang lấy theo giá năm/)).toBeNull();
+  it('YC4.2-NT9 năm 2027 chưa đặt thì mọi tháng "Chưa đặt" dù 2026 có giá', async () => {
+    await ve(dichVu(GIA_3402));
     fireEvent.click(screen.getByRole('button', { name: /Năm 2026/ }));
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /Năm 2027/ }));
-    expect(await screen.findByText(/Tháng chưa đặt giá riêng cho năm 2027 đang lấy theo giá năm 2026\. Giá ngày lễ và dịp đặc biệt không tự lấy theo/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Tháng 11 800k–1,1tr' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Tháng 1 Chưa đặt' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Tháng 11 Chưa đặt' })).toBeInTheDocument();
+    expect(screen.queryByText(/lấy theo giá năm/)).toBeNull();
+  });
+
+  it('YC4.2-NT12 dưới hai ô giá có dòng nói đêm Chủ nhật tính giá đêm thường', async () => {
+    await ve(dichVu(GIA_3402));
+    expect(screen.getByText(/Đêm Chủ nhật là từ chiều Chủ nhật tới sáng thứ Hai, nên tính giá đêm thường/)).toBeInTheDocument();
   });
 
   it('YC4.2-NT5 đổi sang "Năm 2027" (CN6-09) thì 12 ô tháng hiện giá của năm 2027', async () => {
@@ -179,8 +179,8 @@ describe('YC4.2 · CN6 tab Giá', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     // Áp dụng ở năm 2027 gửi tháng của năm 2027.
     fireEvent.click(oThang(2));
-    fireEvent.change(screen.getByLabelText('Ngày thường (CN–T5)'), { target: { value: '1000000' } });
-    fireEvent.change(screen.getByLabelText('Cuối tuần (T6, T7)'), { target: { value: '1000000' } });
+    fireEvent.change(screen.getByLabelText('Đêm thường (CN–T5)'), { target: { value: '1000000' } });
+    fireEvent.change(screen.getByLabelText('Đêm cuối tuần (T6, T7)'), { target: { value: '1000000' } });
     await act(async () => { fireEvent.click(nutApDung()); });
     expect(dv.datGiaThang).toHaveBeenCalledWith('c3402', ['2027-02-01'], 1_000_000, 1_000_000);
   });
@@ -190,12 +190,12 @@ describe('YC4.2 · CN6 tab Giá', () => {
     await ve(dv);
     fireEvent.click(oThang(11));
     await act(async () => { fireEvent.click(nutApDung()); });
-    expect(screen.getByRole('alert')).toHaveTextContent('Cần nhập giá ngày thường và giá cuối tuần');
-    fireEvent.change(screen.getByLabelText('Ngày thường (CN–T5)'), { target: { value: '800000' } });
-    fireEvent.change(screen.getByLabelText('Cuối tuần (T6, T7)'), { target: { value: '0' } });
+    expect(screen.getByRole('alert')).toHaveTextContent('Cần nhập giá đêm thường và đêm cuối tuần');
+    fireEvent.change(screen.getByLabelText('Đêm thường (CN–T5)'), { target: { value: '800000' } });
+    fireEvent.change(screen.getByLabelText('Đêm cuối tuần (T6, T7)'), { target: { value: '0' } });
     await act(async () => { fireEvent.click(nutApDung()); });
     expect(screen.getByRole('alert')).toHaveTextContent('Giá phải lớn hơn 0');
-    fireEvent.change(screen.getByLabelText('Cuối tuần (T6, T7)'), { target: { value: '100000001' } });
+    fireEvent.change(screen.getByLabelText('Đêm cuối tuần (T6, T7)'), { target: { value: '100000001' } });
     await act(async () => { fireEvent.click(nutApDung()); });
     expect(screen.getByRole('alert')).toHaveTextContent('Giá mỗi đêm tối đa 100.000.000đ');
     expect(dv.datGiaThang).not.toHaveBeenCalled();
@@ -205,11 +205,11 @@ describe('YC4.2 · CN6 tab Giá', () => {
     const dv = dichVu(GIA_3402, DIP, { datGiaThang: vi.fn(async () => { throw new LoiNguoiDung('Không tìm thấy căn'); }) });
     await ve(dv);
     fireEvent.click(oThang(11));
-    fireEvent.change(screen.getByLabelText('Ngày thường (CN–T5)'), { target: { value: '800000' } });
-    fireEvent.change(screen.getByLabelText('Cuối tuần (T6, T7)'), { target: { value: '1100000' } });
+    fireEvent.change(screen.getByLabelText('Đêm thường (CN–T5)'), { target: { value: '800000' } });
+    fireEvent.change(screen.getByLabelText('Đêm cuối tuần (T6, T7)'), { target: { value: '1100000' } });
     await act(async () => { fireEvent.click(nutApDung()); });
     expect(await screen.findByText('Không tìm thấy căn')).toBeInTheDocument();
-    expect(screen.getByLabelText('Ngày thường (CN–T5)')).toHaveValue('800.000');
+    expect(screen.getByLabelText('Đêm thường (CN–T5)')).toHaveValue('800.000');
   });
 
   it('YC4 Trạng thái màn HV2: chưa tải được giá thì nút Thử lại', async () => {
@@ -218,9 +218,30 @@ describe('YC4.2 · CN6 tab Giá', () => {
     expect(await screen.findByRole('button', { name: 'Thử lại' })).toBeInTheDocument();
   });
 
-  it('YC4-H2 chưa làm: chạm một dải đã lưu thì toast "Sẽ có ở bản sau"', async () => {
-    await ve(dichVu(GIA_3402));
+  it('YC4.3-NT11 chạm một dải đã lưu thì mở form điền sẵn; đổi giá rồi lưu thì gửi lệnh sửa đúng dải', async () => {
+    const suaGiaDip = vi.fn(async () => {});
+    await ve(dichVu(GIA_3402, DIP, { suaGiaDip }));
     fireEvent.click(screen.getByRole('button', { name: /Lễ hội Carnaval/ }));
-    expect(await screen.findByText(CAU_SE_CO)).toBeInTheDocument();
+    expect(screen.getByLabelText('Từ ngày')).toHaveValue('2026-10-24');
+    expect(screen.getByLabelText('Tên dịp')).toHaveValue('Lễ hội Carnaval');
+    expect(screen.getByLabelText('Giá mỗi đêm (đ)')).toHaveValue('1.300.000');
+    fireEvent.change(screen.getByLabelText('Giá mỗi đêm (đ)'), { target: { value: '1500000' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu giá' })); // không tự báo trùng với chính nó
+    expect(await screen.findByText('Đã lưu giá Lễ hội Carnaval')).toBeInTheDocument();
+    expect(suaGiaDip).toHaveBeenCalledWith('d1', { tuNgay: '2026-10-24', denNgay: '2026-10-25', ten: 'Lễ hội Carnaval', gia: 1_500_000, laNgayLe: false });
+  });
+
+  it('YC4.3-NT12 xóa dải: hỏi lại, "Không xóa" thì giữ, "Xóa giá" thì gửi lệnh xóa và về tab Giá', async () => {
+    const xoaGiaDip = vi.fn(async () => {});
+    await ve(dichVu(GIA_3402, DIP, { xoaGiaDip }));
+    fireEvent.click(screen.getByRole('button', { name: /Lễ hội Carnaval/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Xóa giá này' }));
+    expect(screen.getByText(/Đặt phòng đã ghi giữ nguyên tiền/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Không xóa' }));
+    expect(xoaGiaDip).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Xóa giá này' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Xóa giá' }));
+    expect(await screen.findByText('Đã xóa giá Lễ hội Carnaval')).toBeInTheDocument();
+    expect(xoaGiaDip).toHaveBeenCalledWith('d1');
   });
 });

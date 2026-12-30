@@ -34,7 +34,8 @@ export function CN4TienPhong(props: {
 }) {
   return (
     <div className="cn4-muc">
-      <OTien nhan="Tiền phòng (đ)" gt={props.tien} loi={props.loiTien} idLoi="cn4-loi-tien" placeholder="Nhập tiền phòng" onDoi={props.onTien} />
+      <span className="cn4-nhan">Tiền</span>
+      <OTien nhan="Tổng tiền (đ)" gt={props.tien} loi={props.loiTien} idLoi="cn4-loi-tien" placeholder="Nhập tổng tiền" onDoi={props.onTien} />
       {props.giaDem === undefined ? <KhungXam soDong={1} /> : props.giaDem.length > 0 && (
         <ul className="cn4-gia-dem" aria-label="Giá từng đêm">
           {props.giaDem.map((d) => <li key={d.dem}>{dongGiaDem(d)}</li>)}

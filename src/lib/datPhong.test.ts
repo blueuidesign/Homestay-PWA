@@ -103,14 +103,14 @@ describe('YC5.2 · người đặt, tiền phòng, trạng thái tiền (phần 
     expect(tongGiaDem([])).toBeNull();
   });
 
-  it('YC5.2-NT3 tiền phòng trống hay 0 thì "Nhập tiền phòng trước khi lưu"', () => {
-    expect(loiTienPhong(null)).toBe('Nhập tiền phòng trước khi lưu');
-    expect(loiTienPhong(0)).toBe('Nhập tiền phòng trước khi lưu');
+  it('YC5.2-NT3 tiền phòng trống hay 0 thì "Nhập tổng tiền trước khi lưu"', () => {
+    expect(loiTienPhong(null)).toBe('Nhập tổng tiền trước khi lưu');
+    expect(loiTienPhong(0)).toBe('Nhập tổng tiền trước khi lưu');
     expect(loiTienPhong(2200000)).toBeNull();
   });
 
   it('YC5.2-NT7 cọc lớn hơn tiền phòng thì "Tiền cọc không được lớn hơn tiền phòng" (GD20); cọc bằng tiền phòng, để trống, hay không phải "Đã cọc" thì được', () => {
-    expect(loiTienCoc('da_coc_con_thu', 3000000, 2200000)).toBe('Tiền cọc không được lớn hơn tiền phòng');
+    expect(loiTienCoc('da_coc_con_thu', 3000000, 2200000)).toBe('Tiền cọc không được lớn hơn tổng tiền');
     expect(loiTienCoc('da_coc_con_thu', 2200000, 2200000)).toBeNull();
     expect(loiTienCoc('da_coc_con_thu', null, 2200000)).toBeNull();
     expect(loiTienCoc('da_thanh_toan', 3000000, 2200000)).toBeNull();

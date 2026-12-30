@@ -26,7 +26,7 @@ test('YC10.1-NT1 YC10.1-NT4 YC10.1-NT5 YC10.1-NT7 YC10.1-NT8 Sale Hùng mở tab
        values ('${g0812}', '${dauThang(homNay())}', 750000, 900000), ('${g0812}', '${dauThang(homNay(), 1)}', 750000, 900000)`);
   sql(`insert into public.can (nguoi_giu, loai, ma_can, chu_can_ten, chu_can_sdt, gia_chu_thuong)
        values ('${hungId}', 'tu_nhap', 'Villa Tuần Châu', 'Chú Bình', '0900000099', 1400000)`);
-  // Nguồn phòng: Chị Hoa (1509 ICON40 2PN 3 giường), Anh Tuấn (Sapphire 1103).
+  // Nguồn phòng: Chị Hoa (1509 ICON40 2PN 3 người lớn), Anh Tuấn (Sapphire 1103).
   taoCanCoAnh(hoaId, '1509', 'ICON40', 2, 3, 'bien');
   taoCanCoAnh(tuanId, '1103', 'Sapphire', 3, 2, 'thanh_pho');
   sql(`insert into public.ket_noi (chu_id, sale_id, trang_thai, nguon, pham_vi)
@@ -40,7 +40,7 @@ test('YC10.1-NT1 YC10.1-NT4 YC10.1-NT5 YC10.1-NT7 YC10.1-NT8 Sale Hùng mở tab
   await expect(page.getByRole('heading', { name: 'Căn của tôi · 2' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Chủ nhà đã kết nối · 2' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Căn tự nhập · 1' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'ICON40 1509' })).toContainText('2PN · 3 giường · view biển');
+  await expect(page.getByRole('button', { name: 'ICON40 1509' })).toContainText('2PN · 3 người lớn · view biển');
   await expect(page.getByRole('button', { name: 'Villa Tuần Châu' })).toContainText('Chú Bình · chưa dùng app · gọi hỏi lịch');
   await expect(page.getByRole('region', { name: 'Chị Hoa' })).toContainText('✓ Cập nhật');
 

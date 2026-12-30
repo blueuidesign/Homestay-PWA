@@ -8,8 +8,8 @@ import { useQuayLaiTuNen } from '../chung/nhap';
 import { useToast } from '../chung/Toast';
 import type { BangGiaNam, DichVuGia } from '../lib/dichVuGia';
 import {
-  CAU_CHUA_CO_GIA, cacDemCuaThang, cauTheoNamTruoc, chuDai, chuOThang, chuThang, congThang, dauThang, dinhDangOGia, docSoTien,
-  dongDangChon, kiemGia, sangThu, soOTrongDau, tenDip, tenOGia, tenThangNgan, type DemGia,
+  CAU_CHUA_CO_GIA, cacDemCuaThang, cauGiaTheoDem, chuDai, chuOThang, chuThang, congThang, dauThang, dinhDangOGia, docSoTien,
+  dongDangChon, kiemGia, sangThu, soOTrongDau, tenDip, tenOGia, tenThangNgan, type DemGia, type DipGia,
 } from '../lib/gia';
 import { homNay as homNayVN, laDemCuoiTuan, type Ngay } from '../lib/ngay';
 import { vietTien, vietTienGon } from '../lib/tien';
@@ -19,7 +19,6 @@ import { CN6SaoChepGia } from './CN6SaoChepGia';
 import './CN6GiaCan.css';
 
 /** Chạm một dải đã lưu (sửa, xóa: [MỞ: YC4-H2]) thì báo câu này. */
-export const CAU_SE_CO = 'Sẽ có ở bản sau';
 
 const ICON_QUAY_LAI = <path d="m15 18-6-6 6-6" />;
 const ICON_TOI = <path d="m9 18 6-6-6-6" />;
@@ -186,6 +185,7 @@ export function CN6GiaCan(props: {
   const [cuoiTuan, datCuoiTuan] = useState('');
   const [loiO, datLoiO] = useState<string | null>(null);
   const [moDip, datMoDip] = useState<Ngay | null>(null); // CN6-02 đang mở, với ngày điền sẵn
+  const [suaDip, datSuaDip] = useState<DipGia | null>(null); // CN6-02 mở để sửa dải đã lưu (YC4.3 bước 9)
   const [moSaoChep, datMoSaoChep] = useState(false); // CN6-07 đang mở
   const [lichThang, datLichThang] = useState<[number, number]>([namNay, Number(homNay.slice(5, 7))]);
   const { bang, dangTai, loi, tai } = useBangGia(props.dv, props.canId, nam);
@@ -194,19 +194,19 @@ export function CN6GiaCan(props: {
   // HV3: quay lại từ nền thì đọc lại giá; giá đang nhập giữ nguyên.
   useQuayLaiTuNen(() => { void tai(); void lich.tai(); });
 
-  const seCo = () => hienToast(CAU_SE_CO);
   const tieuDe = props.maCan ? (/^\d+$/.test(props.maCan.trim()) ? `Phòng ${props.maCan.trim()}` : props.maCan.trim()) : 'Căn';
   const khung = (than: ReactNode) => (
     <KhungCan tieuDe={tieuDe} tab="gia" onQuayLai={props.onQuayLai} onChonTab={(t) => { if (t === 'thong-tin') props.onThongTin(); }}>{than}</KhungCan>
   );
 
   // YC4.3: màn CN6-02. Lưu xong về tab Giá, toast "Đã lưu giá <tên>", đọc lại giá (bước 7).
-  if (moDip && bang) {
+  if ((moDip || suaDip) && bang) {
     return (
-      <CN6GiaDip canId={props.canId} tieuDe={tieuDe} dv={props.dv} nam={nam} homNay={homNay} dip={bang.dip} ngayDau={moDip}
-                 onQuayLai={() => datMoDip(null)}
+      <CN6GiaDip canId={props.canId} tieuDe={tieuDe} dv={props.dv} nam={nam} homNay={homNay} dip={bang.dip} ngayDau={moDip ?? suaDip!.tuNgay}
+                 sua={suaDip ?? undefined} onQuayLai={() => { datMoDip(null); datSuaDip(null); }}
+                 onDaXoa={(t) => { datSuaDip(null); hienToast(`Đã xóa giá ${t}`); void lich.tai(); void tai(); }}
                  onDaLuu={(tenDai, namDai) => {
-                   datMoDip(null); hienToast(`Đã lưu giá ${tenDai}`); void lich.tai();
+                   datMoDip(null); datSuaDip(null); hienToast(`Đã lưu giá ${tenDai}`); void lich.tai();
                    // Tab Giá chỉ có năm nay và năm sau: dải lưu ở năm kia thì chuyển sang để thấy ngay.
                    if (namDai !== nam && (namDai === namNay || namDai === namNay + 1)) { datNam(namDai); datChon([]); }
                    else void tai();
@@ -226,7 +226,6 @@ export function CN6GiaCan(props: {
   if (!bang) return khung(loi ? <ManChuaTai onThuLai={() => void tai()} /> : <KhungXam soDong={6} />);
 
   const chuaCoGia = bang.thang.every((g) => !g) && bang.dip.length === 0; // CN6-00
-  const theoNamTruoc = cauTheoNamTruoc(nam, bang.thang); // QT5.3 bước 3, YC4.2-NT11
   const ten = tenOGia(bang.demCuoiTuan);
   const chuChon = chuThang(chon);
   const doiChon = (t: number) => { datLoiO(null); datChon((c) => (c.includes(t) ? c.filter((x) => x !== t) : [...c, t])); };
@@ -250,7 +249,7 @@ export function CN6GiaCan(props: {
   const ngayLe = bang.dip.filter((d) => d.laNgayLe);
   const dipDB = bang.dip.filter((d) => !d.laNgayLe);
   const dongDai = (d: typeof bang.dip[number]) => (
-    <button key={d.id} type="button" className="cn6-dai" onClick={seCo}>
+    <button key={d.id} type="button" className="cn6-dai" onClick={() => datSuaDip(d)}>
       <span className="cn6-dai-chu"><span className="cn6-dai-ngay">{chuDai(d.tuNgay, d.denNgay)}</span><span className="cn6-dai-ten">{tenDip(d)}</span></span>
       <span className="cn6-dai-gia">{vietTien(d.gia)}</span>
     </button>
@@ -281,7 +280,6 @@ export function CN6GiaCan(props: {
             );
           })}
         </div>
-        {theoNamTruoc && <p className="cn6-meo-nho">{theoNamTruoc}</p>}
         <p className={chon.length ? 'cn6-dang-chon' : 'cn6-dang-chon cn6-dang-chon--chua'}>{dongDangChon(chon)}</p>
         <div className="cn6-hai-o">
           <label className="hh-field">
@@ -295,6 +293,7 @@ export function CN6GiaCan(props: {
                    value={cuoiTuan} onChange={(e) => { datLoiO(null); datCuoiTuan(dinhDangOGia(e.target.value)); }} aria-invalid={loiO ? true : undefined} />
           </label>
         </div>
+        <p className="cn6-meo-nho">{cauGiaTheoDem(bang.demCuoiTuan)}</p>
         {loiO && <p className="hh-field__loi" role="alert">{loiO}</p>}
         <NutGhi chu={chon.length ? `Áp dụng cho ${chuChon}` : 'Áp dụng cho tháng đã chọn'} onGhi={apDung}
                 disabled={chon.length === 0 || !props.dv} />

@@ -106,6 +106,29 @@ describe('YC7.1 · S1 Lịch phòng của sale', () => {
     expect(screen.getByText('14/10 → 20/10')).toBeInTheDocument();
   });
 
+  it('YC7.1-NT10 lọc theo mã căn, trạng thái, chủ nhà; căn khớp hiện đủ 7 ngày, số đếm của nhóm theo căn đang hiện', () => {
+    veS1();
+    const loc = within(screen.getByRole('group', { name: 'Lọc lịch' }));
+    expect(loc.getAllByRole('button').map((b) => b.textContent)).toEqual(['Mã căn', 'Trạng thái', 'Thêm lọc']);
+    fireEvent.click(loc.getByRole('button', { name: 'Trạng thái' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Đặt phòng của bạn' }));
+    expect(nhom()).toEqual(['Nguồn phòng · 1']);
+    expect(oCua('Villa Tuần Châu')).toHaveLength(7);
+    fireEvent.click(screen.getByRole('button', { name: 'Bỏ chọn' }));
+    fireEvent.click(loc.getByRole('button', { name: 'Thêm lọc' }));
+    const chu = within(screen.getByRole('group', { name: 'Chủ nhà' }));
+    expect(chu.getAllByRole('button').map((b) => b.textContent)).toEqual(['Căn của tôi', 'Chị Hoa', 'Anh Tuấn', 'Chú Bình']);
+    fireEvent.click(chu.getByRole('button', { name: 'Chị Hoa' }));
+    expect(nhom()).toEqual(['Nguồn phòng · 2']);
+    expect(tenTrong('Nguồn phòng · 2')).toEqual(['3402', 'ICON40 1509']);
+    fireEvent.click(screen.getByRole('button', { name: 'Xem 2 căn' }));
+    fireEvent.click(loc.getByRole('button', { name: 'Mã căn' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Green Bay 0812' }));
+    expect(screen.getByText('Không có căn nào khớp bộ lọc trong 7 ngày này.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Bỏ lọc' }));
+    expect(nhom()).toEqual(['Căn của tôi · 2', 'Nguồn phòng · 5']);
+  });
+
   it('YC7.1 bước 7 S1-04: "Theo tên" ✓, "Giá tăng dần", "Bán nhiều nhất", ghi chú "Căn của tôi luôn hiện đầu danh sách."', () => {
     veS1();
     fireEvent.click(screen.getByRole('button', { name: 'Theo tên' }));

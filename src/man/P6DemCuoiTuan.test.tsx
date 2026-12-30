@@ -40,7 +40,7 @@ describe('YC4.6 · P6 Ngày tính giá cuối tuần', () => {
   it('YC4.6 bước 1 mở màn thì có câu hướng dẫn, bảy chip T2 đến CN, đêm đang chọn (T6, T7) sáng', async () => {
     await ve(dichVu());
     expect(screen.getByRole('heading', { name: 'Ngày tính giá cuối tuần' })).toBeInTheDocument();
-    expect(screen.getByText('Chọn những đêm tính giá cuối tuần. Các đêm còn lại tính giá ngày thường.')).toBeInTheDocument();
+    expect(screen.getByText('Chọn những đêm tính giá đêm cuối tuần. Các đêm còn lại tính giá đêm thường.')).toBeInTheDocument();
     expect(screen.getByText('Tính theo đêm ở. VD: nhận phòng T6, trả phòng CN là 2 đêm cuối tuần.')).toBeInTheDocument();
     for (const t of ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']) expect(chip(t)).toBeInTheDocument();
     expect(chip('T6')).toHaveAttribute('aria-pressed', 'true');

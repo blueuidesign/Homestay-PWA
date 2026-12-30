@@ -53,9 +53,17 @@ test('YC2.5-NT6 YC2.5-NT2 YC2.5-NT1 luồng chính: chọn ngày 14 ở lịch t
   // YC2.5-NT2: ô trống thứ Hai của 1509 là giá chủ nhà "900k"; YC2.5-NT7: 3402 chưa đặt giá thì "–".
   await expect(page.locator(`[data-o="${c1509}|${t2}"]`)).toHaveText('900k');
   await expect(page.locator(`[data-o="${c3402}|${t2}"]`)).toHaveText('–');
-  // Thanh của đặt phòng 3402 nối hai cột, nhãn "Chưa cọc"; ô tóm tắt "Chưa cọc 1 đặt phòng".
+  // Thanh của đặt phòng 3402 nối hai cột, nhãn "Chưa cọc". YC2.5-NT9: không còn ô tóm tắt.
   await expect(page.locator(`[data-o="${bk}"]`)).toContainText('Chưa cọc');
-  await expect(page.getByRole('group', { name: 'Tóm tắt tuần' })).toContainText('1 đặt phòng');
+  await expect(page.getByText('Trống tối T7')).toHaveCount(0);
+  // YC2.5-NT4: lọc "Chưa cọc" còn 3402, hiện đủ cả tuần; "Bỏ chọn" thì đủ hai căn.
+  const loc = page.getByRole('group', { name: 'Lọc lịch' });
+  await loc.getByRole('button', { name: 'Trạng thái' }).click();
+  await page.getByRole('checkbox', { name: 'Chưa cọc' }).click();
+  await expect(page.locator('.cn2-hang-ma')).toHaveText(['3402']);
+  await expect(page.locator(`[data-o="${c3402}|${t2}"]`)).toBeVisible();
+  await page.getByRole('button', { name: 'Bỏ chọn' }).click();
+  await expect(page.locator('.cn2-hang-ma')).toHaveText(['1509', '3402']);
 
   // YC2.5 bước 23, YC2.5-NT7: chạm ô "–" mở form ghi đặt phòng với căn và ngày đó; quay lại thì về đúng tuần.
   await page.locator(`[data-o="${c3402}|${t2}"]`).click();

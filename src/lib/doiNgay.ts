@@ -9,7 +9,7 @@ export interface LoiXinDoiNgay {
 
 export const CHU_GUI_XIN = 'Gửi sale xin đổi ngày';
 export const CAU_DA_GUI_XIN = 'Đã gửi lời xin đổi ngày, chờ sale trả lời';
-export const CAU_CHI_GUI_NGAY = 'Đơn của sale: đổi ngày phải được sale đồng ý. Lời xin chỉ gửi ngày và tiền phòng mới, phần khác sửa riêng sau.';
+export const CAU_CHI_GUI_NGAY = 'Đơn của sale: đổi ngày phải được sale đồng ý. Lời xin chỉ gửi ngày và tổng tiền mới, phần khác sửa riêng sau.';
 export const CAU_DA_DONG_Y_DOI = 'Đã đồng ý đổi ngày';
 export const CAU_DA_TU_CHOI_DOI = 'Đã từ chối đổi ngày';
 export const CAU_DA_RUT = 'Đã rút lời xin';

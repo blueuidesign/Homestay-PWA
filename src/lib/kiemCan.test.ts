@@ -1,7 +1,7 @@
 // Test unit luật kiểm phía app của form căn (YC3.2 Luật kiểm, bước 16, 17, 20).
 import { describe, expect, it } from 'vitest';
 import { LoiNguoiDung } from '../chung/matKetNoi';
-import { CAU_DU, CHIP_VIEW, cauDauLoi, docSoGiuong, dongTrangThai, kiemFormCan, loiTuTaoCan, oConThieu, oCuaCau } from './kiemCan';
+import { CAU_DU, CHIP_VIEW, cauDauLoi, docSoKhach, dongTrangThai, kiemFormCan, loiTuTaoCan, oConThieu, oCuaCau } from './kiemCan';
 
 describe('YC3.2 · luật kiểm form Thêm căn', () => {
   it('YC3.2-NT1 chưa có mã căn và số phòng ngủ thì "Còn thiếu: mã căn, số phòng ngủ"', () => {
@@ -20,10 +20,10 @@ describe('YC3.2 · luật kiểm form Thêm căn', () => {
     expect(CAU_DU).toBe('Đủ thông tin. Ảnh, giá thêm sau cũng được.');
   });
 
-  it('YC3.2-NT3 bỏ trống số giường thì không bị nhắc và vẫn đủ', () => {
+  it('YC3.2-NT3 bỏ trống số khách thì không bị nhắc và vẫn đủ', () => {
     expect(oConThieu({ maCan: '2105', soPhongNgu: 1 })).toEqual([]);
-    expect(kiemFormCan({ maCan: '2105', soPhongNgu: 1, soGiuong: null })).toEqual({});
-    expect(dongTrangThai({ maCan: '2105', soPhongNgu: 1 }).chu).not.toContain('giường');
+    expect(kiemFormCan({ maCan: '2105', soPhongNgu: 1, nguoiLon: null, treEm: null })).toEqual({});
+    expect(dongTrangThai({ maCan: '2105', soPhongNgu: 1 }).chu).not.toContain('người lớn');
   });
 
   it('YC3.2-NT2 chỉ mã căn "2105" và 1PN thì không có lỗi', () => {
@@ -34,8 +34,10 @@ describe('YC3.2 · luật kiểm form Thêm căn', () => {
     expect(kiemFormCan({ maCan: '  ', soPhongNgu: null })).toEqual({ maCan: 'Mã căn không được trống', soPhongNgu: 'Cần chọn số phòng ngủ' });
     expect(kiemFormCan({ maCan: 'Ă'.repeat(51), soPhongNgu: 5 })).toEqual({ maCan: 'Mã căn dài quá 50 ký tự', soPhongNgu: 'Số phòng ngủ không hợp lệ' });
     expect(kiemFormCan({ maCan: 'Ă'.repeat(50), soPhongNgu: 4 })).toEqual({});
-    expect(kiemFormCan({ maCan: '1', soPhongNgu: 2, soGiuong: 0 }).soGiuong).toBe('Số giường từ 1 đến 50');
-    expect(kiemFormCan({ maCan: '1', soPhongNgu: 2, soGiuong: 50 }).soGiuong).toBeUndefined();
+    expect(kiemFormCan({ maCan: '1', soPhongNgu: 2, nguoiLon: 0, treEm: null }).nguoiLon).toBe('Số người lớn từ 1 đến 50');
+    expect(kiemFormCan({ maCan: '1', soPhongNgu: 2, nguoiLon: null, treEm: 51 }).treEm).toBe('Số trẻ em từ 0 đến 50');
+    expect(kiemFormCan({ maCan: '1', soPhongNgu: 2, treEm: 0 })).toEqual({});
+    expect(kiemFormCan({ maCan: '1', soPhongNgu: 2, nguoiLon: 50, treEm: null }).nguoiLon).toBeUndefined();
     expect(kiemFormCan({ maCan: '1', soPhongNgu: 2, loaiView: 'vinh' }).loaiView).toBe('Loại view không hợp lệ');
     expect(kiemFormCan({ maCan: '1', soPhongNgu: 2, moTa: 'a'.repeat(2001) }).moTa).toBe('Mô tả dài tối đa 2.000 ký tự');
     expect(kiemFormCan({ maCan: '1', soPhongNgu: 2, moTa: 'a'.repeat(2000) }).moTa).toBeUndefined();
@@ -46,7 +48,8 @@ describe('YC3.2 · luật kiểm form Thêm căn', () => {
     expect(oCuaCau('Mã căn dài quá 50 ký tự')).toBe('maCan');
     expect(oCuaCau('Cần chọn số phòng ngủ')).toBe('soPhongNgu');
     expect(oCuaCau('Số phòng ngủ không hợp lệ')).toBe('soPhongNgu');
-    expect(oCuaCau('Số giường từ 1 đến 50')).toBe('soGiuong');
+    expect(oCuaCau('Số người lớn từ 1 đến 50')).toBe('nguoiLon');
+    expect(oCuaCau('Số trẻ em từ 0 đến 50')).toBe('treEm');
     expect(oCuaCau('Không tìm thấy tòa nhà')).toBe('toaNha');
     expect(oCuaCau('Bạn cần đăng nhập để làm việc này.')).toBeNull();
   });
@@ -70,19 +73,19 @@ describe('YC3.4 · phần thêm của form căn', () => {
     expect(CHIP_VIEW.map((c) => c.ma)).toEqual(['bien', 'thanh_pho', 'nui']);
   });
 
-  it('YC3.4 bước 29 số giường: trống là không nhập; 0, 51, chữ thì "Số giường từ 1 đến 50"', () => {
-    expect(docSoGiuong('')).toBeNull();
-    expect(docSoGiuong('  ')).toBeNull();
-    expect(docSoGiuong(' 3 ')).toBe(3);
+  it('YC3.4 bước 29 số khách: trống là không nhập; 0, 51, chữ thì "Số người lớn từ 1 đến 50"', () => {
+    expect(docSoKhach('')).toBeNull();
+    expect(docSoKhach('  ')).toBeNull();
+    expect(docSoKhach(' 3 ')).toBe(3);
     for (const sai of ['0', '51', 'ba', '2.5', '-1']) {
-      expect(kiemFormCan({ maCan: '2105', soPhongNgu: 2, soGiuong: docSoGiuong(sai) }).soGiuong).toBe('Số giường từ 1 đến 50');
+      expect(kiemFormCan({ maCan: '2105', soPhongNgu: 2, nguoiLon: docSoKhach(sai) }).nguoiLon).toBe('Số người lớn từ 1 đến 50');
     }
     for (const dung of ['1', '50', '']) {
-      expect(kiemFormCan({ maCan: '2105', soPhongNgu: 2, soGiuong: docSoGiuong(dung) }).soGiuong).toBeUndefined();
+      expect(kiemFormCan({ maCan: '2105', soPhongNgu: 2, nguoiLon: docSoKhach(dung) }).nguoiLon).toBeUndefined();
     }
   });
 
-  it('YC3.4 số giường không vào dòng "Còn thiếu"', () => {
+  it('YC3.4 số khách không vào dòng "Còn thiếu"', () => {
     expect(dongTrangThai({ maCan: '2105', soPhongNgu: 2 })).toEqual({ du: true, chu: CAU_DU });
   });
 

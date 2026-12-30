@@ -12,7 +12,8 @@
 // S3-04-01, S3-05, S3-09, quay lại về Thông báo (onVeThongBao).
 // YC10.1 (US54): tab Căn là S6, S6-00, S6-08 (S6TabCan). Chạm căn của tôi mở S6-07 thật (qua S6Tam, KhungCanCuaToi), căn chủ nhà
 // mở S3 (hôm nay, 1 đêm), căn tự nhập mở S6-03 tạm, tên chủ nhà mở S6-04 tạm. "Gửi tin nhắn xin lịch cho chủ nhà" mở A6.
-// S6-07 "Gửi cho khách" mở S5 (hôm nay, 1 đêm); "Đặt phòng", "Sửa căn và giá", "Thêm căn", "Thêm căn tự nhập" báo tạm.
+// S6-07 "Gửi cho khách" mở S5 (hôm nay, 1 đêm). US74 (YC10.1 bước 7, 7a, 11): "Thêm căn", "Đặt phòng", "Sửa căn và giá", chạm một
+// đặt phòng sắp tới mở màn của chủ nhà cho căn của chính mình (ViecCanCuaToi), xong thì về S6-07 hay tab Căn.
 // YC10.2 (US55): tên chủ nhà mở S6-04 thật (S604ChiTietChuNha); chạm căn ở S6-04 mở S3 (hôm nay, 1 đêm); bỏ nguồn xong về S6.
 // YC10.3 (US56): "Thêm căn tự nhập" mở S6-02, thêm xong về S6 (tab Căn đọc lại). Căn tự nhập mở S6-03 thật (qua S6Tam,
 // KhungCanTuNhap): "Gửi cho khách" mở S5 (hôm nay, 1 đêm), "Sửa thông tin căn" mở S6-02 điền sẵn (GD23), lưu xong về S6-03,
@@ -58,6 +59,8 @@ import { ManTimPhong } from './S102TimPhong';
 import { S7ThongKe } from './S7ThongKe';
 import { S310DatPhongSale } from './S310DatPhongSale';
 import { S703DanhSach } from './S703DanhSach';
+import { ViecCanCuaToi, type Viec } from './ViecCanCuaToi';
+import type { DichVuCan } from '../lib/dichVuCan';
 import type { DichVuDanhSachSale } from '../lib/dichVuDanhSachSale';
 import type { DichVuDatPhongSale } from '../lib/dichVuDatPhongSale';
 import { Icon, ICON_LICH } from './TabChu';
@@ -103,7 +106,6 @@ export function ThanhTabSale(props: { dangMo: TabSaleTen; onChon: (t: TabSaleTen
 
 /** YC10.1: việc chưa có màn ở phía sale (US sau) báo tạm. */
 export const CAU_SE_CO = 'Sẽ có ở bản sau';
-export const CAU_THEM_CAN_CUA_TOI_SE_CO = 'Thêm căn của tôi sẽ có ở bản sau';
 
 /** YC8.1: các tab của sale, bọc trong KhungGuiKhach để S2, S3 mở S5. */
 export function ManSale(props: Parameters<typeof ManSaleTrong>[0]) {
@@ -116,6 +118,8 @@ function ManSaleTrong(props: {
   dv?: DichVuXinLich;
   /** YC7.1: lịch 7 ngày của sale. */
   dvLich?: DichVuLichSale & { timPhong?: DichVuTimPhong; chiTietCan?: DichVuChiTietCanSale & { yeuCau?: DichVuYeuCau }; guiKhach?: DichVuGuiKhach; mucCong?: DichVuMucCong; mauTin?: DichVuMauTin; tabCan?: DichVuTabCanSale; canTuNhap?: DichVuCanTuNhap; thongKeSale?: DichVuThongKeSale; danhSachSale?: DichVuDanhSachSale; datPhongSale?: DichVuDatPhongSale };
+  /** YC10.1 bước 7, 7a, 11 (QD5): căn, giá, đặt phòng của căn chính sale giữ. Thiếu (chưa nối database) thì báo tạm. */
+  dichVuCan?: DichVuCan | null;
   /** YC11.2: thống kê của sale (S7). Thiếu thì dùng dvLich.thongKeSale; cả hai thiếu thì tab báo chưa tải được. */
   dvThongKe?: DichVuThongKeSale;
   /** YC7.2: tìm phòng. Thiếu thì dùng dvLich.timPhong; cả hai thiếu thì ô tìm không làm gì. */
@@ -161,16 +165,21 @@ function ManSaleTrong(props: {
   const dvTab = props.dvLich?.tabCan;
   const [moChuNha, datMoChuNha] = useState<NhomChuNha | null>(null);
   const [moXinLich, datMoXinLich] = useState(false);
+  const dvCan = props.dichVuCan ?? undefined;
+  const [viecCan, datViecCan] = useState<Viec | null>(null);
+  const moViec = useCallback((v: Viec) => { if (dvCan) datViecCan(v); else hienToast(CAU_SE_CO); }, [dvCan, hienToast]);
   // YC10.1 bước 7, YC10.1-NT5: S6-07 thật cho căn của tôi.
   const veCanCuaToi = useCallback((m: { canId: string; ten: string; onQuayLai: () => void }) => dvTab ? (
     <S607CanCuaToi canId={m.canId} tenTam={m.ten} dv={dvTab} homNay={homNay()} onQuayLai={m.onQuayLai}
-                   onDatPhong={() => hienToast(CAU_SE_CO)} onSuaCan={() => hienToast(CAU_SE_CO)}
+                   dvDatPhong={dvCan?.datPhong} onMoDatPhong={(id) => moViec({ viec: 'xem-dat-phong', canId: m.canId, ten: m.ten, id })}
+                   onDatPhong={(c) => moViec({ viec: 'dat-phong', canId: c.canId, ten: m.ten })}
+                   onSuaCan={(c) => moViec({ viec: 'thong-tin', canId: c.canId, ten: m.ten })}
                    onGuiKhach={(c) => {
                      const nay = homNay();
                      if (moGuiKhach) moGuiKhach({ canIds: [c.canId], tu: nay, den: congNgay(nay, 1) });
                      else hienToast(CAU_SE_CO);
                    }} />
-  ) : null, [dvTab, hienToast, moGuiKhach]);
+  ) : null, [dvTab, dvCan, moViec, hienToast, moGuiKhach]);
   // YC10.3: S6-02 thêm (them) hay sửa (sua, điền sẵn); lanDoc đổi thì S6-03 đọc lại sau khi sửa.
   const dvTuNhap = props.dvLich?.canTuNhap;
   const [moTuNhap, datMoTuNhap] = useState<{ them: true } | { sua: ChiTietCanTuNhap } | null>(null);
@@ -305,6 +314,13 @@ function ManSaleTrong(props: {
                          onXong={() => { datMoTuNhap(null); if (sua) datLanDoc((n) => n + 1); else { datMoCan(null); datTab('can'); } }} />
     );
   }
+  if (viecCan && dvCan) {
+    return (
+      <ViecCanCuaToi viec={viecCan} dv={dvCan} onDoi={datViecCan} onDong={() => datViecCan(null)}
+                     onVeTabCan={() => { datViecCan(null); datMoCan(null); datTab('can'); }}
+                     onVeLich={() => { datViecCan(null); veLich(); }} />
+    );
+  }
   if (moCan && 's6' in moCan) {
     return (
       <KhungCanCuaToi.Provider value={dvTab ? veCanCuaToi : undefined}>
@@ -339,7 +355,8 @@ function ManSaleTrong(props: {
     than = (
       <MoTimPhong.Provider value={dvTim ? mo : undefined}>
         <MoCanSale.Provider value={chamCan}>
-          <ManLich vai="sale" ten={props.ten} dv={props.dv} dvLich={props.dvLich} onDangXuat={props.onDangXuat} onXoay={onXoay} />
+          <ManLich vai="sale" ten={props.ten} dv={props.dv} dvLich={props.dvLich} onDangXuat={props.onDangXuat} onXoay={onXoay}
+                   onThemCan={dvTuNhap ? () => datMoTuNhap({ them: true }) : undefined} />
         </MoCanSale.Provider>
       </MoTimPhong.Provider>
     );
@@ -347,7 +364,7 @@ function ManSaleTrong(props: {
     // YC10.1: căn chủ nhà mở S3 từ hôm nay, 1 đêm (như chạm ở S1 với ngày đầu là hôm nay).
     than = (
       <S6TabCan dv={dvTab} onCham={(h) => chamCan(h, homNay())} onMoChuNha={datMoChuNha}
-                onThemCan={() => hienToast(CAU_THEM_CAN_CUA_TOI_SE_CO)} onThemTuNhap={() => (dvTuNhap ? datMoTuNhap({ them: true }) : hienToast(CAU_THEM_CAN_SE_CO))}
+                onThemCan={() => moViec({ viec: 'them' })} onThemTuNhap={() => (dvTuNhap ? datMoTuNhap({ them: true }) : hienToast(CAU_THEM_CAN_SE_CO))}
                 onXinLich={() => (props.dv ? datMoXinLich(true) : hienToast(CAU_SE_CO))} />
     );
   } else if (tab === 'thong-ke') {

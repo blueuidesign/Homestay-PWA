@@ -12,7 +12,7 @@ test('YC10.2-NT1 YC10.2-NT2 YC10.2-NT3 YC10.2-NT4 YC10.2-NT6 YC10.2-NT7 sale m�
   const hoaId = idCua(taoTaiKhoan('chu_nha', 'Chị Hoa').email);
   const tuanId = idCua(taoTaiKhoan('chu_nha', 'Anh Tuấn').email);
 
-  // Chị Hoa: 1509 (ICON40, 2PN, 3 giường) có giá tháng này 1.800.000đ mỗi đêm; 3402 chưa đặt giá.
+  // Chị Hoa: 1509 (ICON40, 2PN, 3 người lớn) có giá tháng này 1.800.000đ mỗi đêm; 3402 chưa đặt giá.
   const c1509 = taoCanCoAnh(hoaId, '1509', 'ICON40', 2, 3, 'bien');
   sql(`insert into public.can (nguoi_giu, ma_can, so_phong_ngu, loai_view) values ('${hoaId}', '3402', 1, 'bien')`);
   sql(`insert into public.gia_thang (can_id, thang, gia_thuong, gia_cuoi_tuan) values ('${c1509}', '${dauThang(homNay())}', 1800000, 1800000)
@@ -30,7 +30,7 @@ test('YC10.2-NT1 YC10.2-NT2 YC10.2-NT3 YC10.2-NT4 YC10.2-NT6 YC10.2-NT7 sale m�
   // YC10.2-NT1, NT2: S6-04 của Chị Hoa: giá đêm hôm nay của 1509, 3402 không có giá; chủ tắt cọc thì không có dòng đó.
   await page.getByRole('region', { name: 'Chị Hoa' }).getByRole('button', { name: /^Chị Hoa/ }).click();
   const s604 = page.locator('[data-man="S6-04"]');
-  await expect(s604.getByRole('button', { name: /^ICON40 1509/ })).toContainText('2PN · 3 giường · view biển · 1.800.000đ/đêm');
+  await expect(s604.getByRole('button', { name: /^ICON40 1509/ })).toContainText('2PN · 3 người lớn · view biển · 1.800.000đ/đêm');
   await expect(s604.getByRole('button', { name: /^3402/ })).toContainText('1PN · view biển');
   await expect(s604.getByRole('button', { name: /^3402/ })).not.toContainText('đ/đêm');
   await expect(s604.getByRole('link', { name: 'Gọi' })).toBeVisible();

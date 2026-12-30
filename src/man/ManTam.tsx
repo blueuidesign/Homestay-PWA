@@ -28,9 +28,11 @@ export function ManLich(props: {
   dvLich?: DichVuLichSale;
   /** YC7.1 bước 8: S1-05 báo khung tab ẩn thanh tab. */
   onXoay?: (ngang: boolean) => void;
+  /** YC7.1 bước 1: "Thêm căn thủ công" ở A5, A7. Thiếu thì báo tạm. */
+  onThemCan?: () => void;
 }) {
   if (props.vai === 'sale' && props.dv) {
-    return <ManXinLich dv={props.dv} dvLich={props.dvLich} ten={props.ten} onDangXuat={props.onDangXuat} onXoay={props.onXoay} />;
+    return <ManXinLich dv={props.dv} dvLich={props.dvLich} ten={props.ten} onDangXuat={props.onDangXuat} onXoay={props.onXoay} onThemCan={props.onThemCan} />;
   }
   return <LichTam vai={props.vai} onDangXuat={props.onDangXuat} />;
 }
@@ -75,6 +77,7 @@ function useLichSale(dv: DichVuLichSale | undefined, tu: Ngay) {
  */
 function ManXinLich(props: {
   dv: DichVuXinLich; dvLich?: DichVuLichSale; ten?: string | null; onDangXuat: () => void; onXoay?: (ngang: boolean) => void;
+  onThemCan?: () => void;
 }) {
   const { dv } = props;
   const hienToast = useToast();
@@ -137,7 +140,7 @@ function ManXinLich(props: {
   const man = chonManXinLich(so);
   if (man === 'co-nguon' && !props.dvLich) return <LichTam vai="sale" onDangXuat={props.onDangXuat} />;
   const moXin = () => datMoA6(true);
-  const themCan = () => hienToast(CAU_THEM_CAN_SE_CO);
+  const themCan = () => (props.onThemCan ? props.onThemCan() : hienToast(CAU_THEM_CAN_SE_CO)); // YC7.1 bước 1: mở S6-02 (YC10.3)
   // Có kết nối mà chưa có căn nào (chủ nhà chưa có căn): vẫn là màn chưa có căn (YC7.1 bước 1).
   if (man === 'A5' || (man === 'co-nguon' && so.ma === null)) return <A5ChuaCoNguon onXinLich={moXin} onThemCan={themCan} chan={chan} />;
   return <A7ChoChuNha so={so} vuaGui={vuaGui} onGuiLink={moXin} onThemCan={themCan} chan={chan} />;

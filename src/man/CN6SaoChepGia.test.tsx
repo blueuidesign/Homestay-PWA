@@ -31,6 +31,7 @@ async function moCN607(dv: DichVuGia) {
 describe('CN6-07 Sao chép giá (YC4.5)', () => {
   it('YC4.5 bước 1 đến 3: "Từ căn" Phòng 3402 và tóm tắt, ba phần sao chép, danh sách căn khác', async () => {
     await moCN607(dichVu());
+    expect(screen.getByText('Tháng 6 – 12 năm 2026')).toBeInTheDocument(); // YC4.5-NT9
     expect(screen.getByText(/Giá 7 tháng · 0 ngày lễ · 1 dịp đặc biệt/)).toBeInTheDocument();
     for (const p of ['Giá theo tháng', 'Giá ngày lễ', 'Dịp đặc biệt']) expect(screen.getByRole('checkbox', { name: p })).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'Phòng 1509' })).toBeInTheDocument();
@@ -40,7 +41,7 @@ describe('CN6-07 Sao chép giá (YC4.5)', () => {
 
   it('YC4.5-NT1 chưa chọn căn đích thì nút ghi "Chọn căn để sao chép" và không bấm được', async () => {
     await moCN607(dichVu());
-    expect(screen.getByText(/Giá đang có của căn được chọn sẽ được thay bằng giá của Phòng 3402/)).toBeInTheDocument();
+    expect(screen.getByText(/Giá đang có của căn được chọn trong năm 2026 sẽ được thay bằng giá của Phòng 3402/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Chọn căn để sao chép' })).toBeDisabled();
   });
 

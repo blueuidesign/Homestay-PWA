@@ -20,7 +20,7 @@ test('YC8.1-NT1 YC8.1-NT2 YC8.1-NT3 YC8.1-NT13 Sale Hùng chọn 2 căn ở S2, 
   const nhan = cong(homNay(), 3);
   const tra = cong(nhan, 2);
 
-  // 1509 (ICON40, 2PN, 3 giường, view biển, một ảnh) và 3402 của Chị Hoa: 1.100.000đ mỗi đêm; Hùng cộng mặc định +400k.
+  // 1509 (ICON40, 2PN, 3 người lớn, view biển, một ảnh) và 3402 của Chị Hoa: 1.100.000đ mỗi đêm; Hùng cộng mặc định +400k.
   const c1509 = taoCanCoAnh(hoaId, '1509', 'ICON40', 2, 3, 'bien');
   const c3402 = sql(`insert into public.can (nguoi_giu, ma_can, so_phong_ngu) values ('${hoaId}', '3402', 1) returning id`).split('\n')[0]!;
   for (const id of [c1509, c3402]) {
@@ -59,7 +59,7 @@ test('YC8.1-NT1 YC8.1-NT2 YC8.1-NT3 YC8.1-NT13 Sale Hùng chọn 2 căn ở S2, 
   await expect(khoi).toHaveCount(2);
   const k1509 = s5.getByRole('region', { name: 'ICON40 1509 · 2PN' });
   await expect(k1509.getByText('1 ảnh', { exact: true })).toBeVisible();
-  const chu1509 = `ICON40 1509 · 2PN · 3 giường, view biển\n${dm(nhan)} → ${dm(tra)} (2 đêm): 3.000.000đ`;
+  const chu1509 = `ICON40 1509 · 2PN · 3 người lớn, view biển\n${dm(nhan)} → ${dm(tra)} (2 đêm): 3.000.000đ`;
   await expect(k1509.getByTestId('chu-can')).toHaveText(chu1509);
   await expect(s5).not.toContainText('2.200.000đ');
 

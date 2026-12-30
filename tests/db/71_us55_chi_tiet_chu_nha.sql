@@ -3,7 +3,7 @@
 --   fn_chi_tiet_chu_nha(p_ket_noi_id uuid, p_ngay date default null) returns jsonb. Chỉ kết nối của người gọi với vai sale.
 --     Đang kết nối, chủ còn tài khoản: {trang_thai: 'da_ket_noi', ket_noi_id, chu_id, ten_chu, so_dien_thoai (null khi chủ
 --       chưa cho), ket_noi_tu (ngày, giờ Việt Nam), cap_nhat_luc (lần đổi lịch, giá gần nhất của các căn chia sẻ cho người gọi),
---       xem_coc, can: [{can_id, ma_can, ten_toa, so_phong_ngu, so_giuong, loai_view, gia_dem}] (gia_dem: giá chủ đêm p_ngay,
+--       xem_coc, can: [{can_id, ma_can, ten_toa, so_phong_ngu, nguoi_lon, loai_view, gia_dem}] (gia_dem: giá chủ đêm p_ngay,
 --       mặc định hôm nay; null khi chưa đặt giá), so_dat_phong, tien_chenh (QT3.1: đặt phòng chưa hủy của người gọi ở căn chủ đó)}.
 --     Chủ đã ngừng cho xem, hay đã xóa tài khoản: {trang_thai: 'khong_con_quyen', ly_do: 'chu_ngung' | 'chu_xoa_tai_khoan',
 --       ket_noi_id, chu_id, ten_chu}: không căn, giá, số điện thoại (YC10-H6).
@@ -139,7 +139,7 @@ select t.bang(t.gt($$select nhom || '|' || ten_chu || '|' || chu_ngung || '|' ||
                      from public.fn_tab_can_sale() where chu_id = t.id('hoa')$$),
               'nguon|Chị Hoa|true|false|' || t.kn('hoa', 'hung'),
               'YC10.2-NT6 dòng Chị Hoa mang cờ "đã ngừng cho bạn xem lịch"');
-select t.ok(t.gt($$select bool_and(can_id is null and ma_can is null and ten_toa is null and so_phong_ngu is null and so_giuong is null
+select t.ok(t.gt($$select bool_and(can_id is null and ma_can is null and ten_toa is null and so_phong_ngu is null and nguoi_lon is null
                                    and loai_view is null and khach_den is null and cap_nhat_luc is null)
                    from public.fn_tab_can_sale() where chu_id = t.id('hoa')$$) = 'true',
             'YC10.2-NT6 PQ3.SALE dòng Chị Hoa không căn, không giá, không lần cập nhật');

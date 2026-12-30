@@ -7,7 +7,7 @@ import { cauBaoLoi, DaiMatKetNoi } from '../chung/matKetNoi';
 import { useToast } from '../chung/Toast';
 import { tenCan } from '../lib/can';
 import type { DichVuGia, PhanSaoChep } from '../lib/dichVuGia';
-import { chuNutSaoChep, dongGiuLai, tomTatGiaNguon, type DipGia, type GiaThang } from '../lib/gia';
+import { chuNutSaoChep, chuThangChep, dongGiuLai, tomTatGiaNguon, type DipGia, type GiaThang } from '../lib/gia';
 import { Icon } from './TabChu';
 
 const ICON_QUAY_LAI = <path d="m15 18-6-6 6-6" />;
@@ -67,7 +67,8 @@ export function CN6SaoChepGia(props: {
         <section className="cn6-the" aria-label="Từ căn">
           <h2 className="cn6-nhan">Từ căn</h2>
           <p className="cn6-dip-dong">{props.tieuDe}</p>
-          <span className="cn6-meo-nho">{tomTatGiaNguon(props.thang, props.dip)} · năm {props.nam}</span>
+          <p className="cn6-chep-thang">Đang chép giá: <strong>{chuThangChep(props.thang, props.nam)}</strong></p>
+          <span className="cn6-meo-nho">{tomTatGiaNguon(props.thang, props.dip)}. Chỉ chép giá của năm {props.nam}.</span>
         </section>
         <section className="cn6-the" aria-label="Sao chép gì">
           <h2 className="cn6-nhan">Sao chép gì</h2>
@@ -91,7 +92,7 @@ export function CN6SaoChepGia(props: {
               </button>
             );
           })}
-          <p className="cn6-canh-bao">⚠️ Giá đang có của căn được chọn sẽ được thay bằng giá của {props.tieuDe}.</p>
+          <p className="cn6-canh-bao">⚠️ Giá đang có của căn được chọn trong năm {props.nam} sẽ được thay bằng giá của {props.tieuDe}.</p>
         </section>
       </div>
       <div className="cn6-day">

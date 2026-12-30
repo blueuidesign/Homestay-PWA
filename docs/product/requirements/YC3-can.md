@@ -3,7 +3,7 @@ id: YC3
 tieu_de: Căn
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 6
+rev: 7
 ban: 1
 ---
 # YC3 · Căn
@@ -18,7 +18,7 @@ Vì sao quan trọng: chủ nhà nhiều người lớn tuổi, bỏ cuộc nế
 
 Hôm nay là 07/10/2026. Chị Hoa vừa chọn vai chủ nhà (YC1). Tab Lịch hiện "Chưa có căn nào" với nút "Thêm căn đầu tiên".
 
-Chị bấm nút đó. Form "Thêm căn" mở ra. Chị gõ mã căn "1509", chạm chip "2PN": dòng dưới cùng đổi thành "Đủ thông tin. Ảnh, giá thêm sau cũng được." Chị bấm "Thêm ảnh", chọn 6 ảnh trong máy. Ảnh tải lên từng cái, ảnh đầu tiên có nhãn "Ảnh đại diện". Chị mở "Thêm tòa nhà, mô tả gửi khách, view...", chạm chip tòa "ICON40", chip view "Biển", gõ số giường 3. Chị bấm "Thêm căn". App về tab Căn, toast "Đã thêm phòng 1509" hiện đầu màn, thẻ 1509 ghi "2PN · 3 giường · view biển · ICON40" và nhãn "Mới thêm".
+Chị bấm nút đó. Form "Thêm căn" mở ra. Chị gõ mã căn "1509", chạm chip "2PN": dòng dưới cùng đổi thành "Đủ thông tin. Ảnh, giá thêm sau cũng được." Chị bấm "Thêm ảnh", chọn 6 ảnh trong máy. Ảnh tải lên từng cái, ảnh đầu tiên có nhãn "Ảnh đại diện". Chị mở "Thêm tòa nhà, mô tả gửi khách, view...", chạm chip tòa "ICON40", chip view "Biển", gõ số khách tối đa 3. Chị bấm "Thêm căn". App về tab Căn, toast "Đã thêm phòng 1509" hiện đầu màn, thẻ 1509 ghi "2PN · 3 người lớn · view biển · ICON40" và nhãn "Mới thêm".
 
 Nếu Chị Hoa gõ mã "1509" lần nữa cho căn thứ hai, form báo "Đã có căn 1509. Kiểm tra lại mã căn." ngay dưới ô mã căn và không thêm căn. Anh Tuấn (chủ nhà khác) vẫn thêm được căn mã 1509 của anh.
 
@@ -39,7 +39,7 @@ Không thuộc YC này (dễ tưởng là có):
 
 | Tên | Quy tắc | Ví dụ |
 |---|---|---|
-| Căn tối thiểu | Một căn chỉ cần mã căn và số phòng ngủ. Ảnh, giá, tòa nhà, loại view, số giường, mô tả thêm sau cũng được. Nhà mặt đất đặt mã tự do | "Greenbay", "1509" |
+| Căn tối thiểu | Một căn chỉ cần mã căn và số phòng ngủ. Ảnh, giá, tòa nhà, loại view, số khách tối đa, mô tả thêm sau cũng được. Nhà mặt đất đặt mã tự do | "Greenbay", "1509" |
 | Mã căn không trùng | Một người giữ không có hai căn chưa xóa cùng mã (bỏ khoảng trắng đầu cuối, không phân biệt hoa thường). Hai người giữ khác nhau trùng mã được. Mã của căn đã xóa dùng lại được | "Đã có căn 1509" |
 | Ảnh căn | Tối đa 12 ảnh. Ảnh đầu tiên là ảnh đại diện. Nên có ít nhất 6 ảnh vì sale cần. Còn ảnh đang tải hay tải lỗi thì chưa lưu căn được | 12 ảnh, 6 ảnh |
 | Xóa căn là ẩn căn | Xóa chỉ ẩn căn khỏi mọi màn; đặt phòng, tiền, thống kê còn nguyên. Không xóa được khi còn đặt phòng chưa hủy có ngày trả sau hôm nay hoặc còn yêu cầu đang chờ. Sale không còn thấy căn. Bản đầu không hiện lại được | Không |
@@ -88,20 +88,22 @@ Chủ nhà vừa đồng ý cho một sale xem lịch ở A8 mà chưa có căn:
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
 | 9 | Mở tab Căn | CN5: tiêu đề "Căn của tôi", số căn ("2 căn"), nút "Thêm căn", mỗi căn một thẻ, căn mới thêm trước | Đọc căn của mình, loại có lịch, chưa ẩn,; ảnh đại diện là ảnh thứ tự 1; tên tòa |
-| 10 | Xem một thẻ | Ảnh đại diện và số ảnh, "Phòng 1509", dòng "2PN · 3 giường · view biển · ICON40" (phần nào chưa nhập thì bỏ), tình trạng hôm nay: "Có khách đến 12/10" hoặc "Trống hôm nay ✓" | Đặt phòng chưa hủy của căn có đêm hôm nay, |
+| 10 | Xem một thẻ | Ảnh đại diện và số ảnh, "Phòng 1509", `[r7 · sửa]` giá tuần này ngay dưới tên (YC4.1), rồi dòng "2PN · 3 người lớn · view biển · ICON40" (phần nào chưa nhập thì bỏ), tình trạng hôm nay: "Có khách đến 12/10" hoặc "Trống hôm nay ✓" | Đặt phòng chưa hủy của căn có đêm hôm nay |
 | 11 | Căn có ít hơn 6 ảnh | Thẻ có gợi ý "Nên thêm ảnh: sale cần ít nhất 6 ảnh". Không có ảnh thì chỗ ảnh ghi "Chưa có ảnh" | Không |
 | 12 | Căn tạo trong 24 giờ qua | Nhãn "Mới thêm" (giả định GD14) | Lúc tạo căn |
 | 13 | Chạm ảnh hay thẻ căn | Mở CN5-02 của căn đó | Không |
-| 14 | Bấm "Thêm căn" | Mở CN5-A1 | Không |
+| 14 | Bấm "Thêm căn" | Mở CN5-A1. `[r7 · sửa]` Có hai nút: ở đầu màn cạnh tiêu đề và ở cuối danh sách, để nhiều căn khỏi phải kéo xuống cuối (Tùng, 30/12/2026) | Không |
 
-Phòng ngủ và số giường ghi theo `docs/product/glossary.md` (mục Phòng ngủ và số giường): "2PN · 3 giường", chưa nhập số giường thì "2PN", Studio thì "Studio". Không bao giờ ghi "x khách", "x người lớn", "y trẻ em".
+`[r7 · sửa]` Phòng ngủ và số khách tối đa ghi theo `docs/product/glossary.md` (mục Phòng ngủ và số khách tối đa): "2PN · 3 người lớn", có trẻ em thì "2PN · 4 người lớn, 2 trẻ em", chưa nhập thì "2PN", Studio thì "Studio". Không ghi gộp "x khách".
 
 Tiêu chí:
 - **YC3.1-NT1** Khi chủ nhà chưa có căn mở tab Lịch, thì thấy A4 với nút "Thêm căn đầu tiên"; bấm nút thì mở form Thêm căn. · unit
 - **YC3.1-NT2** Khi Chị Hoa có 2 căn, thì tab Căn ghi "2 căn" và có đúng 2 thẻ; căn của Anh Tuấn không có ở đó. · unit (hiển thị), database (RLS)
-- **YC3.1-NT3** Khi 1509 có 3 giường, thì thẻ ghi "2PN · 3 giường"; khi một căn 2PN chưa nhập số giường, thì thẻ ghi "2PN" và không có chữ "giường". · unit
-- **YC3.1-NT4** Khi chủ nhà xem bất kỳ thẻ căn nào, thì thẻ không có "x khách", "x người lớn" hay "y trẻ em". · unit
+- `[r7 · sửa]` **YC3.1-NT3** Khi 1509 có số người lớn 3, thì thẻ ghi "2PN · 3 người lớn"; khi một căn 2PN chưa nhập số khách tối đa, thì thẻ ghi "2PN". · unit
+- `[r7 · sửa]` **YC3.1-NT4** Khi căn có 4 người lớn và 2 trẻ em, thì thẻ ghi "4 người lớn, 2 trẻ em"; trẻ em 0 hay chưa nhập thì bỏ phần đó; không thẻ nào ghi gộp "x khách". · unit
 - **YC3.1-NT5** Khi căn có 5 ảnh, thì thẻ có gợi ý "Nên thêm ảnh: sale cần ít nhất 6 ảnh"; có 6 ảnh thì không có gợi ý. · unit
+- `[r7 · thêm]` **YC3.1-NT6** Khi chủ nhà mở tab Căn, thì có nút "Thêm căn" ở đầu màn và ở cuối danh sách; nút nào cũng mở form Thêm căn. · unit
+- `[r7 · thêm]` **YC3.1-NT7** Khi căn đã có giá, thì trên thẻ dòng giá nằm ngay dưới tên căn, trên dòng thông tin. · unit
 
 ## YC3.2 · Thêm căn
 
@@ -127,7 +129,8 @@ Luật kiểm (dùng cả ở YC3.4 và YC3.5). Database là chỗ chặn thật
 |---|---|---|---|
 | Mã căn | có | Bỏ khoảng trắng đầu cuối, 1 đến 50 ký tự. Không trùng căn chưa xóa của cùng người giữ (không phân biệt hoa thường). Khác người giữ thì trùng được | "Mã căn không được trống" · "Mã căn dài quá 50 ký tự" · "Đã có căn <mã>. Kiểm tra lại mã căn." |
 | Số phòng ngủ | có | 0 (Studio) đến 4 (4PN+) | "Cần chọn số phòng ngủ" · "Số phòng ngủ không hợp lệ" |
-| Số giường | không | Số nguyên 1 đến 50; trống là chưa nhập | "Số giường từ 1 đến 50" |
+| Số người lớn tối đa | không | `[r7 · sửa]` Số nguyên 1 đến 50; trống là chưa nhập | "Số người lớn từ 1 đến 50" |
+| Số trẻ em tối đa | không | `[r7 · thêm]` Số nguyên 0 đến 50; trống là chưa nhập | "Số trẻ em từ 0 đến 50" |
 | Loại view | không | Biển, Thành phố, Núi | "Loại view không hợp lệ" |
 | Tòa nhà | không | Tòa có trong danh sách | "Không tìm thấy tòa nhà" |
 | Mô tả gửi khách | không | Tối đa 2.000 ký tự | "Mô tả dài tối đa 2.000 ký tự" |
@@ -136,12 +139,12 @@ Luật kiểm (dùng cả ở YC3.4 và YC3.5). Database là chỗ chặn thật
 Tiêu chí:
 - **YC3.2-NT1** Khi chưa có mã căn hoặc chưa chọn số phòng ngủ, thì nút "Thêm căn" không bấm được và có dòng "Còn thiếu: …" nêu đúng ô còn thiếu. · unit
 - **YC3.2-NT2** Khi chủ nhà chỉ nhập mã căn "2105" và chọn "1PN", không mở phần thêm, không có ảnh, thì thêm căn được. · unit, database
-- **YC3.2-NT3** Khi chủ nhà bỏ trống ô "Số giường", thì dòng "Còn thiếu" không nhắc số giường và vẫn thêm được căn. · unit
+- `[r7 · sửa]` **YC3.2-NT3** Khi chủ nhà bỏ trống hai ô "Số khách tối đa", thì dòng "Còn thiếu" không nhắc hai ô đó và vẫn thêm được căn. · unit
 - **YC3.2-NT4** Khi Chị Hoa thêm căn mã "1509" (hoặc " 1509 ", hoặc "1509" viết khác hoa thường) trong khi đã có căn 1509 chưa xóa, thì database từ chối với câu "Đã có căn 1509. Kiểm tra lại mã căn.", câu này hiện dưới ô mã căn, và không có căn mới. · database, unit
 - **YC3.2-NT5** Khi Anh Tuấn thêm căn mã "1509", thì thêm được dù Chị Hoa đã có căn 1509. · database
 - **YC3.2-NT6** Khi thêm căn 2105 xong, thì thấy toast "Đã thêm phòng 2105" và thẻ 2105 đứng đầu tab Căn với nhãn "Mới thêm". · E2E
 - **YC3.2-NT7** Khi Anh Tuấn đọc bảng căn, thì không thấy căn nào của Chị Hoa; khi người chưa đăng nhập gửi lệnh tạo căn, thì bị từ chối. · database
-- **YC3.2-NT8** Khi lệnh tạo căn có số phòng ngủ 5, số giường 0, loại view "vinh" hay mô tả dài 2.001 ký tự, thì database từ chối với câu tiếng Việt nêu đúng ô sai (mục Luật kiểm), không phải lỗi chung. · database
+- **YC3.2-NT8** Khi lệnh tạo căn có số phòng ngủ 5, số người lớn 0, loại view "vinh" hay mô tả dài 2.001 ký tự, thì database từ chối với câu tiếng Việt nêu đúng ô sai (mục Luật kiểm), không phải lỗi chung. · database
 - `[r2 · thêm]` **YC3.2-NT9** Khi lệnh tạo căn 2105 được gửi hai lần với cùng mã lần gửi, thì database trả cùng một căn và chỉ có một căn 2105. · database
 
 ## YC3.3 · Ảnh căn
@@ -177,26 +180,30 @@ Tiêu chí:
 - **YC3.3-NT5** Khi Anh Tuấn gửi lệnh gắn một ảnh tạm của Chị Hoa vào căn của mình, hoặc tải file vào thư mục của Chị Hoa trong kho ảnh, thì bị từ chối. · database
 - **YC3.3-NT6** Khi người dùng chọn một file 20 MB hay một file PDF, thì ô đó báo "Ảnh phải là JPEG, PNG hoặc HEIC, tối đa 15 MB" và không tải lên; lệnh tải file 20 MB thẳng vào kho ảnh cũng bị từ chối. · unit, database
 
-## YC3.4 · Tòa nhà, loại view, số giường, mô tả
+## YC3.4 · Tòa nhà, loại view, số khách tối đa, mô tả
 
 Bản 1 · rủi ro: thấp · Màn: CN5-A1 (phần mở rộng), CN5-A1b
 
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
-| 29 | Bấm "Thêm tòa nhà, mô tả gửi khách, view..." | Mở phần thêm (CN5-A1, phần mở rộng): hàng chip "Tòa nhà" (tòa mình đã dùng trước, rồi tòa có sẵn, tối đa 6 chip, chip cuối "+ Tòa khác"), hàng chip "Loại view" ("Biển", "Thành phố", "Núi"), ô số "Số giường" (không bắt buộc), ô "Mô tả gửi khách" (dòng gợi ý "Sale dùng đoạn này khi gửi thông tin căn cho khách."), nút "Thu gọn" | Đọc danh sách tòa |
-| 30 | Chạm "+ Tòa khác" | CN5-A1b: ô "Tên tòa nhà", danh sách tòa (tên và khu vực), ghi chú "Chọn tòa có sẵn để sale lọc đúng tòa. Không thấy thì thêm tòa mới." | Không |
+| 29 | Bấm "Thêm tòa nhà, mô tả gửi khách, view..." | `[r7 · sửa]` Mở phần thêm (CN5-A1, phần mở rộng): ô "Tòa nhà" dạng danh sách xổ xuống, hàng chip "Loại view" ("Biển", "Thành phố", "Núi"), mục "Số khách tối đa" gồm hai ô "Người lớn" và "Trẻ em" (không bắt buộc), ô "Mô tả gửi khách" (dòng gợi ý "Sale dùng đoạn này khi gửi thông tin căn cho khách."), nút "Thu gọn" (Tùng, 30/12/2026: "thêm các tòa chung cư ở Hạ Long vào dropdown cho người dùng chọn, người dùng có thể thêm mới") | Đọc danh sách tòa |
+| 30 | Chạm ô "Tòa nhà" | `[r7 · sửa]` CN5-A1b xổ ngay dưới ô: ô gõ "Tìm hoặc gõ tên tòa mới", danh sách tòa (tên và khu vực; tòa mình đã dùng đứng trước), đang có tòa thì có dòng "Bỏ chọn tòa nhà" | Không |
 | 31 | Gõ chữ vào ô tên tòa | Danh sách chỉ còn tòa có tên chứa chữ đã gõ (không phân biệt hoa thường, dấu). Dòng cuối "+ Thêm tòa mới "<chữ đã gõ>"" | Lọc trên danh sách đã đọc |
 | 32 | Chọn một tòa | Tòa đó gắn vào căn (lưu cùng căn) | Không |
 | 33 | Chạm "+ Thêm tòa mới …" | Tòa mới được chọn cho căn | Lệnh thêm tòa: thêm tòa vào danh sách chung, không cần duyệt. Tên trùng một tòa đã có (không phân biệt hoa thường) thì trả tòa đã có (giả định GD21) |
 | 34 | Bấm "Thu gọn" | Ẩn phần thêm, giữ giá trị đã nhập | Không |
 
-Phần này không bắt buộc. Số giường không vào dòng "Còn thiếu". `[r3 · sửa]` Chọn một loại view cho một căn; chạm chip đang chọn thì bỏ chọn (trả lời YC3-H7). Tòa Home247 đặt sẵn có khu vực; tòa người dùng thêm không có khu vực, danh sách chỉ hiện tên (trả lời YC3-H5). Cả hai: Claude tự quyết, QD25.
+Phần này không bắt buộc, không vào dòng "Còn thiếu". `[r3 · sửa]` Chọn một loại view cho một căn; chạm chip đang chọn thì bỏ chọn (trả lời YC3-H7). Tòa Home247 đặt sẵn có khu vực; tòa người dùng thêm không có khu vực, danh sách chỉ hiện tên (trả lời YC3-H5). Cả hai: Claude tự quyết, QD25.
+
+`[r7 · thêm]` Danh sách tòa Home247 đặt sẵn nạp bằng `supabase/nap/toa-nha-ha-long.sql` (17 tòa, Claude tìm trên mạng và theo lời trong họp, chờ Tùng soát); thêm, sửa, gộp tòa ở trang quản trị (YC13).
 
 Tiêu chí:
 - **YC3.4-NT1** Khi chủ nhà gõ "green" vào ô tên tòa ở CN5-A1b, thì danh sách chỉ còn "Green Bay" và có dòng "+ Thêm tòa mới "green"". · unit
 - **YC3.4-NT2** Khi chủ nhà mở hàng chip "Loại view", thì thấy đúng "Biển", "Thành phố", "Núi" và không có "Vịnh". · unit
 - **YC3.4-NT3** Khi Chị Hoa thêm tòa mới "Bim Hạ Long", thì Anh Tuấn mở CN5-A1b thấy "Bim Hạ Long" trong danh sách. · database
 - **YC3.4-NT4** Khi một người thêm tòa mới tên "icon40" trong khi đã có "ICON40", thì không có tòa thứ hai và căn gắn với "ICON40" (giả định GD21). · database
+- `[r7 · thêm]` **YC3.4-NT5** Khi lệnh ghi căn có số người lớn 0 hay 51, hoặc số trẻ em -1 hay 51, thì database từ chối với câu nêu đúng ô; người lớn 4, trẻ em 0 thì lưu được. · database
+- `[r7 · thêm]` **YC3.4-NT6** Khi chủ nhà chạm ô "Tòa nhà", thì thấy danh sách tòa xổ xuống, chọn được một tòa có sẵn hoặc gõ tên mới; "Bỏ chọn tòa nhà" thì căn không có tòa. · unit
 
 ## YC3.5 · Sửa căn
 
@@ -204,10 +211,10 @@ Bản 1 · rủi ro: cao · Màn: CN5-02
 
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
-| 35 | Chạm một thẻ ở CN5 | CN5-02, tiêu đề "Sửa phòng 1509", hai tab "Thông tin" và "Giá" (tab Giá: YC4). Tab Thông tin điền sẵn mọi ô của căn: mã căn, số phòng ngủ, ảnh theo thứ tự, tòa, loại view, số giường, mô tả | Đọc căn và ảnh |
+| 35 | Chạm một thẻ ở CN5 | CN5-02, tiêu đề "Sửa phòng 1509", hai tab "Thông tin" và "Giá" (tab Giá: YC4). Tab Thông tin điền sẵn mọi ô của căn: mã căn, số phòng ngủ, ảnh theo thứ tự, tòa, loại view, số khách tối đa, mô tả | Đọc căn và ảnh |
 | 36 | Bấm "Đổi thứ tự" ở mục ảnh | Mỗi ảnh có nút đưa lên trước, ra sau. Ảnh số 1 là ảnh đại diện | Không |
 | 37 | Thêm, bỏ ảnh | Như mục Ảnh căn | Như mục Ảnh căn |
-| 38 | Sửa các ô khác | Như form thêm. Xóa trống ô số giường là bỏ số giường | Không |
+| 38 | Sửa các ô khác | Như form thêm. Xóa trống ô người lớn hay trẻ em là bỏ số đó | Không |
 | 39 | Bấm "Lưu thay đổi" | Nút đang lưu. Lưu được thì về CN5, toast "Đã lưu phòng 1509" | Lệnh sửa căn: chỉ người giữ căn, căn chưa ẩn; chỉ ghi ô có gửi; danh sách ảnh gửi lên là danh sách ảnh mới đầy đủ theo thứ tự; mã trùng căn chưa ẩn khác của mình thì từ chối |
 | 40 | (database từ chối) | Ở lại, giữ dữ liệu, câu lỗi dưới ô sai như bước 20 | Trả lỗi P0001 kèm câu |
 | 41 | Bấm quay lại khi đã sửa mà chưa lưu | Hỏi "Bỏ thay đổi chưa lưu?" với hai nút "Bỏ thay đổi" và "Ở lại" | Không |
@@ -215,10 +222,10 @@ Bản 1 · rủi ro: cao · Màn: CN5-02
 [r4 · sửa] Bỏ một ảnh ở CN5-02 không hỏi lại (YC3-H4, Claude tự chốt): ảnh chỉ thật sự bị bỏ khi bấm "Lưu thay đổi"; bấm quay lại và chọn "Bỏ thay đổi" thì ảnh còn nguyên.
 
 Tiêu chí:
-- **YC3.5-NT1** Khi chủ nhà mở sửa căn 1509, thì các ô hiện đúng mã căn, số phòng ngủ, ảnh theo thứ tự, tòa, loại view, số giường, mô tả hiện có. · unit
+- **YC3.5-NT1** Khi chủ nhà mở sửa căn 1509, thì các ô hiện đúng mã căn, số phòng ngủ, ảnh theo thứ tự, tòa, loại view, số khách tối đa, mô tả hiện có. · unit
 - **YC3.5-NT2** Khi chủ nhà đưa ảnh thứ 2 lên đầu và lưu, thì ảnh đó thành ảnh đại diện. · database, unit
 - **YC3.5-NT3** Khi Chị Hoa đổi mã 3402 thành "1509", thì database từ chối với câu "Đã có căn 1509. Kiểm tra lại mã căn." và 3402 không đổi. · database
-- **YC3.5-NT4** Khi chủ nhà sửa số giường 1509 từ 3 thành 2 rồi lưu, thì thẻ ghi "2PN · 2 giường"; xóa trống ô rồi lưu, thì thẻ ghi "2PN". · unit, database
+- `[r7 · sửa]` **YC3.5-NT4** Khi chủ nhà sửa số người lớn của 1509 từ 3 thành 2 rồi lưu, thì thẻ ghi "2PN · 2 người lớn"; xóa trống ô rồi lưu, thì thẻ ghi "2PN". · unit, database
 - **YC3.5-NT5** Khi Sale Hùng (được chia sẻ 1509) hoặc Anh Tuấn gửi lệnh sửa căn 1509, thì database từ chối và 1509 không đổi. · database
 
 ## YC3.6 · Xóa căn
@@ -272,3 +279,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r4 | 2026-11-19 | Claude | US18 chuẩn bị | Bỏ ảnh ở CN5-02 không hỏi lại, trả lời YC3-H4 (Claude tự chốt, QD25); không đổi nghĩa so với cách tạm | YC3.5 |
 | r5 | 2026-11-19 | Claude | US19 chuẩn bị | Nút "Xóa phòng" ở CN5-02, xóa xong về CN5 (YC3-H3); hỏi lại một lần (YC3-H8); Claude tự chốt, QD25 | YC3.6 |
 | r6 | 2026-11-20 | Claude (QD25) | main | Mẫu số công suất của căn đã xóa theo YC11-H7 | YC3.6 |
+| r7 | 2026-12-30 | Tùng | US70 | Số khách tối đa (người lớn, trẻ em) thay số giường; ô tòa nhà xổ xuống; hai nút Thêm căn; giá dưới tên trên thẻ (ghi chú kanban họp 30/12: "Sửa theo mô tả mới nhất") | YC3.1, YC3.2, YC3.4, YC3.5 |

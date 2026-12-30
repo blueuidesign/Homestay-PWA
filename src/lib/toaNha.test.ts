@@ -1,6 +1,6 @@
-// Test unit lọc tòa không dấu, xếp chip tòa (YC3.4 bước 29, 31, YC3.4-NT1).
+// Test unit lọc tòa không dấu, xếp danh sách tòa (YC3.4 bước 29, 31, YC3.4-NT1).
 import { describe, expect, it } from 'vitest';
-import { boDau, dongThemToaMoi, locToa, xepChipToa, type ToaNha } from './toaNha';
+import { boDau, dongThemToaMoi, locToa, xepToa, type ToaNha } from './toaNha';
 
 // DLM: 5 tòa Home247 đặt sẵn; Green Bay có khu vực Bãi Cháy (supabase/seed/dlm.sql).
 const DLM: ToaNha[] = [
@@ -28,10 +28,10 @@ describe('YC3.4 bước 31 · lọc tòa', () => {
     expect(boDau('Đồi Đá')).toBe('doi da');
   });
 
-  it('YC3.4 bước 30 chưa gõ thì hiện cả danh sách, không có dòng thêm tòa mới', () => {
+  it('YC3.4 bước 30 chưa gõ thì hiện cả danh sách, dòng cuối là "+ Thêm tòa mới"', () => {
     expect(locToa(DLM, '')).toEqual(DLM);
     expect(locToa(DLM, '   ')).toEqual(DLM);
-    expect(dongThemToaMoi('  ')).toBeNull();
+    expect(dongThemToaMoi('  ')).toBe('+ Thêm tòa mới');
   });
 
   it('YC3.4 bước 31 dòng thêm tòa mới bỏ khoảng trắng đầu cuối; không khớp tòa nào thì danh sách trống', () => {
@@ -40,23 +40,11 @@ describe('YC3.4 bước 31 · lọc tòa', () => {
   });
 });
 
-describe('YC3.4 bước 29 · chip tòa', () => {
-  it('YC3.4 bước 29 chưa dùng tòa nào thì 5 tòa Home247 đặt sẵn theo thứ tự danh sách', () => {
-    expect(ten(xepChipToa([...DLM, { id: 't6', ten: 'Vinhomes', khuVuc: null, home247: true }], []))).toEqual(
-      ['ICON40', 'Sapphire', 'À La Carte', 'Green Bay', 'Mường Thanh']);
-  });
-
-  it('YC3.4 bước 29 tòa mình đã dùng đứng trước (mới dùng trước), kể cả tòa người dùng thêm; tối đa 5 chip tòa', () => {
-    const chip = xepChipToa([...DLM, BIM], ['u1', 't4']);
-    expect(ten(chip)).toEqual(['Bim Hạ Long', 'Green Bay', 'ICON40', 'Sapphire', 'À La Carte']);
-  });
-
-  it('YC3.4 bước 29 tòa người dùng thêm mà mình chưa dùng thì không thành chip', () => {
-    expect(ten(xepChipToa([...DLM, BIM], []))).not.toContain('Bim Hạ Long');
-  });
-
-  it('YC3.4 bước 32 tòa vừa chọn ở danh sách mà chưa có chip thì đứng đầu hàng chip', () => {
-    expect(ten(xepChipToa([...DLM, BIM], [], 'u1'))).toEqual(['Bim Hạ Long', 'ICON40', 'Sapphire', 'À La Carte', 'Green Bay']);
-    expect(ten(xepChipToa(DLM, [], 't2'))).toEqual(ten(xepChipToa(DLM, [])));
+describe('YC3.4 bước 29 · thứ tự tòa trong danh sách xổ xuống', () => {
+  it('YC3.4-NT6 đủ mọi tòa: tòa mình đã dùng (mới dùng trước), tòa Home247 đặt sẵn, rồi tòa người khác thêm', () => {
+    const LA: ToaNha = { id: 'u2', ten: 'Amber', khuVuc: null, home247: false };
+    expect(ten(xepToa([...DLM, BIM, LA], ['u1', 't4']))).toEqual(
+      ['Bim Hạ Long', 'Green Bay', 'À La Carte', 'ICON40', 'Mường Thanh', 'Sapphire', 'Amber']);
+    expect(xepToa([...DLM, BIM], [])).toHaveLength(6);
   });
 });

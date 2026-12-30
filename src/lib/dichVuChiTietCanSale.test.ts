@@ -5,7 +5,7 @@ import { LoiNguoiDung } from '../chung/matKetNoi';
 import { docChiTiet, HAN_ANH_SALE_GIAY, KHO_ANH_CAN, taoDichVuChiTietCanSaleSupabase } from './dichVuChiTietCanSale';
 
 const JSON_1509 = {
-  khong_con_quyen: false, can_id: 'c1509', ma_can: '1509', ten_toa: 'ICON40', khu_vuc: 'Bãi Cháy', so_phong_ngu: 2, so_giuong: 3,
+  khong_con_quyen: false, can_id: 'c1509', ma_can: '1509', ten_toa: 'ICON40', khu_vuc: 'Bãi Cháy', so_phong_ngu: 2, nguoi_lon: 3, tre_em: null,
   loai_view: 'bien', lich_doi_luc: '2026-10-06T08:00:00+07:00', anh: ['hoa/1509-a.jpg', 'hoa/1509-b.jpg'],
   chu: { ten: 'Chị Hoa', so_dien_thoai: '0900000001', so_can: 2 }, gio_nhan: '14:00', gio_tra: '12:00',
   tu: '2026-10-10', den: '2026-10-12',

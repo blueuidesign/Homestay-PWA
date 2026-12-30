@@ -3,7 +3,7 @@ id: DLM
 tieu_de: Bộ dữ liệu mẫu
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 2
+rev: 3
 ---
 # Bộ dữ liệu mẫu chung (DLM)
 
@@ -30,13 +30,13 @@ Một bộ số cho tiêu chí nghiệm thu, ví dụ trong YC, test và dữ li
 ## DLM.3 · Căn và giá chủ nhà
 | Căn | Chủ | Thông tin | Giá ngày thường (đêm CN đến T5) | Giá cuối tuần (đêm T6, T7) | Giá dịp |
 |---|---|---|---|---|---|
-| ICON40 1509 | Chị Hoa | 2PN · 3 giường (giường lớn) · view biển · Bãi Cháy | 900.000đ | 1.300.000đ | Không |
+| ICON40 1509 | Chị Hoa | 2PN · 3 người lớn · view biển · Bãi Cháy | 900.000đ | 1.300.000đ | Không |
 | 3402 | Chị Hoa | Canvas chưa ghi tòa | 800.000đ | 1.100.000đ | Dịp đặc biệt 24/10 – 25/10: 1.300.000đ |
-| Sapphire 1103 | Anh Tuấn | 3PN · 2 giường (giường lớn) · view thành phố (A10) | 700.000đ | 700.000đ | Không |
-| À La Carte 2208 | Anh Tuấn | 1PN · 1 giường · view biển (A10) | 1.500.000đ | 1.500.000đ | Không |
+| Sapphire 1103 | Anh Tuấn | 3PN · 2 người lớn · view thành phố (A10) | 700.000đ | 700.000đ | Không |
+| À La Carte 2208 | Anh Tuấn | 1PN · 1 người lớn · view biển (A10) | 1.500.000đ | 1.500.000đ | Không |
 | Villa Tuần Châu | Chú Bình (tự nhập) | Không có lịch trống | Giá chủ sale lưu: 1.400.000đ mỗi đêm | | |
 
-- Thẻ căn ghi số giường theo `glossary.md` (mục Phòng ngủ và số giường): 1509 "2PN · 3 giường", Sapphire 1103 "3PN · 2 giường", À La Carte 2208 "1PN · 1 giường".
+- `[r3 · sửa]` Thẻ căn ghi số khách tối đa theo `glossary.md`: 1509 "2PN · 3 người lớn", Sapphire 1103 "3PN · 2 người lớn", À La Carte 2208 "1PN · 1 người lớn".
 - Giá của Chị Hoa áp cho tháng 10, 11, 12/2026. Căn 3402 có giá 7 tháng (T6 đến T12/2026). Tháng 11 và 12 được đặt bằng thao tác "Áp dụng cho Tháng 11 – 12" lúc 800.000đ / 1.100.000đ (YC4.2-NT1); trước thao tác đó hai tháng này ghi "Chưa đặt" (CN6), sau đó ghi "800k–1,1tr" (CN6-04, CN6-07, CN6-08).
 - Thẻ căn tuần 05/10 – 11/10: 1509 "900.000đ – 1.300.000đ", 3402 "800.000đ – 1.100.000đ".
 - Ô tháng 10 của 3402: "800k–1,3tr".
@@ -117,3 +117,4 @@ Hùng tìm 10/10 → 12/10, 2 đêm (trạng thái 06/10, trước khi gửi yê
 - Kết nối: Chị Hoa chia sẻ **tất cả căn** cho Sale Hùng; chia sẻ **chỉ 1509** cho Sale Lan (khác bộ đầy đủ, để thử phạm vi chọn căn); Sale Nga **chưa kết nối** (để thử người ngoài); Hùng chưa kết nối Anh Tuấn.
 - Đặt phòng: mỗi test tự tạo đặt phòng nó cần, theo mã ví dụ QT.
 | r2 | 2026-12-29 | Claude (Tùng chốt) | claude/project-thread-b9asbw | Chưa thu tiền gồm B1 còn 1.200.000đ, tổng 4.900.000đ (YC11-H10) | DLM.5 |
+| r3 | 2026-12-30 | Tùng | US70 | Số khách tối đa thay số giường | DLM |

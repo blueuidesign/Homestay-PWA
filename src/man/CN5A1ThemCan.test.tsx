@@ -66,7 +66,7 @@ describe('YC3.2 · CN5-A1 Thêm căn', () => {
     expect(tao.mock.calls[0]![0].clientId).toMatch(/^[0-9a-f-]{36}$/);
   });
 
-  it('YC3.2-NT3 bỏ trống số giường thì dòng "Còn thiếu" không nhắc số giường và vẫn thêm được', async () => {
+  it('YC3.2-NT3 bỏ trống số khách thì dòng "Còn thiếu" không nhắc số khách và vẫn thêm được', async () => {
     const tao = vi.fn(async (_c: CanMoi) => 'id');
     const { onXong } = ve(tao);
     fireEvent.change(oMa(), { target: { value: 'Greenbay' } });
@@ -75,7 +75,7 @@ describe('YC3.2 · CN5-A1 Thêm căn', () => {
     fireEvent.click(nut());
     await waitFor(() => expect(onXong).toHaveBeenCalled());
     expect(tao.mock.calls[0]![0]).toMatchObject({ maCan: 'Greenbay', soPhongNgu: 0 });
-    expect(tao.mock.calls[0]![0].soGiuong ?? null).toBeNull();
+    expect(tao.mock.calls[0]![0].nguoiLon ?? null).toBeNull();
   });
 
   it('YC3.2 bước 18 đang lưu thì nút đổi chữ, không bấm lại được', async () => {
@@ -216,30 +216,31 @@ describe('YC3.4 · CN5-A1 phần mở rộng', () => {
     expect(chipView.map((b) => b.textContent)).toEqual(['Biển', 'Thành phố', 'Núi']);
     expect(screen.queryByRole('button', { name: 'Vịnh' })).toBeNull();
     expect(screen.queryByText('Vịnh')).toBeNull();
-    await screen.findByRole('button', { name: 'ICON40' });
+    await screen.findByRole('button', { name: 'Tòa nhà: Chọn tòa nhà' });
   });
 
-  it('YC3.4 bước 29 mở phần thêm: chip tòa (tối đa 6 gồm "+ Tòa khác"), view, số giường, mô tả gửi khách, nút "Thu gọn"', async () => {
+  it('YC3.4 bước 29 mở phần thêm: ô chọn tòa, view, số khách tối đa, mô tả gửi khách, nút "Thu gọn"', async () => {
     const { layToa } = veDu();
     expect(layToa).not.toHaveBeenCalled();
     moPhanThem();
-    await screen.findByRole('button', { name: 'ICON40' });
+    await screen.findByRole('button', { name: 'Tòa nhà: Chọn tòa nhà' });
     expect(layToa).toHaveBeenCalledTimes(1);
-    const chipToa = within(nhom('Tòa nhà')).getAllByRole('button').map((b) => b.textContent);
-    expect(chipToa).toEqual(['ICON40', 'Sapphire', 'À La Carte', 'Green Bay', 'Mường Thanh', '+ Tòa khác']);
-    expect(screen.getByLabelText('Số giường')).toHaveAttribute('placeholder', 'VD: 3');
-    expect(screen.getByText('Không bắt buộc. Thẻ căn ghi "2PN · 3 giường".')).toBeInTheDocument();
+    expect(within(nhom('Số khách tối đa')).getByLabelText('Số người lớn')).toHaveAttribute('placeholder', 'Người lớn');
+    expect(within(nhom('Số khách tối đa')).getByLabelText('Số trẻ em')).toHaveAttribute('placeholder', 'Trẻ em');
+    expect(screen.getByText('Không bắt buộc.')).toBeInTheDocument();
+    expect(screen.queryByText(/giường/)).toBeNull(); // Tùng 30/12/2026 bỏ số giường
     expect(screen.getByLabelText(/Mô tả gửi khách/)).toBeInTheDocument();
     expect(screen.getByText('Sale dùng đoạn này khi gửi thông tin căn cho khách.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Thu gọn' })).toBeInTheDocument();
   });
 
-  it('YC3.4 bước 29 tòa mình đã dùng đứng trước tòa Home247 đặt sẵn', async () => {
+  it('YC3.4-NT6 danh sách xổ xuống có đủ tòa, tòa mình đã dùng đứng đầu', async () => {
     veDu({ layToa: async () => ({ ...TOA, daDung: ['t6'] }) });
     moPhanThem();
-    await screen.findByRole('button', { name: 'Bim Hạ Long' });
-    expect(within(nhom('Tòa nhà')).getAllByRole('button').map((b) => b.textContent))
-      .toEqual(['Bim Hạ Long', 'ICON40', 'Sapphire', 'À La Carte', 'Green Bay', '+ Tòa khác']);
+    fireEvent.click(await screen.findByRole('button', { name: /^Tòa nhà: / }));
+    const ds = within(screen.getByRole('list', { name: 'Danh sách tòa' })).getAllByRole('button');
+    expect(ds).toHaveLength(TOA.ds.length);
+    expect(ds[0]).toHaveTextContent('Bim Hạ Long');
   });
 
   it('YC3.4 HV1 HV2 đang tải danh sách tòa thì khung xám; tải lỗi thì "Thử lại" tải lại', async () => {
@@ -248,7 +249,7 @@ describe('YC3.4 · CN5-A1 phần mở rộng', () => {
     moPhanThem();
     expect(screen.getByLabelText('Đang tải')).toBeInTheDocument();
     fireEvent.click(await screen.findByRole('button', { name: 'Thử lại' }));
-    await screen.findByRole('button', { name: 'ICON40' });
+    await screen.findByRole('button', { name: 'Tòa nhà: Chọn tòa nhà' });
     expect(layToa).toHaveBeenCalledTimes(2);
   });
 
@@ -264,24 +265,23 @@ describe('YC3.4 · CN5-A1 phần mở rộng', () => {
     expect(chip('Núi')).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('YC3.4 bước 30, 32 chạm "+ Tòa khác" mở CN5-A1b; chọn một tòa thì tòa đó được chọn, lưu cùng căn với view, số giường, mô tả', async () => {
+  it('YC3.4 bước 30, 32 mở danh sách tòa; chọn một tòa thì tòa đó được chọn, lưu cùng căn với view, số khách, mô tả', async () => {
     const tao = vi.fn(async (_c: CanMoi) => 'id');
     const { onXong } = veDu({ taoCan: tao });
     fireEvent.change(oMa(), { target: { value: '0808' } });
     fireEvent.click(chip('2PN'));
     moPhanThem();
-    fireEvent.click(await screen.findByRole('button', { name: '+ Tòa khác' }));
-    expect(chip('+ Tòa khác')).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(await screen.findByRole('button', { name: /^Tòa nhà: / }));
     fireEvent.change(screen.getByLabelText('Tên tòa nhà'), { target: { value: 'bim' } });
     fireEvent.click(within(screen.getByRole('list', { name: 'Danh sách tòa' })).getByRole('button', { name: 'Bim Hạ Long' }));
     expect(screen.queryByLabelText('Tên tòa nhà')).toBeNull();
-    expect(chip('Bim Hạ Long')).toHaveAttribute('aria-pressed', 'true');
+    expect(chip('Tòa nhà: Bim Hạ Long')).toBeInTheDocument();
     fireEvent.click(chip('Biển'));
-    fireEvent.change(screen.getByLabelText('Số giường'), { target: { value: ' 3 ' } });
+    fireEvent.change(screen.getByLabelText('Số người lớn'), { target: { value: ' 3 ' } });
     fireEvent.change(screen.getByLabelText(/Mô tả gửi khách/), { target: { value: '  Căn góc  ' } });
     fireEvent.click(nut());
     await waitFor(() => expect(onXong).toHaveBeenCalled());
-    expect(tao.mock.calls[0]![0]).toMatchObject({ maCan: '0808', soPhongNgu: 2, toaNhaId: 't6', loaiView: 'bien', soGiuong: 3, moTa: 'Căn góc' });
+    expect(tao.mock.calls[0]![0]).toMatchObject({ maCan: '0808', soPhongNgu: 2, toaNhaId: 't6', loaiView: 'bien', nguoiLon: 3, treEm: null, moTa: 'Căn góc' });
   });
 
   it('YC3.4 bước 33 chạm "+ Thêm tòa mới …" thì gọi lệnh thêm tòa và tòa mới được chọn cho căn', async () => {
@@ -291,10 +291,10 @@ describe('YC3.4 · CN5-A1 phần mở rộng', () => {
     fireEvent.change(oMa(), { target: { value: '2105' } });
     fireEvent.click(chip('1PN'));
     moPhanThem();
-    fireEvent.click(await screen.findByRole('button', { name: '+ Tòa khác' }));
+    fireEvent.click(await screen.findByRole('button', { name: /^Tòa nhà: / }));
     fireEvent.change(screen.getByLabelText('Tên tòa nhà'), { target: { value: 'Flamingo ' } });
     fireEvent.click(screen.getByRole('button', { name: '+ Thêm tòa mới "Flamingo"' }));
-    await screen.findByRole('button', { name: 'Flamingo', pressed: true });
+    await screen.findByRole('button', { name: 'Tòa nhà: Flamingo' });
     expect(themToa).toHaveBeenCalledWith('Flamingo');
     fireEvent.click(nut());
     await waitFor(() => expect(onXong).toHaveBeenCalled());
@@ -304,10 +304,10 @@ describe('YC3.4 · CN5-A1 phần mở rộng', () => {
   it('YC3.4-NT4 GD21 thêm "icon40" mà database trả tòa ICON40 đã có thì chip ICON40 được chọn, không có chip thứ hai', async () => {
     veDu({ themToa: async () => 't1' });
     moPhanThem();
-    fireEvent.click(await screen.findByRole('button', { name: '+ Tòa khác' }));
+    fireEvent.click(await screen.findByRole('button', { name: /^Tòa nhà: / }));
     fireEvent.change(screen.getByLabelText('Tên tòa nhà'), { target: { value: 'icon40' } });
     fireEvent.click(screen.getByRole('button', { name: '+ Thêm tòa mới "icon40"' }));
-    await screen.findByRole('button', { name: 'ICON40', pressed: true });
+    await screen.findByRole('button', { name: 'Tòa nhà: ICON40' });
     expect(screen.queryByRole('button', { name: 'icon40' })).toBeNull();
   });
 
@@ -317,7 +317,7 @@ describe('YC3.4 · CN5-A1 phần mở rộng', () => {
       .mockRejectedValueOnce(new TypeError('Failed to fetch'));
     veDu({ themToa });
     moPhanThem();
-    fireEvent.click(await screen.findByRole('button', { name: '+ Tòa khác' }));
+    fireEvent.click(await screen.findByRole('button', { name: /^Tòa nhà: / }));
     fireEvent.change(screen.getByLabelText('Tên tòa nhà'), { target: { value: 'x' } });
     fireEvent.click(screen.getByRole('button', { name: '+ Thêm tòa mới "x"' }));
     expect(await screen.findByText(/Tên tòa từ 1 đến 100 ký tự/)).toBeInTheDocument();
@@ -325,7 +325,7 @@ describe('YC3.4 · CN5-A1 phần mở rộng', () => {
     expect(await screen.findByText('Chưa lưu được vì mất mạng. Kiểm tra mạng rồi bấm lại.')).toBeInTheDocument();
   });
 
-  it('YC3.4 số giường không vào dòng "Còn thiếu"; nhập 0, 51, chữ thì câu "Số giường từ 1 đến 50" và không bấm được "Thêm căn"', () => {
+  it('YC3.4 số khách không vào dòng "Còn thiếu"; nhập 0, 51, chữ thì câu "Số người lớn từ 1 đến 50" và không bấm được "Thêm căn"', () => {
     const tao = vi.fn();
     veDu({ taoCan: tao });
     fireEvent.change(oMa(), { target: { value: '2105' } });
@@ -333,13 +333,13 @@ describe('YC3.4 · CN5-A1 phần mở rộng', () => {
     moPhanThem();
     expect(screen.getByText('Đủ thông tin. Ảnh, giá thêm sau cũng được.')).toBeInTheDocument();
     for (const sai of ['0', '51', 'ba']) {
-      fireEvent.change(screen.getByLabelText('Số giường'), { target: { value: sai } });
-      expect(screen.getByText(/Số giường từ 1 đến 50/)).toBeInTheDocument();
+      fireEvent.change(screen.getByLabelText('Số người lớn'), { target: { value: sai } });
+      expect(screen.getByText(/Số người lớn từ 1 đến 50/)).toBeInTheDocument();
       expect(nut()).toBeDisabled();
     }
     expect(screen.queryByText(/Còn thiếu/)).toBeNull();
-    fireEvent.change(screen.getByLabelText('Số giường'), { target: { value: '50' } });
-    expect(screen.queryByText(/Số giường từ 1 đến 50/)).toBeNull();
+    fireEvent.change(screen.getByLabelText('Số người lớn'), { target: { value: '50' } });
+    expect(screen.queryByText(/Số người lớn từ 1 đến 50/)).toBeNull();
     expect(nut()).toBeEnabled();
   });
 
@@ -359,21 +359,22 @@ describe('YC3.4 · CN5-A1 phần mở rộng', () => {
     fireEvent.change(oMa(), { target: { value: '2105' } });
     fireEvent.click(chip('1PN'));
     moPhanThem();
-    fireEvent.click(await screen.findByRole('button', { name: 'Sapphire' }));
+    fireEvent.click(await screen.findByRole('button', { name: /^Tòa nhà: / }));
+    fireEvent.click(within(screen.getByRole('list', { name: 'Danh sách tòa' })).getByRole('button', { name: /^Sapphire/ }));
     fireEvent.click(chip('Thành phố'));
-    fireEvent.change(screen.getByLabelText('Số giường'), { target: { value: '2' } });
+    fireEvent.change(screen.getByLabelText('Số người lớn'), { target: { value: '2' } });
     fireEvent.click(screen.getByRole('button', { name: 'Thu gọn' }));
-    expect(screen.queryByLabelText('Số giường')).toBeNull();
+    expect(screen.queryByLabelText('Số người lớn')).toBeNull();
     expect(screen.getByRole('button', { name: /Thêm tòa nhà, mô tả gửi khách, view\.\.\./ })).toHaveAttribute('aria-expanded', 'false');
     moPhanThem();
-    expect(chip('Sapphire')).toHaveAttribute('aria-pressed', 'true');
+    expect(chip('Tòa nhà: Sapphire')).toBeInTheDocument();
     expect(chip('Thành phố')).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByLabelText('Số giường')).toHaveValue('2');
+    expect(screen.getByLabelText('Số người lớn')).toHaveValue('2');
     expect(layToa).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole('button', { name: 'Thu gọn' }));
     fireEvent.click(nut());
     await waitFor(() => expect(onXong).toHaveBeenCalled());
-    expect(tao.mock.calls[0]![0]).toMatchObject({ toaNhaId: 't2', loaiView: 'thanh_pho', soGiuong: 2, moTa: null });
+    expect(tao.mock.calls[0]![0]).toMatchObject({ toaNhaId: 't2', loaiView: 'thanh_pho', nguoiLon: 2, treEm: null, moTa: null });
   });
 
   it('YC3.4 database từ chối "Không tìm thấy tòa nhà" khi phần thêm đang thu gọn thì mở ra, câu dưới hàng chip tòa', async () => {
@@ -386,21 +387,24 @@ describe('YC3.4 · CN5-A1 phần mở rộng', () => {
     expect(screen.getByRole('button', { name: 'Thu gọn' })).toBeInTheDocument();
   });
 
-  it('HV3-NT2 YC3.4 nháp giữ cả tòa, view, số giường, mô tả và phần thêm đang mở', async () => {
+  it('HV3-NT2 YC3.4 nháp giữ cả tòa, view, số khách, mô tả và phần thêm đang mở', async () => {
     veDu();
     fireEvent.change(oMa(), { target: { value: '2105' } });
     moPhanThem();
-    fireEvent.click(await screen.findByRole('button', { name: 'Green Bay' }));
+    fireEvent.click(await screen.findByRole('button', { name: /^Tòa nhà: / }));
+    fireEvent.click(within(screen.getByRole('list', { name: 'Danh sách tòa' })).getByRole('button', { name: /^Green Bay/ }));
     fireEvent.click(chip('Núi'));
-    fireEvent.change(screen.getByLabelText('Số giường'), { target: { value: '4' } });
+    fireEvent.change(screen.getByLabelText('Số người lớn'), { target: { value: '4' } });
+    fireEvent.change(screen.getByLabelText('Số trẻ em'), { target: { value: '2' } });
     fireEvent.change(screen.getByLabelText(/Mô tả gửi khách/), { target: { value: 'Gần biển' } });
-    expect(docBanNhapThemCan()).toMatchObject({ toaNhaId: 't4', loaiView: 'nui', soGiuong: '4', moTa: 'Gần biển', moRong: true });
+    expect(docBanNhapThemCan()).toMatchObject({ toaNhaId: 't4', loaiView: 'nui', nguoiLon: '4', treEm: '2', moTa: 'Gần biển', moRong: true });
     cleanup();
     veDu();
     expect(screen.getByText('Đã khôi phục nội dung bạn đang nhập')).toBeInTheDocument();
-    expect(await screen.findByRole('button', { name: 'Green Bay', pressed: true })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Tòa nhà: Green Bay' })).toBeInTheDocument();
     expect(chip('Núi')).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByLabelText('Số giường')).toHaveValue('4');
+    expect(screen.getByLabelText('Số người lớn')).toHaveValue('4');
+    expect(screen.getByLabelText('Số trẻ em')).toHaveValue('2');
     expect(screen.getByLabelText(/Mô tả gửi khách/)).toHaveValue('Gần biển');
   });
 

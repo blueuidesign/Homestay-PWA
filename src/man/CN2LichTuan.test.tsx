@@ -80,6 +80,12 @@ function oHang(ma: string): string[] {
 }
 const ten = (sel: string) => Array.from(document.querySelectorAll(sel)).map((e) => e.textContent?.trim());
 
+const hangLoc = () => within(screen.getByRole('group', { name: 'Lọc lịch' }));
+const chon = (nut: string, muc: string) => {
+  fireEvent.click(hangLoc().getByRole('button', { name: nut }));
+  fireEvent.click(screen.getByRole('checkbox', { name: muc }));
+};
+
 describe('YC2.5 · CN2 Lịch tuần', () => {
   it('YC2.5-NT1 chủ nhà mở lịch tuần 05 – 11/10/2026 thì mỗi căn một hàng và bảy cột từ "T2 05" tới "CN 11"', async () => {
     ve();
@@ -118,54 +124,83 @@ describe('YC2.5 · CN2 Lịch tuần', () => {
     expect(screen.getByText('800k: trống, giá đêm')).toBeInTheDocument();
   });
 
-  it('YC2.5 bước 20 tuần 05 – 11/10 của bộ mẫu: "Có khách hôm nay 0/2", "Trống tối T7 1 căn", "Chưa cọc 0 đặt phòng"', async () => {
+  it('YC2.5-NT9 không có ba ô tóm tắt, không có nút "Tất cả"; hàng lọc chỉ có "Mã căn", "Trạng thái", "Thêm lọc"', async () => {
     ve();
     await bang();
-    const o = within(screen.getByRole('group', { name: 'Tóm tắt tuần' }));
-    expect(o.getByText('Có khách hôm nay').nextSibling).toHaveTextContent('0/2');
-    expect(o.getByText('Trống tối T7').nextSibling).toHaveTextContent('1 căn');
-    expect(o.getByText('Chưa cọc').nextSibling).toHaveTextContent('0 đặt phòng');
-  });
-
-  it('YC2.5-NT4 chủ nhà xem tuần 12 – 18/10/2026 thì ô tóm tắt ghi "Chưa cọc 2 đặt phòng" (B5, B2)', async () => {
-    ve(HAI_CAN, dichVu(), { t2: '2026-10-14' });
-    await bang();
-    expect(screen.getByText('12 – 18/10/2026')).toBeInTheDocument();
-    const o = within(screen.getByRole('group', { name: 'Tóm tắt tuần' }));
-    expect(o.getByText('Chưa cọc').nextSibling).toHaveTextContent('2 đặt phòng');
+    expect(screen.queryByText('Có khách hôm nay')).toBeNull();
+    expect(screen.queryByText('Trống tối T7')).toBeNull();
+    expect(hangLoc().getAllByRole('button').map((c) => c.textContent)).toEqual(['Mã căn', 'Trạng thái', 'Thêm lọc']);
     // Thanh B2 chưa cọc là thanh nhạt có viền (canvas CN2).
+    fireEvent.click(screen.getByRole('button', { name: 'Sau' }));
+    await screen.findByText('12 – 18/10/2026');
     expect(document.querySelector('[data-o="B2"] .cn2-thanh')).toHaveClass('cn2-thanh--chua-coc');
   });
 
-  it('YC2.5-NT3 chủ nhà chạm chip "ICON40" thì bảng chỉ còn 1509; không đọc lại', async () => {
+  it('YC2.5-NT3 bấm "Mã căn", chọn 1509 thì bảng chỉ còn 1509, không đọc lại; "Bỏ chọn" thì đủ hai căn', async () => {
     const dv = dichVu();
     ve(HAI_CAN, dv);
     await bang();
-    const chip = within(screen.getByRole('group', { name: 'Lọc căn' })).getAllByRole('button');
-    expect(chip.map((c) => c.textContent)).toEqual(['Tất cả', 'ICON40']);
     const goi = dv.layTuan.mock.calls.length;
-    fireEvent.click(screen.getByRole('button', { name: 'ICON40' }));
-    expect(screen.getByRole('button', { name: 'ICON40' })).toHaveAttribute('aria-pressed', 'true');
+    chon('Mã căn', '1509');
     expect(ten('.cn2-hang-ma')).toEqual(['1509']);
-    expect(within(screen.getByRole('group', { name: 'Tóm tắt tuần' })).getByText('0/1')).toBeInTheDocument();
-    expect(dv.layTuan.mock.calls.length).toBe(goi);
-    fireEvent.click(screen.getByRole('button', { name: 'Tất cả' }));
+    expect(hangLoc().getByRole('button', { name: 'Mã căn, đang chọn 1' })).toHaveTextContent('1509');
+    fireEvent.click(screen.getByRole('checkbox', { name: '3402' }));
     expect(ten('.cn2-hang-ma')).toEqual(['1509', '3402']);
+    expect(hangLoc().getByRole('button', { name: 'Mã căn, đang chọn 2' })).toHaveTextContent('Mã căn · 2');
+    fireEvent.click(screen.getByRole('button', { name: 'Bỏ chọn' }));
+    expect(ten('.cn2-hang-ma')).toEqual(['1509', '3402']);
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(dv.layTuan.mock.calls.length).toBe(goi);
   });
 
-  it('YC2.5-NT5 mọi căn cùng 2PN thì không có chip số phòng ngủ; thêm một căn 3PN thì có chip "3 phòng ngủ"', async () => {
+  it('YC2.5-NT4 lọc "Đã cọc" ở tuần 05 – 11/10 thì còn 1509 (B1) và căn đó vẫn hiện đủ cả tuần, có cả ngày trống', async () => {
+    ve();
+    await bang();
+    chon('Trạng thái', 'Đã cọc');
+    expect(ten('.cn2-hang-ma')).toEqual(['1509']);
+    expect(oHang('1509')).toEqual(['Sale Hùng Đã thanh toán', '900k', '900k', '900k', '1,3tr', 'Sale Hùng Đã cọc']);
+  });
+
+  it('YC2.5-NT5 mọi căn cùng 2PN thì "Thêm lọc" không có mục số phòng ngủ; thêm một căn 3PN thì có "3 phòng ngủ"', async () => {
     const hai = [C1509, { ...C3402, soPhongNgu: 2 }];
     ve(hai);
     await bang();
-    let chip = within(screen.getByRole('group', { name: 'Lọc căn' })).getAllByRole('button').map((c) => c.textContent);
-    expect(chip.some((c) => c?.includes('phòng ngủ'))).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Thêm lọc' }));
+    expect(screen.queryByRole('group', { name: 'Số phòng ngủ' })).toBeNull();
     cleanup();
     ve([...hai, { id: 'c1602', maCan: 'B1602', soPhongNgu: 3, tenToa: 'Tòa B' }]);
     await bang();
-    chip = within(screen.getByRole('group', { name: 'Lọc căn' })).getAllByRole('button').map((c) => c.textContent);
-    expect(chip).toContain('3 phòng ngủ');
-    fireEvent.click(screen.getByRole('button', { name: '3 phòng ngủ' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Thêm lọc' }));
+    fireEvent.click(within(screen.getByRole('group', { name: 'Số phòng ngủ' })).getByRole('button', { name: '3 phòng ngủ' }));
     expect(ten('.cn2-hang-ma')).toEqual(['B1602']);
+  });
+
+  it('YC2.5-NT8 "Thêm lọc" lọc theo tòa nhà và số khách; "Xóa lọc" thì đủ căn, nút ghi số mục đang chọn', async () => {
+    ve([{ ...C1509, nguoiLon: 4, treEm: 2 }, { ...C3402, nguoiLon: 2, treEm: null, tenToa: 'ICON40' }]);
+    await bang();
+    fireEvent.click(screen.getByRole('button', { name: 'Thêm lọc' }));
+    const tam = within(screen.getByRole('dialog', { name: 'Thêm lọc' }));
+    expect(tam.queryByRole('group', { name: 'Chủ nhà' })).toBeNull();
+    fireEvent.click(tam.getByRole('button', { name: 'ICON40' }));
+    expect(tam.getByRole('button', { name: 'Xem 2 căn' })).toBeInTheDocument();
+    expect(within(tam.getByRole('group', { name: 'Số khách' })).getAllByRole('button').map((x) => x.textContent)).toEqual(['Từ 2 khách', 'Từ 4 khách', 'Từ 6 khách']);
+    fireEvent.click(tam.getByRole('button', { name: 'Từ 6 khách' }));
+    expect(ten('.cn2-hang-ma')).toEqual(['1509']);
+    fireEvent.click(tam.getByRole('button', { name: 'Xem 1 căn' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Thêm lọc · 2' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Xóa lọc' }));
+    expect(ten('.cn2-hang-ma')).toEqual(['1509', '3402']);
+  });
+
+  it('YC2.5-NT10 không căn nào khớp thì báo và có "Bỏ lọc"', async () => {
+    ve();
+    await bang();
+    chon('Trạng thái', 'Chưa cọc');
+    expect(ten('.cn2-hang-ma')).toEqual([]);
+    expect(screen.getByText('Không có căn nào khớp bộ lọc trong 7 ngày này.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Bỏ lọc' }));
+    expect(ten('.cn2-hang-ma')).toEqual(['1509', '3402']);
   });
 
   it('YC2.5 bước 22 bấm "Sau" sang tuần 12 – 18/10 và đọc tuần mới; "Trước" về 05 – 11/10', async () => {
@@ -210,7 +245,6 @@ describe('YC2.5 · CN2 Lịch tuần', () => {
     await bang();
     expect(screen.getByText('Tuần này chưa có đặt phòng nào. Mọi căn đều trống.')).toBeInTheDocument();
     expect(oHang('1509')).toEqual(['900k', '900k', '900k', '900k', '1,3tr', '1,3tr', '900k']);
-    expect(within(screen.getByRole('group', { name: 'Tóm tắt tuần' })).getByText('Trống tối T7').nextSibling).toHaveTextContent('2 căn');
   });
 
   it('YC2.5-NT6 bấm "Tháng" thì về lịch tháng chứa thứ Hai của tuần đang xem', async () => {

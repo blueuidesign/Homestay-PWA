@@ -1,11 +1,10 @@
-// CN5-A1 phần mở rộng (YC3.4 bước 29 đến 34, QT6.3, YC3-H5, YC3-H7, HV1, HV2): tòa nhà, loại view, số giường, mô tả gửi khách.
+// CN5-A1 phần mở rộng (YC3.4 bước 29 đến 34, QT6.3, YC3-H5, YC3-H7, HV1, HV2): tòa nhà, loại view, số khách tối đa, mô tả gửi khách.
 // Giá trị do form Thêm căn giữ (để lưu nháp và gửi cùng căn qua fn_tao_can); mục này chỉ hiện và báo thay đổi.
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
-import { KhungXam } from '../chung/dangTai';
-import { CAU_CHUA_TAI } from '../chung/matKetNoi';
 import { CHIP_VIEW, type LoiCan } from '../lib/kiemCan';
-import { CHIP_TOA_KHAC, xepChipToa, type DanhSachToa } from '../lib/toaNha';
+import type { DanhSachToa } from '../lib/toaNha';
 import { CN5A1bChonToa } from './CN5A1bChonToa';
+import { OSoKhach } from './OSoKhach';
 
 const S: Record<string, CSSProperties> = {
   the: { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg, 16px)', padding: 16, display: 'flex', flexDirection: 'column', gap: 12 },
@@ -15,7 +14,6 @@ const S: Record<string, CSSProperties> = {
   chip: { minHeight: 44, minWidth: 56, padding: '0 14px', borderRadius: 999, border: '1px solid var(--border-input)', background: 'var(--surface)', color: 'var(--ink-body)', fontSize: 14, fontWeight: 600, font: 'inherit', cursor: 'pointer' },
   chipChon: { background: 'var(--action-tint)', borderColor: 'var(--action)', color: 'var(--action-ink, var(--action))' },
   loi: { margin: 0, fontSize: 13, lineHeight: '18px', color: 'var(--danger-text)' },
-  phu: { fontSize: 14, lineHeight: '20px', color: 'var(--ink-muted)' },
 };
 
 /** YC3.4 bước 29: đọc danh sách tòa một lần khi mở phần thêm. HV1 khung xám, HV2 Thử lại. */
@@ -35,7 +33,6 @@ export function useDanhSachToa(layToa: (() => Promise<DanhSachToa>) | undefined,
 
 export function MucThemCan(props: {
   toa: DanhSachToa | undefined;
-  dangTaiToa: boolean;
   loiTaiToa: boolean;
   onTaiLaiToa: () => void;
   toaNhaId: string | null;
@@ -44,68 +41,20 @@ export function MucThemCan(props: {
   onThemToa: (ten: string) => Promise<string | null>;
   loaiView: string | null;
   onChonView: (v: string | null) => void;
-  soGiuong: string;
-  onDoiSoGiuong: (v: string) => void;
+  nguoiLon: string;
+  onDoiNguoiLon: (v: string) => void;
+  treEm: string;
+  onDoiTreEm: (v: string) => void;
   moTa: string;
   onDoiMoTa: (v: string) => void;
   loi: LoiCan;
   onThuGon: () => void;
 }) {
-  const [khac, datKhac] = useState(false);
-  const [chu, datChu] = useState('');
-  const [dangThem, datDangThem] = useState(false);
-  const [loiToaMoi, datLoiToaMoi] = useState<string | null>(null);
-
-  const chip = props.toa ? xepChipToa(props.toa.ds, props.toa.daDung, props.toaNhaId) : [];
-  // YC3-H7: chạm chip đang chọn thì bỏ chọn (cùng cách cho chip tòa).
-  const chonChip = (id: string) => { datKhac(false); props.onChonToa(props.toaNhaId === id ? null : id); };
-  const chonTuDanhSach = (id: string) => { props.onChonToa(id); datKhac(false); datChu(''); datLoiToaMoi(null); };
-  const themMoi = async (ten: string) => {
-    datDangThem(true);
-    datLoiToaMoi(null);
-    try {
-      const cau = await props.onThemToa(ten);
-      if (cau) { datLoiToaMoi(cau); return; }
-      datKhac(false);
-      datChu('');
-    } finally {
-      datDangThem(false);
-    }
-  };
-
   return (
     <>
       <div style={S.the}>
-        <div style={S.nhom} role="group" aria-labelledby="cn5a1-toa">
-          <span id="cn5a1-toa" style={S.nhan}>Tòa nhà</span>
-          {props.toa ? (
-            <div style={S.hangChip}>
-              {chip.map((t) => (
-                <button key={t.id} type="button" aria-pressed={props.toaNhaId === t.id}
-                        style={props.toaNhaId === t.id ? { ...S.chip, ...S.chipChon } : S.chip} onClick={() => chonChip(t.id)}>
-                  {t.ten}
-                </button>
-              ))}
-              <button type="button" aria-pressed={khac} style={khac ? { ...S.chip, ...S.chipChon } : S.chip}
-                      onClick={() => datKhac((k) => !k)}>
-                {CHIP_TOA_KHAC}
-              </button>
-            </div>
-          ) : props.loiTaiToa ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }} role="alert">
-              <span style={S.phu}>{CAU_CHUA_TAI}</span>
-              <button type="button" className="hh-btn hh-btn--text hh-btn--inline" onClick={props.onTaiLaiToa}>Thử lại</button>
-            </div>
-          ) : (
-            <KhungXam soDong={1} />
-          )}
-          {props.loi.toaNha && <p style={S.loi} role="alert">⚠️ {props.loi.toaNha}</p>}
-        </div>
-
-        {khac && props.toa && (
-          <CN5A1bChonToa ds={props.toa.ds} chu={chu} onDoiChu={(v) => { datChu(v); datLoiToaMoi(null); }}
-                         onChon={chonTuDanhSach} onThemMoi={(ten) => void themMoi(ten)} dangThem={dangThem} loi={loiToaMoi} />
-        )}
+        <CN5A1bChonToa toa={props.toa} loiTai={props.loiTaiToa} onTaiLai={props.onTaiLaiToa} toaNhaId={props.toaNhaId}
+                       onChon={props.onChonToa} onThemToa={props.onThemToa} loi={props.loi.toaNha} />
 
         <div style={S.nhom} role="group" aria-labelledby="cn5a1-view">
           <span id="cn5a1-view" style={S.nhan}>Loại view</span>
@@ -121,16 +70,8 @@ export function MucThemCan(props: {
           {props.loi.loaiView && <p style={S.loi} role="alert">⚠️ {props.loi.loaiView}</p>}
         </div>
 
-        <div style={S.nhom}>
-          <label className="hh-field">
-            <span className="hh-field__label">Số giường</span>
-            <input type="text" inputMode="numeric" className={'hh-input' + (props.loi.soGiuong ? ' hh-input--loi' : '')}
-                   placeholder="VD: 3" value={props.soGiuong} onChange={(e) => props.onDoiSoGiuong(e.target.value)}
-                   aria-invalid={props.loi.soGiuong ? true : undefined} autoComplete="off" />
-          </label>
-          {props.loi.soGiuong && <p style={S.loi} role="alert">⚠️ {props.loi.soGiuong}</p>}
-          <span style={S.phu}>Không bắt buộc. Thẻ căn ghi "2PN · 3 giường".</span>
-        </div>
+        <OSoKhach nguoiLon={props.nguoiLon} onDoiNguoiLon={props.onDoiNguoiLon} treEm={props.treEm} onDoiTreEm={props.onDoiTreEm}
+                  loi={props.loi} />
       </div>
 
       <div style={S.the}>

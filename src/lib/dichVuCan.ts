@@ -43,7 +43,7 @@ export type CanMoi = {
   maCan: string;
   soPhongNgu: number;
   clientId: string;
-  soGiuong?: number | null;
+  nguoiLon?: number | null; treEm?: number | null;
   loaiView?: string | null;
   toaNhaId?: string | null;
   moTa?: string | null;
@@ -56,16 +56,16 @@ export type AnhCoSan = { id: string; url: string | null };
 
 /** YC3.5 bước 35: mọi ô của căn để điền sẵn form sửa. */
 export type CanSua = {
-  id: string; maCan: string; soPhongNgu: number | null; soGiuong: number | null; loaiView: string | null;
+  id: string; maCan: string; soPhongNgu: number | null; nguoiLon: number | null; treEm: number | null; loaiView: string | null;
   toaNhaId: string | null; moTa: string | null; anh: AnhCoSan[];
 };
 
 /**
- * YC3.5 bước 39: chỉ các ô đã đổi. Ô có mà null là bỏ giá trị (xóa trống số giường là bỏ số giường).
+ * YC3.5 bước 39: chỉ các ô đã đổi. Ô có mà null là bỏ giá trị (xóa trống số khách là bỏ số khách).
  * anh là danh sách id ảnh mới đầy đủ theo thứ tự (ảnh đầu là ảnh đại diện).
  */
 export type SuaCan = Partial<{
-  maCan: string; soPhongNgu: number; soGiuong: number | null; loaiView: string | null;
+  maCan: string; soPhongNgu: number; nguoiLon: number | null; treEm: number | null; loaiView: string | null;
   toaNhaId: string | null; moTa: string | null; anh: string[];
 }>;
 
@@ -180,7 +180,7 @@ function guiFile(url: string, khoaAnon: string, token: string, duongDan: string,
 }
 
 type DongView = {
-  id: string; ma_can: string; so_phong_ngu: number | null; so_giuong: number | null; loai_view: string | null;
+  id: string; ma_can: string; so_phong_ngu: number | null; nguoi_lon: number | null; tre_em: number | null; loai_view: string | null;
   ten_toa: string | null; so_anh: number; anh_dai_dien: string | null; moi_them: boolean; khach_den: string | null;
 };
 
@@ -223,7 +223,7 @@ export function taoDichVuCanSupabase(sb: SupabaseClient): DichVuCan {
 
     async layCanCuaToi() {
       const { data, error } = await sb.from('v_can_cua_toi')
-        .select('id, ma_can, so_phong_ngu, so_giuong, loai_view, ten_toa, so_anh, anh_dai_dien, moi_them, khach_den')
+        .select('id, ma_can, so_phong_ngu, nguoi_lon, tre_em, loai_view, ten_toa, so_anh, anh_dai_dien, moi_them, khach_den')
         .order('tao_luc', { ascending: false });
       if (error) throw error;
       const dong = (data ?? []) as DongView[];
@@ -237,7 +237,7 @@ export function taoDichVuCanSupabase(sb: SupabaseClient): DichVuCan {
         } catch { /* bỏ qua */ }
       }
       return dong.map((d) => ({
-        id: d.id, maCan: d.ma_can, soPhongNgu: d.so_phong_ngu, soGiuong: d.so_giuong, loaiView: d.loai_view,
+        id: d.id, maCan: d.ma_can, soPhongNgu: d.so_phong_ngu, nguoiLon: d.nguoi_lon, treEm: d.tre_em, loaiView: d.loai_view,
         tenToa: d.ten_toa, soAnh: d.so_anh, anhDaiDien: d.anh_dai_dien ? url.get(d.anh_dai_dien) ?? null : null,
         moiThem: d.moi_them, khachDen: d.khach_den,
       }));
@@ -246,7 +246,7 @@ export function taoDichVuCanSupabase(sb: SupabaseClient): DichVuCan {
     async taoCan(c) {
       const { data, error } = await sb.rpc('fn_tao_can', {
         p_ma_can: c.maCan, p_so_phong_ngu: c.soPhongNgu, p_client_id: c.clientId,
-        p_so_giuong: c.soGiuong ?? null, p_loai_view: c.loaiView ?? null,
+        p_nguoi_lon: c.nguoiLon ?? null, p_tre_em: c.treEm ?? null, p_loai_view: c.loaiView ?? null,
         p_toa_nha_id: c.toaNhaId ?? null, p_mo_ta: c.moTa ?? null, p_anh: c.anh?.length ? c.anh : null,
       });
       if (error) throw loiTuTaoCan(error);
@@ -259,13 +259,13 @@ export function taoDichVuCanSupabase(sb: SupabaseClient): DichVuCan {
       if (!nguoi) throw new TypeError('chưa đăng nhập');
       // PQ3.CHU: chỉ căn mình giữ, có lịch, chưa ẩn (sale được chia sẻ cũng đọc được dòng căn, nhưng không sửa).
       const [can, anh] = await Promise.all([
-        sb.from('can').select('id, ma_can, so_phong_ngu, so_giuong, loai_view, toa_nha_id, mo_ta')
+        sb.from('can').select('id, ma_can, so_phong_ngu, nguoi_lon, tre_em, loai_view, toa_nha_id, mo_ta')
           .eq('id', id).eq('nguoi_giu', nguoi).eq('loai', 'co_lich').is('an_luc', null).maybeSingle(),
         sb.from('anh_can').select('id, duong_dan, thu_tu').eq('can_id', id).order('thu_tu', { ascending: true }),
       ]);
       if (can.error) throw can.error;
       if (anh.error) throw anh.error;
-      const c = can.data as { id: string; ma_can: string; so_phong_ngu: number | null; so_giuong: number | null;
+      const c = can.data as { id: string; ma_can: string; so_phong_ngu: number | null; nguoi_lon: number | null; tre_em: number | null;
                               loai_view: string | null; toa_nha_id: string | null; mo_ta: string | null } | null;
       if (!c) return null;
       const dsAnh = (anh.data ?? []) as { id: string; duong_dan: string }[];
@@ -278,7 +278,7 @@ export function taoDichVuCanSupabase(sb: SupabaseClient): DichVuCan {
         } catch { /* bỏ qua */ }
       }
       return {
-        id: c.id, maCan: c.ma_can, soPhongNgu: c.so_phong_ngu, soGiuong: c.so_giuong, loaiView: c.loai_view,
+        id: c.id, maCan: c.ma_can, soPhongNgu: c.so_phong_ngu, nguoiLon: c.nguoi_lon, treEm: c.tre_em, loaiView: c.loai_view,
         toaNhaId: c.toa_nha_id, moTa: c.mo_ta, anh: dsAnh.map((a) => ({ id: a.id, url: url.get(a.duong_dan) ?? null })),
       };
     },
@@ -287,7 +287,8 @@ export function taoDichVuCanSupabase(sb: SupabaseClient): DichVuCan {
       const p: Record<string, unknown> = {};
       if ('maCan' in sua) p.ma_can = sua.maCan;
       if ('soPhongNgu' in sua) p.so_phong_ngu = sua.soPhongNgu;
-      if ('soGiuong' in sua) p.so_giuong = sua.soGiuong;
+      if ('nguoiLon' in sua) p.nguoi_lon = sua.nguoiLon;
+      if ('treEm' in sua) p.tre_em = sua.treEm;
       if ('loaiView' in sua) p.loai_view = sua.loaiView;
       if ('toaNhaId' in sua) p.toa_nha_id = sua.toaNhaId;
       if ('moTa' in sua) p.mo_ta = sua.moTa;

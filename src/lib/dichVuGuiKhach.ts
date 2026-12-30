@@ -24,7 +24,7 @@ export function docTin(d: Rpc | null | undefined): TinGuiKhach {
   const ds = Array.isArray(d?.can) ? (d?.can as Rpc[]) : [];
   const can: CanGuiKhach[] = ds.map((c) => ({
     canId: String(c.can_id), maCan: String(c.ma_can ?? ''), tenToa: chu(c.ten_toa),
-    soPhongNgu: so(c.so_phong_ngu), soGiuong: so(c.so_giuong), chu: String(c.chu ?? ''),
+    soPhongNgu: so(c.so_phong_ngu), nguoiLon: so(c.nguoi_lon), treEm: so(c.tre_em), chu: String(c.chu ?? ''),
     soAnh: Number(c.so_anh ?? 0),
     anh: Array.isArray(c.anh) ? (c.anh as unknown[]).filter((x): x is string => typeof x === 'string') : [],
     tongGiaBan: so(c.tong_gia_ban),

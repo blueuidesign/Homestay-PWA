@@ -5,7 +5,7 @@ import { LoiNguoiDung } from '../chung/matKetNoi';
 import { taoDichVuCanTuNhapSupabase, thamSoSua } from './dichVuCanTuNhap';
 
 const CT = {
-  can_id: 'villa', ma_can: 'Villa Tuần Châu', toa_nha_id: null, ten_toa: null, so_phong_ngu: 4, so_giuong: 3, loai_view: 'bien',
+  can_id: 'villa', ma_can: 'Villa Tuần Châu', toa_nha_id: null, ten_toa: null, so_phong_ngu: 4, nguoi_lon: 3, tre_em: null, loai_view: 'bien',
   chu_can_ten: 'Chú Bình', chu_can_sdt: '0904123330', gia_chu_thuong: 1400000, gia_chu_cuoi_tuan: null,
   anh: [{ id: 'a1', duong_dan: 'hung/a.jpg' }],
   dat_phong: [{ id: 'V1', ngay_nhan: '2026-09-20', ngay_tra: '2026-09-22', tra_chu: 2800000, thu_khach: 3400000, sua_luc: '2026-09-01T00:00:00+07:00' }],
@@ -19,22 +19,22 @@ function sbGia(kq: Record<string, { data?: unknown; error?: unknown }>) {
 }
 
 describe('YC10.3 · dịch vụ căn tự nhập', () => {
-  it('YC10.3-NT2 tạo căn không giá chủ, không số giường: gửi null; không ảnh thì p_anh null', async () => {
+  it('YC10.3-NT2 tạo căn không giá chủ, không số khách: gửi null; không ảnh thì p_anh null', async () => {
     const g = sbGia({ fn_tao_can_tu_nhap: { data: 'id-moi' } });
     const id = await taoDichVuCanTuNhapSupabase(g.sb).tao({
       tenChu: 'Chú Bình', soDienThoai: '0904123330', maCan: 'Villa', soPhongNgu: 2, clientId: 'c1', toaNhaId: null, loaiView: null,
-      soGiuong: null, giaThuong: null, giaCuoiTuan: null, anh: [],
+      nguoiLon: null, treEm: null, giaThuong: null, giaCuoiTuan: null, anh: [],
     });
     expect(id).toBe('id-moi');
     expect(g.rpc).toHaveBeenCalledWith('fn_tao_can_tu_nhap', expect.objectContaining({
-      p_chu_can_ten: 'Chú Bình', p_so_phong_ngu: 2, p_gia_chu_thuong: null, p_so_giuong: null, p_anh: null, p_client_id: 'c1',
+      p_chu_can_ten: 'Chú Bình', p_so_phong_ngu: 2, p_gia_chu_thuong: null, p_nguoi_lon: null, p_tre_em: null, p_anh: null, p_client_id: 'c1',
     }));
   });
 
   it('YC10.3-NT1 database từ chối bằng câu (P0001) thì LoiNguoiDung giữ câu đó', async () => {
     const g = sbGia({ fn_tao_can_tu_nhap: { error: { code: 'P0001', message: 'Còn thiếu: mã căn' } } });
     await expect(taoDichVuCanTuNhapSupabase(g.sb).tao({
-      tenChu: 'a', soDienThoai: '1', maCan: '', soPhongNgu: 1, clientId: 'c', toaNhaId: null, loaiView: null, soGiuong: null,
+      tenChu: 'a', soDienThoai: '1', maCan: '', soPhongNgu: 1, clientId: 'c', toaNhaId: null, loaiView: null, nguoiLon: null, treEm: null,
       giaThuong: null, giaCuoiTuan: null, anh: [],
     })).rejects.toEqual(new LoiNguoiDung('Còn thiếu: mã căn'));
   });

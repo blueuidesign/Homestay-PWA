@@ -49,7 +49,7 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
   2. Quay về năm 2026, đổi giá tháng 10 của 1509 thành 700.000 và 900.000.
   3. Mở chi tiết B1.
 - **Mong đợi:**
-  - Bước 1: 12 ô hiện giá của năm 2027. Tháng chưa đặt riêng thì hiện giá cùng tháng của năm 2026, có dòng báo "đang lấy theo giá năm 2026"; tháng cả hai năm chưa đặt thì "Chưa đặt".
+  - Bước 1: 12 ô hiện giá của năm 2027. Tháng của năm 2027 chưa đặt giá thì ghi "Chưa đặt", không lấy giá năm 2026 (BG20).
   - Bước 3: B1 vẫn 2.200.000đ.
 - **Nguồn:** YC4.2-NT5, NT7
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:

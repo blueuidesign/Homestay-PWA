@@ -9,9 +9,9 @@ import { dongThongTin } from './can';
 const KHO_ANH = 'anh-can';
 const HAN_ANH_GIAY = 60 * 60;
 
-/** YC6.3 bước 4: sơ lược một căn ở A10 (QD8: mã, phòng ngủ, giường, view; không giá). anh là đường dẫn có hạn. */
+/** YC6.3 bước 4: sơ lược một căn ở A10 (QD8: mã, phòng ngủ, số khách, view; không giá). anh là đường dẫn có hạn. */
 export type CanXemTruoc = {
-  maCan: string; soPhongNgu: number | null; soGiuong: number | null; loaiView: string | null; tenToa: string | null; anh: string | null;
+  maCan: string; soPhongNgu: number | null; nguoiLon: number | null; treEm: number | null; loaiView: string | null; tenToa: string | null; anh: string | null;
 };
 
 export type XemTruocHopLe = {
@@ -57,9 +57,9 @@ export function tenCanXemTruoc(c: CanXemTruoc): string {
   return [c.tenToa, c.maCan].filter(Boolean).join(' ');
 }
 
-/** YC6.3 bước 4, A10: "3PN · 2 giường · view thành phố", viết như thẻ căn (YC3.1); tên tòa đã ở tenCanXemTruoc. */
+/** YC6.3 bước 4, A10: "3PN · 2 người lớn · view thành phố", viết như thẻ căn (YC3.1); tên tòa đã ở tenCanXemTruoc. */
 export function moTaCanXemTruoc(c: CanXemTruoc): string {
-  return dongThongTin({ soPhongNgu: c.soPhongNgu, soGiuong: c.soGiuong, loaiView: c.loaiView?.replace(/^view\s+/i, '') ?? null, tenToa: null });
+  return dongThongTin({ soPhongNgu: c.soPhongNgu, nguoiLon: c.nguoiLon, treEm: c.treEm, loaiView: c.loaiView?.replace(/^view\s+/i, '') ?? null, tenToa: null });
 }
 
 /** YC6-H10: câu ở A1-link-01. */
@@ -81,7 +81,7 @@ export function cauDaThemLich(soCan: number, tenChu: string): string {
   return `Đã thêm lịch ${soCan} căn của ${tenChu}`;
 }
 
-type CanRpc = { ma_can: string; so_phong_ngu: number | null; so_giuong: number | null; loai_view: string | null; ten_toa: string | null; anh: string | null };
+type CanRpc = { ma_can: string; so_phong_ngu: number | null; nguoi_lon: number | null; tre_em: number | null; loai_view: string | null; ten_toa: string | null; anh: string | null };
 type XemTruocRpc = {
   trang_thai: 'hop_le' | 'khong_dung_duoc' | 'het_han'; ten_chu?: string | null; so_can?: number; can?: CanRpc[];
   da_them?: boolean; cua_minh?: boolean; sai_vai?: boolean; loai?: 'moi_sale' | 'gui_lich';
@@ -93,7 +93,7 @@ export function docXemTruoc(d: XemTruocRpc | null): XemTruocLink {
   return {
     trangThai: 'hop_le', tenChu: d.ten_chu ?? 'Chủ nhà', soCan: Number(d.so_can ?? 0), loai: d.loai === 'gui_lich' ? 'gui_lich' : 'moi_sale',
     can: (d.can ?? []).map((c) => ({
-      maCan: c.ma_can, soPhongNgu: c.so_phong_ngu, soGiuong: c.so_giuong, loaiView: c.loai_view, tenToa: c.ten_toa, anh: c.anh,
+      maCan: c.ma_can, soPhongNgu: c.so_phong_ngu, nguoiLon: c.nguoi_lon, treEm: c.tre_em, loaiView: c.loai_view, tenToa: c.ten_toa, anh: c.anh,
     })),
     daThem: !!d.da_them, cuaMinh: !!d.cua_minh, saiVai: !!d.sai_vai,
   };

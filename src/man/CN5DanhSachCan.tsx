@@ -1,6 +1,6 @@
 // CN5 · Danh sách căn (YC3.1 bước 9 đến 14, GD14). Giá trên thẻ (YC4.1 bước 1, 2) và nút "Đặt giá nhiều căn" (YC4.1 bước 3).
 import { canGoiYAnh, CAU_GOI_Y_ANH, chuGiaTuan, dongThongTin, tenCan, tinhTrangHomNay, type CanTomTat, type GiaTuan } from '../lib/can';
-import { Icon, ICON_THEM, ICON_TOI, KhungTabChu } from './TabChu';
+import { Icon, ICON_THEM, KhungTabChu } from './TabChu';
 
 function TheCan(props: { c: CanTomTat; gia?: GiaTuan; onMo: () => void; onDatGia?: () => void }) {
   const { c, gia } = props;
@@ -20,14 +20,15 @@ function TheCan(props: { c: CanTomTat; gia?: GiaTuan; onMo: () => void; onDatGia
           {c.moiThem && <span className="cn5-moi">Mới thêm</span>}
         </span>
         <span className="cn5-noi-dung">
-          <span className="cn5-dau-the">
+          <span className="cn5-nhom">
             <span className="cn5-ten">{tenCan(c.maCan)}</span>
-            <span className="cn5-toi"><Icon>{ICON_TOI}</Icon></span>
+            {chuGia && <span className="cn5-gia">{chuGia}</span>}
+            {gia && !chuGia && <span className="cn5-gia cn5-gia--chua">Chưa đặt giá</span>}
           </span>
-          {dong && <span className="cn5-dong">{dong}</span>}
-          {chuGia && <span className="cn5-gia">{chuGia}</span>}
-          {gia && !chuGia && <span className="cn5-gia cn5-gia--chua">Chưa đặt giá</span>}
-          <span className={tt.co ? 'cn5-tinh-trang' : 'cn5-tinh-trang cn5-tinh-trang--trong'}>{tt.chu}</span>
+          <span className="cn5-nhom">
+            {dong && <span className="cn5-dong">{dong}</span>}
+            <span className={tt.co ? 'cn5-tinh-trang' : 'cn5-tinh-trang cn5-tinh-trang--trong'}>{tt.chu}</span>
+          </span>
           {canGoiYAnh(c.soAnh) && <span className="cn5-goi-y">💡 {CAU_GOI_Y_ANH}</span>}
         </span>
       </button>
@@ -38,6 +39,7 @@ function TheCan(props: { c: CanTomTat; gia?: GiaTuan; onMo: () => void; onDatGia
   );
 }
 
+/** Nút "Thêm căn" ở đầu màn và cuối danh sách (YC3.1 bước 14, Tùng 30/12/2026: nhiều căn khỏi phải kéo xuống cuối). */
 /** vuaThem: vừa thêm căn (CN5-A4, CN5-A4b, YC3.2 bước 19) thì nút ghi "Thêm căn khác". */
 /** giaTuan: giá tuần này theo mã căn (YC4.1); thiếu thì thẻ không ghi giá. */
 export function CN5DanhSachCan(props: {
@@ -45,14 +47,19 @@ export function CN5DanhSachCan(props: {
   giaTuan?: Record<string, GiaTuan>; onDatGia?: (id: string) => void; onDatGiaNhieu?: () => void;
 }) {
   return (
-    <KhungTabChu tieuDe="Căn của tôi" phai={<span className="chu-dem">{props.ds.length} căn</span>}>
-      <button type="button" className="hh-btn hh-btn--text cn5-gia-nhieu" onClick={props.onDatGiaNhieu}>Đặt giá nhiều căn</button>
+    <KhungTabChu tieuDe="Căn của tôi" phai={(
+      <button type="button" className="hh-btn hh-btn--primary hh-btn--pill cn5-them-tren" onClick={props.onThemCan}><Icon>{ICON_THEM}</Icon>Thêm căn</button>
+    )}>
+      <div className="cn5-hang-dau">
+        <span className="chu-dem">{props.ds.length} căn</span>
+        <button type="button" className="hh-btn hh-btn--text cn5-gia-nhieu" onClick={props.onDatGiaNhieu}>Đặt giá nhiều căn</button>
+      </div>
       <ul className="cn5-ds">
         {props.ds.map((c) => (
           <TheCan key={c.id} c={c} gia={props.giaTuan?.[c.id]} onMo={() => props.onMoCan(c.id)} onDatGia={() => props.onDatGia?.(c.id)} />
         ))}
       </ul>
-      <button type="button" className="hh-btn hh-btn--secondary hh-btn--block" onClick={props.onThemCan}>
+      <button type="button" className="hh-btn hh-btn--vien hh-btn--block" onClick={props.onThemCan}>
         <Icon>{ICON_THEM}</Icon>{props.vuaThem ? 'Thêm căn khác' : 'Thêm căn'}
       </button>
     </KhungTabChu>

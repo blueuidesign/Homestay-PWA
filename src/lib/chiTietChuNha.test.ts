@@ -5,7 +5,7 @@ import {
   tenCanChuNha, tieuDeQuyen,
 } from './chiTietChuNha';
 
-const C1509 = { canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, soGiuong: 3, loaiView: 'bien', giaDem: 1_800_000 };
+const C1509 = { canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: 'bien', giaDem: 1_800_000 };
 
 describe('YC10.2 · chữ S6-04', () => {
   it('YC10.2 bước 1 dòng phụ: số và ngày kết nối; chưa có số thì chỉ ngày', () => {
@@ -27,10 +27,10 @@ describe('YC10.2 · chữ S6-04', () => {
 
   it('YC10.2-NT1 dòng căn có giá đêm; chưa đặt giá thì không có giá', () => {
     expect(tenCanChuNha(C1509)).toBe('ICON40 1509');
-    expect(phuCanChuNha(C1509)).toBe('2PN · 3 giường · view biển · 1.800.000đ/đêm');
-    expect(phuCanChuNha({ ...C1509, maCan: '3402', tenToa: null, soPhongNgu: 1, soGiuong: null, giaDem: 1_100_000 }))
+    expect(phuCanChuNha(C1509)).toBe('2PN · 3 người lớn · view biển · 1.800.000đ/đêm');
+    expect(phuCanChuNha({ ...C1509, maCan: '3402', tenToa: null, soPhongNgu: 1, nguoiLon: null, treEm: null, giaDem: 1_100_000 }))
       .toBe('1PN · view biển · 1.100.000đ/đêm');
-    expect(phuCanChuNha({ ...C1509, giaDem: null })).toBe('2PN · 3 giường · view biển');
+    expect(phuCanChuNha({ ...C1509, giaDem: null })).toBe('2PN · 3 người lớn · view biển');
   });
 
   it('YC10.2 bước 4 kết quả bán và tiền chênh', () => {

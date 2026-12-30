@@ -28,6 +28,8 @@ export function Icon(props: { co?: number; children: ReactNode }) {
 export const ICON_THEM = <><path d="M5 12h14" /><path d="M12 5v14" /></>;
 export const ICON_TOI = <path d="m9 18 6-6-6-6" />;
 export const ICON_LICH = ICON.lich;
+/** Tòa nhà nhiều tầng (A4 chưa có căn). */
+export const ICON_TOA_NHA = <><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /><path d="M10 6h4" /><path d="M10 10h4" /><path d="M10 14h4" /><path d="M10 18h4" /></>;
 
 export function ThanhTabChu(props: { dangMo: TabChuTen; onChon: (t: TabChuTen) => void }) {
   return (

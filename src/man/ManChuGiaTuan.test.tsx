@@ -14,7 +14,7 @@ const chuNha = () => dichVuGia({
   layHoSo: vi.fn(async () => ({ ten: 'Chị Hoa', soDienThoai: '0900000001', vaiChon: 'chu_nha' as const })),
 });
 const can = (id: string, ma: string): CanTomTat => ({
-  id, maCan: ma, soPhongNgu: 2, soGiuong: null, loaiView: null, tenToa: null, soAnh: 6, anhDaiDien: null, moiThem: false, khachDen: null,
+  id, maCan: ma, soPhongNgu: 2, nguoiLon: null, treEm: null, loaiView: null, tenToa: null, soAnh: 6, anhDaiDien: null, moiThem: false, khachDen: null,
 });
 const gia = (layGiaTuan: unknown) => ({ layGiaTuan } as unknown as NonNullable<DichVuCan['gia']>);
 
@@ -23,7 +23,7 @@ describe('YC4.1 · tab Căn nối giá tuần', () => {
     const layGiaTuan = vi.fn(async () => ({ c1: { thap: 900000, cao: 1300000 }, c2: { thap: null, cao: null } }));
     const dv: DichVuCan = { layCanCuaToi: vi.fn(async () => [can('c1', '1509'), can('c2', 'Greenbay')]), gia: gia(layGiaTuan) };
     render(<App dichVu={chuNha()} dichVuCan={dv} />);
-    expect(await screen.findByText('Giá tuần này 900.000đ – 1.300.000đ')).toBeInTheDocument();
+    expect(await screen.findByText('Tuần này 900k – 1,3tr')).toBeInTheDocument();
     expect(screen.getByText('Chưa đặt giá')).toBeInTheDocument();
     // Tuần này: thứ Hai của tuần chứa hôm nay theo giờ Việt Nam.
     expect(layGiaTuan).toHaveBeenCalledWith(expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/));
@@ -51,6 +51,6 @@ describe('YC4.1 · tab Căn nối giá tuần', () => {
     const dv: DichVuCan = { layCanCuaToi: vi.fn(async () => [can('c1', '1509')]), gia: gia(vi.fn(async () => { throw new Error('mạng'); })) };
     render(<App dichVu={chuNha()} dichVuCan={dv} />);
     const the = await screen.findByRole('button', { name: /Phòng 1509/ });
-    expect(within(the.closest('li') as HTMLElement).queryByText(/Giá tuần này|Chưa đặt giá/)).toBeNull();
+    expect(within(the.closest('li') as HTMLElement).queryByText(/Tuần này|Chưa đặt giá/)).toBeNull();
   });
 });

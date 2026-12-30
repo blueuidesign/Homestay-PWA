@@ -9,9 +9,9 @@ export const HUONG_DAN_CHU: NhomHuongDan = {
   tieuDe: 'Chủ nhà',
   muc: [
     { khoa: 'them-can', tieuDe: 'Thêm căn và ảnh', buoc: ['Mở tab Căn, bấm Thêm căn.', 'Nhập mã căn, số phòng ngủ rồi chọn ảnh (tối đa 12 ảnh).', 'Bấm Lưu. Ảnh đầu tiên là ảnh đại diện của căn.'] },
-    { khoa: 'gia-thang', tieuDe: 'Đặt giá theo tháng', buoc: ['Mở căn, chọn tab Giá.', 'Chạm tháng bắt đầu rồi tháng kết thúc.', 'Nhập giá ngày thường, cuối tuần, bấm Áp dụng.'] },
+    { khoa: 'gia-thang', tieuDe: 'Đặt giá theo tháng', buoc: ['Mở căn, chọn tab Giá.', 'Chạm tháng bắt đầu rồi tháng kết thúc.', 'Nhập giá đêm thường, đêm cuối tuần, bấm Áp dụng.'] },
     { khoa: 'gia-le', tieuDe: 'Đặt giá ngày lễ', buoc: ['Mở căn, chọn tab Giá, kéo xuống mục Ngày lễ và dịp đặc biệt.', 'Chạm ngày lễ cần đặt, hay bấm Thêm dịp để chọn khoảng ngày.', 'Nhập giá rồi bấm Lưu. Giá này thay giá tháng trong những ngày đó.'] },
-    { khoa: 'dat-phong', tieuDe: 'Đặt phòng', buoc: ['Ở tab Lịch, chạm ô trống của căn và ngày nhận phòng.', 'Nhập người đặt, ngày nhận, ngày trả, tiền phòng và tiền cọc.', 'Bấm Lưu. Các đêm từ ngày nhận tới trước ngày trả được giữ cho khách.'] },
+    { khoa: 'dat-phong', tieuDe: 'Đặt phòng', buoc: ['Ở tab Lịch, chạm ô trống của căn và ngày nhận phòng.', 'Nhập người đặt, ngày nhận, ngày trả, tổng tiền và tiền cọc.', 'Bấm Lưu. Các đêm từ ngày nhận tới trước ngày trả được giữ cho khách.'] },
     { khoa: 'moi-sale', tieuDe: 'Mời sale xem lịch', buoc: ['Mở tab Sale, bấm Mời sale.', 'Chọn căn cho sale xem, bấm Gửi và chia sẻ link qua Zalo hay tin nhắn.', 'Sale mở link, đăng nhập là thấy lịch trống và giá của bạn.'] },
     { khoa: 'sale-xem', tieuDe: 'Sale được xem gì', buoc: ['Sale thấy lịch trống, giá của bạn và ảnh của các căn bạn đã chia sẻ.', 'Sale không thấy tên khách bạn ghi.', 'Bạn không thấy mức cộng và giá bán của sale. Bạn dừng chia sẻ bất cứ lúc nào ở tab Sale.'] },
   ],

@@ -14,20 +14,20 @@ export const HAN_ANH_TU_NHAP_GIAY = 60 * 60;
 /** YC10.3 bước 2 đến 5, 7. clientId giữ nguyên khi bấm lại (QT5.6). Giá là số nguyên đồng, null là không nhập. */
 export type CanTuNhapMoi = {
   tenChu: string; soDienThoai: string; maCan: string; soPhongNgu: number; clientId: string;
-  toaNhaId: string | null; loaiView: string | null; soGiuong: number | null;
+  toaNhaId: string | null; loaiView: string | null; nguoiLon: number | null; treEm: number | null;
   giaThuong: number | null; giaCuoiTuan: number | null; anh: string[];
 };
 
 /** YC10.3 bước 12: chỉ các ô đã đổi. soDienThoai null là xóa số (QD11). */
 export type SuaCanTuNhap = Partial<{
   tenChu: string; soDienThoai: string | null; maCan: string; soPhongNgu: number; toaNhaId: string | null;
-  loaiView: string | null; soGiuong: number | null; giaThuong: number | null; giaCuoiTuan: number | null; anh: string[];
+  loaiView: string | null; nguoiLon: number | null; treEm: number | null; giaThuong: number | null; giaCuoiTuan: number | null; anh: string[];
 }>;
 
 /** fn_can_tu_nhap, ảnh đã đổi sang đường dẫn có hạn. */
 export type ChiTietCanTuNhap = {
   canId: string; maCan: string; toaNhaId: string | null; tenToa: string | null; soPhongNgu: number | null;
-  soGiuong: number | null; loaiView: string | null; tenChu: string | null; soDienThoai: string | null;
+  nguoiLon: number | null; treEm: number | null; loaiView: string | null; tenChu: string | null; soDienThoai: string | null;
   giaThuong: number | null; giaCuoiTuan: number | null; anh: AnhCoSan[]; datPhong: DatPhongTuGhi[];
 };
 
@@ -51,7 +51,7 @@ const chu = (x: unknown): string | null => (typeof x === 'string' ? x : null);
 export function docChiTiet(d: Rpc): ChiTietCanTuNhap {
   return {
     canId: String(d.can_id), maCan: String(d.ma_can ?? ''), toaNhaId: chu(d.toa_nha_id), tenToa: chu(d.ten_toa),
-    soPhongNgu: so(d.so_phong_ngu), soGiuong: so(d.so_giuong), loaiView: chu(d.loai_view),
+    soPhongNgu: so(d.so_phong_ngu), nguoiLon: so(d.nguoi_lon), treEm: so(d.tre_em), loaiView: chu(d.loai_view),
     tenChu: chu(d.chu_can_ten), soDienThoai: chu(d.chu_can_sdt), giaThuong: so(d.gia_chu_thuong), giaCuoiTuan: so(d.gia_chu_cuoi_tuan),
     anh: (Array.isArray(d.anh) ? (d.anh as Rpc[]) : []).map((a) => ({ id: String(a.id), url: chu(a.duong_dan) })),
     datPhong: (Array.isArray(d.dat_phong) ? (d.dat_phong as Rpc[]) : []).map((b) => ({
@@ -69,7 +69,8 @@ export function thamSoSua(s: SuaCanTuNhap): Rpc {
   if ('soPhongNgu' in s) p.so_phong_ngu = s.soPhongNgu;
   if ('toaNhaId' in s) p.toa_nha_id = s.toaNhaId;
   if ('loaiView' in s) p.loai_view = s.loaiView;
-  if ('soGiuong' in s) p.so_giuong = s.soGiuong;
+  if ('nguoiLon' in s) p.nguoi_lon = s.nguoiLon;
+      if ('treEm' in s) p.tre_em = s.treEm;
   if ('giaThuong' in s) p.gia_chu_thuong = s.giaThuong;
   if ('giaCuoiTuan' in s) p.gia_chu_cuoi_tuan = s.giaCuoiTuan;
   if ('anh' in s) p.anh = s.anh;
@@ -89,7 +90,7 @@ export function taoDichVuCanTuNhapSupabase(sb: SupabaseClient, chung: Pick<DichV
     async tao(c) {
       const { data, error } = await sb.rpc('fn_tao_can_tu_nhap', {
         p_chu_can_ten: c.tenChu, p_chu_can_sdt: c.soDienThoai, p_ma_can: c.maCan, p_so_phong_ngu: c.soPhongNgu,
-        p_client_id: c.clientId, p_toa_nha_id: c.toaNhaId, p_loai_view: c.loaiView, p_so_giuong: c.soGiuong,
+        p_client_id: c.clientId, p_toa_nha_id: c.toaNhaId, p_loai_view: c.loaiView, p_nguoi_lon: c.nguoiLon, p_tre_em: c.treEm,
         p_gia_chu_thuong: c.giaThuong, p_gia_chu_cuoi_tuan: c.giaCuoiTuan, p_anh: c.anh.length ? c.anh : null,
       });
       if (error) throw loiRpc(error);

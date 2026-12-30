@@ -42,7 +42,7 @@ from (values (t.can('1509'), 900000::bigint, 1300000::bigint), (t.can('3402'), 8
 on conflict (can_id, thang) do nothing;
 
 -- Căn 1510 của Chị Hoa: chỉ có giá đêm S (dịp một đêm), chưa có giá đêm S+1.
-insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, so_giuong, toa_nha_id)
+insert into public.can (id, nguoi_giu, loai, ma_can, so_phong_ngu, nguoi_lon, toa_nha_id)
 values ('00000000-0000-0000-0001-000000001510', t.id('hoa'), 'co_lich', '1510', 1, 1, t.toa('icon40'));
 insert into public.gia_dip (can_id, tu_ngay, den_ngay, ten, gia, la_ngay_le)
 values ('00000000-0000-0000-0001-000000001510', pg_temp.d(0), pg_temp.d(0), 'Dịp một đêm', 1000000, false);

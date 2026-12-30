@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NutGhi } from '../chung/dangTai';
 import { CAU_CHUA_LUU, cauBaoLoi, LoiNguoiDung } from '../chung/matKetNoi';
+import { HoiNgayQua } from '../chung/HoiNgayQua';
 import { useToast } from '../chung/Toast';
 import {
   CAU_THEM_SAU, cauGiaDienSan, chipNgayNhan, dongLoi, dongSoDem, kiemDatPhongTuGhi, phuDeDatPhong, SO_DEM_TOI_DA,
@@ -97,6 +98,14 @@ export function FormDatPhongTuGhi(props: {
   const loi = daBam ? kiemDatPhongTuGhi({ soDem, traChu, thuKhach }) : {};
   const loiDong = dongLoi(traChu, thuKhach);
 
+  // YC10.4 (Tùng 30/12/2026): ngày nhận đã qua vẫn ghi được, nhưng hỏi lại; form sửa chỉ hỏi khi đổi ngày.
+  const [hoiNgayQua, datHoiNgayQua] = useState(false);
+  const bamLuu = async () => {
+    const k = kiemDatPhongTuGhi({ soDem, traChu, thuKhach });
+    if (ngayNhan < props.homNay && ngayNhan !== dau?.ngayNhan && !k.soDem && !k.traChu && !k.thuKhach) datHoiNgayQua(true);
+    else await luu();
+  };
+
   const luu = async () => {
     datDaBam(true);
     datLoiDb(null);
@@ -171,12 +180,14 @@ export function FormDatPhongTuGhi(props: {
               {cauGiaDienSan(props.tenChu)}
             </span>
           </div>
-          <NutGhi chu={props.nut} onGhi={luu} />
+          <NutGhi chu={props.nut} onGhi={bamLuu} />
           {loiDb && <p className="s605-loi-db" role="alert">{loiDb}</p>}
           <span className="s605-phu s605-them-sau">{CAU_THEM_SAU}</span>
           {props.duoi}
         </div>
       </div>
+      {hoiNgayQua && <HoiNgayQua ngayNhan={ngayNhan} onSuaLai={() => datHoiNgayQua(false)}
+                                 onOk={async () => { await luu(); datHoiNgayQua(false); }} />}
     </>
   );
 }

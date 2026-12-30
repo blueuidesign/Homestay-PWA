@@ -15,7 +15,7 @@ const chuNha = () => dichVuGia({
 });
 
 const can = (id: string, ma: string): CanTomTat => ({
-  id, maCan: ma, soPhongNgu: 2, soGiuong: null, loaiView: null, tenToa: null, soAnh: 0, anhDaiDien: null, moiThem: false, khachDen: null,
+  id, maCan: ma, soPhongNgu: 2, nguoiLon: null, treEm: null, loaiView: null, tenToa: null, soAnh: 0, anhDaiDien: null, moiThem: false, khachDen: null,
 });
 
 const dvCan = (ds: CanTomTat[]): DichVuCan => ({ layCanCuaToi: vi.fn(async () => ds) });

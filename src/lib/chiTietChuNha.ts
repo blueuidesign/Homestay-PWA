@@ -8,7 +8,7 @@ import type { Ngay } from './ngay';
 import { vietTien, vietTienGon } from './tien';
 
 export type CanCuaChuNha = {
-  canId: string; maCan: string; tenToa: string | null; soPhongNgu: number | null; soGiuong: number | null;
+  canId: string; maCan: string; tenToa: string | null; soPhongNgu: number | null; nguoiLon: number | null; treEm: number | null;
   loaiView: string | null;
   /** Giá chủ đêm hôm nay; null khi chủ chưa đặt giá đêm đó (YC10.2-NT1). */
   giaDem: number | null;
@@ -51,9 +51,9 @@ export function tenCanChuNha(c: Pick<CanCuaChuNha, 'maCan' | 'tenToa'>): string 
   return tenHang(c);
 }
 
-/** YC10.2 bước 3, YC10.2-NT1: "2PN · 3 giường · view biển · 1.800.000đ/đêm"; chưa có giá đêm hôm nay thì không ghi giá. */
+/** YC10.2 bước 3, YC10.2-NT1: "2PN · 3 người lớn · view biển · 1.800.000đ/đêm"; chưa có giá đêm hôm nay thì không ghi giá. */
 export function phuCanChuNha(c: CanCuaChuNha): string {
-  const thongTin = dongThongTin({ soPhongNgu: c.soPhongNgu, soGiuong: c.soGiuong, loaiView: c.loaiView, tenToa: null });
+  const thongTin = dongThongTin({ soPhongNgu: c.soPhongNgu, nguoiLon: c.nguoiLon, treEm: c.treEm, loaiView: c.loaiView, tenToa: null });
   return [thongTin || null, c.giaDem != null ? `${vietTien(c.giaDem)}/đêm` : null].filter(Boolean).join(' · ');
 }
 

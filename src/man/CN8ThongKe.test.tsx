@@ -184,7 +184,7 @@ describe('YC11.1 · CN8 Thống kê tháng', () => {
 
 describe('YC11.1 · tab Thống kê của ManChu', () => {
   const can = (id: string, ma: string): CanTomTat => ({
-    id, maCan: ma, soPhongNgu: 2, soGiuong: null, loaiView: null, tenToa: null, soAnh: 0, anhDaiDien: null, moiThem: false, khachDen: null,
+    id, maCan: ma, soPhongNgu: 2, nguoiLon: null, treEm: null, loaiView: null, tenToa: null, soAnh: 0, anhDaiDien: null, moiThem: false, khachDen: null,
   });
   it('YC11.1 bước 1: mở tab Thống kê thấy CN8 (không còn khung tạm), tab Thống kê đang mở', async () => {
     const dv: DichVuCan = { layCanCuaToi: vi.fn(async () => [can('c3402', '3402'), can('c1509', '1509')]), thongKe: dvGia() };

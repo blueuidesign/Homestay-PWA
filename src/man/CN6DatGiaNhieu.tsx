@@ -9,9 +9,10 @@ import { useToast } from '../chung/Toast';
 import { tenCan } from '../lib/can';
 import type { DichVuGia } from '../lib/dichVuGia';
 import {
-  DEM_CUOI_TUAN_MAC_DINH_ISO, chuThang, dauThang, dinhDangOGia, docSoTien, dongDangChon, kiemGia, tenOGia,
+  DEM_CUOI_TUAN_MAC_DINH_ISO, cauGiaTheoDem, chuThang, dauThang, dinhDangOGia, docSoTien, dongDangChon, kiemGia, tenOGia,
 } from '../lib/gia';
 import { homNay as homNayVN, type Ngay } from '../lib/ngay';
+import { vietKhoangGiaDai } from '../lib/tien';
 import { ChonNam } from './CN6GiaCan';
 import { Icon } from './TabChu';
 
@@ -52,6 +53,14 @@ export function CN6DatGiaNhieu(props: {
   }, [props.dv]);
 
   const ds = props.ds;
+  // YC4.4 bước 1 (Tùng 30/12/2026): mỗi căn ghi khoảng giá đã đặt từ tháng này trở đi. Đọc lỗi thì chỉ không ghi, vẫn đặt được.
+  const [khoang, datKhoang] = useState<Record<string, { thap: number; cao: number }> | undefined>(undefined);
+  const khoaCan = ds?.map((c) => c.id).join(',') ?? '';
+  useEffect(() => {
+    let con = true;
+    if (khoaCan) props.dv?.layKhoangGia?.(khoaCan.split(','), homNay).then((k) => { if (con) datKhoang(k); }).catch(() => {});
+    return () => { con = false; };
+  }, [props.dv, khoaCan, homNay]);
   const tongCan = ds?.length ?? 0;
   const doiCan = (id: string) => datCanChon((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
   const chonTatCa = () => datCanChon(ds ? ds.map((c) => c.id) : []);
@@ -80,7 +89,12 @@ export function CN6DatGiaNhieu(props: {
                 <button key={c.id} type="button" role="checkbox" aria-checked={chon} className={chon ? 'hh-check hh-check--on cn6-dong-can' : 'hh-check cn6-dong-can'}
                         onClick={() => doiCan(c.id)}>
                   <span className="hh-check__box" aria-hidden="true">{chon && <Icon co={13}>{ICON_DAU}</Icon>}</span>
-                  <span>{tenCan(c.maCan)}</span>
+                  <span className="cn6-can-ten">{tenCan(c.maCan)}</span>{' '}
+                  {khoang && (
+                    <span className={khoang[c.id] ? 'cn6-can-gia' : 'cn6-can-gia cn6-can-gia--chua'}>
+                      {khoang[c.id] ? vietKhoangGiaDai(khoang[c.id]!.thap, khoang[c.id]!.cao) : 'Chưa có giá'}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -156,6 +170,7 @@ export function CN6DatGiaNhieu(props: {
                      value={cuoiTuan} onChange={(e) => { datLoiO(null); datCuoiTuan(dinhDangOGia(e.target.value)); }} />
             </label>
           </div>
+          <p className="cn6-meo-nho">{cauGiaTheoDem(demCuoiTuan)}</p>
           {loiO && <p className="hh-field__loi" role="alert">{loiO}</p>}
           <NutGhi chu={thang.length ? `Áp dụng cho ${chuThang(thang)}` : 'Áp dụng cho tháng đã chọn'} onGhi={apDung}
                   disabled={thang.length === 0 || !props.dv} />

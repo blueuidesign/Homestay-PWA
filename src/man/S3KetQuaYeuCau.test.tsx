@@ -145,7 +145,7 @@ describe('YC9.4 · trạng thái màn', () => {
   it('HV3-NT3 sale quay lại app sau khi chủ nhà vừa chấp nhận: S3-03 sang S3-04 mà không phải tải lại', async () => {
     const d = dvYc(KQ({ trangThai: 'da_chot' }));
     const ct = {
-      canId: 'c1509', maCan: '1509', tenToa: 'ICON40', khuVuc: null, soPhongNgu: 2, soGiuong: 3, loaiView: null, lichDoiLuc: null,
+      canId: 'c1509', maCan: '1509', tenToa: 'ICON40', khuVuc: null, soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: null, lichDoiLuc: null,
       anh: [], chu: { ten: 'Chị Hoa', soDienThoai: null, soCan: 1 }, gioNhan: '14:00', gioTra: '12:00', tu: '2026-10-10', den: '2026-10-12',
       dem: [], tongGiaChu: 2_200_000, tongGiaBan: 2_600_000, mucCong: 200_000, mucCongRieng: 200_000, mucCongMacDinh: 400_000,
       lamTron50k: false, lich: [],

@@ -18,12 +18,12 @@ afterEach(cleanup);
 
 const anh = (n: number, ten: string) => Array.from({ length: Math.min(n, 10) }, (_, i) => `https://kho/${ten}-${i}.jpg`);
 const CAN: CanGuiKhach[] = [
-  { canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, soGiuong: 3, soAnh: 6, anh: anh(6, '1509'), tongGiaBan: 2_600_000,
-    chu: 'ICON40 1509 · 2PN · 3 giường, view biển Bãi Cháy\n10/10 → 12/10 (2 đêm): 2.600.000đ' },
-  { canId: 'c1103', maCan: '1103', tenToa: 'Sapphire', soPhongNgu: 3, soGiuong: 2, soAnh: 12, anh: anh(12, '1103'), tongGiaBan: null,
-    chu: 'Sapphire 1103 · 3PN · 2 giường, view thành phố\n10/10 → 12/10 (2 đêm). Giá: hỏi lại' },
-  { canId: 'c2208', maCan: '2208', tenToa: 'À La Carte', soPhongNgu: 1, soGiuong: 1, soAnh: 4, anh: anh(4, '2208'), tongGiaBan: 3_600_000,
-    chu: 'À La Carte 2208 · 1PN · 1 giường, view biển\n10/10 → 12/10 (2 đêm): 3.600.000đ' },
+  { canId: 'c1509', maCan: '1509', tenToa: 'ICON40', soPhongNgu: 2, nguoiLon: 3, treEm: null, soAnh: 6, anh: anh(6, '1509'), tongGiaBan: 2_600_000,
+    chu: 'ICON40 1509 · 2PN · 3 người lớn, view biển Bãi Cháy\n10/10 → 12/10 (2 đêm): 2.600.000đ' },
+  { canId: 'c1103', maCan: '1103', tenToa: 'Sapphire', soPhongNgu: 3, nguoiLon: 2, treEm: null, soAnh: 12, anh: anh(12, '1103'), tongGiaBan: null,
+    chu: 'Sapphire 1103 · 3PN · 2 người lớn, view thành phố\n10/10 → 12/10 (2 đêm). Giá: hỏi lại' },
+  { canId: 'c2208', maCan: '2208', tenToa: 'À La Carte', soPhongNgu: 1, nguoiLon: 1, treEm: null, soAnh: 4, anh: anh(4, '2208'), tongGiaBan: 3_600_000,
+    chu: 'À La Carte 2208 · 1PN · 1 người lớn, view biển\n10/10 → 12/10 (2 đêm): 3.600.000đ' },
 ];
 const TIN: TinGuiKhach = { tu: '2026-10-10', den: '2026-10-12', soDem: 2, mauTin: MAU_TIN_MAC_DINH, tenSale: 'Sale Hùng', can: CAN };
 
@@ -76,12 +76,12 @@ describe('S5 · Gửi cho khách', () => {
     expect(within(ds[0]!).getByText('6 ảnh')).toBeTruthy();
   });
 
-  it('YC8.1-NT4 YC8.1-NT5: chữ khối 1509 có giá bán, "2PN · 3 giường", không số khách, không tiện ích', async () => {
+  it('YC8.1-NT4 YC8.1-NT5: chữ khối 1509 có giá bán, "2PN · 3 người lớn", không số khách, không tiện ích', async () => {
     await ve();
     const chu = within(khoi('ICON40 1509 · 2PN')).getByTestId('chu-can').textContent ?? '';
     expect(chu).toBe(CAN[0]!.chu);
     expect(chu).toContain('2.600.000đ');
-    expect(chu).toContain('2PN · 3 giường');
+    expect(chu).toContain('2PN · 3 người lớn');
     expect(chu).not.toMatch(/khách|bếp|máy giặt/);
     expect(document.body.textContent).not.toContain('2.200.000đ');
   });
@@ -231,7 +231,7 @@ describe('YC8.1 bước 1 · nút "Gửi cho khách" ở S2, S3 mở S5', () => 
   it('YC8.1 bước 1 S3: "Gửi cho khách" mở S5 cho căn đang xem và khoảng ngày của S3', async () => {
     const d = taoDv();
     const ct: ChiTietCanSale = {
-      canId: 'c1509', maCan: '1509', tenToa: 'ICON40', khuVuc: null, soPhongNgu: 2, soGiuong: 3, loaiView: null, lichDoiLuc: null,
+      canId: 'c1509', maCan: '1509', tenToa: 'ICON40', khuVuc: null, soPhongNgu: 2, nguoiLon: 3, treEm: null, loaiView: null, lichDoiLuc: null,
       anh: [], chu: { ten: 'Chị Hoa', soDienThoai: null, soCan: 2 }, gioNhan: '14:00', gioTra: '12:00', tu: '2026-10-10', den: '2026-10-12',
       dem: [], tongGiaChu: null, tongGiaBan: null, mucCong: 0, mucCongRieng: null, mucCongMacDinh: 0, lamTron50k: false, lich: [],
     };

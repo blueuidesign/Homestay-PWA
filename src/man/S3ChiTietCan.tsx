@@ -1,5 +1,5 @@
 // S3 · Chi tiết căn của chủ nhà cho sale (YC7.4 bước 1 đến 8, US46). PQ2.SALE, PQ5.SALE, PQ11.SALE, QD7, QT2.1, QT5.4, GD13.
-// Bộ ảnh "1/N", tên căn, dòng phòng ngủ · giường · view · khu vực (không số khách, không tiện ích: YC7.4-NT4), độ tươi lịch,
+// Bộ ảnh "1/N", tên căn, dòng phòng ngủ · số khách tối đa · view · khu vực (không tiện ích: YC7.4-NT4), độ tươi lịch,
 // chủ nhà và nút "Gọi" (tel:, chỉ khi có số), giá chủ, chip mức cộng ("Mặc định" đầu hàng, YC7-H7) và giá bán đổi ngay,
 // "Lịch 2 tuần tới" tô ngày khách hỏi (YC7-H6), giờ nhận trả, "Gửi yêu cầu đặt phòng" mở S3-02 (YC9.1, US50),
 // "Gửi cho khách" mở S5 (YC8.1, US48). HV1 khung xám, HV2 Thử lại, HV3 đọc lại khi quay lại, HV5 không còn quyền, HV8 toast.

@@ -30,16 +30,18 @@ export function chipCuaSoDem(soDem: number | null): ChipDem {
   return soDem === 1 || soDem === 2 || soDem === 3 ? soDem : 'tuy-chon';
 }
 
-/** QT2.1: đặt phòng chiếm đêm `dem` khi nhận ≤ dem < trả. */
-const chiemDem = (b: DatPhongLich, dem: Ngay) => b.ngayNhan <= dem && dem < b.ngayTra;
 
-/** YC5.1 bước 1a, YC5.1-NT4: đêm trống đầu tiên của căn tính từ `tu` (hôm nay), theo các đặt phòng chưa hủy đã đọc. */
-export function demTrongDauTien(ds: readonly DatPhongLich[], canId: string, tu: Ngay): Ngay {
+/**
+ * YC5.1 bước 1a, 2, YC5.1-NT4, NT7: ngày nhận gần nhất từ `tu` (hôm nay) mà căn trống đủ `soDem` đêm liền, theo các đặt phòng
+ * chưa hủy đã đọc. Mặc định 1 đêm: đêm trống đầu tiên.
+ */
+export function demTrongDauTien(ds: readonly DatPhongLich[], canId: string, tu: Ngay, soDem = 1): Ngay {
   const cua = ds.filter((b) => b.canId === canId);
   let dem = tu;
-  // Mỗi vòng nhảy tới ngày trả của đặt phòng đang chiếm đêm đó, nên dừng sau tối đa số đặt phòng của căn.
+  // Mỗi vòng nhảy tới ngày trả của một đặt phòng đang vướng, nên dừng sau tối đa số đặt phòng của căn.
   for (let i = 0; i <= cua.length; i++) {
-    const chiem = cua.find((b) => chiemDem(b, dem));
+    const tra = congNgay(dem, soDem);
+    const chiem = cua.find((b) => b.ngayNhan < tra && dem < b.ngayTra);
     if (!chiem) return dem;
     dem = chiem.ngayTra;
   }
@@ -150,8 +152,8 @@ export const CHIP_TRANG_THAI_TIEN: { gt: TrangThaiTienForm; chu: string }[] = [
   { gt: 'chua_coc', chu: 'Chưa cọc' }, { gt: 'da_coc_con_thu', chu: 'Đã cọc · còn thu' }, { gt: 'da_thanh_toan', chu: 'Đã thanh toán' },
 ];
 
-export const CAU_CAN_TIEN_PHONG = 'Nhập tiền phòng trước khi lưu';
-export const CAU_COC_QUA_TIEN = 'Tiền cọc không được lớn hơn tiền phòng';
+export const CAU_CAN_TIEN_PHONG = 'Nhập tổng tiền trước khi lưu';
+export const CAU_COC_QUA_TIEN = 'Tiền cọc không được lớn hơn tổng tiền';
 
 /** YC5.2 bước 7d, CN4-01, YC5.2-NT3: tiền phòng trống (hay 0) thì báo và không lưu được. */
 export function loiTienPhong(tien: number | null): string | null {

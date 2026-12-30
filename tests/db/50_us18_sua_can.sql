@@ -55,7 +55,7 @@ $$;
 -- Toàn bộ thông tin một căn dạng chữ, để so "không đổi". Chạy bằng vai chủ database.
 create or replace function t.can_chu(p_can uuid) returns text
 language sql stable as $$
-  select ma_can || '|' || coalesce(so_phong_ngu::text, '-') || '|' || coalesce(so_giuong::text, '-')
+  select ma_can || '|' || coalesce(so_phong_ngu::text, '-') || '|' || coalesce(nguoi_lon::text, '-')
          || '|' || coalesce(loai_view, '-') || '|' || coalesce(toa_nha_id::text, '-') || '|' || coalesce(mo_ta, '-')
          || '|' || (an_luc is null)::text || '|' || t.thu_tu_anh(id)
   from public.can where id = p_can
@@ -93,34 +93,34 @@ select t.ok(not exists (select 1 from pg_proc p where p.proname = 'fn_sua_can' a
 select t.dang_nhap(t.id('hung'));
 select t.bang(t.so($$select * from public.can where id = t.can('1509')$$), 1::bigint,
               'YC3.5-NT5 PQ3.SALE Sale Hùng đọc được 1509 (được chia sẻ), để chắc lệnh sửa bị chặn vì quyền ghi, không vì không thấy');
-select t.loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"so_giuong": 1, "mo_ta": "Hùng sửa"}'::jsonb)$$,
+select t.loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"nguoi_lon": 1, "mo_ta": "Hùng sửa"}'::jsonb)$$,
              '42501', 'YC3.5-NT5 PQ3.SALE Sale Hùng (được chia sẻ 1509) gửi lệnh sửa căn 1509 thì bị từ chối');
 select t.loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"ma_can": "Của Hùng"}'::jsonb)$$,
              '42501', 'YC3.5-NT5 PQ3.SALE Sale Hùng đổi mã căn 1509 thì bị từ chối');
 select t.loi(format($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => jsonb_build_object('anh', jsonb_build_array(%L, %L, %L)))$$,
                     current_setting('t.a3'), current_setting('t.a2'), current_setting('t.a1')),
              '42501', 'YC3.5-NT5 PQ3.SALE Sale Hùng đổi thứ tự ảnh căn 1509 thì bị từ chối');
-select t.loi($$update public.can set so_giuong = 1 where id = t.can('1509')$$, '42501',
+select t.loi($$update public.can set nguoi_lon = 1 where id = t.can('1509')$$, '42501',
              'YC3.5-NT5 PQ3.SALE Sale Hùng không sửa thẳng bảng căn được');
 select t.thoat();
 
 select t.dang_nhap(t.id('lan'));
-select t.loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"so_giuong": 1}'::jsonb)$$,
+select t.loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"nguoi_lon": 1}'::jsonb)$$,
              '42501', 'YC3.5-NT5 PQ3.SALE Sale Lan (chỉ được chia sẻ 1509) gửi lệnh sửa 1509 thì bị từ chối');
 select t.thoat();
 
 select t.dang_nhap(t.id('tuan'));
-select t.loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"so_giuong": 1, "mo_ta": "Tuấn sửa"}'::jsonb)$$,
+select t.loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"nguoi_lon": 1, "mo_ta": "Tuấn sửa"}'::jsonb)$$,
              '42501', 'YC3.5-NT5 PQ3.CHU Anh Tuấn (chủ nhà khác) gửi lệnh sửa căn 1509 thì bị từ chối');
 select t.loi(format($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => jsonb_build_object('anh', jsonb_build_array(%L)))$$,
                     current_setting('t.tuan_tam')),
              '42501', 'YC3.5-NT5 PQ3.CHU Anh Tuấn gắn ảnh của mình vào căn 1509 của Chị Hoa thì bị từ chối');
-select t.loi($$update public.can set so_giuong = 1 where id = t.can('1509')$$, '42501',
+select t.loi($$update public.can set nguoi_lon = 1 where id = t.can('1509')$$, '42501',
              'YC3.5-NT5 PQ3.CHU Anh Tuấn không sửa thẳng bảng căn được');
 select t.thoat();
 
 select t.khach();
-select t.ok(t.ma_loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"so_giuong": 1}'::jsonb)$$) is not null,
+select t.ok(t.ma_loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"nguoi_lon": 1}'::jsonb)$$) is not null,
             'YC3.5-NT5 người chưa đăng nhập gửi lệnh sửa căn 1509 thì bị từ chối');
 select t.thoat();
 
@@ -156,7 +156,7 @@ select t.thoat();
 select t.bang(t.thu_tu_anh(t.can('1509')), 'a2.jpg,a1.jpg,a3.jpg', 'YC3.5-NT2 ảnh 1509 lưu đúng thứ tự mới');
 select t.bang((select string_agg(thu_tu::text, ',' order by thu_tu) from public.anh_can where can_id = t.can('1509')), '1,2,3',
               'YC3.5-NT2 thứ tự ảnh đánh số liền 1, 2, 3');
-select t.bang((select so_giuong || '|' || loai_view || '|' || mo_ta from public.can where id = t.can('1509')),
+select t.bang((select nguoi_lon || '|' || loai_view || '|' || mo_ta from public.can where id = t.can('1509')),
               '3|bien|Căn góc tầng 15', 'YC3.5 bước 39 chỉ gửi ảnh thì các ô khác của 1509 không đổi');
 
 -- Danh sách ảnh gửi lên là danh sách mới đầy đủ: thêm một ảnh tạm, bỏ a3.
@@ -228,24 +228,24 @@ select t.khong_loi($$select public.fn_sua_can(p_can_id => t.can('3402'), p_sua =
                    'YC3.5 Quy tắc "Mã căn không trùng" Chị Hoa đổi mã thành 1103 được dù Anh Tuấn có 1103');
 select t.thoat();
 
--- ===== YC3.5-NT4: sửa số giường 1509 từ 3 thành 2 thì thẻ "2PN · 2 giường"; xóa trống thì "2PN" =====
+-- ===== YC3.5-NT4: sửa số người lớn 1509 từ 3 thành 2 thì thẻ "2PN · 2 người lớn"; xóa trống thì "2PN" =====
 select t.dang_nhap(t.id('hoa'));
-select t.khong_loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"so_giuong": 2}'::jsonb)$$,
-                   'YC3.5-NT4 Chị Hoa sửa số giường 1509 từ 3 thành 2 rồi lưu thì qua');
-select t.bang(t.gt($$(select so_phong_ngu || '|' || coalesce(so_giuong::text, '-') from public.v_can_cua_toi where id = t.can('1509'))$$),
-              '2|2', 'YC3.5-NT4 danh sách căn đọc 1509 là 2 phòng ngủ, 2 giường (thẻ "2PN · 2 giường")');
+select t.khong_loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"nguoi_lon": 2}'::jsonb)$$,
+                   'YC3.5-NT4 Chị Hoa sửa số người lớn 1509 từ 3 thành 2 rồi lưu thì qua');
+select t.bang(t.gt($$(select so_phong_ngu || '|' || coalesce(nguoi_lon::text, '-') from public.v_can_cua_toi where id = t.can('1509'))$$),
+              '2|2', 'YC3.5-NT4 danh sách căn đọc 1509 là 2 phòng ngủ, 2 người lớn (thẻ "2PN · 2 người lớn")');
 select t.khong_loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"mo_ta": "Mô tả mới"}'::jsonb)$$,
                    'YC3.5 bước 39 Chị Hoa chỉ gửi mô tả thì qua');
-select t.bang(t.gt($$(select coalesce(so_giuong::text, '-') from public.v_can_cua_toi where id = t.can('1509'))$$),
-              '2', 'YC3.5 bước 39 không gửi số giường thì số giường giữ nguyên');
-select t.khong_loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"so_giuong": null}'::jsonb)$$,
-                   'YC3.5-NT4 Chị Hoa xóa trống ô số giường 1509 rồi lưu thì qua');
-select t.bang(t.gt($$(select so_phong_ngu || '|' || coalesce(so_giuong::text, '-') from public.v_can_cua_toi where id = t.can('1509'))$$),
-              '2|-', 'YC3.5-NT4 danh sách căn đọc 1509 là 2 phòng ngủ, không số giường (thẻ "2PN")');
+select t.bang(t.gt($$(select coalesce(nguoi_lon::text, '-') from public.v_can_cua_toi where id = t.can('1509'))$$),
+              '2', 'YC3.5 bước 39 không gửi số người lớn thì số người lớn giữ nguyên');
+select t.khong_loi($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"nguoi_lon": null}'::jsonb)$$,
+                   'YC3.5-NT4 Chị Hoa xóa trống ô số người lớn 1509 rồi lưu thì qua');
+select t.bang(t.gt($$(select so_phong_ngu || '|' || coalesce(nguoi_lon::text, '-') from public.v_can_cua_toi where id = t.can('1509'))$$),
+              '2|-', 'YC3.5-NT4 danh sách căn đọc 1509 là 2 phòng ngủ, không số người lớn (thẻ "2PN")');
 select t.thoat();
 select t.bang((select ma_can || '|' || loai_view || '|' || toa_nha_id::text || '|' || mo_ta from public.can where id = t.can('1509')),
               '1509|bien|' || t.toa('icon40')::text || '|Mô tả mới',
-              'YC3.5-NT4 bỏ số giường thì mã, view, tòa, mô tả 1509 không đổi');
+              'YC3.5-NT4 bỏ số người lớn thì mã, view, tòa, mô tả 1509 không đổi');
 
 -- Bỏ các ô không bắt buộc, đổi các ô khác; luật kiểm như form thêm (YC3.2, YC3.4).
 select t.dang_nhap(t.id('hoa'));
@@ -274,10 +274,10 @@ select t.loi_cau($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => 
                  'P0001', 'Cần chọn số phòng ngủ', 'YC3.5 bước 40 bỏ số phòng ngủ thì bị từ chối');
 select t.loi_cau($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"so_phong_ngu": 5}'::jsonb)$$,
                  'P0001', 'Số phòng ngủ không hợp lệ', 'YC3.5 bước 40 số phòng ngủ ngoài Studio đến 4PN+ thì bị từ chối');
-select t.loi_cau($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"so_giuong": 0}'::jsonb)$$,
-                 'P0001', 'Số giường từ 1 đến 50', 'YC3.5 bước 40 số giường 0 thì bị từ chối');
-select t.loi_cau($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"so_giuong": "hai"}'::jsonb)$$,
-                 'P0001', 'Số giường từ 1 đến 50', 'YC3.5 bước 40 số giường không phải số thì bị từ chối bằng câu, không lỗi chung');
+select t.loi_cau($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"nguoi_lon": 0}'::jsonb)$$,
+                 'P0001', 'Số người lớn từ 1 đến 50', 'YC3.5 bước 40 số người lớn 0 thì bị từ chối');
+select t.loi_cau($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"nguoi_lon": "hai"}'::jsonb)$$,
+                 'P0001', 'Số người lớn từ 1 đến 50', 'YC3.5 bước 40 số người lớn không phải số thì bị từ chối bằng câu, không lỗi chung');
 select t.loi_cau($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => '{"loai_view": "vinh"}'::jsonb)$$,
                  'P0001', 'Loại view không hợp lệ', 'YC3.5 bước 40 loại view "vinh" thì bị từ chối');
 select t.loi_cau(format($$select public.fn_sua_can(p_can_id => t.can('1509'), p_sua => jsonb_build_object('toa_nha_id', %L))$$,
