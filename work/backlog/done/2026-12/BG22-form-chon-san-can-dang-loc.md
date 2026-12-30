@@ -2,7 +2,7 @@
 id: BG22
 tieu_de: "Form đặt phòng không chọn sẵn căn đang lọc ở lịch"
 loai: BG
-trang_thai: cho-test
+trang_thai: xong
 thuc_hien: [YC5.1@13]
 truoc: []
 lien_quan: [US72, US73]
@@ -41,3 +41,4 @@ Không có.
 ## Nhật ký
 - 2026-12-30 · Claude · code và test, chung PR #111 với BG21 · chờ CI
 - 2026-12-30 · Claude · gộp PR #111 (Tùng: "gộp") · cho-test
+- 2026-12-30 · Tùng · test tay trên điện thoại đạt ("trên mobie test ok") · xong

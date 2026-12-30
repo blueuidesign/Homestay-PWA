@@ -2,7 +2,7 @@
 id: BG21
 tieu_de: "Ảnh trên thẻ căn hở trắng hai bên"
 loai: BG
-trang_thai: cho-test
+trang_thai: xong
 thuc_hien: [YC3.3@8]
 truoc: []
 lien_quan: [US70, US16]
@@ -41,3 +41,4 @@ Cắt ảnh hồ sơ. Sửa ảnh đã tải lên trước đó.
 ## Nhật ký
 - 2026-12-30 · Claude · dựng lại đúng hình Tùng chụp bằng ảnh có khung trắng, code và test trên nhánh claude/project-thread-9o6m5z · chờ CI
 - 2026-12-30 · Claude · gộp PR #111 (Tùng: "gộp") · cho-test
+- 2026-12-30 · Tùng · test tay trên điện thoại đạt ("trên mobie test ok") · xong

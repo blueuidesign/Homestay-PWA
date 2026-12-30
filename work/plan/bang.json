@@ -662,11 +662,11 @@
    "id": "BG21",
    "loai": "BG",
    "tieu_de": "\"Ảnh trên thẻ căn hở trắng hai bên\"",
-   "trang_thai": "cho-test",
+   "trang_thai": "xong",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
-   "file": "work/backlog/BG21-anh-can-ho-hai-ben.md",
+   "file": "work/backlog/done/2026-12/BG21-anh-can-ho-hai-ben.md",
    "pr": "[111]",
    "task": {
     "Code": {
@@ -688,17 +688,17 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Đức test tay"
+   "dang_cho": "–"
   },
   {
    "id": "BG22",
    "loai": "BG",
    "tieu_de": "\"Form đặt phòng không chọn sẵn căn đang lọc ở lịch\"",
-   "trang_thai": "cho-test",
+   "trang_thai": "xong",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
-   "file": "work/backlog/BG22-form-chon-san-can-dang-loc.md",
+   "file": "work/backlog/done/2026-12/BG22-form-chon-san-can-dang-loc.md",
    "pr": "[111]",
    "task": {
     "Code": {
@@ -720,7 +720,7 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Đức test tay"
+   "dang_cho": "–"
   },
   {
    "id": "EN1",
