@@ -2,7 +2,7 @@
 // YC7 Quy tắc của nhóm (Căn của tôi đứng đầu, Nhóm tự nhập riêng, Độ tươi lịch, Sắp xếp, Chạm căn mở đâu), QT5.4, QT6.4.
 // Tính ở app chỉ để hiện: căn, giá, nhóm do database trả (fn_sale_tim, fn_sale_lich).
 import { chuPhongNgu, dongThongTin } from './can';
-import { chuO, tenHang, type CachXep, type DongLichSale, type OLichSale } from './lichSale';
+import { oLich, tenHang, type CachXep, type DongLichSale, type OLichSale } from './lichSale';
 import { congNgay, homNay, soDem, type Ngay } from './ngay';
 import { vietTien } from './tien';
 import type { CanTim, DieuKienTim, KetQuaTim } from './timPhong';
@@ -170,7 +170,7 @@ export type HangTuan = { canId: string; nhom: CanTim['nhom']; ten: string; phu: 
 
 /**
  * YC7.3 bước 5, YC7.3-NT4: bảng căn × 7 ngày chỉ có các căn của kết quả (cùng điều kiện), theo thứ tự nhóm như S2.
- * Ô lấy từ fn_sale_lich: giá bán rút gọn, "Kín", "?" (căn tự nhập). Căn chưa có dòng lịch thì ô "–".
+ * Ô lấy từ fn_sale_lich: giá bán rút gọn, "Kín", tên sale ở đêm mình đặt (YC7.1-NT9), "?" (căn tự nhập). Căn chưa có dòng lịch thì ô "–".
  */
 export function hangTuan(nhom: readonly NhomKetQua[], dong: readonly DongLichSale[], ngay: readonly Ngay[]): HangTuan[] {
   const theoCan = new Map<string, Map<Ngay, DongLichSale>>();
@@ -187,7 +187,7 @@ export function hangTuan(nhom: readonly NhomKetQua[], dong: readonly DongLichSal
       o: ngay.map((n): OLichSale => {
         const d = m?.get(n);
         if (!d) return { dem: n, loai: c.nhom === 'tu_nhap' ? 'chua_biet' : 'trong', chu: c.nhom === 'tu_nhap' ? '?' : '–', gia: null };
-        return { dem: n, loai: d.o, chu: chuO(d.o, d.giaBan), gia: d.o === 'trong' ? d.giaBan : null };
+        return { ...oLich(d), gia: d.o === 'trong' ? d.giaBan : null };
       }),
     };
   }));

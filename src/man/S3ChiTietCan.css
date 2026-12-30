@@ -45,6 +45,8 @@
 .s3-o-chu { font-size: 14px; line-height: 18px; font-weight: 500; color: var(--action); min-height: 18px; }
 .s3-o--kin { background: var(--border-subtle); }
 .s3-o--kin .s3-o-chu { color: var(--ink-faint); }
+.s3-o--cua_ban { background: var(--action-soft); }
+.s3-o--cua_ban .s3-o-chu { font-size: 12px; font-weight: 700; color: var(--action-ink); white-space: nowrap; }
 .s3-o--qua .s3-o-so { color: var(--ink-faint); }
 .s3-o--hoi { border-color: var(--action-bright); background: var(--action-tint); }
 .s3-o--hoi .s3-o-so { font-weight: 700; }
@@ -52,6 +54,7 @@
 .s3-chu-thich span { display: flex; align-items: center; gap: 6px; }
 .s3-mau { width: 16px; height: 12px; border-radius: 4px; display: inline-block; }
 .s3-mau--kin { background: var(--border-subtle); }
+.s3-mau--ban { background: var(--action-soft); }
 .s3-mau--hoi { border: 1px solid var(--action-bright); background: var(--action-tint); }
 .s3-gio { font-size: 14px; line-height: 20px; color: var(--ink-secondary); }
 .s3-chan { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr; gap: 8px; }

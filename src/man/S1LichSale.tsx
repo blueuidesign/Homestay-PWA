@@ -1,5 +1,5 @@
 // S1 · Lịch phòng của sale (YC7.1 bước 2 đến 10, US43), S1-04 Sắp xếp, S1-05 xoay ngang. PQ4.SALE, PQ11.SALE, QT2.1, QT6.4.
-// Mỗi căn một hàng, bảy cột ngày từ ngày đầu; ô trống ghi giá bán rút gọn, kín ghi "Kín", căn tự nhập ghi "?" hay "Bạn".
+// Mỗi căn một hàng, bảy cột ngày từ ngày đầu; ô trống ghi giá bán rút gọn, kín ghi "Kín", đêm mình đặt ghi tên mình (YC7.1-NT9), căn tự nhập ghi "?" hay "Bạn".
 // Nhóm "Căn của tôi" luôn trên "Nguồn phòng" (YC7 Quy tắc). Xoay ngang là xoay giả bằng CSS, không theo cảm biến (YC7.1-NT8).
 // HV1 khung xám và "Đang cập nhật…", HV2 Thử lại, HV8 toast đọc theo chiều ngang khi xoay (HV8-NT3, qua thuộc tính data-xoay).
 // Chạm căn (YC7 "Chạm căn mở đâu", US46): qua MoCanSale của ManSale, với ngày đầu đang xem (căn chủ nhà mở S3 1 đêm, YC7-H6).
@@ -163,7 +163,7 @@ export function S1LichSale(props: {
       <span><i className="s1-mau s1-mau--nay" />Hôm nay</span>
       <span><i className="s1-mau s1-mau--kin" />Kín</span>
       <span><i className="s1-mau s1-mau--hoi">?</i>Căn tự nhập: gọi chủ hỏi</span>
-      <span><i className="s1-mau s1-mau--ban" />Đặt phòng bạn đã ghi</span>
+      <span><i className="s1-mau s1-mau--ban" />Đặt phòng của bạn</span>
       <span>Số là giá đêm của bạn · chạm căn để xem</span>
     </div>
   );

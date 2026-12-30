@@ -3,7 +3,7 @@ id: YC7
 tieu_de: Lịch, tìm phòng và chi tiết căn của sale
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 7
+rev: 8
 ban: 1
 ---
 # YC7 · Lịch, tìm phòng và chi tiết căn của sale
@@ -58,7 +58,7 @@ Theo `docs/security/PQ-ma-tran-quyen.md`: PQ2.SALE, PQ3.SALE, PQ4.SALE, PQ5.SALE
 ## Dữ liệu
 
 Mô hình chung: `docs/architecture/thiet-ke-db.md`. YC này cần database bảo đảm:
-- Một lệnh trả lịch của sale cho một khoảng ngày: mọi căn sale được xem (căn của tôi, căn trong phạm vi kết nối đã kết nối, căn tự nhập của sale), chia nhóm, mỗi ô là "kín", giá bán một đêm, "?" (căn tự nhập) hay "Bạn" (đặt phòng sale tự ghi cho căn tự nhập). Không bao giờ trả tên người đặt, tiền phòng của người khác.
+- Một lệnh trả lịch của sale cho một khoảng ngày: mọi căn sale được xem (căn của tôi, căn trong phạm vi kết nối đã kết nối, căn tự nhập của sale), chia nhóm, mỗi ô là "kín", giá bán một đêm, "?" (căn tự nhập) hay "Bạn" (đặt phòng sale tự ghi cho căn tự nhập). `[r7 · sửa]` Đêm kín do chính sale đặt thì kèm tên sale đó; không bao giờ trả tên người đặt, tiền phòng của người khác.
 - Một lệnh tìm phòng: căn trống mọi đêm trong khoảng, tổng giá chủ và tổng giá bán, cờ không có lịch cho căn tự nhập, lúc lịch đổi; không có căn trống thì trả gợi ý (đổi ngày ±1, bỏ một bộ lọc, đổi số phòng ngủ) kèm số căn trống của từng gợi ý, chỉ đếm căn sale được xem.
 - Lần tìm gần đây: lưu ở database, mỗi sale 5 lần mới nhất (giả định GD17), theo người gọi.
 - Mức cộng: mặc định của sale (cài đặt), riêng từng căn của chủ nhà, và cờ làm tròn 50.000đ. Chỉ sale đó đọc, ghi.
@@ -77,9 +77,9 @@ Bản 1 · rủi ro: cao · Màn: A5, S1, S1-04, S1-05
 |---|---|---|---|
 | 1 | Sale chưa có nguồn phòng và chưa có căn mở tab Lịch | A5: hai nút "Gửi tin nhắn xin lịch đến chủ nhà" (YC6.4) và "Thêm căn thủ công" (YC10). Thanh tab của sale không có tab "Tìm phòng" | Lịch của sale trả rỗng |
 | 2 | Sale có căn mở tab Lịch | S1: tiêu đề "Lịch phòng", ô "Tìm phòng trống theo ngày", thanh "7 ngày tới · 07/10 → 13/10" kèm nút ‹ ›, nút sắp xếp ("Theo tên"), nút nhỏ "Xoay ngang" cùng hàng | Lệnh lịch của sale, 7 ngày từ hôm nay |
-| 3 | Xem bảng | Cột "CĂN" và 7 cột ngày ("Nay", "T5", "T6"…). Nhóm "CĂN CỦA TÔI · 2" rồi "NGUỒN PHÒNG · 5". Mỗi hàng: tên căn, chủ nhà, số phòng ngủ; mỗi ô là giá bán hay "Kín" | Như trên |
+| 3 | Xem bảng | Cột "CĂN" và 7 cột ngày ("Nay", "T5", "T6"…). Nhóm "CĂN CỦA TÔI · 2" rồi "NGUỒN PHÒNG · 5". Mỗi hàng: tên căn, chủ nhà, số phòng ngủ; mỗi ô là giá bán, "Kín", hay tên sale ở đêm chính sale đã đặt (YC7.1-NT9) | Như trên |
 | 4 | Xem căn tự nhập | Hàng "Villa Tuần Châu · Chú Bình · tự nhập": ô ghi "?", ô có đặt phòng sale đã ghi ghi "Bạn" | Như trên |
-| 5 | Xem chú thích | "Hôm nay", "Kín", "?" ("Căn tự nhập: gọi chủ hỏi"), "Đặt phòng bạn đã ghi", "Số là giá đêm của bạn · chạm căn để xem" | Không |
+| 5 | Xem chú thích | "Hôm nay", "Kín", "?" ("Căn tự nhập: gọi chủ hỏi"), "Đặt phòng của bạn", "Số là giá đêm của bạn · chạm căn để xem" | Không |
 | 6 | Bấm ‹ hay › | Lùi, tiến 7 ngày | Đọc khoảng mới |
 | 7 | Bấm nút sắp xếp | S1-04: "Theo tên", "Giá tăng dần", "Bán nhiều nhất"; ghi chú "Căn của tôi luôn hiện đầu danh sách." | Sắp theo quy tắc Sắp xếp |
 | 8 | Bấm "Xoay ngang" | S1-05: app quay cả bảng 90 độ, cột tên căn rộng hơn, ẩn thanh tab; nút đổi thành "Xoay dọc". App không tự xoay khi nghiêng máy | Không |
@@ -98,6 +98,8 @@ Tiêu chí:
 - **YC7.1-NT6** Khi Chị Hoa đã ngừng Sale Hùng, hay đã xóa tài khoản, hay đã xóa căn 3402, thì lịch của Hùng không có căn tương ứng và số đếm "NGUỒN PHÒNG" giảm theo. · database
 - **YC7.1-NT7** Khi sale chọn "Giá tăng dần", thì các căn trong mỗi nhóm xếp theo giá và nhóm "CĂN CỦA TÔI" vẫn ở trên cùng. · unit
 - **YC7.1-NT8** Khi sale nghiêng máy sang ngang, thì bảng vẫn dọc; khi sale chạm "Xoay ngang", thì bảng hiện S1-05 và nút thành "Xoay dọc". · unit
+
+- **YC7.1-NT9** `[r7 · thêm]` Khi chủ nhà đã nhận đặt phòng của Sale Hùng ở 1509 (hay ghi đặt phòng cho Hùng), thì các đêm đó trên lịch của Hùng (S1, S4) ghi tên gọi "Hùng", tô màu "Đặt phòng của bạn"; Sale Lan chỉ thấy "Kín", database không trả tên Hùng cho Lan. Hủy xong thì ô về giá bán. · database, unit
 
 ## YC7.2 · Tìm phòng trống theo ngày
 
@@ -146,7 +148,7 @@ Tiêu chí:
 - **YC7.3-NT4** Khi sale chuyển giữa "Danh sách" và "Lịch tuần", thì tập căn trống và điều kiện tìm không đổi. · unit
 - **YC7.3-NT5** Khi căn là căn tự nhập, thì thẻ ghi rõ không có lịch và gợi ý gọi chủ căn. · unit
 - **YC7.3-NT6** Khi Hùng chạm Green Bay 0812 hay Villa Tuần Châu ở kết quả, thì app mở S6-07 với Green Bay 0812, S6-03 với Villa Tuần Châu, không mở S3. (giả định GD22) · unit
-- **YC7.3-NT7** `[r7 · thêm]` Khi căn có ảnh, thì thẻ ở S2 hiện ảnh đầu tiên của căn; căn chưa có ảnh hay đọc ảnh lỗi thì ô ảnh để trống, danh sách vẫn đủ căn. · unit
+- **YC7.3-NT7** `[r8 · thêm]` Khi căn có ảnh, thì thẻ ở S2 hiện ảnh đầu tiên của căn; căn chưa có ảnh hay đọc ảnh lỗi thì ô ảnh để trống, danh sách vẫn đủ căn. · unit
 
 ## YC7.4 · Chi tiết căn của chủ nhà và giá bán
 
@@ -158,7 +160,7 @@ Bản 1 · rủi ro: cao · Màn: S3
 | 2 | Xem chủ nhà | "Chị Hoa · Chủ nhà · 2 căn", nút "Gọi" (`tel:`, chỉ khi chủ nhà đã cho số) | Tên, số chủ nhà (PQ2.SALE), số căn chủ nhà chia sẻ cho sale này |
 | 3 | Xem giá | "10/10 → 12/10 (2 đêm)", "Giá chủ nhà 2.200.000đ" | Giá chủ và giá bán từng đêm |
 | 4 | Chọn mức cộng | Mục "CỘNG THÊM CHO BẠN": chip theo Mức cộng của sale (`docs/product/glossary.md`), cùng bộ với P10. "Giá bán cho khách" đổi ngay. Ghi chú "Chỉ bạn thấy giá này. Khách và chủ nhà không thấy phần cộng thêm." | Ghi mức cộng riêng của sale cho căn |
-| 5 | Xem lịch | "Lịch 2 tuần tới": Trống, Kín; "Ngày khách hỏi" được tô | Lịch 14 ngày của căn |
+| 5 | Xem lịch | "Lịch 2 tuần tới": Trống, Kín, tên sale ở đêm chính sale đã đặt (YC7.4-NT8); "Ngày khách hỏi" được tô | Lịch 14 ngày của căn |
 | 6 | Xem giờ | "Nhận phòng 14:00 · Trả phòng 12:00" | Giờ nhận trả của chủ nhà |
 | 7 | Bấm "Gửi yêu cầu đặt phòng" | Mở S3-02 đúng căn và ngày (YC9) | Không |
 | 8 | Bấm "Gửi cho khách" | YC8 với căn này | Không |
@@ -172,6 +174,7 @@ Tiêu chí:
 - **YC7.4-NT4** Khi chủ nhà đã nhập số giường, thì S3 ghi "2PN · 3 giường"; chưa nhập thì chỉ "2PN"; không có "x khách" và không có mục tiện ích. · unit
 - **YC7.4-NT5** Khi Sale Lan đặt mức cộng cho 1509, thì giá bán của Hùng cho 1509 không đổi; khi Chị Hoa gửi lệnh đặt mức cộng cho 1509, thì database từ chối. · database
 - **YC7.4-NT7** `[r5 · thêm]` Khi Hùng đã đặt "+200k" cho 1509 rồi chọn chip "Mặc định" (mặc định +400k), thì mức cộng riêng của 1509 bị xóa và giá bán 1509 cho 10/10 → 12/10 là 3.000.000đ. · database, unit
+- **YC7.4-NT8** `[r7 · thêm]` Khi Hùng mở S3 của 1509, thì "Lịch 2 tuần tới" ghi "Hùng" ở đêm Hùng đã đặt và "Kín" ở đêm người khác đặt; Sale Lan mở thì mọi đêm có khách đều ghi "Kín". · database, unit
 - **YC7.4-NT6** Khi Sale Hùng bị ngừng, hay mở căn ngoài phạm vi, căn đã xóa, thì không đọc được chi tiết; số điện thoại chủ nhà trống khi chủ nhà chưa cho số; đường dẫn ảnh quá 1 giờ không mở được. · database
 
 ## YC7.5 · Mức cộng giá mặc định
@@ -184,7 +187,7 @@ Bản 1 · rủi ro: cao · Màn: P10
 | 2 | Chọn mức | Chip theo Mức cộng của sale, cùng bộ với S3 | Không |
 | 3 | Bật "Làm tròn lên 50.000đ" | Công tắc | Không |
 | 4 | Xem ví dụ | "VÍ DỤ: PHÒNG 1509, 2 ĐÊM": "Giá chủ nhà 2.200.000đ", "Giá gửi khách 3.000.000đ", "Bạn được 800.000đ" | Không |
-| 5 | Bấm "Lưu thay đổi" | Toast "Đã lưu mức cộng". Ghi chú "Khi soạn tin vẫn sửa được mức cộng cho từng căn." `[r7 · sửa]` | Ghi cài đặt của sale |
+| 5 | Bấm "Lưu thay đổi" | Toast "Đã lưu mức cộng". Ghi chú "Khi soạn tin vẫn sửa được mức cộng cho từng căn." `[r8 · sửa]` | Ghi cài đặt của sale |
 
 [r6 · thêm] Các câu sau Claude tự chốt (QD25). Chip "Tùy chọn" mở ô nhập số tiền mỗi đêm bằng bàn phím số, từ 0 tới 5.000.000đ, tính theo nghìn đồng (gõ "250" là 250.000đ); ngoài khoảng đó thì nút Lưu mờ và ghi "Mức cộng từ 0 đến 5.000.000đ", database cũng từ chối (YC7-H10). Ví dụ ở P10 dùng giá cố định 1.100.000đ một đêm, 2 đêm, ghi "VÍ DỤ: PHÒNG 1.100.000Đ/ĐÊM, 2 ĐÊM", để ví dụ không phụ thuộc sale có căn nào (YC7-H11). Chưa lưu mà rời P10 thì không hỏi lại, mất thay đổi.
 
@@ -210,10 +213,8 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 ## Lịch sử sửa đổi
 | Rev | Ngày | Người | Commit hoặc PR | Thay đổi | Mục bị đổi |
 |---|---|---|---|---|---|
-| r1 | 2026-11-18 | Claude | QD21-lam-lai-tai-lieu | Tạo từ các story US6, US12, US13 và phần "Lịch phòng 7 ngày" của US16 (QD20, QD21); áp quyết định 7, 9, 10, 11 của Tùng ngày 04/11/2026 ở bản Zalo | Cả file |
-| r2 | 2026-11-19 | Claude | US43 chuẩn bị | Trả lời YC7-H8, H9 (Claude tự chốt, QD25) | YC7.1, Quy tắc của nhóm |
-| r3 | 2026-11-19 | Claude | US44 chuẩn bị | Trả lời YC7-H1, H2, H3, H5 (Claude tự chốt, QD25); thêm YC7.2-NT8 | YC7.2 |
 | r4 | 2026-11-19 | Claude | US45 chuẩn bị | Trả lời YC7-H4 (Claude tự chốt, QD25) | YC7.3 |
 | r5 | 2026-11-19 | Claude | US46 chuẩn bị | Trả lời YC7-H6, H7 (Claude tự chốt, QD25); thêm YC7.4-NT7 | YC7.4 |
 | r6 | 2026-11-19 | Claude | US47 chuẩn bị | Trả lời YC7-H10, H11 (Claude tự chốt, QD25); thêm YC7.5-NT6 | YC7.5 |
-| r7 | 2026-12-30 | Claude | #108 | Thẻ kết quả có ảnh đại diện như hình S2; bỏ mã màn khỏi ghi chú ở P10 | YC7.3 sửa, YC7.3-NT7 thêm, YC7.5 sửa |
+| r7 | 2026-12-30 | Claude | BG18-ten-sale-dem-da-dat | Đêm sale đã đặt hiện tên chính sale đó, sale khác vẫn thấy "Kín" (Tùng 30/12/2026) | YC7.1, YC7.4, Dữ liệu (sửa); YC7.1-NT9, YC7.4-NT8 (thêm) |
+| r8 | 2026-12-30 | Claude | #108 | Thẻ kết quả có ảnh đại diện như hình S2; bỏ mã màn khỏi ghi chú ở P10 | YC7.3 sửa, YC7.3-NT7 thêm, YC7.5 sửa |
