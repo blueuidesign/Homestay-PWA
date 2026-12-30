@@ -222,6 +222,29 @@ describe('HV3 · CN4 quay lại từ nền', () => {
   });
 });
 
+describe('YC5.1-NT9 · mở form khi lịch đang lọc một căn', () => {
+  it('YC5.1-NT9 căn đang lọc được chọn sẵn, ngày nhận là đêm trống đầu tiên của chính căn đó', async () => {
+    ve({ dv: dichVu([{ id: 'K', canId: 'c3402', ngayNhan: '2026-10-07', ngayTra: '2026-10-09' }]), canId: 'c3402' });
+    await choKiem();
+    expect(chipCan('3402')).toHaveAttribute('aria-pressed', 'true');
+    expect(oNhan().value).toBe('2026-10-09');
+    expect(oTra().value).toBe('2026-10-10');
+  });
+
+  it('YC5.1-NT9 nháp của căn khác không đè lên căn đang lọc', async () => {
+    const { xoaBanNhapDatPhong } = await import('../lib/datPhong');
+    const lanDau = ve();
+    await choKiem();
+    fireEvent.click(chipDem('2 đêm')); // ghi nháp cho 1509
+    lanDau.unmount();
+    ve({ canId: 'c3402' });
+    await choKiem();
+    expect(chipCan('3402')).toHaveAttribute('aria-pressed', 'true');
+    expect(chipDem('1 đêm')).toHaveAttribute('aria-checked', 'true');
+    xoaBanNhapDatPhong();
+  });
+});
+
 describe('YC5.1 bước 2 · đổi căn (Tùng 30/12/2026)', () => {
   const KIN: DatPhongLich = { id: 'K', canId: 'c3402', ngayNhan: '2026-10-07', ngayTra: '2026-10-09' };
   const HO: DatPhongLich = { id: 'H', canId: 'c3402', ngayNhan: '2026-10-10', ngayTra: '2026-10-12' };

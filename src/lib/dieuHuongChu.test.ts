@@ -22,6 +22,12 @@ describe('YC3.1 · đường dẫn tab chủ nhà', () => {
     expect(chonManChu('/dat-phong/moi/c3402/2026-02-30')).toEqual({ tab: 'lich' }); // ngày không có thật
   });
 
+  it('YC5.1-NT9 địa chỉ chỉ kèm căn thì mở CN4 với căn đó, chưa có ngày', () => {
+    const d = duongDanDatPhongMoi({ canId: 'c3402' });
+    expect(d).toBe('/dat-phong/moi/c3402');
+    expect(chonManChu(d)).toEqual({ tab: 'dat-phong-moi', canId: 'c3402' });
+  });
+
   it('YC5.5 YC2.2 bước 9 /dat-phong/<mã> mở chi tiết đặt phòng CN3-02', () => {
     const d = duongDanDatPhong('00000000-0000-0000-0004-000000000001');
     expect(d).toBe('/dat-phong/00000000-0000-0000-0004-000000000001');

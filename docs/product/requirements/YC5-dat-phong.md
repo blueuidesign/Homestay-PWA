@@ -3,7 +3,7 @@ id: YC5
 tieu_de: Đặt phòng
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 12
+rev: 13
 ban: 1
 ---
 # YC5 · Đặt phòng
@@ -97,7 +97,7 @@ Bản 1 · rủi ro: cao · Màn: CN4, CN3
 
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
-| 1a | Ở tab Lịch (CN1), bấm "Đặt phòng" | Mở CN4, tiêu đề "Thêm đặt phòng". Căn chọn sẵn là căn đầu tiên trong danh sách căn của chủ nhà. Ngày nhận điền sẵn là đêm trống đầu tiên của căn đó tính từ hôm nay, số đêm 1 | Đọc căn của chủ nhà (chưa ẩn, loại có lịch) và các đặt phòng chưa hủy của các căn đó |
+| 1a | Ở tab Lịch (CN1), bấm "Đặt phòng" | Mở CN4, tiêu đề "Thêm đặt phòng". `[r13 · sửa]` Lịch đang lọc một căn thì căn đó được chọn sẵn; không lọc thì là căn đầu tiên trong danh sách căn của chủ nhà. Ngày nhận điền sẵn là đêm trống đầu tiên của căn đó tính từ hôm nay, số đêm 1 | Đọc căn của chủ nhà (chưa ẩn, loại có lịch) và các đặt phòng chưa hủy của các căn đó |
 | 1b | Ở chi tiết ngày (CN3), bấm nút trên dòng căn trống ("Phòng 3402 · Trống ✓") | Mở CN4 với căn 3402 và ngày nhận là ngày đang xem, số đêm 1 | Như 1a |
 
 Chữ trên nút ở dòng căn trống: "Đặt phòng" (theo `docs/product/glossary.md`). Canvas CN3 còn ghi "Thêm khách": làm theo story.
@@ -124,6 +124,7 @@ Tiêu chí:
 - **YC5.1-NT6** Khi lệnh ghi có ngày trả không sau ngày nhận, hoặc dài hơn 365 đêm, thì database từ chối với câu "Ngày trả phải sau ngày nhận" hoặc "Một đặt phòng dài tối đa 365 đêm". · database
 - **YC5.1-NT7** `[r12 · thêm]` Khi chưa tự chọn ngày và đổi sang căn đang kín, thì ngày nhận dời về chỗ trống gần nhất của căn mới, số đêm giữ nguyên. · unit
 - **YC5.1-NT8** `[r12 · thêm]` Khi đã tự chọn ngày, hay mở form từ một ngày trên lịch, rồi đổi căn, thì ngày giữ nguyên, kể cả khi trùng (báo trùng như bước 4). · unit
+- **YC5.1-NT9** `[r13 · thêm]` Khi lịch đang lọc đúng một căn (chip căn ở lịch tháng, hay bộ lọc còn một căn ở lịch tuần) và bấm "Đặt phòng", thì form mở với căn đó, ngày nhận là đêm trống đầu tiên của căn đó; bản nháp của căn khác không đè lên. · unit
 
 ## YC5.2 · Người đặt, tiền phòng, trạng thái tiền
 
@@ -407,3 +408,4 @@ Hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệch Y
 | r10 | 2026-12-29 | Claude (Tùng chốt) | BG14 | Hủy đơn đã nhận tiền thì ghi trả hay giữ; khách đã ở thì không hủy, không dời ngày nhận ra sau; sửa đơn tháng cũ có báo trước và ghi người sửa | YC5.6, YC5.7, YC5.8 |
 | r11 | 2026-12-29 | Claude (Tùng chốt) | BG15 | Chủ nhà đổi ngày đặt phòng của sale phải được sale đồng ý: gửi lời xin, đơn cũ giữ nguyên, đêm mới giữ tạm 7 ngày, sale nhập giá bán mới rồi đồng ý hoặc từ chối (YC5-H23). Thay bước sửa ngày trực tiếp ở YC5.6 | YC5.6 |
 | r12 | 2026-12-30 | Tùng | US72 | Đổi căn dời ngày, "Tổng tiền", thêm sale tại chỗ, hỏi lại khi ghi vào ngày đã qua (ghi chú kanban họp 30/12) | YC5.1, YC5.2, YC5.3, YC5.5 |
+| r13 | 2026-12-30 | Tùng | #111 | Form đặt phòng chọn sẵn căn đang lọc ở lịch (BG22) | YC5.1 |

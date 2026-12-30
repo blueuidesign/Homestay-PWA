@@ -88,7 +88,7 @@ export function CN1LichThang(props: {
   ds: CanLich[];
   dv: DichVuLich | undefined;
   /** YC2.1 bước 5, YC5.1 bước 1a: mở CN4. YC5.1 bước 1b: từ dòng căn trống ở CN3 thì kèm căn và ngày đang xem. */
-  onDatPhong: (chon?: { canId: string; ngay: Ngay }) => void;
+  onDatPhong: (chon?: { canId: string; ngay?: Ngay }) => void;
   /** YC2.2 bước 9: chạm dòng căn có khách ở chi tiết ngày thì mở chi tiết đặt phòng CN3-02 (YC5). */
   onMoDatPhong?: (id: string) => void;
   /** Tháng đã xem trong phiên; ManChu giữ để mở lại tab Lịch thấy ngay (HV1-NT2). */
@@ -137,8 +137,10 @@ export function CN1LichThang(props: {
   useEffect(() => { if (canLoc && !canIds.includes(canLoc)) datCanLoc(null); }, [canIds, canLoc]);
 
   const chuTatCa = chuChipTatCa(props.ds.length);
+  // YC5.1 bước 1a, YC5.1-NT9 (BG22): lịch đang lọc một căn thì form chọn sẵn căn đó.
+  const datPhong = () => (canLoc ? props.onDatPhong({ canId: canLoc }) : props.onDatPhong());
   const nutDatPhong = (
-    <button type="button" className="hh-btn hh-btn--primary hh-btn--pill" onClick={() => props.onDatPhong()}>
+    <button type="button" className="hh-btn hh-btn--primary hh-btn--pill" onClick={datPhong}>
       <Icon>{ICON_THEM}</Icon>Đặt phòng
     </button>
   );
@@ -251,7 +253,7 @@ export function CN1LichThang(props: {
       {/* YC2.1 bước 5a, YC6.6 bước 1 (Tùng 30/12/2026): hai nút cạnh nhau ngay dưới lịch. */}
       {hien && (
         <div className="cn1-hai-nut">
-          <button type="button" className="hh-btn hh-btn--primary" onClick={() => props.onDatPhong()}><Icon>{ICON_THEM}</Icon>Đặt phòng</button>
+          <button type="button" className="hh-btn hh-btn--primary" onClick={datPhong}><Icon>{ICON_THEM}</Icon>Đặt phòng</button>
           {props.onGuiLich && <button type="button" className="hh-btn hh-btn--vien" onClick={props.onGuiLich}>Gửi lịch cho sale</button>}
         </div>
       )}

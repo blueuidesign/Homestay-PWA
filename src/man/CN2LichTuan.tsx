@@ -77,7 +77,7 @@ export function CN2LichTuan(props: {
   /** Một ngày trong tuần mở đầu (YC2-H4: ngày đang chọn ở CN1 hay hôm nay). */
   ngayDau: Ngay;
   /** YC2.5 bước 17, 23: nút "Đặt phòng" mở CN4; ô trống mở CN4 với căn và ngày đó (YC5). */
-  onDatPhong: (chon?: { canId: string; ngay: Ngay }) => void;
+  onDatPhong: (chon?: { canId: string; ngay?: Ngay }) => void;
   /** YC2.5 bước 23: chạm thanh mở chi tiết đặt phòng CN3-02 (YC5). */
   onMoDatPhong: (id: string) => void;
   /** YC2-H4: bấm "Tháng" thì về CN1 ở tháng chứa thứ Hai này. */
@@ -125,8 +125,11 @@ export function CN2LichTuan(props: {
   const hang = duLieu ? canHien.map((c) => ({ can: c, o: hangTuan(c, t2, duLieu.datPhong, duLieu.gia) })) : [];
   const coChuaGia = hang.some((h) => h.o.some((o) => o.loai === 'trong' && o.gia === null));
 
+  // YC5.1 bước 1a, YC5.1-NT9 (BG22): lọc còn đúng một căn thì form chọn sẵn căn đó.
+  const canDuyNhat = props.ds.length > 1 && canHien.length === 1 ? canHien[0]!.id : null;
+  const datPhong = () => (canDuyNhat ? props.onDatPhong({ canId: canDuyNhat }) : props.onDatPhong());
   const nutDatPhong = (
-    <button type="button" className="hh-btn hh-btn--primary hh-btn--pill" onClick={() => props.onDatPhong()}>
+    <button type="button" className="hh-btn hh-btn--primary hh-btn--pill" onClick={datPhong}>
       <Icon>{ICON_THEM}</Icon>Đặt phòng
     </button>
   );

@@ -62,7 +62,7 @@ function dichVu(ds: DatPhongLich[] = DLM4, coGia?: string[]): DichVuLich & { lay
 }
 
 function ve(ds: CanTuan[] = HAI_CAN, dv: DichVuLich = dichVu(), them: {
-  t2?: string; onDatPhong?: (c?: { canId: string; ngay: string }) => void; onMoDatPhong?: (id: string) => void; onXemThang?: (t2: string) => void;
+  t2?: string; onDatPhong?: (c?: { canId: string; ngay?: string }) => void; onMoDatPhong?: (id: string) => void; onXemThang?: (t2: string) => void;
 } = {}) {
   return render(
     <ToastProvider>
@@ -226,6 +226,15 @@ describe('YC2.5 · CN2 Lịch tuần', () => {
     expect(onMoDatPhong).toHaveBeenCalledWith('B1');
     fireEvent.click(screen.getByRole('button', { name: 'Đặt phòng' }));
     expect(onDatPhong).toHaveBeenLastCalledWith();
+  });
+
+  it('YC5.1-NT9 lọc còn đúng một căn rồi bấm "Đặt phòng" thì mở form kèm căn đó', async () => {
+    const onDatPhong = vi.fn();
+    ve(HAI_CAN, dichVu(), { onDatPhong });
+    await bang();
+    chon('Mã căn', '3402');
+    fireEvent.click(screen.getByRole('button', { name: 'Đặt phòng' }));
+    expect(onDatPhong).toHaveBeenLastCalledWith({ canId: 'c3402' });
   });
 
   it('YC2.5-NT7 đêm không có khách và chưa đặt giá thì ô hiện "–", chạm ô mở form ghi đặt phòng với căn và ngày đó', async () => {
