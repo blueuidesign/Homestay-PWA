@@ -1,6 +1,7 @@
 // Test unit dịch vụ tìm phòng (YC7.2, US44): đọc kết quả fn_sale_tim và dòng tim_gan_day.
-import { describe, expect, it } from 'vitest';
-import { docGanDay, docKetQuaTim } from './dichVuTimPhong';
+import { describe, expect, it, vi } from 'vitest';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { docGanDay, docKetQuaTim, taoDichVuTimPhongSupabase } from './dichVuTimPhong';
 
 describe('YC7.2 · dịch vụ tìm phòng', () => {
   it('YC7.2-NT3 đọc gợi ý kèm số căn trống và điều kiện để tìm lại; gợi ý 0 căn bỏ đi', () => {
@@ -37,5 +38,17 @@ describe('YC7.2 · dịch vụ tìm phòng', () => {
     expect(docGanDay({ tu_ngay: '2026-10-10', den_ngay: '2026-10-12', bo_loc: { so_phong_ngu: [2], toa_nha: ['t1'] } }))
       .toEqual({ nhan: '2026-10-10', tra: '2026-10-12', soPhongNgu: [2], toaNha: ['t1'], view: [] });
     expect(docGanDay({ tu_ngay: '2026-10-17', den_ngay: '2026-10-18', bo_loc: { view: ['bien', 'vinh'] } }).view).toEqual(['bien']);
+  });
+  it('YC7.3-NT7 docAnh lấy ảnh đầu của mỗi căn, xin đường dẫn có hạn 1 giờ; không có căn thì không gọi database', async () => {
+    const dong = [{ can_id: 'a', duong_dan: 'u/a1.jpg' }, { can_id: 'b', duong_dan: 'u/b1.jpg' }, { can_id: 'a', duong_dan: 'u/a2.jpg' }];
+    const q = { select: () => q, in: () => q, order: async () => ({ data: dong, error: null }) };
+    const from = vi.fn(() => q);
+    const createSignedUrls = vi.fn(async (ds: string[]) => ({ data: ds.map((d) => ({ path: d, signedUrl: `https://kho/${d}` })), error: null }));
+    const sb = { from, storage: { from: () => ({ createSignedUrls }) } } as unknown as SupabaseClient;
+    const d = taoDichVuTimPhongSupabase(sb);
+    expect(await d.docAnh!([])).toEqual(new Map());
+    expect(from).not.toHaveBeenCalled();
+    expect(await d.docAnh!(['a', 'b', 'c'])).toEqual(new Map([['a', 'https://kho/u/a1.jpg'], ['b', 'https://kho/u/b1.jpg']]));
+    expect(createSignedUrls).toHaveBeenCalledWith(['u/a1.jpg', 'u/b1.jpg'], 3600);
   });
 });

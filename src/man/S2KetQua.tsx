@@ -108,12 +108,12 @@ function TamSapXep(props: { dangChon: CachXep; onChon: (c: CachXep) => void; onD
   );
 }
 
-function The(props: { c: CanTim; dk: DieuKienTim; chon: boolean; onChon: () => void; onCham: () => void }) {
+function The(props: { c: CanTim; anh?: string; dk: DieuKienTim; chon: boolean; onChon: () => void; onCham: () => void }) {
   const t = theCan(props.c, props.dk);
   return (
     <div className={'kq-the' + (props.chon ? ' kq-the--chon' : '')} data-can={t.canId} data-nhom={t.nhom}>
       <button type="button" className="kq-the-mo" onClick={props.onCham} aria-label={t.ten}>
-        <span className="kq-anh" aria-hidden="true" />
+        {props.anh ? <img className="kq-anh" src={props.anh} alt="" loading="lazy" /> : <span className="kq-anh" aria-hidden="true" />}
         <span className="kq-the-chu">
           <span className="kq-the-ten">{t.ten}</span>
           {t.phu && <span className="kq-the-phu">{t.phu}</span>}
@@ -136,6 +136,8 @@ export function S2KetQua(props: {
   nhom: readonly NhomKetQua[];
   cach: CachXep;
   daChon: ReadonlySet<string>;
+  /** YC7.3-NT7: ảnh đại diện theo căn; chưa có hay đọc lỗi thì ô ảnh trống. */
+  anh?: ReadonlyMap<string, string>;
   onCach: (c: CachXep) => void;
   onChon: (canId: string) => void;
   onCham: (c: CanTim) => void;
@@ -164,7 +166,7 @@ export function S2KetQua(props: {
           <section key={g.ma} className="kq-nhom" aria-label={g.tieuDe}>
             <h2 className="kq-nhom-ten">{g.tieuDe}</h2>
             {g.can.map((c) => (
-              <The key={c.canId} c={c} dk={props.dieuKien} chon={props.daChon.has(c.canId)}
+              <The key={c.canId} c={c} anh={props.anh?.get(c.canId)} dk={props.dieuKien} chon={props.daChon.has(c.canId)}
                    onChon={() => props.onChon(c.canId)} onCham={() => props.onCham(c)} />
             ))}
           </section>
@@ -196,6 +198,14 @@ export function ManKetQua(props: {
   const [dongDem, datDongDem] = useState<Ngay | null>(null);
   const [dangTai, datDangTai] = useState(false);
   const [loi, datLoi] = useState(false);
+
+  // YC7.3-NT7: ảnh không phải dữ liệu chính, đọc lỗi thì để ô trống, không báo.
+  const [anh, datAnh] = useState<ReadonlyMap<string, string>>(() => new Map());
+  useEffect(() => {
+    let con = true;
+    dv.docAnh?.(kq.can.map((c) => c.canId)).then((m) => { if (con) datAnh(m); }).catch(() => undefined);
+    return () => { con = false; };
+  }, [dv, kq]);
 
   const docLich = useCallback(async (batDau: Ngay) => {
     if (!dv.docLich) { datDong([]); return; }
@@ -254,7 +264,7 @@ export function ManKetQua(props: {
     );
   }
   return (
-    <S2KetQua dieuKien={dieuKien} kq={kq} nhom={nhom} cach={cach} daChon={daChon} onCach={datCach} onChon={chon}
+    <S2KetQua dieuKien={dieuKien} kq={kq} nhom={nhom} cach={cach} daChon={daChon} anh={anh} onCach={datCach} onChon={chon}
               onCham={cham} onCheDo={datCheDo} onSua={props.onSua} onQuayLai={props.onQuayLai} onGui={gui} />
   );
 }

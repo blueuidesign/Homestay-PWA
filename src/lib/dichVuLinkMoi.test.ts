@@ -15,6 +15,10 @@ describe('YC6.3 · dịch vụ link mời', () => {
     if (x.trangThai !== 'hop_le') throw new Error('sai');
     expect(tenCanXemTruoc(x.can[0]!)).toBe('Sapphire 1103');
     expect(moTaCanXemTruoc(x.can[0]!)).toBe('3PN · 2 giường · view thành phố');
+    // BG17: database lưu mã 'bien', 'thanh_pho', 'nui' (kiemCan.ts), màn phải ghi chữ.
+    expect(moTaCanXemTruoc({ ...x.can[0]!, loaiView: 'thanh_pho' })).toBe('3PN · 2 giường · view thành phố');
+    expect(moTaCanXemTruoc({ ...x.can[0]!, soGiuong: 1, loaiView: 'bien' })).toBe('3PN · 1 giường · view biển');
+    expect(moTaCanXemTruoc({ ...x.can[0]!, loaiView: null })).toBe('3PN · 2 giường');
   });
 
   it('YC6.3 YC6-H10 link hỏng: chỉ có trạng thái và câu A1-link-01', () => {

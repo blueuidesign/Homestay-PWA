@@ -1,7 +1,7 @@
 // Tìm phòng của sale (YC7.2, YC7 "Dữ liệu", QD4, KT-DB.3.5): tìm qua fn_sale_tim (database ghi lần tìm), đọc lần tìm gần đây
 // và danh sách tòa qua RLS. App không ghi thẳng bảng nào.
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { DichVuChiTietCanSale } from './dichVuChiTietCanSale';
+import { HAN_ANH_SALE_GIAY, KHO_ANH_CAN, type DichVuChiTietCanSale } from './dichVuChiTietCanSale';
 import { docDongLichSale } from './dichVuLichSale';
 import { LOAI_VIEW } from './kiemCan';
 import type { DongLichSale } from './lichSale';
@@ -19,6 +19,8 @@ export interface DichVuTimPhong {
   docToa(): Promise<ToaTim[]>;
   /** YC7.3 bước 5 (S4), Sắp xếp (S2): lịch của sale từ `tu` tới trước `den` qua fn_sale_lich. Thiếu thì S4 không có ô. */
   docLich?(tu: Ngay, den: Ngay): Promise<DongLichSale[]>;
+  /** YC7.3-NT7 (BG17), QT5.7: ảnh đại diện (ảnh đầu) của các căn, đường dẫn có hạn. Đọc sau kết quả để mạng yếu vẫn thấy căn ngay. */
+  docAnh?(canIds: string[]): Promise<Map<string, string>>;
   /** YC7.4 (US46): chi tiết căn của chủ nhà (S3) khi chạm căn ở kết quả. Thiếu thì chạm căn của chủ nhà không làm gì. */
   chiTietCan?: DichVuChiTietCanSale;
 }
@@ -93,6 +95,21 @@ export function taoDichVuTimPhongSupabase(sb: SupabaseClient): DichVuTimPhong {
       if (error) throw error;
       return ((data ?? []) as { id: string; ten: string; home247_dat_san: boolean }[])
         .map((t) => ({ id: t.id, ten: t.ten, home247: t.home247_dat_san }));
+    },
+    // YC7.3-NT7, PQ4.SALE: RLS của anh_can chỉ trả ảnh căn sale được xem.
+    async docAnh(canIds) {
+      const kq = new Map<string, string>();
+      if (!canIds.length) return kq;
+      const { data, error } = await sb.from('anh_can').select('can_id, duong_dan, thu_tu').in('can_id', canIds)
+        .order('thu_tu', { ascending: true, nullsFirst: false });
+      if (error) throw error;
+      const dau = new Map<string, string>();
+      for (const a of (data ?? []) as { can_id: string; duong_dan: string }[]) if (!dau.has(a.can_id)) dau.set(a.can_id, a.duong_dan);
+      if (!dau.size) return kq;
+      const { data: ky } = await sb.storage.from(KHO_ANH_CAN).createSignedUrls([...dau.values()], HAN_ANH_SALE_GIAY);
+      const url = new Map((ky ?? []).map((k) => [k.path, k.signedUrl]));
+      for (const [id, d] of dau) { const u = url.get(d); if (u) kq.set(id, u); }
+      return kq;
     },
     async docLich(tu, den) {
       const { data, error } = await sb.rpc('fn_sale_lich', { p_tu: tu, p_den: den });

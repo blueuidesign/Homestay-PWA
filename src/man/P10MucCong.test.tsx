@@ -40,7 +40,7 @@ describe('YC7.5 · P10 Mức cộng giá mặc định', () => {
     expect(dong('vd-gia-chu')).toBe('2.200.000đ');
     expect(dong('vd-gui-khach')).toBe('3.000.000đ');
     expect(dong('vd-ban-duoc')).toBe('800.000đ');
-    expect(screen.getByText('Khi soạn tin (S3) vẫn sửa được mức cộng cho từng căn.')).toBeInTheDocument();
+    expect(screen.getByText('Khi soạn tin vẫn sửa được mức cộng cho từng căn.')).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'Làm tròn lên 50.000đ' })).toHaveAttribute('aria-checked', 'false');
   });
 

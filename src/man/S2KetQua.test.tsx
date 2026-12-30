@@ -60,6 +60,21 @@ const tenThe = (ten: string) => within(nhom(ten)).getAllByRole('button').filter(
   .map((b) => b.getAttribute('aria-label'));
 
 describe('YC7.3 · S2 kết quả danh sách', () => {
+  it('YC7.3-NT7 thẻ căn hiện ảnh đại diện; căn không có ảnh để ô trống', async () => {
+    const docAnh = vi.fn(async () => new Map([['1509', 'https://anh.vidu.test/1509.jpg']]));
+    await moKetQua({ ...dv(), docAnh });
+    expect(docAnh).toHaveBeenCalledWith(KQ.can.map((c) => c.canId));
+    const the = (id: string) => document.querySelector(`[data-can="${id}"]`)!;
+    await waitFor(() => expect(the('1509').querySelector('img')).toHaveAttribute('src', 'https://anh.vidu.test/1509.jpg'));
+    expect(the('3402').querySelector('img')).toBeNull();
+    expect(the('3402').querySelector('.kq-anh')).not.toBeNull();
+  });
+  it('YC7.3-NT7 đọc ảnh lỗi thì danh sách căn vẫn hiện đủ', async () => {
+    await moKetQua({ ...dv(), docAnh: vi.fn(async () => { throw new Error('mất mạng'); }) });
+    expect(screen.getByRole('button', { name: 'ICON40 1509 · 2PN' })).toBeInTheDocument();
+    expect(document.querySelectorAll('.kq-the img')).toHaveLength(0);
+  });
+
   it('YC7.3-NT1 "5 căn trống": 1 căn ở "Của tôi", 4 ở "Nguồn phòng", Villa Tuần Châu ở "Tự nhập · chưa biết lịch"', async () => {
     await moKetQua();
     expect(screen.getByTestId('dieu-kien')).toHaveTextContent('10/10 → 12/10 · 2PN, 3PN · 2 đêm');
