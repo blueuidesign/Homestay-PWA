@@ -3,7 +3,7 @@ id: YC3
 tieu_de: Căn
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 7
+rev: 8
 ban: 1
 ---
 # YC3 · Căn
@@ -156,7 +156,7 @@ Dùng ở form Thêm căn (CN5-A1, CN5-A2, CN5-A3) và Sửa căn (CN5-02). Các
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
 | 22 | Bấm "Thêm ảnh · chọn nhiều ảnh cùng lúc" | Mở ô chọn ảnh của điện thoại, chọn được nhiều ảnh | Không |
-| 23 | Chọn ảnh | Mỗi ảnh một ô theo thứ tự chọn. App thu ảnh về JPEG cạnh dài 1600 px (bỏ vị trí chụp) rồi tải lên ngay từng ảnh. Ô đang tải ghi "Đang tải 60%". Tiêu đề "ẢNH (5)", dòng "Đang tải 1 ảnh. Chờ tải xong mới thêm được căn." (CN5-A2) | Tải file lên kho ảnh, thư mục của chính người tải; database ghi ảnh tạm của người tải, chưa gắn căn |
+| 23 | Chọn ảnh | Mỗi ảnh một ô theo thứ tự chọn. `[r8 · thêm]` Ảnh có khung trắng do máy chụp đóng vào thì cắt khung. App thu ảnh về JPEG cạnh dài 1600 px (bỏ vị trí chụp) rồi tải lên ngay từng ảnh. Ô đang tải ghi "Đang tải 60%". Tiêu đề "ẢNH (5)", dòng "Đang tải 1 ảnh. Chờ tải xong mới thêm được căn." (CN5-A2) | Tải file lên kho ảnh, thư mục của chính người tải; database ghi ảnh tạm của người tải, chưa gắn căn |
 | 24 | (ảnh đầu tiên) | Ô đầu có nhãn "Ảnh đại diện". Dòng "Ảnh đầu tiên là ảnh đại diện · Tối đa 12 ảnh" | Không |
 | 25 | (tải lỗi) | Ô ghi "Tải lỗi" với nút "Thử lại" và ✕ (CN5-A3). Bấm "Thử lại" tải lại đúng ảnh đó; bấm ✕ bỏ ảnh | Không ghi gì |
 | 26 | Chọn quá số ảnh còn trống | Nhận đủ tới 12 ảnh, bỏ phần thừa, toast "Mỗi căn tối đa 12 ảnh. Đã bỏ <n> ảnh." | Gắn hơn 12 ảnh bị từ chối |
@@ -179,6 +179,7 @@ Tiêu chí:
 - **YC3.3-NT4** Khi chủ nhà chọn 3 ảnh, thì ảnh chọn đầu tiên có nhãn "Ảnh đại diện" và sau khi lưu là ảnh trên thẻ căn. · unit
 - **YC3.3-NT5** Khi Anh Tuấn gửi lệnh gắn một ảnh tạm của Chị Hoa vào căn của mình, hoặc tải file vào thư mục của Chị Hoa trong kho ảnh, thì bị từ chối. · database
 - **YC3.3-NT6** Khi người dùng chọn một file 20 MB hay một file PDF, thì ô đó báo "Ảnh phải là JPEG, PNG hoặc HEIC, tối đa 15 MB" và không tải lên; lệnh tải file 20 MB thẳng vào kho ảnh cũng bị từ chối. · unit, database
+- **YC3.3-NT7** `[r8 · thêm]` Khi chọn ảnh căn có khung trắng rộng gần bằng nhau ở hai bên trái phải (mỗi bên từ 1% tới 15% bề ngang), thì khung trắng bị cắt trước khi tải lên và ảnh trên thẻ căn tràn hết bề ngang; ảnh không có khung như vậy thì giữ nguyên. · unit, e2e
 
 ## YC3.4 · Tòa nhà, loại view, số khách tối đa, mô tả
 
@@ -280,3 +281,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r5 | 2026-11-19 | Claude | US19 chuẩn bị | Nút "Xóa phòng" ở CN5-02, xóa xong về CN5 (YC3-H3); hỏi lại một lần (YC3-H8); Claude tự chốt, QD25 | YC3.6 |
 | r6 | 2026-11-20 | Claude (QD25) | main | Mẫu số công suất của căn đã xóa theo YC11-H7 | YC3.6 |
 | r7 | 2026-12-30 | Tùng | US70 | Số khách tối đa (người lớn, trẻ em) thay số giường; ô tòa nhà xổ xuống; hai nút Thêm căn; giá dưới tên trên thẻ (ghi chú kanban họp 30/12: "Sửa theo mô tả mới nhất") | YC3.1, YC3.2, YC3.4, YC3.5 |
+| r8 | 2026-12-30 | Tùng | BG21 | Cắt khung trắng của máy chụp ở ảnh căn (Tùng báo "ảnh chưa được đúng"; cách cắt do Claude chọn) | YC3.3 |

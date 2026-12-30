@@ -48,6 +48,45 @@ export function coMoi(rong: number, cao: number, canh = CANH_DAI): { rong: numbe
   return { rong: Math.max(1, Math.round(rong * k)), cao: Math.max(1, Math.round(cao * k)) };
 }
 
+/** Phần ảnh giữ lại sau khi cắt viền. */
+export type KhungAnh = { x: number; y: number; rong: number; cao: number };
+
+/** BG21: mỗi bên viền rộng hơn 15% cạnh thì không coi là viền, để không cắt nhầm tường trắng hay nền trắng. */
+const VIEN_TOI_DA = 0.15;
+
+/**
+ * YC3.3 bước 23, YC3.3-NT7 (BG21): nhiều máy đóng khung trắng vào ảnh lúc chụp (kiểu ảnh có dòng tên máy ở dưới),
+ * để nguyên thì ảnh trên thẻ căn hở hai bên. Chỉ cắt khi cả hai bên trái phải đều có viền trắng rộng gần bằng nhau.
+ * diem: RGBA từng điểm, xếp theo hàng (ImageData.data).
+ */
+export function catVienTrang(diem: ArrayLike<number>, rong: number, cao: number): KhungAnh {
+  const nguyen = { x: 0, y: 0, rong, cao };
+  const trang = (x: number, y: number) => {
+    const i = (y * rong + x) * 4;
+    return diem[i]! >= 244 && diem[i + 1]! >= 244 && diem[i + 2]! >= 244;
+  };
+  // Đếm số đường (cột hoặc hàng) trắng liền nhau tính từ mép; 1% điểm được lệch vì JPEG có nhiễu.
+  const dem = (dai: number, ngang: number, laTrang: (duong: number, k: number) => boolean) => {
+    for (let d = 0; d < dai; d++) {
+      let lech = 0;
+      for (let k = 0; k < ngang; k++) if (!laTrang(d, k) && ++lech > ngang * 0.01) return d;
+    }
+    return dai;
+  };
+  const trai = dem(rong, cao, (d, k) => trang(d, k));
+  const phai = dem(rong, cao, (d, k) => trang(rong - 1 - d, k));
+  if (Math.min(trai, phai) < rong * 0.01 || Math.max(trai, phai) > rong * VIEN_TOI_DA) return nguyen;
+  if (Math.abs(trai - phai) > Math.max(2, rong * 0.01)) return nguyen;
+  const hop = (n: number) => (n > cao * VIEN_TOI_DA ? 0 : n);
+  const tren = hop(dem(cao, rong, (d, k) => trang(k, d)));
+  const duoi = hop(dem(cao, rong, (d, k) => trang(k, cao - 1 - d)));
+  // Cắt thêm 2 điểm mỗi bên có viền: mép viền bị nhòe khi thu nhỏ.
+  const them = (n: number) => (n > 0 ? n + 2 : 0);
+  const [t, p, tr, du] = [them(trai), them(phai), them(tren), them(duoi)];
+  if (rong - t - p < 1 || cao - tr - du < 1) return nguyen;
+  return { x: t, y: tr, rong: rong - t - p, cao: cao - tr - du };
+}
+
 /** File đã sẵn để tải lên: JPEG đã thu, hoặc HEIC nguyên file khi trình duyệt không vẽ được. */
 export type AnhDaThu = { blob: Blob; duoi: 'jpg' | 'heic'; loai: 'image/jpeg' | 'image/heic' };
 
@@ -64,8 +103,9 @@ async function moAnh(f: Blob): Promise<AnhVe | null> {
  * YC3.3 bước 23: vẽ lại ảnh lên canvas rồi xuất JPEG cạnh dài 1600 px. Vẽ lại thì mất EXIF, nên mất vị trí chụp.
  * HEIC trình duyệt không vẽ được thì tải nguyên file (đã đúng loại và cỡ). Quá 40 triệu điểm ảnh, hay JPEG, PNG
  * không mở được, thì báo câu lỗi của ô ảnh.
+ * boVien: cắt khung trắng của máy chụp (YC3.3-NT7). Chỉ bật cho ảnh căn; ảnh hồ sơ có thể là logo nền trắng.
  */
-export async function thuAnh(f: File): Promise<AnhDaThu> {
+export async function thuAnh(f: File, tuyChon: { boVien?: boolean } = {}): Promise<AnhDaThu> {
   const loai = loaiFile(f);
   const anh = await moAnh(f);
   if (!anh) {
@@ -75,12 +115,24 @@ export async function thuAnh(f: File): Promise<AnhDaThu> {
   try {
     if (anh.width * anh.height > DIEM_ANH_TOI_DA) throw new LoiNguoiDung(CAU_LOI_FILE);
     const { rong, cao } = coMoi(anh.width, anh.height);
-    const canvas = document.createElement('canvas');
+    let canvas = document.createElement('canvas');
     canvas.width = rong;
     canvas.height = cao;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('không có canvas');
     ctx.drawImage(anh as CanvasImageSource, 0, 0, rong, cao);
+    if (tuyChon.boVien) {
+      const k = catVienTrang(ctx.getImageData(0, 0, rong, cao).data, rong, cao);
+      if (k.rong < rong || k.cao < cao) {
+        const cat = document.createElement('canvas');
+        cat.width = k.rong;
+        cat.height = k.cao;
+        const ve = cat.getContext('2d');
+        if (!ve) throw new Error('không có canvas');
+        ve.drawImage(canvas, k.x, k.y, k.rong, k.cao, 0, 0, k.rong, k.cao);
+        canvas = cat;
+      }
+    }
     const blob = await new Promise<Blob | null>((xong) => canvas.toBlob(xong, 'image/jpeg', 0.85));
     if (!blob) throw new Error('không xuất được JPEG');
     return { blob, duoi: 'jpg', loai: 'image/jpeg' };

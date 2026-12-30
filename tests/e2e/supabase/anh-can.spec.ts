@@ -131,3 +131,30 @@ test('YC3.3-NT3 chọn 15 ảnh khi chưa có ảnh nào thì chỉ nhận 12, t
   await expect(page.locator('li[data-tt="xong"]')).toHaveCount(12, { timeout: 20_000 });
   expect(sql(`select count(*) from public.anh_can where nguoi_tai = '${idCua(chu.email)}' and can_id is null`)).toBe('12');
 });
+
+test('YC3.3-NT7 ảnh có khung trắng của máy chụp thì khung bị cắt trước khi tải lên', async ({ page }) => {
+  const chu = taoTaiKhoan('chu_nha', 'Chủ Ảnh Khung');
+  await dangNhapBangMa(page, chu.email);
+  await moFormThemCan(page);
+  await page.getByLabel(/Mã căn \(tên căn hộ\)/).fill('2106');
+  await page.getByRole('button', { name: '1PN', exact: true }).click();
+  // Ảnh 800×600, khung trắng 40 điểm mỗi bên, vẽ ngay trong trang rồi chọn như một file JPEG.
+  const jpeg = await page.evaluate(() => {
+    const c = document.createElement('canvas');
+    c.width = 800;
+    c.height = 600;
+    const v = c.getContext('2d')!;
+    v.fillStyle = '#fff';
+    v.fillRect(0, 0, 800, 600);
+    v.fillStyle = '#356';
+    v.fillRect(40, 40, 720, 520);
+    return c.toDataURL('image/jpeg', 0.9).split(',')[1]!;
+  });
+  await page.getByTestId('o-chon-anh').setInputFiles([{ name: 'khung.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(jpeg, 'base64') }]);
+  await expect(page.locator('li[data-tt="xong"]')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Thêm căn', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Đã thêm phòng 2106' })).toBeVisible();
+  const anh = page.getByRole('button', { name: 'Phòng 2106' }).locator('img');
+  await expect.poll(() => anh.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(700);
+  expect(await anh.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeLessThanOrEqual(720);
+});
