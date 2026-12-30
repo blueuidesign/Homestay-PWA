@@ -3,6 +3,7 @@
 // có hạn từ kho kèm header x-link-moi (policy anh_can_xem_truoc_link).
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { LoiNguoiDung } from '../chung/matKetNoi';
+import { dongThongTin } from './can';
 
 /** QD16, QT5.7: như KHO_ANH, HAN_ANH_GIAY ở dichVuCan.ts (không nhập để tránh vòng nhập). */
 const KHO_ANH = 'anh-can';
@@ -56,13 +57,9 @@ export function tenCanXemTruoc(c: CanXemTruoc): string {
   return [c.tenToa, c.maCan].filter(Boolean).join(' ');
 }
 
-/** A10: "3PN · 2 giường · view thành phố". */
+/** YC6.3 bước 4, A10: "3PN · 2 giường · view thành phố", viết như thẻ căn (YC3.1); tên tòa đã ở tenCanXemTruoc. */
 export function moTaCanXemTruoc(c: CanXemTruoc): string {
-  return [
-    c.soPhongNgu ? `${c.soPhongNgu}PN` : null,
-    c.soGiuong ? `${c.soGiuong} giường` : null,
-    c.loaiView || null,
-  ].filter(Boolean).join(' · ');
+  return dongThongTin({ soPhongNgu: c.soPhongNgu, soGiuong: c.soGiuong, loaiView: c.loaiView?.replace(/^view\s+/i, '') ?? null, tenToa: null });
 }
 
 /** YC6-H10: câu ở A1-link-01. */

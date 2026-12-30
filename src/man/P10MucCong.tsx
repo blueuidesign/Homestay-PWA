@@ -125,7 +125,7 @@ export function P10MucCong(props: { dv?: DichVuMucCong; onQuayLai: () => void; o
           <div><dt>Giá gửi khách</dt><dd data-testid="vd-gui-khach">{vd ? vietTien(vd.giaGuiKhach) : '–'}</dd></div>
           <div className="p10-vd-duoc"><dt>Bạn được</dt><dd data-testid="vd-ban-duoc">{vd ? vietTien(vd.banDuoc) : '–'}</dd></div>
         </dl>
-        <p className="p10-ghi-chu">Khi soạn tin (S3) vẫn sửa được mức cộng cho từng căn.</p>
+        <p className="p10-ghi-chu">Khi soạn tin vẫn sửa được mức cộng cho từng căn.</p>
       </section>
     </>,
     <div className="p10-chan">

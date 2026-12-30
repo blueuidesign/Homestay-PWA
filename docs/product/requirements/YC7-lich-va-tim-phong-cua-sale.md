@@ -3,7 +3,7 @@ id: YC7
 tieu_de: Lịch, tìm phòng và chi tiết căn của sale
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 7
+rev: 8
 ban: 1
 ---
 # YC7 · Lịch, tìm phòng và chi tiết căn của sale
@@ -132,7 +132,7 @@ Bản 1 · rủi ro: cao · Màn: S2, S4
 
 | Bước | Người dùng | App | Database |
 |---|---|---|---|
-| 1 | Xem danh sách | S2: dòng điều kiện ("10/10 → 12/10 · 2PN, 3PN · 2 đêm") kèm "Sửa", "5 căn trống", hai chế độ "Danh sách" và "Lịch tuần", sắp xếp "Theo tên". Nhóm "CỦA TÔI · 1", "NGUỒN PHÒNG · 4", rồi "TỰ NHẬP · chưa biết lịch". Mỗi thẻ: tên căn, số phòng ngủ, chủ nhà, view, giá các đêm | Kết quả lệnh tìm phòng |
+| 1 | Xem danh sách | S2: dòng điều kiện ("10/10 → 12/10 · 2PN, 3PN · 2 đêm") kèm "Sửa", "5 căn trống", hai chế độ "Danh sách" và "Lịch tuần", sắp xếp "Theo tên". Nhóm "CỦA TÔI · 1", "NGUỒN PHÒNG · 4", rồi "TỰ NHẬP · chưa biết lịch". Mỗi thẻ: ảnh đại diện, tên căn, số phòng ngủ, chủ nhà, view, giá các đêm | Kết quả lệnh tìm phòng |
 | 2 | Xem giá thẻ căn của chủ nhà | "2.200.000đ · bạn bán 3.000.000đ". Đêm chưa có giá: "Chưa có giá" | Tổng giá chủ, tổng giá bán |
 | 3 | Xem độ tươi | "Lịch cập nhật 2 giờ trước"; căn của tôi: "Lịch của bạn, luôn đúng"; căn tự nhập: "Tự nhập · không có lịch, gọi chú Bình hỏi" | Lúc lịch đổi của căn |
 | 4 | Tích chọn căn | Dấu tích ở mỗi thẻ. Thanh đáy "Đã chọn 3 căn" và nút "Gửi cho khách" (YC8) | Không |
@@ -148,6 +148,7 @@ Tiêu chí:
 - **YC7.3-NT4** Khi sale chuyển giữa "Danh sách" và "Lịch tuần", thì tập căn trống và điều kiện tìm không đổi. · unit
 - **YC7.3-NT5** Khi căn là căn tự nhập, thì thẻ ghi rõ không có lịch và gợi ý gọi chủ căn. · unit
 - **YC7.3-NT6** Khi Hùng chạm Green Bay 0812 hay Villa Tuần Châu ở kết quả, thì app mở S6-07 với Green Bay 0812, S6-03 với Villa Tuần Châu, không mở S3. (giả định GD22) · unit
+- **YC7.3-NT7** `[r8 · thêm]` Khi căn có ảnh, thì thẻ ở S2 hiện ảnh đầu tiên của căn; căn chưa có ảnh hay đọc ảnh lỗi thì ô ảnh để trống, danh sách vẫn đủ căn. · unit
 
 ## YC7.4 · Chi tiết căn của chủ nhà và giá bán
 
@@ -186,7 +187,7 @@ Bản 1 · rủi ro: cao · Màn: P10
 | 2 | Chọn mức | Chip theo Mức cộng của sale, cùng bộ với S3 | Không |
 | 3 | Bật "Làm tròn lên 50.000đ" | Công tắc | Không |
 | 4 | Xem ví dụ | "VÍ DỤ: PHÒNG 1509, 2 ĐÊM": "Giá chủ nhà 2.200.000đ", "Giá gửi khách 3.000.000đ", "Bạn được 800.000đ" | Không |
-| 5 | Bấm "Lưu thay đổi" | Toast "Đã lưu mức cộng". Ghi chú "Khi soạn tin (S3) vẫn sửa được mức cộng cho từng căn." | Ghi cài đặt của sale |
+| 5 | Bấm "Lưu thay đổi" | Toast "Đã lưu mức cộng". Ghi chú "Khi soạn tin vẫn sửa được mức cộng cho từng căn." `[r8 · sửa]` | Ghi cài đặt của sale |
 
 [r6 · thêm] Các câu sau Claude tự chốt (QD25). Chip "Tùy chọn" mở ô nhập số tiền mỗi đêm bằng bàn phím số, từ 0 tới 5.000.000đ, tính theo nghìn đồng (gõ "250" là 250.000đ); ngoài khoảng đó thì nút Lưu mờ và ghi "Mức cộng từ 0 đến 5.000.000đ", database cũng từ chối (YC7-H10). Ví dụ ở P10 dùng giá cố định 1.100.000đ một đêm, 2 đêm, ghi "VÍ DỤ: PHÒNG 1.100.000Đ/ĐÊM, 2 ĐÊM", để ví dụ không phụ thuộc sale có căn nào (YC7-H11). Chưa lưu mà rời P10 thì không hỏi lại, mất thay đổi.
 
@@ -212,9 +213,8 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 ## Lịch sử sửa đổi
 | Rev | Ngày | Người | Commit hoặc PR | Thay đổi | Mục bị đổi |
 |---|---|---|---|---|---|
-| r2 | 2026-11-19 | Claude | US43 chuẩn bị | Trả lời YC7-H8, H9 (Claude tự chốt, QD25) | YC7.1, Quy tắc của nhóm |
-| r3 | 2026-11-19 | Claude | US44 chuẩn bị | Trả lời YC7-H1, H2, H3, H5 (Claude tự chốt, QD25); thêm YC7.2-NT8 | YC7.2 |
 | r4 | 2026-11-19 | Claude | US45 chuẩn bị | Trả lời YC7-H4 (Claude tự chốt, QD25) | YC7.3 |
 | r5 | 2026-11-19 | Claude | US46 chuẩn bị | Trả lời YC7-H6, H7 (Claude tự chốt, QD25); thêm YC7.4-NT7 | YC7.4 |
 | r6 | 2026-11-19 | Claude | US47 chuẩn bị | Trả lời YC7-H10, H11 (Claude tự chốt, QD25); thêm YC7.5-NT6 | YC7.5 |
 | r7 | 2026-12-30 | Claude | BG18-ten-sale-dem-da-dat | Đêm sale đã đặt hiện tên chính sale đó, sale khác vẫn thấy "Kín" (Tùng 30/12/2026) | YC7.1, YC7.4, Dữ liệu (sửa); YC7.1-NT9, YC7.4-NT8 (thêm) |
+| r8 | 2026-12-30 | Claude | #108 | Thẻ kết quả có ảnh đại diện như hình S2; bỏ mã màn khỏi ghi chú ở P10 | YC7.3 sửa, YC7.3-NT7 thêm, YC7.5 sửa |
