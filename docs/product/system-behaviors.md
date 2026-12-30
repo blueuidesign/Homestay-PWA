@@ -3,7 +3,7 @@ id: HV
 tieu_de: Hành vi chung của mọi màn
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 5
+rev: 6
 ---
 # HV · Hành vi chung của mọi màn
 
@@ -89,16 +89,19 @@ Tiêu chí:
 - **HV5-NT2** Khi Chị Hoa đã xóa tài khoản và Hùng mở 1509 từ thông báo cũ, thì lý do là "Chủ nhà đã xóa tài khoản". · database, unit
 
 ## HV6 · Trình duyệt thiếu tính năng
-`[r3 · sửa]`
+`[r6 · sửa]`
 Rủi ro: thấp. Người dùng trên trình duyệt cũ hay trình duyệt trong Zalo vẫn làm được việc, chỉ bằng cách khác.
 
 | Bước | Người dùng | App |
 |---|---|---|
-| 1 | Bấm việc cần tính năng trình duyệt không có (bảng chia sẻ, chia sẻ file, sao chép) | Làm bằng cách khác: không có bảng chia sẻ thì sao chép chữ rồi báo "Đã sao chép, dán vào Zalo để gửi"; không chia sẻ được file thì tải ảnh về máy (YC8.1) |
+| 1 | Bấm việc cần tính năng trình duyệt không có (bảng chia sẻ, chia sẻ file, sao chép) | Làm bằng cách khác: không có bảng chia sẻ thì sao chép chữ rồi báo "Đã sao chép, dán vào Zalo để gửi"; không chia sẻ được file thì tải ảnh về máy (YC8.1). Chia sẻ chữ trên máy tính (dùng chuột), hoặc bảng chia sẻ bị hủy ngay khi chưa kịp hiện: cũng sao chép và báo như trên. Trình duyệt chặn cách sao chép mới (như trong Zalo) thì dùng cách sao chép cũ |
 | 2 | Không có cách khác | Báo "Trình duyệt này chưa làm được việc này. Mở app bằng Chrome hay Safari." Không đứng im |
 
 Tiêu chí:
 - **HV6-NT2** Khi trình duyệt không có bảng chia sẻ và người dùng bấm "Chia sẻ chữ", thì chữ được sao chép và có toast "Đã sao chép, dán vào Zalo để gửi". · unit
+- `[r6 · thêm]` **HV6-NT3** Khi dùng máy tính (chuột) và bấm nút chia sẻ chữ (ví dụ "Chia sẻ lời mời"), thì chữ được sao chép và có toast "Đã sao chép, dán vào Zalo để gửi", kể cả khi trình duyệt có bảng chia sẻ. · unit
+- `[r6 · thêm]` **HV6-NT4** Khi bảng chia sẻ bị hủy ngay lập tức (chưa kịp hiện), thì chữ được sao chép và có toast đó. Người dùng tự đóng bảng thì không có toast. · unit
+- `[r6 · thêm]` **HV6-NT5** Khi trình duyệt chặn cách sao chép mới, thì app sao chép bằng cách cũ và vẫn có toast đó. · unit
 
 ## HV7 · Phiên đăng nhập hết hạn
 Rủi ro: tb. Người dùng không phải đăng nhập lại giữa chừng.
@@ -139,3 +142,4 @@ Mã HV4-NT1 đến NT4 và HV6-NT1 là tiêu chí của bản Zalo (hộp thoạ
 | r3 | 2026-11-19 | Claude | EN4-hanh-vi-chung | Tên nút "Chia sẻ chữ" theo canvas PWA (chỉ sửa chữ) | HV6 |
 | r4 | 2026-11-19 | Claude | US15-them-can | Trả lời HV3-H1: nháp giữ 7 ngày (Claude tự quyết, QD25) | HV3 |
 | r5 | 2026-11-19 | Claude | BG1-toast-loi-co-dau-tich | Toast báo lỗi không có dấu ✓, thêm HV8-NT4 (Claude tự quyết, QD25) | HV8 |
+| r6 | 2026-12-30 | Claude | BG25-nut-chia-se-loi-moi | Máy tính và bảng chia sẻ không hiện thì sao chép, thêm HV6-NT3 đến NT5 | HV6 |
