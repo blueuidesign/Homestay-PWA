@@ -41,7 +41,7 @@ Muốn sale chưa có tài khoản đứng tên đặt phòng.
 ## Nhật ký
 - 2026-12-30 · Claude · code và test trên nhánh claude/project-thread-9o6m5z, chung một PR với các item cùng đợt họp 30/12 · chờ CI
 - 2026-12-30 · Claude · gộp PR #110 (Tùng chọn trên thẻ quyết định) · cho-test · staging đã chạy migration
-- 2026-12-30 · Tùng · tích trên kanban sau khi thử bản thử: thẻ k04, k14, k16, k18, k22 đến k24 đạt, còn k17 (đổi căn dời ngày) · cho-test, kịch bản tay của Đức chưa chạy
+- 2026-12-30 · Tùng · tích trên kanban sau khi thử bản thử: thẻ k04, k14, k16, k18, k22 đến k24, k17 đạt · cho-test, kịch bản tay của Đức chưa chạy
 
 ## Bằng chứng
 Test unit, database và e2e trên Supabase máy của các tiêu chí ở trên đều qua.

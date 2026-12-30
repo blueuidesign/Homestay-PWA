@@ -41,7 +41,7 @@ Phải đổi quyền sửa giá.
 ## Nhật ký
 - 2026-12-30 · Claude · code và test trên nhánh claude/project-thread-9o6m5z, chung một PR với các item cùng đợt họp 30/12 · chờ CI
 - 2026-12-30 · Claude · gộp PR #110 (Tùng chọn trên thẻ quyết định) · cho-test · staging đã chạy migration
-- 2026-12-30 · Tùng · tích trên kanban sau khi thử bản thử: thẻ k11, k12, k13 đạt, còn k21 (ngày lễ) · cho-test, kịch bản tay của Đức chưa chạy
+- 2026-12-30 · Tùng · tích trên kanban sau khi thử bản thử: thẻ k11, k12, k13, k21 đạt · cho-test, kịch bản tay của Đức chưa chạy
 
 ## Bằng chứng
 Test unit, database và e2e trên Supabase máy của các tiêu chí ở trên đều qua.

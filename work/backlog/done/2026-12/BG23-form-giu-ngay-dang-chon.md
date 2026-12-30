@@ -2,7 +2,7 @@
 id: BG23
 tieu_de: "Form đặt phòng bỏ mất ngày đang chọn ở lịch"
 loai: BG
-trang_thai: cho-test
+trang_thai: xong
 thuc_hien: [YC5.1@14]
 truoc: []
 lien_quan: [US72, BG22]
@@ -41,3 +41,4 @@ Không có.
 ## Nhật ký
 - 2026-12-30 · Claude · code và test trên nhánh claude/project-thread-9o6m5z · chờ CI
 - 2026-12-30 · Claude · gộp PR #112 (Tùng: "gộp") · cho-test
+- 2026-12-30 · Tùng · thử trên bản thử đạt ("còn những cái kia đã test xong rồi") · xong

@@ -144,6 +144,10 @@ Xóa căn có hỏi lại một lần không? Gợi ý: có, như xóa đặt ph
 Gắn ở: YC3.6.
 Trả lời (Claude tự chốt, 19/11/2026, theo lời Tùng giao tự quyết: "Theo tôi những phần có thể suy luận bằng logic này thì bạn cứ tự làm nhé, tự nghiên cứu, tự quyết."): Có, theo quy tắc "Xóa phải bấm hai lần" như xóa đặt phòng. Hộp hỏi "Xóa phòng 3402?", dòng phụ "Căn sẽ không còn ở lịch và với sale. Đặt phòng cũ và doanh thu vẫn giữ.", hai nút "Xóa" và "Không". Ghi vào YC3.6 r5.
 
+### YC3-H9 · mo
+Chỗ ở không nằm trong tòa chung cư (nhà mặt đất) thì nhập thế nào, có thêm ô địa chỉ không?
+Gắn ở: YC3.4. Tới khi có câu trả lời: để trống ô tòa nhà, mã căn đặt tự do như YC3 "Căn tối thiểu". Claude đề xuất lựa chọn "Nhà riêng" kèm một ô địa chỉ. Nguồn: kanban họp 30/12/2026, thẻ k01. Tùng 30/12/2026: đang suy nghĩ.
+
 ## YC4
 
 ### YC4-H1 · da-tra-loi
