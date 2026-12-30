@@ -216,4 +216,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r4 | 2026-11-19 | Claude | US45 chuẩn bị | Trả lời YC7-H4 (Claude tự chốt, QD25) | YC7.3 |
 | r5 | 2026-11-19 | Claude | US46 chuẩn bị | Trả lời YC7-H6, H7 (Claude tự chốt, QD25); thêm YC7.4-NT7 | YC7.4 |
 | r6 | 2026-11-19 | Claude | US47 chuẩn bị | Trả lời YC7-H10, H11 (Claude tự chốt, QD25); thêm YC7.5-NT6 | YC7.5 |
-| r7 | 2026-12-30 | Claude | BG17-hien-thi-demo | Thẻ kết quả có ảnh đại diện như hình S2; bỏ mã màn khỏi ghi chú ở P10 | YC7.3 sửa, YC7.3-NT7 thêm, YC7.5 sửa |
+| r7 | 2026-12-30 | Claude | #108 | Thẻ kết quả có ảnh đại diện như hình S2; bỏ mã màn khỏi ghi chú ở P10 | YC7.3 sửa, YC7.3-NT7 thêm, YC7.5 sửa |

@@ -2,7 +2,7 @@
 id: BG17
 tieu_de: "Kết quả tìm phòng thiếu ảnh căn, Thêm lịch ghi mã view, Mức cộng lộ mã màn"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC7.3@1, YC6.3@2, YC7.5@1]
 truoc: []
 lien_quan: [US45, US37, US47]
@@ -14,7 +14,7 @@ uoc_luong: 1 giờ
 thuc_te:
 can_duyet: [gộp PR]
 based_on: 9d8ee75
-pr: []
+pr: [108]
 ngay_tao: 2026-12-30
 ---
 ## Mục tiêu
@@ -41,10 +41,10 @@ Sale phải có quyền mới mới đọc được ảnh.
 3. Sale mở Mức cộng giá mặc định: ghi chú có "(S3)". Mong đợi: không có mã màn.
 
 ## Task
-- [x] BG17-TA1 Code
+- [x] BG17-TA1 Code · PR #108
 
 ## Nhật ký
-- 2026-12-30 · Claude · Tự tìm khi dựng demo, sửa trên nhánh claude/project-thread-pcvu14, chưa gộp
+- 2026-12-30 · Claude · Tự tìm khi dựng demo, sửa trên nhánh claude/project-thread-pcvu14 · PR #108, chờ Tùng cho gộp
 
 ## Bằng chứng
 Test unit của 5 file đổi: 4 test đỏ trước, xanh sau.
