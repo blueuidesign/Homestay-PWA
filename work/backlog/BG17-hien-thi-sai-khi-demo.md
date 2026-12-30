@@ -27,7 +27,7 @@ YC7.3-NT7, YC6.3-NT2 (phần thông tin sơ lược từng căn), YC7.5 bước 
 YC7.3, YC6.3, YC7.5
 
 ## Phạm vi
-src/lib/dichVuTimPhong.ts, src/man/S2KetQua.tsx, src/man/S2KetQua.css, src/lib/dichVuLinkMoi.ts, src/man/P10MucCong.tsx và test cạnh chúng.
+src/lib/dichVuTimPhong.ts, src/man/S2KetQua.tsx, src/man/S2KetQua.css, src/lib/dichVuLinkMoi.ts, src/man/P10MucCong.tsx và test cạnh chúng. Thêm tests/e2e/supabase/luong-chu-sale.spec.ts (Luồng 6, ngày cuối tháng).
 
 ## Không được
 Đổi migration, quyền, giá.
@@ -45,6 +45,7 @@ Sale phải có quyền mới mới đọc được ảnh.
 
 ## Nhật ký
 - 2026-12-30 · Claude · Tự tìm khi dựng demo, sửa trên nhánh claude/project-thread-pcvu14 · PR #108, chờ Tùng cho gộp
+- 2026-12-30 · Claude · e2e Luồng 6 (EN15) đỏ vì chọn ngày sai khi chạy ngày 30, main cũng đỏ; sửa cách chọn ngày của test ở PR #108
 
 ## Bằng chứng
 Test unit của 5 file đổi: 4 test đỏ trước, xanh sau.
