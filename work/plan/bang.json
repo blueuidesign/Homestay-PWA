@@ -630,11 +630,11 @@
    "id": "BG20",
    "loai": "BG",
    "tieu_de": "\"Giá năm sau không tự lấy theo năm trước\"",
-   "trang_thai": "cho-test",
+   "trang_thai": "xong",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
-   "file": "work/backlog/BG20-gia-nam-sau-khong-tu-lay.md",
+   "file": "work/backlog/done/2026-12/BG20-gia-nam-sau-khong-tu-lay.md",
    "pr": "[110]",
    "task": {
     "Code": {
@@ -656,7 +656,7 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Đức test tay"
+   "dang_cho": "–"
   },
   {
    "id": "BG21",

@@ -2,7 +2,7 @@
 id: BG20
 tieu_de: "Giá năm sau không tự lấy theo năm trước"
 loai: BG
-trang_thai: cho-test
+trang_thai: xong
 thuc_hien: [YC4.2@8, YC4.5@8]
 truoc: []
 lien_quan: [US70, US71, US72, US73, US74, BG16]
@@ -41,6 +41,7 @@ Có đặt phòng đổi tiền theo.
 ## Nhật ký
 - 2026-12-30 · Claude · code và test trên nhánh claude/project-thread-9o6m5z, chung một PR với các item cùng đợt họp 30/12 · chờ CI
 - 2026-12-30 · Claude · gộp PR #110 (Tùng chọn trên thẻ quyết định) · cho-test · staging đã chạy migration
+- 2026-12-30 · Tùng · tích xong thẻ k02 trên kanban sau khi thử bản thử · xong
 
 ## Bằng chứng
 Test unit, database và e2e trên Supabase máy của các tiêu chí ở trên đều qua.
