@@ -53,14 +53,28 @@
 .s1-tam-dau-tich { font-size: 18px; font-weight: 700; color: var(--action); }
 .s1-tam-ghi { margin: 0; padding-top: 12px; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
 
-/* S1-05 · xoay giả: khung ngang 100vh × 100vw quay 90 độ trên màn dọc. Không dùng media query hướng máy (YC7.1-NT8). */
-.s1-xoay { position: fixed; top: 0; left: 0; width: 100vh; height: 100vw; transform-origin: top left; transform: translateX(100vw) rotate(90deg); z-index: 30; background: var(--surface-page); display: flex; flex-direction: column; overflow: hidden; }
-.s1-xoay-dau { flex: 0 0 auto; min-height: 52px; background: var(--surface); border-bottom: 1px solid var(--border); padding: 4px 16px 4px max(16px, env(safe-area-inset-top)); display: flex; align-items: center; gap: 12px; }
+/* S1-05 · xoay giả: khung ngang quay 90 độ trên màn dọc. Không dùng media query hướng máy (YC7.1-NT8).
+   BG24: chiều dài khung là 100dvh (phần nhìn thấy). 100vh tính cả phần bị thanh trình duyệt che, làm cột ngày cuối và nút "Xoay dọc" bị khuất; chỉ để cho máy cũ. */
+.s1-xoay { position: fixed; top: 0; left: 0; width: 100vh; width: 100dvh; height: 100vw; transform-origin: top left; transform: translateX(100vw) rotate(90deg); z-index: 30; background: var(--surface-page); display: flex; flex-direction: column; overflow: hidden; }
+.s1-xoay-dau { flex: 0 0 auto; flex-wrap: wrap; min-height: 52px; background: var(--surface); border-bottom: 1px solid var(--border); padding: 4px 16px 4px max(16px, env(safe-area-inset-top)); display: flex; align-items: center; gap: 12px; }
 .s1-xoay-tieu-de { flex: 0 0 auto; }
 .s1-xoay-dau .s1-tim { flex: 1 1 0; min-width: 0; height: 44px; font-size: 14px; }
-.s1-xoay-than { flex: 1 1 auto; overflow-y: auto; padding: 8px 16px 16px max(16px, env(safe-area-inset-top)); }
-.s1-xoay .s1-hang { grid-template-columns: 220px repeat(7, minmax(0, 1fr)); }
+.s1-xoay-than { flex: 1 1 0; min-height: 0; overflow: auto; padding: 8px 16px 16px max(16px, env(safe-area-inset-top)); }
+/* BG24: màn ngắn thì cột tên hẹp lại để đủ bảy ngày; hẹp hơn nữa thì bảng giữ cỡ tối thiểu và cuộn ngang. */
+.s1-xoay .s1-bang { min-width: 476px; }
+.s1-xoay .s1-hang { grid-template-columns: clamp(140px, 26%, 220px) repeat(7, minmax(0, 1fr)); }
 .s1-xoay .s1-hang--dau { min-height: 40px; }
+/* BG24: khung ngang ngắn không đủ chỗ cho cả hàng đầu: ẩn tiêu đề, ô tìm còn biểu tượng (chữ vẫn có cho trình đọc màn hình). */
+@media (max-height: 760px) {
+  .s1-xoay-dau { gap: 8px; }
+  .s1-xoay-tieu-de, .s1-xoay-dau .s1-tim span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .s1-xoay-dau .s1-tim { flex: 0 0 44px; justify-content: center; padding: 0; }
+  .s1-xoay-dau .s1-khoang { margin-right: auto; }
+}
+@media (max-height: 600px) {
+  .s1-xoay-dau { gap: 4px; padding-right: 8px; padding-left: max(8px, env(safe-area-inset-top)); }
+  .s1-xoay-dau .s1-nut-xep, .s1-xoay-dau .s1-nut-xoay { padding: 0 8px; }
+}
 
 /* HV8-NT3: đang xoay giả thì toast quay cùng khung ngang, vị trí chung (cách trên 56 px, hai bên 12 px) tính trên khung ngang. */
-html[data-xoay="ngang"] .toast { top: 0; left: 0; right: auto; width: calc(100vh - 24px); transform-origin: top left; transform: translateX(100vw) rotate(90deg) translate(12px, 56px); }
+html[data-xoay="ngang"] .toast { top: 0; left: 0; right: auto; width: calc(100vh - 24px); width: calc(100dvh - 24px); transform-origin: top left; transform: translateX(100vw) rotate(90deg) translate(12px, 56px); }
