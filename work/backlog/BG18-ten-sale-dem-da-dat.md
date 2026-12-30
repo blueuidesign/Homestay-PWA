@@ -2,7 +2,7 @@
 id: BG18
 tieu_de: "Đêm sale đã đặt phải hiện tên sale đó, không phải Kín"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC7.1@7, YC7.4@7]
 truoc: []
 lien_quan: [US43, US46]
@@ -14,7 +14,7 @@ uoc_luong: 2 giờ
 thuc_te:
 can_duyet: [gộp PR, chạy migration]
 based_on: 9d8ee75
-pr: []
+pr: [109]
 ngay_tao: 2026-12-30
 ---
 ## Mục tiêu
@@ -41,7 +41,7 @@ Tài liệu không nói rõ.
 - Mong đợi: ghi tên sale; sale khác thấy "Kín".
 
 ## Task
-- [x] BG18-TA1 Code
+- [x] BG18-TA1 Code · PR #109
 
 ## Nhật ký
 - 2026-12-30 · Claude · Thêm ten_sale vào lịch sale và chi tiết căn, chỉ trả cho chính sale đứng tên; ô hẹp nên ghi tên gọi, tên dài bị cắt cuối
