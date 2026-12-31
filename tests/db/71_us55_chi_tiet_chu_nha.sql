@@ -164,11 +164,11 @@ select t.loi($$select public.fn_chi_tiet_chu_nha(t.kn('hoa', 'hung'))$$, '42501'
 select t.bang(t.gt($$select count(*) from public.v_booking_cua_sale where id = t.b('B1')$$), '1',
               'YC10.2-NT6 QD7 B1 vẫn ở danh sách đặt phòng của Hùng');
 select t.thoat();
-select t.bang((select trang_thai from public.ket_noi where id = t.kn('hoa', 'hung')), 'sale_bo',
-              'YC10.2-NT6 YC10 Dữ liệu kết nối sang "sale bỏ"');
+select t.bang((select trang_thai || '|' || sale_an from public.ket_noi where id = t.kn('hoa', 'hung')), 'chu_ngung|true',
+              'YC10.2-NT6 YC10 Dữ liệu QD31 kết nối vẫn "chủ ngừng", chỉ ẩn dòng ở phía sale');
 
 -- Chủ đã xóa tài khoản: S6-04 cũng không trả gì (lý do khác). Dựng lại kết nối đang hiệu lực cho phần sau.
-update public.ket_noi set trang_thai = 'da_ket_noi', ngung_luc = null where id = t.kn('hoa', 'hung');
+update public.ket_noi set trang_thai = 'da_ket_noi', ngung_luc = null, sale_an = false where id = t.kn('hoa', 'hung');
 update public.profiles set so_dien_thoai = null, da_xoa_luc = now() where id = t.id('hoa');
 select t.dang_nhap(t.id('hung'));
 select t.bang(t.gt($$select (x ->> 'trang_thai') || '|' || (x ->> 'ly_do') || '|' || (x ? 'can')::text || '|' || (x ? 'so_dien_thoai')::text

@@ -4053,6 +4053,40 @@
    "co_code": true,
    "nghiem_thu": "khong",
    "dang_cho": "–"
+  },
+  {
+   "id": "US75",
+   "loai": "US",
+   "tieu_de": "\"Cho sale đã ngừng xem lại lịch\"",
+   "trang_thai": "dang-lam",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [
+    "US68"
+   ],
+   "file": "work/backlog/US75-cho-xem-lai.md",
+   "pr": "[117]",
+   "task": {
+    "Code": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": false,
+   "nghiem_thu": "khong",
+   "dang_cho": "Bị chặn bởi US68"
   }
  ]
 }

@@ -1,5 +1,5 @@
 // Danh sách sale của chủ nhà (YC6.2, QD4, PQ17.CHU). Đọc qua fn_ds_sale_cua_toi, fn_dat_phong_cua_sale; ghi qua
-// fn_them_sale_tay, fn_xoa_sale_tay, fn_ngung_cho_xem, fn_dat_xem_coc, fn_bo_dong_sale (tự kiểm người gọi ở database).
+// fn_them_sale_tay, fn_xoa_sale_tay, fn_ngung_cho_xem, fn_cho_xem_lai (US75), fn_dat_xem_coc, fn_bo_dong_sale (tự kiểm người gọi ở database).
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Ngay } from './ngay';
 import type { TrangThaiTien } from './lich';
@@ -24,6 +24,8 @@ export type DongSale = {
   tongTienPhong: number;
   ketNoiLuc: string | null;
   ngungLuc: string | null;
+  /** YC6.2 bước 8 (US75, QD31): dòng do chính chủ ngừng, mở lại được. Sale tự bỏ lịch thì không. */
+  choXemLai?: boolean;
 };
 
 /** YC6.2 bước 5: một đặt phòng của sale với chủ nhà này. */
@@ -41,6 +43,8 @@ export interface DichVuSale {
   xoaSaleTay(id: string): Promise<void>;
   /** YC6.2 bước 6. Gửi lại khi đã ngừng thì không lỗi. */
   ngungChoXem(ketNoiId: string): Promise<void>;
+  /** YC6.2 bước 8 (US75): mở lại kết nối mình đã ngừng. Bấm lần hai không lỗi. */
+  choXemLai?(ketNoiId: string): Promise<void>;
   /** YC6.2-NT5: trả giá trị database đã ghi. */
   datXemCoc(ketNoiId: string, bat: boolean): Promise<boolean>;
   /** YC6.2 bước 7: bỏ dòng sale đã xóa tài khoản. */
@@ -54,7 +58,7 @@ export interface DichVuSale {
 type DongRpc = {
   id: string; loai: 'ket_noi' | 'them_tay'; sale_id: string | null; ten: string | null; so_dien_thoai: string | null; nhom: NhomSale;
   da_xoa_tai_khoan: boolean; xem_coc: boolean | null; so_dat_phong: number; tong_tien_phong: number | string;
-  ket_noi_luc: string | null; ngung_luc: string | null;
+  ket_noi_luc: string | null; ngung_luc: string | null; cho_xem_lai?: boolean;
 };
 type DatPhongRpc = {
   id: string; ma_can: string; ngay_nhan: string; ngay_tra: string; tien_phong: number | string; trang_thai: 'hieu_luc' | 'da_huy';
@@ -73,7 +77,7 @@ export function taoDichVuSaleSupabase(sb: SupabaseClient): DichVuSale {
       return ds.map((d) => ({
         id: d.id, loai: d.loai, saleId: d.sale_id, ten: d.ten ?? 'Sale', soDienThoai: d.so_dien_thoai, nhom: d.nhom,
         daXoaTaiKhoan: d.da_xoa_tai_khoan, xemCoc: d.xem_coc, soDatPhong: d.so_dat_phong, tongTienPhong: Number(d.tong_tien_phong),
-        ketNoiLuc: d.ket_noi_luc, ngungLuc: d.ngung_luc,
+        ketNoiLuc: d.ket_noi_luc, ngungLuc: d.ngung_luc, choXemLai: d.cho_xem_lai === true,
       }));
     },
     async layDatPhong(saleId) {
@@ -86,6 +90,7 @@ export function taoDichVuSaleSupabase(sb: SupabaseClient): DichVuSale {
     themSaleTay: (ten, so) => goi<string>('fn_them_sale_tay', { p_ten: ten, p_so: so }),
     async xoaSaleTay(id) { await goi('fn_xoa_sale_tay', { p_id: id }); },
     async ngungChoXem(ketNoiId) { await goi('fn_ngung_cho_xem', { p_ket_noi_id: ketNoiId }); },
+    async choXemLai(ketNoiId) { await goi('fn_cho_xem_lai', { p_ket_noi_id: ketNoiId }); },
     datXemCoc: (ketNoiId, bat) => goi<boolean>('fn_dat_xem_coc', { p_ket_noi_id: ketNoiId, p_bat: bat }),
     async boDong(ketNoiId) { await goi('fn_bo_dong_sale', { p_ket_noi_id: ketNoiId }); },
     // YC6.3 (US37): fn_lay_link_moi, fn_doi_link_moi.
@@ -133,3 +138,11 @@ export function dongPhuSale(d: DongSale): string {
 export function cauHoiNgung(ten: string): string {
   return `Xác nhận ngừng cho ${ten} xem? Đặt phòng cũ vẫn giữ. Sale không thấy lịch của bạn nữa.`;
 }
+
+/** YC6.2 bước 8 (US75). */
+export function cauHoiChoXemLai(ten: string): string {
+  return `Cho ${ten} xem lại lịch? Sale sẽ thấy lịch trống và giá của các căn như trước khi ngừng.`;
+}
+
+/** YC6.2 bước 8, YC6.2-NT12 (US75): sale tự bỏ lịch thì chủ không tự nối lại được. */
+export const CAU_SALE_TU_BO = 'Sale này đã tự bỏ lịch của bạn. Muốn kết nối lại, gửi link mời cho sale.';

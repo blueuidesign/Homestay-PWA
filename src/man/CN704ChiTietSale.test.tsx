@@ -90,6 +90,33 @@ describe('YC6.2 · CN7-04 Chi tiết một sale', () => {
     expect(screen.queryByRole('button', { name: /Xóa/ })).toBeNull();
   });
 
+  it('YC6.2-NT10 dòng chủ đã ngừng: "Cho xem lại" hỏi lại, đồng ý thì gửi lệnh và về danh sách; "Không" thì không gửi', async () => {
+    const dv = dichVu({ choXemLai: vi.fn(async () => undefined) });
+    const onDaDoi = ve({ ...HUNG, nhom: 'da_ngung', xemCoc: null, ngungLuc: '2026-11-19T02:00:00Z', choXemLai: true }, dv);
+    fireEvent.click(screen.getByRole('button', { name: 'Cho xem lại' }));
+    let hoi = await screen.findByRole('alertdialog');
+    expect(hoi).toHaveTextContent('Cho Sale Hùng xem lại lịch? Sale sẽ thấy lịch trống và giá của các căn như trước khi ngừng.');
+    fireEvent.click(within(hoi).getByRole('button', { name: 'Không' }));
+    expect(dv.choXemLai).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Cho xem lại' }));
+    hoi = await screen.findByRole('alertdialog');
+    fireEvent.click(within(hoi).getByRole('button', { name: 'Cho xem lại' }));
+    await waitFor(() => expect(dv.choXemLai).toHaveBeenCalledWith('k-hung'));
+    await waitFor(() => expect(onDaDoi).toHaveBeenCalled());
+    expect(await screen.findByText('Đã cho Sale Hùng xem lại lịch')).toBeInTheDocument();
+  });
+
+  it('YC6.2-NT12 sale tự bỏ lịch: không có nút "Cho xem lại", có câu nhắc gửi link mời; dòng đang kết nối cũng không có nút', async () => {
+    const dv = dichVu({ choXemLai: vi.fn(async () => undefined) });
+    ve({ ...HUNG, nhom: 'da_ngung', soDienThoai: null, xemCoc: null, ngungLuc: '2026-11-19T02:00:00Z', choXemLai: false }, dv);
+    expect(screen.queryByRole('button', { name: 'Cho xem lại' })).toBeNull();
+    expect(screen.getByText('Sale này đã tự bỏ lịch của bạn. Muốn kết nối lại, gửi link mời cho sale.')).toBeInTheDocument();
+    cleanup();
+    ve({ ...HUNG, choXemLai: false }, dv);
+    expect(screen.queryByRole('button', { name: 'Cho xem lại' })).toBeNull();
+    expect(screen.queryByText(/đã tự bỏ lịch/)).toBeNull();
+  });
+
   it('YC6.2-NT8 dòng thêm tay: tên, số chủ nhập, "Gọi", "Xóa sale này" hỏi lại một lần; không có đặt phòng, cọc, ngừng', async () => {
     const dv = dichVu();
     const onDaDoi = ve({ ...HUNG, id: 'tay-1', loai: 'them_tay', saleId: null, ten: 'Sale Phương', soDienThoai: '0901234567',

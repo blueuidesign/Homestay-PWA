@@ -3,7 +3,7 @@ id: YC10
 tieu_de: Nguồn phòng và căn tự nhập
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 7
+rev: 8
 ban: 2
 ---
 # YC10 · Nguồn phòng và căn tự nhập
@@ -61,6 +61,7 @@ Mô hình chung: `docs/architecture/thiet-ke-db.md`. YC này cần database bả
 - `[r6 · sửa]` Xóa căn tự nhập xóa ảnh, giá và đặt phòng chưa tới ngày nhận. Đặt phòng đã nhận phòng được giữ để số các tháng cũ không đổi; khi đó căn chỉ ẩn, bỏ số chủ căn. Không còn đặt phòng nào thì xóa thật (YC10-H10).
 - Bỏ nguồn đổi kết nối sang "sale bỏ"; từ đó mọi lệnh đọc của sale không còn căn của chủ nhà đó.
 - Danh sách nguồn phòng của sale gồm dòng chủ nhà đã xóa tài khoản (tên và cờ, không gì khác) tới khi sale bỏ dòng.
+- `[r8 · thêm]` Sale bỏ dòng chủ nhà đã ngừng cho xem thì chỉ ẩn dòng đó với sale. Kết nối vẫn là "chủ ngừng", chỉ chủ nhà mở lại được (QD31, YC6.2-NT11).
 
 ## Trạng thái màn (mọi mục)
 
@@ -219,3 +220,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r5 | 2026-11-20 | Claude (QD25) | main | Claude tự chốt YC10-H9: căn tự nhập thiếu giá cuối tuần dùng giá ngày thường; thêm YC10.4-NT10 | Quy tắc của nhóm, YC10.4 |
 | r6 | 2026-12-29 | Claude (Tùng chốt) | BG12 | Xóa căn tự nhập giữ đặt phòng đã nhận phòng (YC10-H10) | Dữ liệu, YC10.3 |
 | r7 | 2026-12-30 | Tùng | US74, US70, US72 | Sale thêm, sửa, đặt phòng cho căn của mình ngay trong app; số khách tối đa; hỏi lại khi ghi ngày đã qua (ghi chú kanban họp 30/12) | YC10.1, YC10.3, YC10.4 |
+| r8 | 2026-12-31 | Claude (Tùng chốt) | QD31, US75 | Bỏ dòng chủ đã ngừng chỉ ẩn dòng, không đổi kết nối | Dữ liệu |
