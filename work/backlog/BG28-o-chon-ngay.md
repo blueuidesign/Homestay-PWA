@@ -2,7 +2,7 @@
 id: BG28
 tieu_de: "Lịch chọn ngày ở form đặt phòng xấu, ô tìm ở Lịch phòng dính vào thanh tiêu đề"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC5.1@1, YC7.1@1]
 truoc: []
 lien_quan: [US26, US43, US44, US57]
@@ -44,3 +44,4 @@ Không có.
 ## Nhật ký
 - 2026-12-31 · Claude (Tùng giao) · thay ô ngày của trình duyệt ở cả sáu màn; vẫn gõ được ngày bằng bàn phím; chữ "2 đêm", "Tùy chọn" không còn xuống dòng ở máy hẹp
 - 2026-12-31 · Claude · chữ trên ô rút còn "T5 31/12/26" để không bị cắt ở Tìm phòng máy 360 px, biểu tượng cách viền 12 px
+- 2026-12-31 · Claude · gộp PR #119 (Tùng: "gộp 119") · cho-test

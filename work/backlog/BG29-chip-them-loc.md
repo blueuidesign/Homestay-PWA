@@ -2,7 +2,7 @@
 id: BG29
 tieu_de: "Chọn một mục ở Thêm lọc mà nút đó không đổi màu"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC7.1@1, YC2.5@1]
 truoc: []
 lien_quan: [US43]
@@ -43,3 +43,4 @@ Không có.
 
 ## Nhật ký
 - 2026-12-31 · Claude (Tùng giao) · hai luật màu ngang sức nên file nạp sau thắng, màu "đang chọn" bị đè. Chung PR với BG28 vì cùng nhánh, chưa gộp
+- 2026-12-31 · Claude · gộp PR #119 (Tùng: "gộp 119") · cho-test

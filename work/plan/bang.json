@@ -886,7 +886,7 @@
    "id": "BG28",
    "loai": "BG",
    "tieu_de": "\"Lịch chọn ngày ở form đặt phòng xấu, ô tìm ở Lịch phòng dính vào thanh tiêu đề\"",
-   "trang_thai": "dang-lam",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
@@ -912,13 +912,13 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Code đã xong, chưa đổi trạng thái (CL2.9)"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "BG29",
    "loai": "BG",
    "tieu_de": "\"Chọn một mục ở Thêm lọc mà nút đó không đổi màu\"",
-   "trang_thai": "dang-lam",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
@@ -944,7 +944,7 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Code đã xong, chưa đổi trạng thái (CL2.9)"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "EN1",
