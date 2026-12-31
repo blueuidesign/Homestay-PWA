@@ -14,7 +14,7 @@ uoc_luong: 1 giờ
 thuc_te:
 can_duyet: [gộp PR]
 based_on: ed2f48e
-pr: []
+pr: [121]
 ngay_tao: 2026-12-31
 ---
 ## Mục tiêu
@@ -36,7 +36,7 @@ Tự tải lại app khi người dùng đang nhập.
 Không có.
 
 ## Task
-- [ ] BG31-TA1 Code
+- [x] BG31-TA1 Code · PR #121
 
 ## Bằng chứng
 - `src/chung/BaoBanMoi.test.tsx`, `tests/e2e/vo-app.spec.ts`.

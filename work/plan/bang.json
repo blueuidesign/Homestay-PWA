@@ -987,10 +987,10 @@
    "cha": "",
    "truoc": [],
    "file": "work/backlog/BG31-app-mo-san-ban-cu.md",
-   "pr": "[]",
+   "pr": "[121]",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Test tay": {
@@ -1008,7 +1008,7 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Đang code"
+   "dang_cho": "Code đã xong, chưa đổi trạng thái (CL2.9)"
   },
   {
    "id": "EN1",
