@@ -14,7 +14,7 @@ uoc_luong: 1 giờ
 thuc_te:
 can_duyet: [gộp PR]
 based_on: e007c40
-pr: []
+pr: [120]
 ngay_tao: 2026-12-31
 ---
 ## Mục tiêu
@@ -36,7 +36,7 @@ src/man/S3ChiTietCan.tsx, S3ChiTietCan.css, src/lib/chiTietCanSale.ts.
 Không có.
 
 ## Task
-- [ ] BG30-TA1 Code
+- [x] BG30-TA1 Code · PR #120
 
 ## Bằng chứng
 - `src/man/S3ChiTietCan.test.tsx`, `tests/e2e/supabase/chi-tiet-can-sale.spec.ts`; chụp ở 360 và 390 px.
