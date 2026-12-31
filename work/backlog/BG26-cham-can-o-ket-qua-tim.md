@@ -14,7 +14,7 @@ uoc_luong: 1 giờ
 thuc_te:
 can_duyet: [gộp PR]
 based_on: bc4220a
-pr: []
+pr: [115]
 ngay_tao: 2026-12-31
 ---
 ## Mục tiêu
@@ -36,7 +36,7 @@ src/man/ManSale.tsx, src/man/S2KetQua.tsx và test cạnh nó.
 Không có.
 
 ## Task
-- [x] BG26-TA1 Code
+- [x] BG26-TA1 Code · PR #115
 
 ## Bằng chứng
 - `npx vitest run src/man/S6TabCan.test.tsx`: hai test BG26 đỏ với code cũ, đạt sau khi sửa.
