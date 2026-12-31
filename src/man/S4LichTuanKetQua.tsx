@@ -7,11 +7,9 @@ import { hangTuan, laDemKhachHoi, type CheDoKetQua, type NhomKetQua } from '../l
 import { bayNgay, cotNgay, type DongLichSale } from '../lib/lichSale';
 import type { Ngay } from '../lib/ngay';
 import { khoangNgan, type CanTim, type DieuKienTim, type KetQuaTim } from '../lib/timPhong';
+import { ChuyenTuan } from './ChuyenTuan';
 import { ChanKetQua, DauKetQua, DauTich } from './S2KetQua';
-import { Icon } from './TabChu';
 
-const ICON_TRUOC = <path d="m15 18-6-6 6-6" />;
-const ICON_SAU = <path d="m9 18 6-6-6-6" />;
 
 export function S4LichTuanKetQua(props: {
   dieuKien: DieuKienTim;
@@ -44,15 +42,7 @@ export function S4LichTuanKetQua(props: {
       <DauKetQua dieuKienChu={chuDk} kq={props.kq} cheDo="lich-tuan" onQuayLai={props.onQuayLai} onSua={props.onSua}
                  onCheDo={props.onCheDo} />
       <div className="kq-than">
-        <div className="s1-khoang kq-khoang">
-          <button type="button" className="hh-iconbtn" aria-label="7 ngày trước" title="7 ngày trước" onClick={() => props.onDoiNgay(-7)}>
-            <Icon co={20}>{ICON_TRUOC}</Icon>
-          </button>
-          <span className="s1-khoang-chu">{dm(props.tu)} → {dm(ngay[6]!)}</span>
-          <button type="button" className="hh-iconbtn" aria-label="7 ngày sau" title="7 ngày sau" onClick={() => props.onDoiNgay(7)}>
-            <Icon co={20}>{ICON_SAU}</Icon>
-          </button>
-        </div>
+        <ChuyenTuan chu={`${dm(props.tu)} → ${dm(ngay[6]!)}`} onDoiNgay={props.onDoiNgay} />
         {props.dangTai && <DongDangCapNhat />}
         {props.loi && (
           <div className="man-loi" role="alert">

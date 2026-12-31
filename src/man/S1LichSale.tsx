@@ -12,12 +12,12 @@ import {
 } from '../lib/lichSale';
 import { canLocSale, donLoc, khopLoc, LOC_TRONG, TRANG_THAI_SALE } from '../lib/locLich';
 import type { Ngay } from '../lib/ngay';
+import { ChuyenTuan } from './ChuyenTuan';
 import { KhongCanKhop, LocLich } from './LocLich';
 import { Icon, ICON_LICH } from './TabChu';
 import './S1LichSale.css';
 import './S2KetQua.css';
 
-const ICON_TRUOC = <path d="m15 18-6-6 6-6" />;
 const ICON_SAU = <path d="m9 18 6-6-6-6" />;
 const ICON_XOAY = <><rect x="3" y="7" width="18" height="10" rx="2" /><path d="M8 3h8" /><path d="M12 21v-4" /></>;
 const ICON_DONG = <><path d="M18 6 6 18" /><path d="m6 6 12 12" /></>;
@@ -103,17 +103,7 @@ export function S1LichSale(props: {
       <Icon co={20}>{ICON_LICH}</Icon><span>Tìm phòng trống theo ngày</span>
     </button>
   );
-  const khoang = (
-    <div className="s1-khoang">
-      <button type="button" className="hh-iconbtn" aria-label="7 ngày trước" title="7 ngày trước" onClick={() => props.onDoiNgay(-7)}>
-        <Icon co={20}>{ICON_TRUOC}</Icon>
-      </button>
-      <span className="s1-khoang-chu">{tenKhoang(props.tu, props.homNay)}</span>
-      <button type="button" className="hh-iconbtn" aria-label="7 ngày sau" title="7 ngày sau" onClick={() => props.onDoiNgay(7)}>
-        <Icon co={20}>{ICON_SAU}</Icon>
-      </button>
-    </div>
-  );
+  const khoang = <ChuyenTuan chu={tenKhoang(props.tu, props.homNay)} onDoiNgay={props.onDoiNgay} />;
   const nutXep = (
     <button type="button" className="s1-nut-xep" aria-haspopup="dialog" onClick={() => datMoXep(true)}>
       <span>{chuCach}</span>
