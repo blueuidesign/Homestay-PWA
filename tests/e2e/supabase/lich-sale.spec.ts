@@ -115,6 +115,18 @@ test('YC7.1-NT2 YC7.1-NT3 YC7.1-NT5 YC7.1-NT7 YC7.1-NT8 Sale Hùng: hai nhóm, g
   expect(await tenTrongNhom(page, 'Căn của tôi · 2')).toEqual(['Mường Thanh 1605', 'Green Bay 0812']);
   expect(await tenTrongNhom(page, 'Nguồn phòng · 5')).toEqual(['À La Carte 2208', 'ICON40 1509', '3402', 'Sapphire 1103', 'Villa Tuần Châu']);
 
+  // YC7.1 bước 7a, BG29: chọn một mục ở "Thêm lọc" thì chính chip đó đổi màu (kiểm màu thật, vì lỗi nằm ở thứ tự nạp CSS).
+  await page.getByRole('button', { name: 'Thêm lọc' }).click();
+  const chip = page.getByRole('dialog', { name: 'Thêm lọc' }).getByRole('button', { name: 'Green Bay' });
+  await expect(chip).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await chip.click();
+  await expect(chip).toHaveAttribute('aria-pressed', 'true');
+  await expect(chip).not.toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  if (process.env.ANH_LOC) await page.screenshot({ path: process.env.ANH_LOC });
+  await chip.click();
+  await expect(chip).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await page.getByRole('button', { name: /^Xem \d+ căn$/ }).click();
+
   // YC7.1-NT8: nghiêng máy (khung ngang) thì bảng vẫn dọc; chạm "Xoay ngang" thì S1-05, nút "Xoay dọc", không có thanh tab.
   await page.setViewportSize({ width: 844, height: 390 });
   await expect(page.locator('[data-man="S1"]')).toBeVisible();

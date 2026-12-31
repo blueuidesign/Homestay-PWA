@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NutGhi } from '../chung/dangTai';
 import { CAU_CHUA_LUU, cauBaoLoi, LoiNguoiDung } from '../chung/matKetNoi';
 import { HoiNgayQua } from '../chung/HoiNgayQua';
+import { ONgay } from '../chung/ONgay';
 import { useToast } from '../chung/Toast';
 import {
   CAU_THEM_SAU, cauGiaDienSan, chipNgayNhan, dongLoi, dongSoDem, kiemDatPhongTuGhi, phuDeDatPhong, SO_DEM_TOI_DA,
@@ -149,8 +150,8 @@ export function FormDatPhongTuGhi(props: {
                       onClick={() => datNgayKhac(true)}>Ngày khác</button>
             </div>
             {ngayKhac && (
-              <input type="date" className="hh-input" aria-label="Chọn ngày nhận" value={ngayNhan}
-                     onChange={(e) => { if (laNgay(e.target.value)) doiNgay(e.target.value); }} />
+              <ONgay nhan="Chọn ngày nhận" anNhan giaTri={ngayNhan} homNay={props.homNay}
+                     onDoi={(v) => { if (laNgay(v)) doiNgay(v); }} />
             )}
           </div>
           <div className="s605-dem">

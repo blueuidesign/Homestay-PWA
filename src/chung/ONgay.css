@@ -1,0 +1,28 @@
+/* BG28 · Ô chọn ngày và lịch tháng của app. Vùng bấm 44 px. */
+.o-ngay { position: relative; min-width: 0; }
+.o-ngay__go { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.hh-input.o-ngay__nut { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 12px; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.o-ngay__nut .hh-icon { flex: 0 0 auto; color: var(--action); }
+.o-ngay__nut:disabled { cursor: default; opacity: 1; }
+.o-ngay__nut:disabled .hh-icon { color: var(--ink-faint); }
+.o-ngay__go:focus-visible + .o-ngay__nut { outline: 2px solid var(--action); outline-offset: -1px; }
+.o-ngay__chu { min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.o-ngay__chu--trong { font-weight: 400; color: var(--ink-faint); }
+
+/* Lịch luôn nằm trên mọi tấm khác (form sửa đặt phòng của sale cũng là một tấm). */
+.lich-chon { position: relative; z-index: 60; }
+.lich-chon .tam { max-width: 480px; margin: 0 auto; }
+.lich-chon .tam-than { gap: 12px; }
+.lich-chon__dau { display: flex; align-items: center; justify-content: space-between; }
+.lich-chon__thang { font-size: 16px; line-height: 24px; font-weight: 700; color: var(--ink); }
+.lich-chon__chuyen { width: 44px; height: 44px; display: inline-grid; place-items: center; padding: 0; border: 1px solid var(--border); border-radius: 9999px; background: var(--surface); color: var(--action-ink); cursor: pointer; }
+.lich-chon__chuyen:disabled { color: var(--ink-faint); opacity: 0.5; cursor: default; }
+.lich-chon__luoi { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px; }
+.lich-chon__thu { font-size: 13px; line-height: 20px; font-weight: 600; color: var(--ink-muted); text-align: center; }
+.lich-chon__o { height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; }
+.lich-chon__o--nay { box-shadow: inset 0 0 0 1px var(--action); color: var(--action-ink); }
+.lich-chon__o--trong-khoang { border-radius: 0; background: var(--action-tint); }
+.lich-chon__o:disabled { color: var(--ink-faint); font-weight: 400; opacity: 0.6; cursor: default; }
+.lich-chon__o--chon { background: var(--action); color: var(--on-action); box-shadow: none; }
+.lich-chon__o:focus-visible, .lich-chon__chuyen:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+@media (hover: hover) { .lich-chon__o:not(:disabled):not(.lich-chon__o--chon):hover { background: var(--action-soft); } }
