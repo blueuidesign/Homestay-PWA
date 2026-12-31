@@ -15,6 +15,7 @@ import { DaiMatKetNoi, LoiNguoiDung, ManChuaTai } from '../chung/matKetNoi';
 import { CAU_KHOI_PHUC, useQuayLaiTuNen } from '../chung/nhap';
 import { LoiHetPhien } from '../chung/phien';
 import { HoiNgayQua } from '../chung/HoiNgayQua';
+import { ONgay } from '../chung/ONgay';
 import { TamDuoi } from '../chung/TamDuoi';
 import { useToast } from '../chung/Toast';
 import {
@@ -441,15 +442,9 @@ export function CN4ThemDatPhong(props: {
           </div>
 
           <div className="cn4-ngay">
-            <label className="hh-field">
-              <span className="hh-field__label">Ngày nhận phòng</span>
-              <input type="date" className="hh-input" value={ngayNhan} onChange={(e) => doiNhan(e.target.value)} />
-            </label>
-            <label className="hh-field">
-              <span className="hh-field__label">Ngày trả phòng</span>
-              <input type="date" className="hh-input" value={ngayTra} disabled={!moTra}
-                     min={laNgay(ngayNhan) ? ngayTraTheoSoDem(ngayNhan, 1) : undefined} onChange={(e) => doiTra(e.target.value)} />
-            </label>
+            <ONgay nhan="Ngày nhận phòng" giaTri={ngayNhan} homNay={homNay} onDoi={doiNhan} />
+            <ONgay nhan="Ngày trả phòng" giaTri={ngayTra} homNay={homNay} disabled={!moTra} tuNgay={ngayNhan}
+                   min={laNgay(ngayNhan) ? ngayTraTheoSoDem(ngayNhan, 1) : undefined} onDoi={doiTra} />
           </div>
           {/* YC5.1 bước 4: báo sớm; chặn thật ở database (QD6). */}
           <div className="cn4-dong-kiem">{dongKiem}</div>

@@ -5,6 +5,7 @@
 // (YC7.3, US45).
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DaiMatKetNoi, cauBaoLoi } from '../chung/matKetNoi';
+import { ONgay } from '../chung/ONgay';
 import { useToast } from '../chung/Toast';
 import type { DichVuTimPhong, ToaTim } from '../lib/dichVuTimPhong';
 import { laNgay, type Ngay } from '../lib/ngay';
@@ -73,17 +74,10 @@ export function S102TimPhong(props: {
       <div className="tp-than">
         <section className="tp-the tp-ngay" aria-label="Ngày">
           <div className="tp-hai-o">
-            <label className="hh-field">
-              <span className="hh-field__label">Ngày nhận</span>
-              <input type="date" className="hh-input" value={dk.nhan ?? ''} min={props.homNay} placeholder="Chọn ngày"
-                     onChange={(e) => doiNhan(e.target.value)} />
-            </label>
-            <label className="hh-field">
-              <span className="hh-field__label">Ngày trả</span>
-              <input type="date" className="hh-input" value={dk.tra ?? ''} placeholder="Tự tính" disabled={!tuyChon || !dk.nhan}
-                     min={dk.nhan ? ngayTra(dk.nhan, 1) : undefined}
-                     onChange={(e) => datDk((d) => ({ ...d, tra: laNgay(e.target.value) ? e.target.value : d.tra }))} />
-            </label>
+            <ONgay nhan="Ngày nhận" giaTri={dk.nhan ?? ''} min={props.homNay} homNay={props.homNay} onDoi={doiNhan} />
+            <ONgay nhan="Ngày trả" giaTri={dk.tra ?? ''} trong="Tự tính" disabled={!tuyChon || !dk.nhan} homNay={props.homNay}
+                   tuNgay={dk.nhan ?? undefined} min={dk.nhan ? ngayTra(dk.nhan, 1) : undefined}
+                   onDoi={(v) => datDk((d) => ({ ...d, tra: laNgay(v) ? v : d.tra }))} />
           </div>
           <div className="tp-hang" role="group" aria-label="Số đêm">
             <span className="tp-nhan">Số đêm:</span>

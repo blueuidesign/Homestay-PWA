@@ -6,6 +6,7 @@ import { guiFile } from '../chung/chiaSe';
 import { KhungXam, NutGhi } from '../chung/dangTai';
 import { cauBaoLoi, DaiMatKetNoi, ManChuaTai } from '../chung/matKetNoi';
 import { useQuayLaiTuNen } from '../chung/nhap';
+import { ONgay } from '../chung/ONgay';
 import { useToast } from '../chung/Toast';
 import type { CanChip, DichVuXuatCsv } from '../lib/dichVuXuatCsv';
 import { homNay } from '../lib/ngay';
@@ -113,14 +114,8 @@ export function P8XuatCsv(props: { dv?: DichVuXuatCsv; onQuayLai: () => void; ho
         <div className="p8-chips">{chipTg.map(([k, chu]) => nutChip(chip === k, chu, () => datChip(k), k))}</div>
         {chip === 'tuy-chon' && (
           <div className="p8-tuy-chon">
-            <div className="hh-field">
-              <label className="hh-field__label" htmlFor="p8-tu">Từ ngày</label>
-              <input id="p8-tu" className="hh-input" type="date" value={tuyChon.tu} onChange={(e) => datTuyChon({ ...tuyChon, tu: e.target.value })} />
-            </div>
-            <div className="hh-field">
-              <label className="hh-field__label" htmlFor="p8-den">Đến ngày</label>
-              <input id="p8-den" className="hh-input" type="date" value={tuyChon.den} onChange={(e) => datTuyChon({ ...tuyChon, den: e.target.value })} />
-            </div>
+            <ONgay nhan="Từ ngày" giaTri={tuyChon.tu} homNay={hom} onDoi={(v) => datTuyChon({ ...tuyChon, tu: v })} />
+            <ONgay nhan="Đến ngày" giaTri={tuyChon.den} tuNgay={tuyChon.tu} homNay={hom} onDoi={(v) => datTuyChon({ ...tuyChon, den: v })} />
           </div>
         )}
       </section>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { KhungXam, NutGhi } from '../chung/dangTai';
 import { cauBaoLoi } from '../chung/matKetNoi';
+import { ONgay } from '../chung/ONgay';
 import { useToast } from '../chung/Toast';
 import type { DaiNgayLe, DichVuQuanTri } from '../lib/dichVuQuanTri';
 import { O } from './khung';
@@ -87,14 +88,8 @@ function Q301Form(props: { nam: number; form: Form; dichVu: DichVuQuanTri; onLoi
     <section data-man="Q3-01" className="qt-muc">
       <h2 className="qt-muc__tieu-de">{f.id ? 'Sửa dải ngày lễ' : 'Thêm dải ngày lễ'} · năm {props.nam}</h2>
       <O nhan="Tên dịp" giaTri={f.ten} onDoi={(v) => datF({ ...f, ten: v })} viDu="Tết Nguyên đán" />
-      <div className="hh-field">
-        <label className="hh-field__label" htmlFor="qt-tu">Ngày đầu</label>
-        <input id="qt-tu" className="hh-input" type="date" value={f.tuNgay} onChange={(e) => datF({ ...f, tuNgay: e.target.value })} />
-      </div>
-      <div className="hh-field">
-        <label className="hh-field__label" htmlFor="qt-den">Ngày cuối</label>
-        <input id="qt-den" className="hh-input" type="date" value={f.denNgay} onChange={(e) => datF({ ...f, denNgay: e.target.value })} />
-      </div>
+      <ONgay nhan="Ngày đầu" giaTri={f.tuNgay} onDoi={(v) => datF({ ...f, tuNgay: v })} />
+      <ONgay nhan="Ngày cuối" giaTri={f.denNgay} tuNgay={f.tuNgay} onDoi={(v) => datF({ ...f, denNgay: v })} />
       {loi && <p className="cau-loi" role="alert">{loi}</p>}
       <NutGhi chu="Lưu" disabled={!f.ten.trim() || !f.tuNgay || !f.denNgay} onGhi={luu} />
       {f.id && (

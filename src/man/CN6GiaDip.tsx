@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import { NutGhi } from '../chung/dangTai';
 import { cauBaoLoi, DaiMatKetNoi, LoiNguoiDung } from '../chung/matKetNoi';
+import { ONgay } from '../chung/ONgay';
 import { TamDuoi } from '../chung/TamDuoi';
 import { useToast } from '../chung/Toast';
 import type { DichVuGia } from '../lib/dichVuGia';
@@ -144,14 +145,8 @@ export function CN6GiaDip(props: {
 
         <section className="cn6-the" aria-label="Dải ngày">
           <div className="cn6-hai-o">
-            <label className="hh-field">
-              <span className="hh-field__label">Từ ngày</span>
-              <input className="hh-input" type="date" value={tu} onChange={(e) => doiTu(e.target.value)} />
-            </label>
-            <label className="hh-field">
-              <span className="hh-field__label">Đến ngày</span>
-              <input className="hh-input" type="date" value={den} min={tu} onChange={(e) => doiDen(e.target.value)} />
-            </label>
+            <ONgay nhan="Từ ngày" giaTri={tu} homNay={props.homNay} onDoi={doiTu} />
+            <ONgay nhan="Đến ngày" giaTri={den} min={tu} tuNgay={tu} homNay={props.homNay} onDoi={doiDen} />
           </div>
           <span className="cn6-dip-dong">{dongDaiNgay(tu, den)}</span>
           {quaMuoi && <p className="cn6-canh-bao" role="alert">⚠️ Tối đa {SO_NGAY_DIP_TOI_DA} ngày. Đang chọn {soNgay} ngày, hãy rút ngắn ngày kết thúc.</p>}
