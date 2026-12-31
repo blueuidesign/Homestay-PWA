@@ -2,7 +2,7 @@
 id: BG25
 tieu_de: "Nút Chia sẻ lời mời ở tab Căn của sale bấm không thấy gì"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC10.1@2]
 truoc: []
 lien_quan: [US54]
@@ -43,3 +43,4 @@ Không có.
 
 ## Nhật ký
 - 2026-12-30 · Claude · nút vẫn chạy nhưng trình duyệt không mở bảng chia sẻ thì app im lặng; nay sao chép và báo · chưa biết máy Tùng dùng
+- 2026-12-31 · Claude · gộp PR #114 (Tùng: "gộp 114") · cho-test · thử lại US54-KB2 trên điện thoại và máy tính thật

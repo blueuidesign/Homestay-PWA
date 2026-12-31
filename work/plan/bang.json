@@ -1,7 +1,7 @@
 {
  "tu_sinh": "scripts/plan.py",
  "ghi_chu": "[tự sinh] File này do scripts/plan.py sinh từ item backlog. Không sửa tay.",
- "ngay_sinh": "2026-12-30",
+ "ngay_sinh": "2026-12-31",
  "item": [
   {
    "id": "BG1",
@@ -790,7 +790,7 @@
    "id": "BG25",
    "loai": "BG",
    "tieu_de": "\"Nút Chia sẻ lời mời ở tab Căn của sale bấm không thấy gì\"",
-   "trang_thai": "dang-lam",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
@@ -816,7 +816,7 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "Code đã xong, chưa đổi trạng thái (CL2.9)"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "EN1",
