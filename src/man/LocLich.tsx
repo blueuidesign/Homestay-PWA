@@ -65,7 +65,9 @@ export function LocLich(props: {
       <div className="loc-chips">
         {muc.map((m) => (
           <button key={m.khoa} type="button" aria-pressed={loc[loai].includes(m.khoa)} onClick={() => bam(loai, m.khoa)}
-                  className={'hh-chip loc-chip' + (loc[loai].includes(m.khoa) ? ' loc-chip--on' : '')}>{m.chu}</button>
+                  className={'hh-chip loc-chip' + (loc[loai].includes(m.khoa) ? ' loc-chip--on' : '')}>
+            {loc[loai].includes(m.khoa) && <span aria-hidden="true">✓</span>}{m.chu}
+          </button>
         ))}
       </div>
     </section>
@@ -98,7 +100,9 @@ export function LocLich(props: {
               <div className="loc-chips">
                 {them.khach.map((n) => (
                   <button key={n} type="button" aria-pressed={loc.khach === n} className={'hh-chip loc-chip' + (loc.khach === n ? ' loc-chip--on' : '')}
-                          onClick={() => props.onDoi({ ...loc, khach: loc.khach === n ? null : n })}>Từ {n} khách</button>
+                          onClick={() => props.onDoi({ ...loc, khach: loc.khach === n ? null : n })}>
+                    {loc.khach === n && <span aria-hidden="true">✓</span>}Từ {n} khách
+                  </button>
                 ))}
               </div>
             </section>
