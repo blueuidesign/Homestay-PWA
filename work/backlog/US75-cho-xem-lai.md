@@ -15,7 +15,7 @@ uoc_luong: 2 giờ
 thuc_te:
 can_duyet: [gộp PR]
 based_on: 6f00477
-pr:
+pr: [117]
 ngay_tao: 2026-12-31
 ---
 ## Mục tiêu
