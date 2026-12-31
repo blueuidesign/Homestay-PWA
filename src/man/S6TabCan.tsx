@@ -83,6 +83,24 @@ function ChuNha(props: { n: NhomChuNha; onMoChu: () => void; onCham: (c: TheCanT
     );
   }
   const capNhat = chuCapNhat(n.capNhat);
+  if (n.ketNoiId === null) {
+    // YC14, YC10.1 bước 2: căn chung của nhóm. Không có kết nối riêng nên không mở S6-04, không có "Bỏ nguồn".
+    return (
+      <section className="s6-the s6-chu" aria-label={n.ten}>
+        <div className="s6-chu-dau">
+          <span className="s6-tron" aria-hidden="true">{chuCaiDau(n.ten)}</span>
+          <span className="s6-chu-chu">
+            <span className="s6-can-ten">{n.ten}</span>
+            <span className="s6-chu-phu">Căn chung của nhóm</span>
+            {capNhat && <span className="s6-cap-nhat">{capNhat}</span>}
+          </span>
+        </div>
+        <ul className="s6-ds s6-ds--trong-the">
+          {n.can.map((c) => <DongCan key={c.canId} c={c} onCham={() => props.onCham(c)} />)}
+        </ul>
+      </section>
+    );
+  }
   return (
     <section className="s6-the s6-chu" aria-label={n.ten}>
       <div className="s6-chu-dau">
@@ -151,7 +169,7 @@ export function S6TabCan(props: {
 
   // YC10.1 bước 10, YC10.1-NT8, YC10.2-NT6, YC10 "Bấm hai lần": bỏ ngay khỏi màn, không hỏi lại; lỗi thì trả dòng về và báo.
   const boDong = async (n: NhomChuNha) => {
-    if (!dv) return;
+    if (!dv || n.ketNoiId === null) return;
     datTab((t) => (t ? { ...t, chuNha: t.chuNha.filter((x) => x.ketNoiId !== n.ketNoiId) } : t));
     try {
       await dv.boDongChu(n.ketNoiId);
@@ -172,8 +190,8 @@ export function S6TabCan(props: {
     than = <ChuaCoCan onThemCan={props.onThemCan} onXinLich={props.onXinLich} onThemTuNhap={props.onThemTuNhap} />;
   } else {
     const tuNhapDau = tab.tuNhap[0];
-    // YC10.2-NT6: chủ đã ngừng cho xem không còn tính là đã kết nối.
-    const soKetNoi = soChuNha(tab) - tab.chuNha.filter((n) => !n.daXoa && (n as NhomChuNha & CoChuNgung).chuNgung).length;
+    // YC10.2-NT6, YC14: chủ đã ngừng cho xem, chủ chỉ thấy qua nhóm không còn tính là đã kết nối.
+    const soKetNoi = soChuNha(tab) - tab.chuNha.filter((n) => !n.daXoa && (n.ketNoiId === null || (n as NhomChuNha & CoChuNgung).chuNgung)).length;
     than = (
       <>
         <section className="s6-nhom" aria-label={`Căn của tôi · ${tab.cuaToi.length}`}>
@@ -195,7 +213,7 @@ export function S6TabCan(props: {
         <section className="s6-nhom" aria-label={`Chủ nhà đã kết nối · ${soKetNoi}`}>
           <h2 className="s6-muc">Chủ nhà đã kết nối · {soKetNoi}</h2>
           {tab.chuNha.map((n) => (
-            <ChuNha key={n.ketNoiId} n={n} onMoChu={() => props.onMoChuNha(n)} onBo={() => void boDong(n)}
+            <ChuNha key={n.chuId} n={n} onMoChu={() => props.onMoChuNha(n)} onBo={() => void boDong(n)}
                     onCham={(c) => props.onCham({ canId: c.canId, nhom: 'nguon', ten: c.ten })} />
           ))}
         </section>

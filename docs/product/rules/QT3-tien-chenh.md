@@ -3,11 +3,11 @@ id: QT3
 tieu_de: Tiền chênh của sale
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 2
+rev: 3
 ---
 # QT3 · Tiền chênh của sale
 
-Chỉ sale đó thấy (PQ15.SALE).
+Chỉ sale đó và trưởng nhóm của họ thấy (PQ15.SALE, QD30).
 
 ## QT3.1 · Tính tiền chênh
 Rủi ro: cao
@@ -36,3 +36,4 @@ Các ví dụ dùng số trong `docs/product/du-lieu-mau.md`.
 |---|---|---|---|---|---|
 | r1 | 2026-11-18 | Claude | QD21-lam-lai-tai-lieu | Tách từ docs/luat-chung/QT.md (QD21) | Cả file |
 | r2 | 2026-12-29 | Claude (Tùng chốt) | BG12 | Chênh chia đều theo đêm cho mọi booking | QT3.2 |
+| r3 | 2026-12-31 | Claude (Tùng chốt) | QD30, US68, US69 | Trưởng nhóm cũng thấy tiền chênh (QD30) | Đầu file |

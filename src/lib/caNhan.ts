@@ -27,7 +27,7 @@ export type KhoaDong =
   | 'thong-bao' | 'ho-so' | 'email'
   | 'cai-dat-thong-bao' | 'gio' | 'dem-cuoi-tuan'
   | 'xuat-csv'
-  | 'link-xin-lich' | 'muc-cong' | 'mau-tin'
+  | 'link-xin-lich' | 'muc-cong' | 'mau-tin' | 'doi-nhom'
   | 'huong-dan' | 'zalo';
 
 export type DongMenu = {
@@ -86,7 +86,7 @@ export function chuMucCongMenu(muc: number): string {
 
 /**
  * YC1.3 bước 2 đến 5, YC1.3-NT1: chủ nhà thấy TÀI KHOẢN, CÀI ĐẶT, DỮ LIỆU, HỖ TRỢ; sale thấy TÀI KHOẢN, BÁN PHÒNG, CÀI ĐẶT, HỖ TRỢ.
- * "Đội nhóm" ở P4: bản sau, không hiện (YC1.3).
+ * "Đội nhóm" ở BÁN PHÒNG mở S8 (YC14.1 bước 1).
  */
 export function nhomMenu(vai: Vai, tq: TongQuanCaNhan): NhomMenu[] {
   const taiKhoan: NhomMenu = {
@@ -125,6 +125,7 @@ export function nhomMenu(vai: Vai, tq: TongQuanCaNhan): NhomMenu[] {
         { khoa: 'link-xin-lich', nhan: 'Link xin xem lịch', phu: 'Gửi chủ nhà' },
         { khoa: 'muc-cong', nhan: 'Mức cộng giá mặc định', phu: chuMucCongMenu(tq.mucCong) },
         { khoa: 'mau-tin', nhan: 'Mẫu tin gửi khách' },
+        { khoa: 'doi-nhom', nhan: 'Đội nhóm' },
       ],
     },
     { tieuDe: 'Cài đặt', dong: [{ ...loai, phu: `${soLoaiDangBat(vai, tq.thongBaoTat)} loại đang bật` }] },

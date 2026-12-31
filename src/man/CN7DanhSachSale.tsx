@@ -14,6 +14,8 @@ import { vietTien } from '../lib/tien';
 import { CAU_HOI_DOI_LINK, duongDanLinkMoi, tinMoi } from '../lib/dichVuLinkMoi';
 import { CN704ChiTietSale, chuDau, HoiLai } from './CN704ChiTietSale';
 import { CN705ThemSale } from './CN705ThemSale';
+import { KhuNhomSale } from './KhuNhomSale';
+import type { DichVuNhom } from '../lib/dichVuNhom';
 import { Icon, ICON_THEM, KhungTabChu } from './TabChu';
 import './CN7DanhSachSale.css';
 
@@ -103,6 +105,8 @@ function Nhom(props: { ten: string; ds: DongSale[]; onMo: (d: DongSale) => void;
 
 export function CN7DanhSachSale(props: {
   dv?: DichVuSale | null;
+  /** YC14.3: nhóm sale xin dùng căn. Thiếu thì không có khu "Nhóm sale". */
+  dvNhom?: DichVuNhom;
   /** Thanh tab của chủ nhà; chỉ hiện ở CN7, không hiện ở CN7-04, CN7-05. */
   thanhTab?: ReactNode;
 }) {
@@ -194,6 +198,7 @@ export function CN7DanhSachSale(props: {
     const mo = (d: DongSale) => datMan({ ten: 'chi-tiet', dong: d });
     than = (
       <>
+        <KhuNhomSale dv={props.dvNhom} />
         <MoiSale trong={ds.length === 0} onChiaSe={() => void chiaSe()} onSaoChep={() => void saoChep()}
                  onDoi={dv?.doiLinkMoi ? () => datHoiDoiLink(true) : undefined} />
         {ds.length === 0 && <SaleSeThay />}

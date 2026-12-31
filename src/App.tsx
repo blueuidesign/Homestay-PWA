@@ -4,7 +4,7 @@ import { KhungXam } from './chung/dangTai';
 import { ToastProvider } from './chung/Toast';
 import { xoaDuLieuTrenMay } from './chung/nhap';
 import { useToast } from './chung/Toast';
-import { chonMan, maLinkMoi, maLinkXinLich, type HoSo, type TrangThaiPhien } from './lib/dieuHuong';
+import { chonMan, maLinkMoi, maLinkNhom, maLinkXinLich, type HoSo, type TrangThaiPhien } from './lib/dieuHuong';
 import { cauDaChoXem } from './lib/dichVuXinLich';
 import { cauDaThemLich } from './lib/dichVuLinkMoi';
 import type { DichVuCan } from './lib/dichVuCan';
@@ -19,6 +19,7 @@ import { A4ChuaCoCan } from './man/A4ChuaCoCan';
 import { A9ToastKetNoi } from './man/A9ToastKetNoi';
 import { S106PopupThongBao } from './man/S106PopupThongBao';
 import type { ThongBao } from './lib/thongBao';
+import { ManLinkNhom } from './man/S803LoiMoiNhom';
 import { ManLinkXinLich } from './man/A8LoiMoiXemLich';
 import { ManChu } from './man/ManChu';
 import { ManLich, XemTruocLink } from './man/ManTam';
@@ -124,7 +125,9 @@ function Goc({ dichVu, dichVuCan }: { dichVu: DichVuXacThuc | null; dichVuCan: D
   const maXin = maLinkXinLich(duongDan);
   // YC6.3 bước 3, YC6.3-NT1, QD8: đăng ký hay đăng nhập từ link mời mà chưa chọn vai thì chọn sẵn vai sale, sang thẳng A10.
   // YC6.5 (YC6.5 r8): từ link xin lịch mà chưa chọn vai thì chọn sẵn vai chủ nhà rồi mới hiện A8.
-  const vaiLink = maLink !== null ? 'sale' as const : maXin !== null ? 'chu_nha' as const : null;
+  // YC14.1 bước 5: từ link vào nhóm mà chưa chọn vai thì chọn sẵn vai sale (nhóm chỉ có sale).
+  const maNhom = maLinkNhom(duongDan);
+  const vaiLink = maLink !== null || maNhom !== null ? 'sale' as const : maXin !== null ? 'chu_nha' as const : null;
   const canChonVaiLink = man === 'xem-truoc-link' && vaiLink !== null && tt.phien === 'co' && !!tt.hoSo && tt.hoSo.vaiChon === null
     && !daChonVaiLink && !!dichVu;
   useEffect(() => {
@@ -187,6 +190,14 @@ function Goc({ dichVu, dichVuCan }: { dichVu: DichVuXacThuc | null; dichVuCan: D
                             den('/');
                             datVuaChoXem(kq.tenSale);
                           }} />
+        );
+      }
+      if (maNhom !== null) {
+        // YC14.1 bước 5, YC14.1-NT5: cần đăng nhập trước (A1); địa chỉ giữ nguyên nên đăng nhập xong vào S8-03.
+        if (tt.phien !== 'co') return <A1Chao onTaoTaiKhoan={() => datLuong('A2')} onDangNhap={() => datLuong('A11')} />;
+        return (
+          <ManLinkNhom key={maNhom} ma={maNhom} dv={dichVuCan?.nhom} onVeLich={() => den('/')}
+                       onDaVao={(ten) => { den('/'); hienToast(`Đã vào nhóm ${ten}`); }} />
         );
       }
       return <XemTruocLink daDangNhap={tt.phien === 'co'} onBatDau={() => datLuong('A2')} onVeLich={() => den('/')} />;

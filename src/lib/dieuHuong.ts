@@ -6,9 +6,9 @@ export type HoSo = { ten: string | null; soDienThoai: string | null; vaiChon: Va
 export type TrangThaiPhien = 'dang-doc' | 'chua' | 'co';
 export type Man = 'dang-tai' | 'A1' | 'xem-truoc-link' | 'hoan-tat' | 'A3' | 'lich';
 
-/** pwa.md P4: /l/<mã> link mời, /x/<mã> link xin lịch. Xem trước không cần đăng nhập (QD8). */
+/** pwa.md P4: /l/<mã> link mời, /x/<mã> link xin lịch, /n/<mã> link vào nhóm sale (YC14.1). Xem trước không cần đăng nhập (QD8). */
 export function laDuongDanLink(duongDan: string): boolean {
-  return /^\/[lx]\/[A-Za-z0-9_-]+\/?$/.test(duongDan);
+  return /^\/[lxn]\/[A-Za-z0-9_-]+\/?$/.test(duongDan);
 }
 
 /** YC6.3, pwa.md P4: mã của link mời /l/<mã>; địa chỉ khác (kể cả link xin lịch /x/) thì null. */
@@ -20,6 +20,12 @@ export function maLinkMoi(duongDan: string): string | null {
 /** YC6.5, pwa.md P4: mã của link xin lịch /x/<mã>; địa chỉ khác (kể cả link mời /l/) thì null. */
 export function maLinkXinLich(duongDan: string): string | null {
   const m = /^\/x\/([A-Za-z0-9_-]+)\/?$/.exec(duongDan);
+  return m ? m[1]! : null;
+}
+
+/** YC14.1 bước 5, pwa.md P4: mã của link vào nhóm sale /n/<mã>; địa chỉ khác thì null. */
+export function maLinkNhom(duongDan: string): string | null {
+  const m = /^\/n\/([A-Za-z0-9_-]+)\/?$/.exec(duongDan);
   return m ? m[1]! : null;
 }
 

@@ -23,7 +23,8 @@ export type DongTabCan = {
 export type TheCanTab = { canId: string; ten: string; phu: string; anh: string | null };
 export type TheCanCuaToi = TheCanTab & { tinhTrang: { co: boolean; chu: string } };
 export type NhomChuNha = {
-  ketNoiId: string; chuId: string; ten: string; daXoa: boolean; capNhat: string | null;
+  /** null: sale chỉ thấy căn của chủ này nhờ đội nhóm, không có kết nối riêng (YC14). */
+  ketNoiId: string | null; chuId: string; ten: string; daXoa: boolean; capNhat: string | null;
   soDienThoai?: string | null; can: TheCanTab[];
 };
 export type TheTuNhap = TheCanTab & { tenChuCan: string | null };
@@ -95,11 +96,11 @@ export function chiaTabCan(dong: readonly DongTabCan[]): TabCan {
       cuaToi.push({ ...the(d, true), tinhTrang: chuTinhTrang(d.khachDen) });
     } else if (d.nhom === 'tu_nhap' && d.canId) {
       tuNhap.push({ ...the(d, true), phu: phuTuNhap(d.chuCanTen), tenChuCan: d.chuCanTen });
-    } else if (d.nhom === 'nguon' && d.ketNoiId && d.chuId) {
-      let n = chu.get(d.ketNoiId);
+    } else if (d.nhom === 'nguon' && d.chuId) {
+      let n = chu.get(d.chuId);
       if (!n) {
         n = { ketNoiId: d.ketNoiId, chuId: d.chuId, ten: d.tenChu ?? '', daXoa: d.chuDaXoa, capNhat: d.chuDaXoa ? null : d.capNhatLuc, can: [] };
-        chu.set(d.ketNoiId, n);
+        chu.set(d.chuId, n);
       }
       // QD13, YC10.1-NT7: dòng đã xóa tài khoản không có căn dù dữ liệu lạ có gửi kèm.
       if (!n.daXoa && d.canId) n.can.push(the(d, true));

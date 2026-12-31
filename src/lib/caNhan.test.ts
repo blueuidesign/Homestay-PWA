@@ -15,10 +15,11 @@ describe('YC1.3 · tab Cá nhân (hàm thuần)', () => {
     expect(tieuDe('chu_nha')).toEqual(['Tài khoản', 'Cài đặt', 'Dữ liệu', 'Hỗ trợ']);
   });
 
-  it('YC1.3-NT1 sale thấy TÀI KHOẢN, BÁN PHÒNG, CÀI ĐẶT, HỖ TRỢ, không thấy DỮ LIỆU và không có "Đội nhóm"', () => {
+  it('YC1.3-NT1 sale thấy TÀI KHOẢN, BÁN PHÒNG, CÀI ĐẶT, HỖ TRỢ, không thấy DỮ LIỆU; "Đội nhóm" ở BÁN PHÒNG (YC14.1), chủ nhà không có', () => {
     expect(tieuDe('sale')).toEqual(['Tài khoản', 'Bán phòng', 'Cài đặt', 'Hỗ trợ']);
     expect(dong('sale', 'xuat-csv')).toBeUndefined();
-    expect(nhomMenu('sale', TQ).flatMap((n) => n.dong).some((d) => /đội nhóm/i.test(d.nhan))).toBe(false);
+    expect(nhomMenu('sale', TQ).flatMap((n) => n.dong).some((d) => d.nhan === 'Đội nhóm')).toBe(true);
+    expect(nhomMenu('chu_nha', TQ).flatMap((n) => n.dong).some((d) => d.nhan === 'Đội nhóm')).toBe(false);
   });
 
   it('YC1.3-NT2 có 2 thông báo chưa đọc thì dòng "Thông báo" ghi 2', () => {

@@ -3,7 +3,7 @@ id: KT-DB
 tieu_de: Mô hình dữ liệu và bất biến
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 1
+rev: 2
 ---
 # Thiết kế database · Home247 bản PWA
 
@@ -29,6 +29,7 @@ rev: 1
 | Người dùng | `profiles`, `cai_dat_rieng`, `admins`, `bootstrap_admins` | `profiles`: tên, số điện thoại, giờ nhận trả, đêm tính cuối tuần, mốc lần mở app (YC12.1); người đã kết nối đọc được của nhau. `cai_dat_rieng`: thứ chỉ mình mình thấy (mức cộng, mẫu tin). Tách hai bảng vì quyền đọc khác nhau (QD16) |
 | Căn | `toa_nha`, `can`, `anh_can` | Một bảng `can` cho ba loại: căn của chủ nhà, căn của sale, căn sale tự nhập (`loai = 'tu_nhap'`). Vai tính theo quan hệ người với căn (`can.nguoi_giu`), không theo tài khoản (QD5) |
 | Kết nối | `ket_noi`, `ket_noi_can`, `link_moi`, `link_moi_can`, `link_xin_lich`, `sale_them_tay` | Chủ nhà chia sẻ cho sale nào, căn nào (`pham_vi` tất cả hay chọn căn), có cho thấy tình trạng cọc không |
+| Đội nhóm sale | `nhom_sale`, `nhom_thanh_vien`, `nhom_nguon`, `nhom_link` | Ai ở nhóm nào, từ lúc nào; chủ nhà nào được xin và đã đồng ý, từ chối hay tắt; link vào nhóm. App không đọc thẳng bảng nào, mọi thứ qua hàm `fn_*` vì mỗi vai thấy một phần khác nhau (YC14, QD30) |
 | Giá | `gia_thang`, `gia_dip`, `ngay_le`, `muc_cong` | Giá chủ nhà theo tháng (ngày thường, cuối tuần), giá dịp theo dải ngày. `muc_cong` là phần sale cộng thêm cho từng căn, chỉ sale đó đọc |
 | Đặt phòng | `booking`, `booking_dem`, `booking_rieng`, `yeu_cau_dat_phong`, `yeu_cau_rieng` | `booking`: phần hai bên cùng thấy. `booking_dem`: tiền từng đêm, để thống kê theo tháng đúng. `booking_rieng`, `yeu_cau_rieng`: tên khách, số khách, tiền thu khách; mỗi người một dòng, chỉ người nhập đọc (QD11) |
 | Thông báo, gửi khách | `thong_bao`, `lan_gui_khach`, `tim_gan_day` | Thông báo sinh bằng trigger, chép lúc ghi theo quyền người nhận (YC12). Lần gửi khách để báo sale khi căn đã gửi có người đặt (YC8) |
@@ -40,10 +41,10 @@ Mỗi bất biến phải có test ở lớp database và ít nhất một phép
 
 1. **Khách chưa đăng nhập không đọc được bảng nào có giá.** Vai `anon` chỉ gọi được `fn_xem_link_moi`, và hàm đó không trả giá (QD8).
 2. **Chặn trùng ở database.** Ràng buộc `booking_khong_trung` trên `booking`: hai booking chưa hủy của cùng một căn không được có chung đêm (QD6). Yêu cầu đang chờ không chiếm đêm.
-3. **Sale chỉ thấy căn được chia sẻ, và chỉ qua một hàm.** `my_shared_can_ids()` là chỗ duy nhất trả lời "sale này thấy căn nào": kết nối đang hiệu lực, đúng phạm vi, chủ nhà chưa xóa tài khoản, căn chưa ẩn. Mọi policy của sale dùng hàm này.
+3. **Sale chỉ thấy căn được chia sẻ, và chỉ qua một hàm.** `my_shared_can_ids()` là chỗ duy nhất trả lời "sale này thấy căn nào": kết nối đang hiệu lực, đúng phạm vi, chủ nhà chưa xóa tài khoản, căn chưa ẩn; hoặc căn chung của nhóm mà chủ nhà đã đồng ý, khi trưởng nhóm còn thấy căn đó và chủ chưa ngừng riêng sale này (QD30). Mọi policy của sale dùng hàm này.
 4. **Căn đã chia sẻ thì sale luôn thấy giá chủ nhà.** Không có công tắc tắt giá (QD7). Chỉ có công tắc "Tình trạng cọc".
 5. **Sale không đọc bảng `booking`.** Sale xem lịch qua `fn_sale_lich`, `fn_sale_tim`, `v_lich_sale` (chỉ căn và đêm kín), xem booking của mình qua `v_booking_cua_sale` (không có tiền cọc, không có khách của chủ).
-6. **Mỗi người chỉ thấy khách và tiền thu khách do mình nhập** (QD11). Chủ không thấy giá bán, mức cộng, tiền chênh của sale. Sale không thấy khách của chủ.
+6. **Mỗi người chỉ thấy khách và tiền thu khách do mình nhập** (QD11). Chủ không thấy giá bán, mức cộng, tiền chênh của sale. Trưởng nhóm thấy số đặt phòng, tiền chênh của thành viên ở căn chung, không thấy khách (QD30). Sale không thấy khách của chủ.
 7. **Căn tự nhập không có lịch trống.** Hàm trả lịch cho căn tự nhập chỉ có ô "của bạn" hoặc "chưa biết", không bao giờ có "trống" hay "kín".
 8. **Booking có sale đứng tên không bên nào tự xóa.** Một bên xin hủy, bên kia đồng ý; người xin không tự đồng ý; bị từ chối thì không xin lại (QD12).
 9. **Xóa tài khoản chỉ xóa số điện thoại** và đặt `profiles.da_xoa_luc`. Căn, lịch, giá, booking giữ nguyên; sale thôi thấy căn của chủ đã xóa tài khoản (QD13).

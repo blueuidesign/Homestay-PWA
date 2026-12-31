@@ -469,7 +469,7 @@ YC5.9-NT2 Sale Lan sửa | do $h$ begin execute replace(pg_get_functiondef('publ
 YC5.9-NT2 Chị Hoa ghi | do $h$ begin execute replace(pg_get_functiondef('public.fn_sale_sua_gia_ban(uuid, bigint)'::regprocedure), 'b.sale_id = v_nguoi and c.nguoi_giu <> v_nguoi', '(b.sale_id = v_nguoi or c.nguoi_giu = v_nguoi)'); end $h$
 YC5.9-NT1 QD7 chủ tắt xem cọc | do $h$ begin execute replace(pg_get_functiondef('public.fn_sale_xem_dat_phong(uuid)'::regprocedure), 'k.trang_thai = ''da_ket_noi'' and k.xem_coc', 'true'); end $h$
 YC5.9-NT1 QD7 QD11 PQ9.SALE | do $h$ begin execute replace(pg_get_functiondef('public.fn_sale_xem_dat_phong(uuid)'::regprocedure), '''tien_phong'', b.tien_phong,', '''tien_phong'', b.tien_phong, ''tien_coc'', b.tien_coc,'); end $h$
-YC5.9-NT1 QD7 chủ ngừng | do $h$ begin execute replace(pg_get_functiondef('public.fn_sale_xem_dat_phong(uuid)'::regprocedure), 'case when k.trang_thai = ''da_ket_noi'' and chu.da_xoa_luc is null then chu.so_dien_thoai end', 'chu.so_dien_thoai'); end $h$
+YC5.9-NT1 QD7 chủ ngừng | do $h$ begin execute replace(pg_get_functiondef('public.fn_sale_xem_dat_phong(uuid)'::regprocedure), 'case when chu.da_xoa_luc is null and (k.trang_thai = ''da_ket_noi'' or public.can_chia_se_cho_sale(v_nguoi, b.can_id)) then chu.so_dien_thoai end', 'chu.so_dien_thoai'); end $h$
 YC5.9-NT1 giá bán 0đ | do $h$ begin execute replace(pg_get_functiondef('public.fn_sale_sua_gia_ban(uuid, bigint)'::regprocedure), 'p_gia_ban is null or p_gia_ban <= 0', 'p_gia_ban is null'); end $h$
 YC5.9-NT1 đặt phòng đã hủy không sửa | do $h$ begin execute replace(pg_get_functiondef('public.fn_sale_sua_gia_ban(uuid, bigint)'::regprocedure), 'if v_b.trang_thai = ''da_huy'' then', 'if false then'); end $h$
 YC5.9-NT2 PQ15.LINK | grant execute on function public.fn_sale_sua_gia_ban(uuid, bigint) to anon
@@ -562,3 +562,9 @@ YC3.2-NT8 51 trẻ em | create or replace function public.kiem_so_khach(p_nguoi_
 
 # US71 · Sửa, xóa giá dịp: chỉ người giữ căn, bị từ chối thì dải cũ còn nguyên (YC4.3)
 YC4.3-NT12 PQ5.SALE sale Hùng | create or replace function public.fn_xoa_gia_dip(p_id uuid) returns void language sql volatile security definer set search_path = '' as $$ delete from public.gia_dip where id = p_id $$
+
+# US68, US69 · Đội nhóm sale (YC14, QD30)
+QD30 YC14-H2 chủ nhà chưa đồng ý | alter table public.nhom_nguon alter column trang_thai set default 'dong_y'; create or replace function public.tg_hong() returns trigger language plpgsql as $$ begin new.trang_thai := 'dong_y'; return new; end $$; create trigger hong before insert on public.nhom_nguon for each row execute function public.tg_hong()
+PQ22.LINK khách chưa đăng nhập | grant execute on function public.fn_xem_link_nhom(text) to anon
+PQ22 hàm nội bộ của nhóm | grant execute on function public.so_lieu_thanh_vien(uuid, uuid, date) to authenticated
+YC14 PQ17.CHU chủ ngừng trưởng nhóm | alter table public.ket_noi disable trigger ket_noi_dong_nhom; create or replace function public.can_truc_tiep(p_sale uuid) returns table (can_id uuid, chu_id uuid) language sql stable security definer set search_path = '' as $$ select c.id, c.nguoi_giu from public.ket_noi k join public.can c on c.nguoi_giu = k.chu_id where k.sale_id = p_sale $$

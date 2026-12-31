@@ -3,7 +3,7 @@ id: YC1
 tieu_de: Tài khoản
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 9
+rev: 10
 ban: 3
 ---
 # YC1 · Tài khoản
@@ -29,7 +29,7 @@ YC này gồm: màn đầu, đăng ký và đăng nhập, chọn vai, tab Cá nh
 Không thuộc YC này (dễ tưởng là có):
 - Ngày tính giá cuối tuần (P6): YC4.6. Mức cộng mặc định: YC7.5. Mẫu tin gửi khách: YC8.2. Thông báo, cài đặt thông báo: YC12. Link xin xem lịch: YC6.4.
 - Hiện "Đã xoá tài khoản" ở từng màn của người còn lại: YC của màn đó theo quy tắc dùng chung "QT6.5 Người đã xóa tài khoản". YC này nói lệnh xóa và các tiêu chí chung.
-- Sao lưu và khôi phục bằng file, đội nhóm: bản sau (`docs/product/requirements/README.md`).
+- Sao lưu và khôi phục bằng file: bản sau (`docs/product/requirements/README.md`).
 - Đăng nhập trang quản trị: YC13.
 
 ## Quy tắc của nhóm
@@ -170,7 +170,7 @@ Bản 2 · rủi ro: thấp · Màn: P1, P4
 | 6 | Cuối trang | Nút "Đăng xuất", "Home247 · phiên bản 1.0" | Không |
 | 7 | Bấm "Đăng xuất" | Hỏi "Xác nhận đăng xuất? Dữ liệu vẫn giữ nguyên." Bấm lần hai mới đăng xuất, về A1; dữ liệu trong bộ nhớ app bị xóa, nút quay lại của trình duyệt không thấy lại dữ liệu | Hủy phiên |
 
-Dòng "Đội nhóm" ở P4: bản sau, không hiện ở bản 1.
+Dòng "Đội nhóm" ở BÁN PHÒNG của P4 mở S8 (YC14, QD30).
 
 Tiêu chí:
 - **YC1.3-NT1** Khi người dùng là chủ nhà, thì thấy TÀI KHOẢN, CÀI ĐẶT, DỮ LIỆU, HỖ TRỢ, không thấy "BÁN PHÒNG"; là sale thì thấy TÀI KHOẢN, BÁN PHÒNG, CÀI ĐẶT, HỖ TRỢ, không thấy "DỮ LIỆU". · unit
@@ -303,7 +303,7 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 
 - **A1, A3, A3-00.** Đúng bố cục.
 - **A2, A2-01 đến A2-04, A11, A11-01, A11-02.** Đúng bố cục (canvas bản PWA). Ảnh ghi một email mẫu, YC dùng `<email>`. Màn nhập lại số sau khi xóa tài khoản chưa vẽ: dùng khối số của A2.
-- **P1, P4 · Cá nhân.** Đúng bố cục. Bỏ dòng "Đội nhóm" ở bản 1.
+- **P1, P4 · Cá nhân.** Đúng bố cục.
 - **P2 · Hồ sơ, P14, P14-01.** Đúng bố cục.
 - **P5, P8, P8-00, P9.** Đúng bố cục.
 - Không làm: P7, P7-00 (sao lưu, bản sau).
@@ -320,3 +320,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r7 | 2026-11-21 | Claude (QD25) | US6-xuat-csv | Trả lời YC1-H2, H3, H4, H5, H9 (Claude tự chốt, giả định GD35, chờ Tùng duyệt lại): lọc, cột và định dạng file CSV | YC1.6 |
 | r8 | 2026-11-21 | Claude (QD25) | US8-xoa-tai-khoan | Trả lời YC1-H8 (Claude tự chốt, chờ Tùng duyệt lại): xóa tài khoản chỉ bỏ số; ai nhận thông báo; chặn đổi kết nối với sale đã xóa | YC1.8 |
 | r9 | 2026-11-21 | Claude (QD25) | EN7-theo-doi-loi | Trả lời YC1-H7 (Claude tự chốt, chờ Tùng duyệt lại): chính sách quyền riêng tư nói giữ gì sau khi xóa tài khoản | YC1.8 |
+| r10 | 2026-12-31 | Claude (Tùng chốt) | QD30, US68, US69 | Dòng "Đội nhóm" ở P4 mở S8 (QD30) | YC1.3 |

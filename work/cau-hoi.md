@@ -711,37 +711,45 @@ Trả lời (Claude tự chốt, chờ Tùng duyệt lại, 21/11/2026, chế đ
 
 ## YC14
 
-### YC14-H1 · mo
+### YC14-H1 · da-tra-loi
 Mâu thuẫn chặn cả YC: PQ15.SALE (tiền chênh, doanh số chỉ của mình) và PQ10.SALE (không thấy yêu cầu của sale khác) trái với quy tắc Trưởng nhóm thấy đặt phòng và tiền chênh, Thấy ai đang chờ chủ?
 Gắn ở: YC14, YC14.1.
+Trả lời (Tùng, 31/12/2026, QD30): Trưởng nhóm thấy số đặt phòng và tiền chênh của từng thành viên ở căn chung, cả nhóm thấy ai đang chờ chủ nhà. "Số đơn và tiền chênh".
 
-### YC14-H2 · mo
+### YC14-H2 · da-tra-loi
 Chia sẻ nguồn phòng cho nhóm có bỏ qua việc chủ nhà đồng ý từng sale (QD8) không?
 Gắn ở: YC14.
+Trả lời (Tùng, 31/12/2026, QD30): Không bỏ qua. Chủ nhà phải đồng ý trước, một lần cho cả nhóm, tắt được bất cứ lúc nào. "Chủ nhà đồng ý trước".
 
-### YC14-H3 · mo
+### YC14-H3 · da-tra-loi
 Căn tự nhập có chia cho nhóm được không (S8-01 liệt kê "Chú Bình · tự nhập"), khi quy tắc là căn tự nhập chỉ sale đó thấy?
 Gắn ở: YC14.
+Trả lời (Claude tự chốt, đã báo Tùng 31/12/2026): Không. Căn tự nhập chỉ sale đó thấy (PQ14.SALE).
 
-### YC14-H4 · mo
+### YC14-H4 · da-tra-loi
 Một sale ở nhiều nhóm được không. Chưa thiết kế. Phương án: một nhóm một sale để đơn giản; hoặc nhiều nhóm nhưng nguồn chung nào cũng cộng vào Nguồn phòng.
 Gắn ở: YC14.
+Trả lời (Claude tự chốt, đã báo Tùng 31/12/2026): Mỗi sale một nhóm. Muốn sang nhóm khác thì rời nhóm cũ trước.
 
-### YC14-H5 · mo
+### YC14-H5 · da-tra-loi
 Chưa có màn: giải tán nhóm, đổi trưởng nhóm, trưởng nhóm rời nhóm, đổi tên nhóm, thêm hoặc bớt nguồn chung sau khi tạo, link hết hạn hoặc nhóm đầy, số thành viên tối đa.
 Gắn ở: YC14.
+Trả lời (Claude tự chốt, đã báo Tùng 31/12/2026): Trưởng nhóm đổi tên, thêm bớt nguồn chung, đổi link, giải tán được ở "Sửa nhóm". Trưởng nhóm không rời nhóm, chưa có đổi trưởng nhóm. Link dùng được 21 ngày như QD8. Nhóm tối đa 20 người.
 
-### YC14-H6 · mo
+### YC14-H6 · da-tra-loi
 Cộng tác viên: canvas không có vai trò này. Phương án: coi cộng tác viên là thành viên nhóm; hoặc là vai trò riêng (không có quyền xem giá, chỉ gửi khách) cần đặc tả thêm; hoặc bỏ khỏi tên nhóm YC14.
 Gắn ở: YC14.
+Trả lời (Claude tự chốt, đã báo Tùng 31/12/2026): Chưa làm vai cộng tác viên. Ai vào nhóm cũng là thành viên.
 
-### YC14-H7 · mo
+### YC14-H7 · da-tra-loi
 Tạo nhóm khi sale chưa có nguồn phòng nào. S8-01 không nói. Phương án: cho tạo nhóm trống; hoặc báo cần có ít nhất một nguồn.
 Gắn ở: YC14.1.
+Trả lời (Claude tự chốt, đã báo Tùng 31/12/2026): Tạo được nhóm trống, thêm nguồn sau ở "Sửa nhóm".
 
-### YC14-H8 · mo
+### YC14-H8 · da-tra-loi
 Xóa khỏi nhóm (S8-04) và Rời nhóm (S8-05) chưa vẽ bước xác nhận lần hai, trong khi quy tắc chung là bấm hai lần.
 Gắn ở: YC14.2.
+Trả lời (Claude tự chốt, đã báo Tùng 31/12/2026): Xóa khỏi nhóm, rời nhóm, giải tán, đổi link, tắt chia sẻ đều hỏi lại một lần rồi mới làm.
 
 ## YC15
 

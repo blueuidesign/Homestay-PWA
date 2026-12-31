@@ -3,7 +3,7 @@ id: PQ
 tieu_de: Ma trận quyền
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 6
+rev: 7
 ---
 > Luật chung, sống. Ma trận quyền: nguồn duy nhất cho câu hỏi "ai được thấy, được sửa gì". YC ghi mã ô (PQ5.SALE) ở mục Quyền. Đổi một ô là đổi phân quyền: cần Tùng duyệt và một QD.
 
@@ -114,7 +114,7 @@ Tiền phòng, tiền cọc, trạng thái thu.
 ## PQ10 · Yêu cầu đặt phòng
 Yêu cầu của sale, trạng thái, lý do từ chối.
 - PQ10.CHU: xem yêu cầu gửi tới căn của mình; chấp nhận, từ chối kèm lý do (YC9.2). Không thấy giá bán của sale (PQ11).
-- PQ10.SALE: gửi yêu cầu cho căn được chia sẻ, đêm còn trống (YC9.1); xem, hủy yêu cầu của mình; thấy lý do từ chối (YC9.4). Không thấy yêu cầu của sale khác (YC5, YC9). Bị ngừng: không gửi yêu cầu mới; yêu cầu đang chờ giữ nguyên, sale vẫn đọc và hủy được, chủ nhà không chấp nhận được nhưng vẫn từ chối được, không ai trả lời thì hết hạn (PQ10-H1, YC9-H3, YC9-H4, Claude tự chốt QD25). `[r3 · sửa]`
+- PQ10.SALE: gửi yêu cầu cho căn được chia sẻ, đêm còn trống (YC9.1); xem, hủy yêu cầu của mình; thấy lý do từ chối (YC9.4). Không thấy yêu cầu của sale khác (YC5, YC9), trừ người cùng nhóm: tên sale, căn, ngày của yêu cầu đang chờ ở căn chung (QD30) `[r7 · sửa]`. Bị ngừng: không gửi yêu cầu mới; yêu cầu đang chờ giữ nguyên, sale vẫn đọc và hủy được, chủ nhà không chấp nhận được nhưng vẫn từ chối được, không ai trả lời thì hết hạn (PQ10-H1, YC9-H3, YC9-H4, Claude tự chốt QD25). `[r3 · sửa]`
 - PQ10.LINK: không.
 - PQ10.CTV: không áp dụng ở bản đầu (YC14).
 - PQ10.KHACH: không.
@@ -157,7 +157,7 @@ Căn tự nhập, tên và số điện thoại chủ căn tự nhập, đặt p
 
 ## PQ15 · Tiền chênh, doanh số của sale
 - PQ15.CHU: không (YC10, YC11).
-- PQ15.SALE: chỉ của mình (YC11, QT3).
+- PQ15.SALE: chỉ của mình (YC11, QT3). Trưởng nhóm thấy thêm số đặt phòng, tiền chênh của thành viên ở căn chung, từ lúc họ vào nhóm (QD30). `[r7 · sửa]`
 - PQ15.LINK: không.
 - PQ15.CTV: không áp dụng ở bản đầu (YC14).
 - PQ15.KHACH: không.
@@ -215,9 +215,9 @@ Xuất file Excel (CSV) ở P8. Sao lưu và khôi phục On Hold (bản sau, do
 - PQ21.ADMIN: thêm, sửa, xóa (YC13.2).
 
 ## PQ22 · Nhóm sale
-- PQ22.CHU: không áp dụng ở bản đầu (YC14).
-- PQ22.SALE: không áp dụng ở bản đầu (YC14).
-- PQ22.LINK: không áp dụng ở bản đầu (YC14).
+- PQ22.CHU: với nhóm xin dùng căn của mình: xem tên nhóm, tên trưởng nhóm, tên thành viên; đồng ý, từ chối, tắt, bật lại (YC14.3). Không thấy tiền chênh, số đặt phòng, số điện thoại thành viên. `[r7 · sửa]` (QD30)
+- PQ22.SALE: trưởng nhóm tạo, sửa, giải tán nhóm, mời, xóa thành viên, thấy số điện thoại, số đặt phòng, tiền chênh từng người ở căn chung. Thành viên thấy tên nhau, số điện thoại trưởng nhóm, ai đang chờ chủ căn nào, số của mình; tự rời nhóm. Căn chung chỉ thấy khi chủ nhà đã đồng ý cho nhóm. Sale ngoài nhóm không thấy gì. `[r7 · sửa]` (QD30)
+- PQ22.LINK: cần đăng nhập. Xem trước tên nhóm, tên trưởng nhóm, số thành viên, số chủ nhà, số căn; không có giá, mã căn, số điện thoại. `[r7 · sửa]`
 - PQ22.CTV: không áp dụng ở bản đầu (YC14).
 - PQ22.KHACH: không.
 - PQ22.ADMIN: không áp dụng ở bản đầu (YC14).
@@ -241,3 +241,4 @@ Người dùng xóa tài khoản, server xóa số điện thoại và đánh d�
 | 4 | 2026-11-20 | Claude (QD25) | PQ2.SALE, PQ17.SALE: trả lời PQ2-H1, PQ17-H1 theo YC10-H1, YC10-H6. |
 | 5 | 2026-11-21 | Claude (QD25) | PQ21.SALE: trả lời PQ21-H1, sale không có quyền ở trang quản trị. |
 | 6 | 2026-12-30 | Claude (Tùng chốt) | PQ3: số khách tối đa thay số giường (US70). |
+| 7 | 2026-12-31 | Claude (Tùng chốt, QD30) | PQ22, PQ10.SALE, PQ15.SALE: đội nhóm sale. |
