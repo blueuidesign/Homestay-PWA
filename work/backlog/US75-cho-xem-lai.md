@@ -2,7 +2,7 @@
 id: US75
 tieu_de: "Cho sale đã ngừng xem lại lịch"
 loai: US
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC6.2@3]
 truoc: [US68]
 lien_quan: [US36, US37, US55]
@@ -34,3 +34,4 @@ YC6.2, QD31, PQ17
 
 ## Nhật ký
 - 2026-12-31 · Claude (Tùng giao) · thêm nút ở CN7-04, hàm fn_cho_xem_lai; sale bị ngừng bỏ dòng thì kết nối giữ "chủ ngừng" (trước đây mất dấu nên link mời cũ nối lại được)
+- 2026-12-31 · Claude · gộp PR #117 (Tùng nhắn "gộp"), staging đã chạy migration trước · cho-test

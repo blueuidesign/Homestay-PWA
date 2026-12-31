@@ -4058,7 +4058,7 @@
    "id": "US75",
    "loai": "US",
    "tieu_de": "\"Cho sale đã ngừng xem lại lịch\"",
-   "trang_thai": "dang-lam",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [
@@ -4086,7 +4086,7 @@
    },
    "co_code": false,
    "nghiem_thu": "khong",
-   "dang_cho": "Bị chặn bởi US68"
+   "dang_cho": "Đức test tay"
   }
  ]
 }
