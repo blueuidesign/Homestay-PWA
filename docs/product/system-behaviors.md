@@ -3,7 +3,7 @@ id: HV
 tieu_de: Hành vi chung của mọi màn
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 6
+rev: 7
 ---
 # HV · Hành vi chung của mọi màn
 
@@ -53,6 +53,7 @@ Rủi ro: cao. Người dùng rời app để gọi điện, chat, chia sẻ r�
 | 5 | Lưu xong, bấm Hủy hay bỏ form | Xóa nháp |
 | 6 | Mở một link khác của app khi app đang mở | Chuyển tới màn của link mới; nháp form cũ vẫn giữ |
 | 7 | Chọn ảnh | Tải ảnh lên ngay khi chọn, không giữ ở máy tới lúc bấm lưu |
+| 8 | `[r7 · thêm]` Quay lại app (hay để app mở 30 phút) khi web đã có bản mới | Dải "App có bản mới" ở đầu màn, nút "Cập nhật" tải lại app, nút "Để sau" ẩn dải tới lần kiểm sau. App không tự tải lại vì có thể đang nhập dở. Hai lần kiểm cách nhau ít nhất 5 phút |
 
 Nháp chỉ chứa thứ mất cũng được. Nháp đặt phòng được chứa tên, số khách (QD11), xóa khi lưu xong hay hủy. `[r4 · sửa]` Nháp giữ 7 ngày kể từ lần sửa cuối; quá 7 ngày thì bỏ, không khôi phục (Claude tự quyết, QD25, trả lời HV3-H1).
 
@@ -61,6 +62,8 @@ Tiêu chí:
 - **HV3-NT2** Khi trang bị đóng hẳn lúc form CN5-A1 đang nhập dở và người dùng mở lại, thì form được điền lại và có dòng "Đã khôi phục nội dung bạn đang nhập". · e2e
 - **HV3-NT3** Khi sale quay lại app sau khi chủ nhà vừa chấp nhận yêu cầu, thì yêu cầu hiện trạng thái mới mà sale không phải tải lại. · unit
 - **HV3-NT4** Khi lưu đặt phòng thành công, thì mở lại form CN4 không còn nháp cũ. · unit
+- **HV3-NT5** `[r7 · thêm]` Khi chủ nhà quay lại app đang mở bản cũ, thì thấy "App có bản mới"; bấm "Cập nhật" thì app tải lại bản mới; chưa có bản mới hay mất mạng thì không báo. · unit, e2e
+- **HV3-NT6** `[r7 · thêm]` Khi có thông báo thuộc loại mà bản app đang mở chưa biết, thì dòng đó ghi "Thông báo mới" · "Cập nhật app để xem nội dung". · unit
 
 ## HV4 · Xin quyền của trình duyệt
 `[r2 · sửa]`
@@ -143,3 +146,4 @@ Mã HV4-NT1 đến NT4 và HV6-NT1 là tiêu chí của bản Zalo (hộp thoạ
 | r4 | 2026-11-19 | Claude | US15-them-can | Trả lời HV3-H1: nháp giữ 7 ngày (Claude tự quyết, QD25) | HV3 |
 | r5 | 2026-11-19 | Claude | BG1-toast-loi-co-dau-tich | Toast báo lỗi không có dấu ✓, thêm HV8-NT4 (Claude tự quyết, QD25) | HV8 |
 | r6 | 2026-12-30 | Claude | #114 | Máy tính và bảng chia sẻ không hiện thì sao chép, thêm HV6-NT3 đến NT5 | HV6 |
+| r7 | 2026-12-31 | Claude | BG31 | App đang mở báo khi có bản mới (Tùng 31/12/2026: thông báo lúc 15:48 không hiện nội dung; Claude tự quyết cách làm) | HV3 bước 8, NT5, NT6 (thêm) |

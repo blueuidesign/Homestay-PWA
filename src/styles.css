@@ -19,6 +19,12 @@ body { margin: 0; min-height: 100dvh; }
 
 /* EN4 · thành phần chung (src/chung) */
 .toast { position: fixed; top: calc(env(safe-area-inset-top) + 56px); left: 12px; right: 12px; z-index: 100; background: #1f2937; color: #fff; font-size: 14px; font-weight: 700; padding: 12px; border-radius: 8px; }
+/* HV3 bước 8: dải "App có bản mới", dính đầu màn khi cuộn. */
+.ban-moi { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 4px; padding: calc(env(safe-area-inset-top) + 4px) 8px 4px 16px; background: #065f46; color: #fff; }
+.ban-moi__chu { flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 600; }
+.ban-moi__nut { min-height: 44px; padding: 0 12px; border: 0; background: none; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ban-moi__nut--chinh { border-radius: 9999px; background: #fff; color: #065f46; }
+.ban-moi__nut:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .khung-xam-dong { height: 16px; margin: 12px 0; border-radius: 4px; background: #e5e7eb; }
 .dong-cap-nhat { font-size: 12px; color: #6b7280; margin: 0 0 8px; }
 .dai-mat-ket-noi { background: #fef3c7; color: #92400e; font-size: 13px; padding: 8px 16px; }

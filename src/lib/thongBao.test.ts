@@ -24,7 +24,7 @@ describe('chữ dòng thông báo (YC12 "Các loại thông báo")', () => {
     expect(c).toEqual({ chinh: 'Đặt phòng chưa cọc', phu: 'Sale Lan · 17/10 → 19/10 · nhận phòng sau 3 ngày' });
   });
   it('loại lạ vẫn có chữ chung', () => {
-    expect(chuCuaThongBao({ loai: 'loai_moi', noiDung: {} }).chinh).toBe('Thông báo mới');
+    expect(chuCuaThongBao({ loai: 'loai_moi', noiDung: {} })).toEqual({ chinh: 'Thông báo mới', phu: 'Cập nhật app để xem nội dung' }); // HV3-NT6
   });
   it('ngày ngắn', () => { expect(ngayNgan('2026-10-04')).toBe('04/10'); expect(ngayNgan(null)).toBe(''); });
 });
