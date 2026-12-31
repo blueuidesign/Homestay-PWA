@@ -2,7 +2,7 @@
 id: BG26
 tieu_de: "Chạm căn của tôi, căn tự nhập ở kết quả tìm phòng ra màn Sẽ có ở bản sau"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC7.3@1]
 truoc: []
 lien_quan: [US45, US54, US56]
@@ -43,3 +43,4 @@ Không có.
 
 ## Nhật ký
 - 2026-12-31 · Claude · nối S6-07 Chi tiết căn của tôi, S6-03 Căn tự nhập vào kết quả tìm; sửa căn hay ghi đặt phòng thì phủ lên, kết quả tìm giữ nguyên
+- 2026-12-31 · Claude · gộp PR #115 (Tùng: "gộp 115") · cho-test

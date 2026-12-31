@@ -2,7 +2,7 @@
 id: BG19
 tieu_de: "Mở yêu cầu từ thông báo, trả lời xong bấm Về lịch lại về Thông báo"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC9.2@4]
 truoc: []
 lien_quan: [US51]
@@ -49,3 +49,4 @@ Nguyên nhân: ManChu dùng chung hàm `veLich` cho nút quay lại và nút "V�
 ## Nhật ký
 - 2026-12-30 · Claude · Ghi lỗi, chưa sửa
 - 2026-12-31 · Claude · tách nút "Về lịch" (về Lịch) khỏi nút quay lại (về Thông báo); test đỏ với code cũ, đạt sau khi sửa (Tùng: "sửa 1 nhỏ đi")
+- 2026-12-31 · Claude · gộp PR #115 (Tùng: "gộp 115") · cho-test
