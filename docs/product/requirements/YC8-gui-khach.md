@@ -3,7 +3,7 @@ id: YC8
 tieu_de: Gửi khách
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 6
+rev: 7
 ban: 2
 ---
 # YC8 · Gửi khách
@@ -71,6 +71,7 @@ Bản 2 · rủi ro: cao · Màn: S5
 |---|---|---|---|
 | 1 | Bấm "Gửi cho khách" (S2, S3, S6-03, S6-07) | Mở S5 | Không |
 | 2 | Mở màn | Tiêu đề "Gửi cho khách", dòng "3 căn · 10/10 → 12/10. Nhiều điện thoại không chia sẻ chữ và ảnh chung một lần: mỗi căn chia sẻ chữ một lần, ảnh một lần." | Lệnh soạn tin |
+| 2a | `[r7 · thêm]` Mở từ S6-03, S6-07: đổi "Ngày nhận", "Ngày trả" | Chọn sẵn hôm nay, 1 đêm. Đổi ngày nhận thì giữ số đêm; không trước hôm nay, tối đa 31 đêm. Tin soạn lại theo ngày mới. Mở từ S2, S3 thì không có ô này, ngày đã chọn ở đó | Lệnh soạn tin |
 | 3 | Xem một căn | Số thứ tự, tên căn, số ảnh ("6 ảnh"), chữ theo mẫu, không tiện ích căn, không số khách | Không |
 | 4 | Bấm "Chia sẻ chữ" | Bảng chia sẻ của điện thoại với chữ của căn đó | Ghi lần gửi |
 | 5 | Bấm "Gửi 6 ảnh" | Bảng chia sẻ với ảnh nếu trình duyệt cho gửi file; không cho thì tải ảnh về máy, toast "Đã lưu 6 ảnh vào máy. Mở Zalo để gửi ảnh." | Ghi lần gửi |
@@ -97,6 +98,7 @@ Tiêu chí:
 - **YC8.1-NT14** `[r4 · thêm]` Khi căn chưa có giá đêm 11/10 mà sale soạn tin 10/10 → 12/10, thì chữ căn đó ghi "Giá: hỏi lại" và không có số tiền nào. · database, unit
 - **YC8.1-NT15** `[r4 · thêm]` Khi căn có 12 ảnh, thì khối ghi "12 ảnh, gửi 10 ảnh đầu", nút ghi "Gửi 10 ảnh" và bảng chia sẻ nhận đúng 10 ảnh đầu. · unit
 - **YC8.1-NT16** `[r4 · thêm]` Khi Hùng đã gửi Sapphire 1103 cho 10/10 → 12/10 và Anh Tuấn đổi một đặt phòng của 1103 từ 14/10 → 15/10 sang 11/10 → 12/10, thì Hùng có đúng một thông báo "Sapphire 1103 · 10/10 → 12/10 vừa có người đặt"; đổi sang 13/10 → 14/10 thì không có. · database
+- **YC8.1-NT17** `[r7 · thêm]` Khi Hùng mở S5 từ căn của mình hay căn tự nhập rồi đổi ngày, thì tin, giá và lần gửi theo ngày mới; tin của ngày cũ không còn trên màn. · unit, e2e
 
 ## YC8.2 · Mẫu tin gửi khách
 
@@ -135,3 +137,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r4 | 2026-11-19 | Claude (QD25) | main | Claude tự chốt YC8-H1, H2, H3, H4, H6, H7; thêm YC8.1-NT12 đến NT16 | Phạm vi, Quy tắc của nhóm, Dữ liệu, YC8.1 |
 | r5 | 2026-11-19 | Claude (QD25) | main | Claude tự chốt YC8-H8 (mẫu tin dùng ở đâu, dòng căn), H9 (mẫu không hợp lệ); thêm YC8.2-NT5 | Quy tắc của nhóm, YC8.2, Màn hình |
 | r6 | 2026-12-30 | Tùng | US70 | Số khách tối đa thay số giường (Tùng, 30/12/2026) | YC8.1 |
+| r7 | 2026-12-31 | Claude | BG30 | Đổi được ngày trong S5 khi mở từ S6-03, S6-07 (Tùng 31/12/2026: "sửa đi") | YC8.1 bước 2a, NT17 (thêm) |

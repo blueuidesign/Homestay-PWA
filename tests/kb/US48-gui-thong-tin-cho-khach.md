@@ -57,4 +57,11 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 - **Nguồn:** HV6-NT2, YC8.1-NT6, YC8.1-NT7
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
+
+### US48-KB8 · Đổi ngày khi gửi căn của mình `[Chính]`
+- **Làm:** tab Căn, mở một căn của mình, bấm "Gửi cho khách". Đổi "Ngày nhận" sang tuần sau, "Ngày trả" thêm 1 đêm. Làm lại với một căn tự nhập.
+- **Mong đợi:** lúc mở chọn sẵn hôm nay, 1 đêm. Đổi ngày thì chữ, giá, số đêm của tin theo ngày mới.
+- **Nguồn:** YC8.1-NT17
+- **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
+- **Nếu NG, thấy gì:**
 | r2 | 2026-12-30 | Claude | US70 | Theo app sau họp 30/12/2026 | Các kịch bản có chữ đổi |

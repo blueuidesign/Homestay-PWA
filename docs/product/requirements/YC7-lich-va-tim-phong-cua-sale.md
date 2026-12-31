@@ -3,7 +3,7 @@ id: YC7
 tieu_de: Lịch, tìm phòng và chi tiết căn của sale
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 9
+rev: 10
 ban: 1
 ---
 # YC7 · Lịch, tìm phòng và chi tiết căn của sale
@@ -161,13 +161,14 @@ Bản 1 · rủi ro: cao · Màn: S3
 | 1 | Mở chi tiết | Bộ ảnh ("1/6"), "ICON40 1509 · 2PN", "2PN · 3 người lớn · view biển · Bãi Cháy" (như thẻ căn ở YC3.1), nhãn "Lịch cập nhật 2 giờ trước" | Chi tiết căn sale được xem, ảnh qua đường dẫn có hạn |
 | 2 | Xem chủ nhà | "Chị Hoa · Chủ nhà · 2 căn", nút "Gọi" (`tel:`, chỉ khi chủ nhà đã cho số) | Tên, số chủ nhà (PQ2.SALE), số căn chủ nhà chia sẻ cho sale này |
 | 3 | Xem giá | "10/10 → 12/10 (2 đêm)", "Giá chủ nhà 2.200.000đ" | Giá chủ và giá bán từng đêm |
+| 3a | `[r10 · thêm]` Đổi "Ngày nhận", "Ngày trả" ở mục giá, hay chạm một ô "Trống" ở "Lịch 2 tuần tới" | Đổi ngày nhận thì giữ số đêm. Giá, lịch, bước 7 và 8 theo ngày vừa chọn. Không chọn được ngày trước hôm nay; tối đa 31 đêm | Đọc lại giá và lịch theo ngày mới |
 | 4 | Chọn mức cộng | Mục "CỘNG THÊM CHO BẠN": chip theo Mức cộng của sale (`docs/product/glossary.md`), cùng bộ với P10. "Giá bán cho khách" đổi ngay. Ghi chú "Chỉ bạn thấy giá này. Khách và chủ nhà không thấy phần cộng thêm." | Ghi mức cộng riêng của sale cho căn |
 | 5 | Xem lịch | "Lịch 2 tuần tới": Trống, Kín, tên sale ở đêm chính sale đã đặt (YC7.4-NT8); "Ngày khách hỏi" được tô | Lịch 14 ngày của căn |
 | 6 | Xem giờ | "Nhận phòng 14:00 · Trả phòng 12:00" | Giờ nhận trả của chủ nhà |
 | 7 | Bấm "Gửi yêu cầu đặt phòng" | Mở S3-02 đúng căn và ngày (YC9) | Không |
 | 8 | Bấm "Gửi cho khách" | YC8 với căn này | Không |
 
-[r5 · sửa] Mở S3 từ lịch 7 ngày: ngày ở là ngày đầu của khoảng đang xem ở S1 (hôm nay nếu chưa bấm ›), 1 đêm, không tô "Ngày khách hỏi" (YC7-H6, Claude tự chốt). Chip "Mặc định" đứng đầu hàng chip, ghi kèm mức mặc định; chọn thì xóa mức cộng riêng của căn, giá bán tính theo mức mặc định; đang dùng mặc định thì chip này được chọn sẵn (YC7-H7, Claude tự chốt).
+[r5 · sửa] Mở S3 từ lịch 7 ngày: ngày ở là ngày đầu của khoảng đang xem ở S1 (hôm nay nếu chưa bấm ›), 1 đêm, không tô "Ngày khách hỏi" (YC7-H6, Claude tự chốt). [r10 · sửa] Đây chỉ là ngày chọn sẵn, sale đổi được ở bước 3a. Ngày không phải khách hỏi thì vẫn tô, ghi "Ngày đang chọn". Chip "Mặc định" đứng đầu hàng chip, ghi kèm mức mặc định; chọn thì xóa mức cộng riêng của căn, giá bán tính theo mức mặc định; đang dùng mặc định thì chip này được chọn sẵn (YC7-H7, Claude tự chốt).
 
 Tiêu chí:
 - **YC7.4-NT1** Khi Hùng xem 1509 cho 10/10 → 12/10 và chọn "+200k", thì giá bán là 2.600.000đ (2.200.000đ + 200.000đ × 2). · database, unit
@@ -177,6 +178,8 @@ Tiêu chí:
 - **YC7.4-NT5** Khi Sale Lan đặt mức cộng cho 1509, thì giá bán của Hùng cho 1509 không đổi; khi Chị Hoa gửi lệnh đặt mức cộng cho 1509, thì database từ chối. · database
 - **YC7.4-NT7** `[r5 · thêm]` Khi Hùng đã đặt "+200k" cho 1509 rồi chọn chip "Mặc định" (mặc định +400k), thì mức cộng riêng của 1509 bị xóa và giá bán 1509 cho 10/10 → 12/10 là 3.000.000đ. · database, unit
 - **YC7.4-NT8** `[r7 · thêm]` Khi Hùng mở S3 của 1509, thì "Lịch 2 tuần tới" ghi "Hùng" ở đêm Hùng đã đặt và "Kín" ở đêm người khác đặt; Sale Lan mở thì mọi đêm có khách đều ghi "Kín". · database, unit
+- **YC7.4-NT9** `[r10 · thêm]` Khi Hùng đổi ngày nhận, ngày trả trong S3 của 1509 hay chạm một ô "Trống", thì giá chủ nhà, giá bán, S3-02 và S5 theo ngày mới; đang đọc giá mới thì không hiện giá của ngày cũ. · unit, e2e
+- **YC7.4-NT10** `[r10 · thêm]` Khi khoảng đang chọn có đêm kín, thì S3 ghi "Đêm 13/10 đã kín. Đổi ngày để gửi yêu cầu." và không bấm được "Gửi yêu cầu đặt phòng"; "Gửi cho khách" vẫn bấm được. · unit, e2e
 - **YC7.4-NT6** Khi Sale Hùng bị ngừng, hay mở căn ngoài phạm vi, căn đã xóa, thì không đọc được chi tiết; số điện thoại chủ nhà trống khi chủ nhà chưa cho số; đường dẫn ảnh quá 1 giờ không mở được. · database
 
 ## YC7.5 · Mức cộng giá mặc định
@@ -221,3 +224,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r7 | 2026-12-30 | Claude | BG18-ten-sale-dem-da-dat | Đêm sale đã đặt hiện tên chính sale đó, sale khác vẫn thấy "Kín" (Tùng 30/12/2026) | YC7.1, YC7.4, Dữ liệu (sửa); YC7.1-NT9, YC7.4-NT8 (thêm) |
 | r8 | 2026-12-30 | Claude | #108 | Thẻ kết quả có ảnh đại diện như hình S2; bỏ mã màn khỏi ghi chú ở P10 | YC7.3 sửa, YC7.3-NT7 thêm, YC7.5 sửa |
 | r9 | 2026-12-30 | Tùng | US73, US70, US74 | Lọc trên lịch của sale; số khách tối đa thay số giường; "Thêm căn thủ công" mở form (ghi chú kanban họp 30/12) | YC7.1, YC7.4 |
+| r10 | 2026-12-31 | Claude | BG30 | Đổi được ngày nhận, ngày trả ngay trong Chi tiết căn (Tùng 31/12/2026: "bên trong không thể chọn ngày, nó cứ mặc định 1 ngày duy nhất") | YC7.4 bước 3a, NT9, NT10 (thêm) |

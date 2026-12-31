@@ -2,21 +2,25 @@
 // Bộ ảnh "1/N", tên căn, dòng phòng ngủ · số khách tối đa · view · khu vực (không tiện ích: YC7.4-NT4), độ tươi lịch,
 // chủ nhà và nút "Gọi" (tel:, chỉ khi có số), giá chủ, chip mức cộng ("Mặc định" đầu hàng, YC7-H7) và giá bán đổi ngay,
 // "Lịch 2 tuần tới" tô ngày khách hỏi (YC7-H6), giờ nhận trả, "Gửi yêu cầu đặt phòng" mở S3-02 (YC9.1, US50),
+// "Ngày nhận", "Ngày trả" đổi được ngay trong màn, hay chạm ô "Trống" ở lịch (YC7.4 bước 3a, BG30).
 // "Gửi cho khách" mở S5 (YC8.1, US48). HV1 khung xám, HV2 Thử lại, HV3 đọc lại khi quay lại, HV5 không còn quyền, HV8 toast.
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { KhungXam, DongDangCapNhat } from '../chung/dangTai';
+import { HaiNgay } from '../chung/HaiNgay';
 import { cauBaoLoi, DaiMatKetNoi, LoiNguoiDung, ManChuaTai } from '../chung/matKetNoi';
 import { useQuayLaiTuNen } from '../chung/nhap';
+import { chuNgayDu } from '../chung/ONgay';
 import { KhongConQuyen } from '../chung/quyen';
 import { useToast } from '../chung/Toast';
 import {
-  CAU_CHI_BAN_THAY, chonHienTai, chuChuNha, chuGio, chuKhoang, dongThongTinCan, duongDanGoi, giaBanTheoChon, hangChip,
-  oHaiTuan, THU_LUOI, tieuDeCan, type ChiTietCanSale, type ChonMuc, type KetQuaChiTiet,
+  CAU_CHI_BAN_THAY, cauDemKin, chonHienTai, chuChuNha, chuGio, chuKhoang, demKinTrongKhoang, doiNgayNhan,
+  dongThongTinCan, duongDanGoi, giaBanTheoChon, hangChip, oHaiTuan, THU_LUOI, thuHaiCua, tieuDeCan,
+  type ChiTietCanSale, type ChonMuc, type KetQuaChiTiet, type KhoangO,
 } from '../lib/chiTietCanSale';
 import type { DichVuChiTietCanSale } from '../lib/dichVuChiTietCanSale';
 import type { DichVuYeuCau } from '../lib/dichVuYeuCau';
 import { CAU_GUI_KHACH_SE_CO, chuDoTuoi } from '../lib/ketQuaTim';
-import type { Ngay } from '../lib/ngay';
+import { congNgay, type Ngay } from '../lib/ngay';
 import { docSoTienGo, vietSo, vietTien } from '../lib/tien';
 import { ICON_QUAY_LAI } from './CN704ChiTietSale';
 import { NutGuiKhach } from './S5GuiKhach';
@@ -93,25 +97,32 @@ function MucCong(props: { ct: ChiTietCanSale; chon: ChonMuc; dangGhi: boolean; o
   );
 }
 
-/** YC7.4 bước 5: "Lịch 2 tuần tới". */
-function LichHaiTuan(props: { ct: ChiTietCanSale; homNay: Ngay; khachHoi: boolean }) {
-  const o = oHaiTuan(props.ct.lich, props.homNay, props.khachHoi ? { tu: props.ct.tu, den: props.ct.den } : null);
+/** YC7.4 bước 5: "Lịch 2 tuần tới". Bước 3a: chạm ô "Trống" thì lấy ngày đó làm ngày nhận. */
+function LichHaiTuan(props: { ct: ChiTietCanSale; homNay: Ngay; dauLich: Ngay; khoang: KhoangO; khachHoi: boolean; onChonNhan: (n: Ngay) => void }) {
+  const cuoi = congNgay(props.dauLich, 13);
+  const o = oHaiTuan(props.ct.lich.filter((l) => l.ngay >= props.dauLich && l.ngay <= cuoi), props.homNay, props.khoang);
   return (
     <section className="s3-the" aria-label="Lịch 2 tuần tới">
       <h2 className="s3-tieu-de-muc">Lịch 2 tuần tới</h2>
+      <span className="s3-ghi">Chạm một ngày trống để đổi ngày nhận.</span>
       <div className="s3-luoi" role="grid">
         {THU_LUOI.map((t) => <div key={t} className="s3-luoi-thu" role="columnheader">{t}</div>)}
-        {o.map((x) => (
-          <div key={x.ngay} role="gridcell" data-ngay={x.ngay} data-khach-hoi={x.khachHoi || undefined}
-               className={`s3-o s3-o--${x.loai}` + (x.khachHoi ? ' s3-o--hoi' : '')}>
-            <span className="s3-o-so">{x.so}</span><span className="s3-o-chu">{x.chu}</span>
-          </div>
-        ))}
+        {o.map((x) => {
+          const chu = <><span className="s3-o-so">{x.so}</span><span className="s3-o-chu">{x.chu}</span></>;
+          return (
+            <div key={x.ngay} role="gridcell" data-ngay={x.ngay} data-khach-hoi={(props.khachHoi && x.khachHoi) || undefined}
+                 data-dang-chon={x.khachHoi || undefined} className={`s3-o s3-o--${x.loai}` + (x.khachHoi ? ' s3-o--hoi' : '')}>
+              {x.loai === 'trong'
+                ? <button type="button" className="s3-o-nut" aria-label={`Nhận phòng ${chuNgayDu(x.ngay)}`} onClick={() => props.onChonNhan(x.ngay)}>{chu}</button>
+                : chu}
+            </div>
+          );
+        })}
       </div>
       <div className="s3-chu-thich">
         <span><i className="s3-mau s3-mau--kin" />Kín</span>
         {o.some((x) => x.loai === 'cua_ban') && <span><i className="s3-mau s3-mau--ban" />Đặt phòng của bạn</span>}
-        {props.khachHoi && <span><i className="s3-mau s3-mau--hoi" />Ngày khách hỏi</span>}
+        <span><i className="s3-mau s3-mau--hoi" />{props.khachHoi ? 'Ngày khách hỏi' : 'Ngày đang chọn'}</span>
       </div>
     </section>
   );
@@ -119,9 +130,11 @@ function LichHaiTuan(props: { ct: ChiTietCanSale; homNay: Ngay; khachHoi: boolea
 
 function ThanS3(props: {
   ct: ChiTietCanSale; homNay: Ngay; khachHoi: boolean; dangTai: boolean; dv: DichVuChiTietCanSale;
+  /** Khoảng ngày đang chọn; ct là dữ liệu đọc gần nhất, có thể còn của khoảng trước. */
+  khoang: KhoangO; dauLich: Ngay; onDoiKhoang: (k: KhoangO) => void;
   onDocLai: () => void; onYeuCau: () => void; onQuayLai: () => void;
 }) {
-  const { ct } = props;
+  const { ct, khoang, homNay } = props;
   const hienToast = useToast();
   const [chon, datChon] = useState<ChonMuc>(() => chonHienTai(ct));
   const [dangGhi, datDangGhi] = useState(false);
@@ -133,7 +146,10 @@ function ThanS3(props: {
     datChon(chonHienTai(ct));
   }
 
+  // YC7.4-NT9: chưa đọc xong giá của ngày mới thì không hiện giá của ngày cũ.
+  const khop = ct.tu === khoang.tu && ct.den === khoang.den;
   const giaBan = giaBanTheoChon(ct, chon);
+  const kin = khop ? demKinTrongKhoang(ct.lich, khoang) : [];
   const goi = duongDanGoi(ct.chu.soDienThoai);
   const doTuoi = chuDoTuoi(ct.lichDoiLuc);
 
@@ -180,21 +196,24 @@ function ThanS3(props: {
           </section>
 
           <section className="s3-the" aria-label="Giá">
+            <HaiNgay khoang={khoang} homNay={homNay} onDoi={props.onDoiKhoang} />
             <div className="s3-hang">
-              <span className="s3-khoang" data-testid="khoang">{chuKhoang(ct.tu, ct.den)}</span>
+              <span className="s3-khoang" data-testid="khoang">{chuKhoang(khoang.tu, khoang.den)}</span>
               <span className="s3-gia-chu" data-testid="gia-chu">
-                {ct.tongGiaChu == null ? 'Chưa có giá' : `Giá chủ nhà ${vietTien(ct.tongGiaChu)}`}
+                {!khop ? 'Đang tính giá' : ct.tongGiaChu == null ? 'Chưa có giá' : `Giá chủ nhà ${vietTien(ct.tongGiaChu)}`}
               </span>
             </div>
+            {kin.length > 0 && <p className="s3-kin" role="status">{cauDemKin(kin)}</p>}
             <MucCong ct={ct} chon={chon} dangGhi={dangGhi} onChon={(c) => void chonMuc(c)} />
             <div className="s3-hang">
               <span className="s3-gia-ban-nhan">Giá bán cho khách</span>
-              <span className="s3-gia-ban" data-testid="gia-ban">{giaBan == null ? '–' : vietTien(giaBan)}</span>
+              <span className="s3-gia-ban" data-testid="gia-ban">{!khop || giaBan == null ? '–' : vietTien(giaBan)}</span>
             </div>
             <span className="s3-ghi">{CAU_CHI_BAN_THAY}</span>
           </section>
 
-          <LichHaiTuan ct={ct} homNay={props.homNay} khachHoi={props.khachHoi} />
+          <LichHaiTuan ct={ct} homNay={homNay} dauLich={props.dauLich} khoang={khoang} khachHoi={props.khachHoi}
+                        onChonNhan={(n) => props.onDoiKhoang(doiNgayNhan(khoang, n, homNay))} />
 
           <section className="s3-the">
             <span className="s3-gio">{chuGio(ct.gioNhan, ct.gioTra)}</span>
@@ -202,8 +221,8 @@ function ThanS3(props: {
         </div>
       </div>
       <div className="s3-chan">
-        <button type="button" className="hh-btn hh-btn--secondary hh-btn--block" onClick={props.onYeuCau}>Gửi yêu cầu đặt phòng</button>
-        <NutGuiKhach canIds={[ct.canId]} tu={ct.tu} den={ct.den} cauTam={CAU_GUI_KHACH_SE_CO} />
+        <button type="button" className="hh-btn hh-btn--secondary hh-btn--block" disabled={!khop || kin.length > 0} onClick={props.onYeuCau}>Gửi yêu cầu đặt phòng</button>
+        <NutGuiKhach canIds={[ct.canId]} tu={khoang.tu} den={khoang.den} cauTam={CAU_GUI_KHACH_SE_CO} />
       </div>
     </div>
   );
@@ -221,21 +240,36 @@ export function S3ChiTietCan(props: MoS3 & {
   const [loi, datLoi] = useState(false);
   const [moYeuCau, datMoYeuCau] = useState(false);
   const lan = useRef(0);
-  const { dv, canId, tu, den } = props;
+  const { dv, canId } = props;
+  // YC7.4 bước 3a: khoảng ngày sale đổi trong màn; dau là ô đầu của "Lịch 2 tuần tới", chỉ dời khi ngày nhận ra ngoài 14 ô đang thấy.
+  const [chon, datChon] = useState(() => ({ tu: props.tu, den: props.den, dau: thuHaiCua(props.tu) }));
+  const { tu, den, dau } = chon;
+  const doiKhoang = useCallback((k: KhoangO) => datChon((c) => ({
+    tu: k.tu, den: k.den, dau: k.tu >= c.dau && k.tu <= congNgay(c.dau, 13) ? c.dau : thuHaiCua(k.tu),
+  })), []);
+  const hienToast = useToast();
+  const daDoc = useRef<KhoangO | null>(null);
 
   const doc = useCallback(async () => {
     const so = ++lan.current;
     datDangTai(true);
     datLoi(false);
     try {
-      const r = await dv.doc(canId, tu, den);
-      if (so === lan.current) datKq(r);
-    } catch {
-      if (so === lan.current) datLoi(true);
+      // Database trả lịch 14 ngày từ tuần có ngày nhận; ngày nhận ở tuần sau thì đọc thêm tuần đầu đang thấy.
+      const [r, truoc] = await Promise.all([dv.doc(canId, tu, den), thuHaiCua(tu) === dau ? null : dv.doc(canId, dau, congNgay(dau, 1))]);
+      if (so !== lan.current) return;
+      daDoc.current = r.khongConQuyen ? null : { tu, den };
+      datKq(r.khongConQuyen || !truoc || truoc.khongConQuyen ? r
+        : { ...r, lich: [...truoc.lich.filter((l) => l.ngay < thuHaiCua(tu)), ...r.lich] });
+    } catch (e) {
+      if (so !== lan.current) return;
+      const cu = daDoc.current;
+      // Đổi ngày mà không đọc được giá: báo và về ngày trước đó, không để giá một đằng ngày một nẻo.
+      if (cu && (cu.tu !== tu || cu.den !== den)) { hienToast(cauBaoLoi(e), 'loi'); doiKhoang(cu); } else datLoi(true);
     } finally {
       if (so === lan.current) datDangTai(false);
     }
-  }, [dv, canId, tu, den]);
+  }, [dv, canId, tu, den, dau, doiKhoang, hienToast]);
   useEffect(() => { void doc(); }, [doc]);
   useQuayLaiTuNen(() => { void doc(); }); // HV3
 
@@ -247,7 +281,8 @@ export function S3ChiTietCan(props: MoS3 & {
     );
   }
   if (kq && !kq.khongConQuyen) {
-    return <ThanS3 ct={kq} homNay={props.homNay} khachHoi={props.khachHoi} dangTai={dangTai} dv={dv}
+    return <ThanS3 ct={kq} homNay={props.homNay} khachHoi={props.khachHoi && tu === props.tu && den === props.den} dangTai={dangTai} dv={dv}
+                   khoang={{ tu, den }} dauLich={dau} onDoiKhoang={doiKhoang}
                    onDocLai={() => void doc()} onYeuCau={() => datMoYeuCau(true)} onQuayLai={props.onQuayLai} />;
   }
   return (

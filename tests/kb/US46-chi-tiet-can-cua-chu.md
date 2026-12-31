@@ -36,3 +36,10 @@ Cách ghi kết quả: đánh dấu ☑ OK hoặc ☑ NG, ngày, tên. NG thì g
 - **Nguồn:** YC7.4-NT6, HV5-NT1
 - **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
 - **Nếu NG, thấy gì:**
+
+### US46-KB5 · Đổi ngày trong Chi tiết căn `[Chính]`
+- **Làm:** Hùng mở 1509 từ Lịch phòng. Chạm một ngày trống ở "Lịch 2 tuần tới", rồi đổi "Ngày trả" thêm 2 đêm. Sau đó chọn khoảng có một đêm kín.
+- **Mong đợi:** giá chủ nhà, giá bán đổi theo số đêm; "Gửi yêu cầu đặt phòng" và "Gửi cho khách" mở đúng ngày vừa chọn. Khoảng có đêm kín thì ghi rõ đêm nào kín và nút gửi yêu cầu mờ đi.
+- **Nguồn:** YC7.4-NT9, YC7.4-NT10
+- **Kết quả:** ☐ OK ☐ NG · Ngày: · Người:
+- **Nếu NG, thấy gì:**

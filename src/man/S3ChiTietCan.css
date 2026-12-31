@@ -22,6 +22,7 @@
 .s3-goi { flex: 0 0 auto; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; text-decoration: none; padding: 0 16px; }
 .s3-hang { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .s3-khoang { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ink); }
+.s3-kin { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--danger-text); }
 .s3-gia-chu { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
 .s3-nhan { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; }
 .s3-chips { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
@@ -41,14 +42,18 @@
 .s3-luoi { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .s3-luoi-thu { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted); text-align: center; }
 .s3-o { min-height: 52px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+/* Cả ô là vùng bấm. */
+.s3-o-nut { align-self: stretch; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; border: 0; border-radius: 7px; background: none; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.s3-o-nut:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .s3-o-so { font-size: 12px; line-height: 20px; color: var(--ink-body); }
-.s3-o-chu { font-size: 14px; line-height: 18px; font-weight: 500; color: var(--action); min-height: 18px; }
+.s3-o-chu { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--action); min-height: 18px; }
 .s3-o--kin { background: var(--border-subtle); }
 .s3-o--kin .s3-o-chu { color: var(--ink-faint); }
 .s3-o--cua_ban { background: var(--action-soft); }
 .s3-o--cua_ban .s3-o-chu { font-size: 12px; font-weight: 700; color: var(--action-ink); white-space: nowrap; }
 .s3-o--qua .s3-o-so { color: var(--ink-faint); }
 .s3-o--hoi { border-color: var(--action-bright); background: var(--action-tint); }
+.s3-o--kin.s3-o--hoi { background: var(--border-subtle); border-color: var(--danger); }
 .s3-o--hoi .s3-o-so { font-weight: 700; }
 .s3-chu-thich { display: flex; gap: 16px; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
 .s3-chu-thich span { display: flex; align-items: center; gap: 6px; }

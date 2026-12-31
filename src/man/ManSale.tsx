@@ -12,11 +12,11 @@
 // S3-04-01, S3-05, S3-09, quay lại về Thông báo (onVeThongBao).
 // YC10.1 (US54): tab Căn là S6, S6-00, S6-08 (S6TabCan). Chạm căn của tôi mở S6-07 thật (qua S6Tam, KhungCanCuaToi), căn chủ nhà
 // mở S3 (hôm nay, 1 đêm), căn tự nhập mở S6-03 tạm, tên chủ nhà mở S6-04 tạm. "Gửi tin nhắn xin lịch cho chủ nhà" mở A6.
-// S6-07 "Gửi cho khách" mở S5 (hôm nay, 1 đêm). US74 (YC10.1 bước 7, 7a, 11): "Thêm căn", "Đặt phòng", "Sửa căn và giá", chạm một
+// S6-07 "Gửi cho khách" mở S5 (hôm nay, 1 đêm, đổi được ngày trong S5). US74 (YC10.1 bước 7, 7a, 11): "Thêm căn", "Đặt phòng", "Sửa căn và giá", chạm một
 // đặt phòng sắp tới mở màn của chủ nhà cho căn của chính mình (ViecCanCuaToi), xong thì về S6-07 hay tab Căn.
 // YC10.2 (US55): tên chủ nhà mở S6-04 thật (S604ChiTietChuNha); chạm căn ở S6-04 mở S3 (hôm nay, 1 đêm); bỏ nguồn xong về S6.
 // YC10.3 (US56): "Thêm căn tự nhập" mở S6-02, thêm xong về S6 (tab Căn đọc lại). Căn tự nhập mở S6-03 thật (qua S6Tam,
-// KhungCanTuNhap): "Gửi cho khách" mở S5 (hôm nay, 1 đêm), "Sửa thông tin căn" mở S6-02 điền sẵn (GD23), lưu xong về S6-03,
+// KhungCanTuNhap): "Gửi cho khách" mở S5 (như S6-07), "Sửa thông tin căn" mở S6-02 điền sẵn (GD23), lưu xong về S6-03,
 // xóa xong về S6; "Đặt phòng" mở S6-05, chạm đặt phòng mở form sửa, xóa (YC10.4, US57; dịch vụ canTuNhap.datPhong).
 // YC11.2 (US59): tab Thống kê là S7, S7-00 (S7ThongKe, dịch vụ thongKeSale). "Tìm phòng" ở S7-00 mở S1-02 như ô tìm ở S1;
 // YC11.3 (US60): chạm yêu cầu chờ ở S7 mở S3-03; "Xem tất cả đặt phòng và yêu cầu" mở S7-03 (S703DanhSach). Chạm yêu cầu ở
@@ -179,7 +179,7 @@ function ManSaleTrong(props: {
                    onSuaCan={(c) => moViec({ viec: 'thong-tin', canId: c.canId, ten: m.ten })}
                    onGuiKhach={(c) => {
                      const nay = homNay();
-                     if (moGuiKhach) moGuiKhach({ canIds: [c.canId], tu: nay, den: congNgay(nay, 1) });
+                     if (moGuiKhach) moGuiKhach({ canIds: [c.canId], tu: nay, den: congNgay(nay, 1), chonNgayTu: nay });
                      else hienToast(CAU_SE_CO);
                    }} />
   ) : null, [dvTab, dvCan, moViec, hienToast, moGuiKhach, lanDoc]);
@@ -191,7 +191,7 @@ function ManSaleTrong(props: {
                    onDaXoa={m.onQuayLai} onSua={(c) => datMoTuNhap({ sua: c })} onDatPhong={() => hienToast(CAU_SE_CO)}
                    onGuiKhach={(c) => {
                      const nay = homNay();
-                     if (moGuiKhach) moGuiKhach({ canIds: [c.canId], tu: nay, den: congNgay(nay, 1) });
+                     if (moGuiKhach) moGuiKhach({ canIds: [c.canId], tu: nay, den: congNgay(nay, 1), chonNgayTu: nay });
                      else hienToast(CAU_SE_CO);
                    }} />
   ) : null, [dvTuNhap, lanDoc, hienToast, moGuiKhach]);

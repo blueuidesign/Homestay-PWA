@@ -1,7 +1,7 @@
 // Chữ và giá của S3 · Chi tiết căn của chủ nhà (YC7.4, QT5.4, GD13, glossary "Mức cộng của sale"). Tiền là số nguyên đồng.
 import { chuPhongNgu, dongThongTin, ngayThang } from './can';
 import { tenGoi, tenHang } from './lichSale';
-import { congNgay, soDem, type Ngay } from './ngay';
+import { cacDem, congNgay, laNgay, soDem, thuTrongTuan, type Ngay } from './ngay';
 import { boChipMucCong, chuMuc, giaBanDem } from './mucCong';
 
 /** Một đêm của khoảng đang xem: giá chủ, giá bán theo mức cộng đang lưu (null khi chưa có giá). */
@@ -119,6 +119,38 @@ export function chuGio(gioNhan: string, gioTra: string): string {
 /** YC7 Quy tắc "Chạm căn mở đâu", YC7-H6: khoảng mở S3 từ lịch 7 ngày là ngày đầu đang xem, 1 đêm, không tô ngày khách hỏi. */
 export function khoangTuLich(tu: Ngay): { tu: Ngay; den: Ngay; khachHoi: false } {
   return { tu, den: congNgay(tu, 1), khachHoi: false };
+}
+
+/** fn_sale_chi_tiet_can nhận tối đa 31 đêm. */
+export const TOI_DA_DEM = 31;
+export const CAU_TOI_DA_DEM = `Mỗi lần xem tối đa ${TOI_DA_DEM} đêm`;
+export type KhoangO = { tu: Ngay; den: Ngay };
+
+/** YC7.4 bước 3a, YC7.4-NT9: đổi ngày nhận thì giữ số đêm. Ngày hỏng hay trước hôm nay (YC7-H1) thì giữ nguyên. */
+export function doiNgayNhan(k: KhoangO, nhan: string, homNay: Ngay): KhoangO {
+  return laNgay(nhan) && nhan >= homNay ? { tu: nhan, den: congNgay(nhan, soDem(k.tu, k.den)) } : k;
+}
+
+/** YC7.4 bước 3a: đổi ngày trả, phải sau ngày nhận. */
+export function doiNgayTra(k: KhoangO, tra: string): KhoangO {
+  return laNgay(tra) && tra > k.tu ? { tu: k.tu, den: tra } : k;
+}
+
+/** Thứ Hai của tuần có ngày này: ô đầu của "Lịch 2 tuần tới". */
+export function thuHaiCua(ngay: Ngay): Ngay {
+  return congNgay(ngay, -((thuTrongTuan(ngay) + 6) % 7));
+}
+
+/** YC7.4-NT10: các đêm đã kín trong khoảng đang chọn (theo phần lịch đã đọc về; database vẫn kiểm lại lúc gửi, QD6). */
+export function demKinTrongKhoang(lich: readonly OLichChiTiet[], k: KhoangO): Ngay[] {
+  const kin = new Set(lich.filter((l) => l.o === 'kin').map((l) => l.ngay));
+  return cacDem(k.tu, k.den).filter((d) => kin.has(d));
+}
+
+/** YC7.4-NT10: "Đêm 13/10 và 14/10 đã kín. Đổi ngày để gửi yêu cầu." */
+export function cauDemKin(dem: readonly Ngay[]): string {
+  const n = dem.map(ngayThang);
+  return `Đêm ${n.length > 1 ? `${n.slice(0, -1).join(', ')} và ${n[n.length - 1]}` : n[0]} đã kín. Đổi ngày để gửi yêu cầu.`;
 }
 
 /** Thứ trong tuần cho đầu lưới, theo canvas. */
