@@ -121,7 +121,7 @@ export function chuCuaThongBao(tb: Pick<ThongBao, 'loai' | 'noiDung'>): ChuThong
     case 'nhom_giai_tan':
       return { chinh: `Nhóm ${chu(nd['ten_nhom'])} đã giải tán`, phu: 'Nguồn phòng riêng và đặt phòng đã chốt vẫn giữ' };
     default:
-      return { chinh: 'Thông báo mới', phu: '' };
+      return { chinh: 'Thông báo mới', phu: 'Cập nhật app để xem nội dung' }; // HV3-NT6: bản app đang mở cũ hơn database
   }
 }
 
