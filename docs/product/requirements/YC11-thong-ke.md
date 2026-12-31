@@ -3,7 +3,7 @@ id: YC11
 tieu_de: Thống kê
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 6
+rev: 7
 ban: 1
 ---
 # YC11 · Thống kê
@@ -168,3 +168,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r4 | 2026-11-20 | Claude (QD25) | US60-dat-phong-cua-sale | Claude tự chốt ba chỗ hở của YC11.3: đặt phòng đã hủy, câu hết hạn vì qua ngày nhận, mốc xếp | YC11.3 |
 | r5 | 2026-12-29 | Claude (Tùng chốt) | claude/project-thread-b9asbw | YC11-H10 thay YC11-H9: chưa thu tiền gồm phần còn thu của đặt phòng đã cọc và phần thu thêm; 3.700.000đ thành 4.900.000đ | Quy tắc của nhóm, Luồng chính, YC11.1 |
 | r6 | 2026-12-29 | Claude (Tùng chốt) | BG12 | Chênh chia đều theo đêm (YC11-H2); công suất tính từ đêm có khách đầu nếu sớm hơn ngày thêm căn (YC11-H11) | Quy tắc của nhóm |
+| r7 | 2026-12-31 | Claude (Tùng chốt) | QD30, US68, US69 | Đội nhóm (YC14) không còn là bản sau | Phạm vi |

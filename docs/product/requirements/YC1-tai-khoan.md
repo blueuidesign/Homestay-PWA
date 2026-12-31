@@ -3,7 +3,7 @@ id: YC1
 tieu_de: Tài khoản
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 9
+rev: 10
 ban: 3
 ---
 # YC1 · Tài khoản
@@ -320,3 +320,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r7 | 2026-11-21 | Claude (QD25) | US6-xuat-csv | Trả lời YC1-H2, H3, H4, H5, H9 (Claude tự chốt, giả định GD35, chờ Tùng duyệt lại): lọc, cột và định dạng file CSV | YC1.6 |
 | r8 | 2026-11-21 | Claude (QD25) | US8-xoa-tai-khoan | Trả lời YC1-H8 (Claude tự chốt, chờ Tùng duyệt lại): xóa tài khoản chỉ bỏ số; ai nhận thông báo; chặn đổi kết nối với sale đã xóa | YC1.8 |
 | r9 | 2026-11-21 | Claude (QD25) | EN7-theo-doi-loi | Trả lời YC1-H7 (Claude tự chốt, chờ Tùng duyệt lại): chính sách quyền riêng tư nói giữ gì sau khi xóa tài khoản | YC1.8 |
+| r10 | 2026-12-31 | Claude (Tùng chốt) | QD30, US68, US69 | Dòng "Đội nhóm" ở P4 mở S8 (QD30) | YC1.3 |
