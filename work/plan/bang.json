@@ -3830,14 +3830,14 @@
    "id": "US68",
    "loai": "US",
    "tieu_de": "\"Tạo nhóm và mời\"",
-   "trang_thai": "on-hold",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [
     "US60"
    ],
    "file": "work/backlog/US68-tao-nhom-va-moi.md",
-   "pr": "",
+   "pr": "[116]",
    "task": {
     "Code": {
      "xong": 0,
@@ -3858,20 +3858,20 @@
    },
    "co_code": false,
    "nghiem_thu": "khong",
-   "dang_cho": "Bị chặn bởi US60"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "US69",
    "loai": "US",
    "tieu_de": "\"Màn nhóm\"",
-   "trang_thai": "on-hold",
+   "trang_thai": "cho-test",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [
-    "US60"
+    "US68"
    ],
    "file": "work/backlog/US69-man-nhom.md",
-   "pr": "",
+   "pr": "[116]",
    "task": {
     "Code": {
      "xong": 0,
@@ -3892,7 +3892,7 @@
    },
    "co_code": false,
    "nghiem_thu": "khong",
-   "dang_cho": "Bị chặn bởi US60"
+   "dang_cho": "Đức test tay"
   },
   {
    "id": "US70",

@@ -2,7 +2,7 @@
 id: US68
 tieu_de: "Tạo nhóm và mời"
 loai: US
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC14.1@2, YC14.3@2]
 truoc: [US60]
 lien_quan: []
@@ -15,7 +15,7 @@ uoc_luong:
 thuc_te:
 can_duyet: []
 based_on:
-pr:
+pr: [116]
 ngay_tao: 2026-11-21
 ---
 ## Mục tiêu
@@ -38,3 +38,4 @@ YC14-doi-nhom.md#Quy tắc của nhóm
 ## Nhật ký
 - 2026-11-21 · Claude (tự chạy, QD25) · tạo item on-hold từ YC14.1@1, chờ Tùng bỏ On Hold và trả lời YC14-H1
 - 2026-12-31 · Claude (Tùng giao) · code đội nhóm sale: migration 20261231030000, màn S8, khu Nhóm sale ở CN7, link /n/. Một PR chung US68, US69
+- 2026-12-31 · Claude · gộp PR #116 (Tùng chọn "Gộp 116, lên bản thử"), staging đã chạy migration trước · cho-test
