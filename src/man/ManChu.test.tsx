@@ -5,6 +5,7 @@ import { ToastProvider } from '../chung/Toast';
 import type { CanTomTat } from '../lib/can';
 import type { DichVuCan } from '../lib/dichVuCan';
 import type { DichVuSale } from '../lib/dichVuSale';
+import type { ThongBao } from '../lib/thongBao';
 import { ManChu } from './ManChu';
 
 const goc = (navigator as { share?: unknown }).share;
@@ -100,6 +101,27 @@ describe('YC9.2 · tab Lịch nối khối yêu cầu và CN9 (US51)', () => {
     await act(async () => {});
     expect(screen.queryByRole('region', { name: /Yêu cầu đặt phòng/ })).toBeNull();
     expect(traLoi.layDangCho.mock.calls.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it.each([
+    ['bước 3', 'Chấp nhận đặt phòng', null], ['bước 5', 'Từ chối', 'Gửi từ chối cho sale'],
+  ])('BG19 YC9.2 %s mở yêu cầu từ thông báo, trả lời xong bấm "Về lịch" thì về Lịch; nút ‹ vẫn về Thông báo', async (_b, nut1, nut2) => {
+    const { dv, traLoi } = dvYc();
+    traLoi.tuChoi.mockResolvedValue({ y: { ...yc, trangThai: 'bi_tu_choi' as const }, doiTrangThai: false });
+    const tb: ThongBao = { id: 't1', loai: 'yeu_cau_moi', noiDung: {}, doiTuongLoai: 'yeu_cau', doiTuongId: 'y1', taoLuc: dong.guiLuc, docLuc: null };
+    const den = vi.fn();
+    const mo = () => render(<ToastProvider><ManChu duongDan="/thong-bao" den={den} dichVuCan={dv} onDangXuat={vi.fn()} tuThongBao={{ lan: 1, tb }} /></ToastProvider>);
+    mo();
+    const nut = await screen.findByRole('button', { name: nut1 });
+    await act(async () => { fireEvent.click(nut); });
+    if (nut2) await act(async () => { fireEvent.click(screen.getByRole('button', { name: nut2 })); });
+    fireEvent.click(await screen.findByRole('button', { name: 'Về lịch' }));
+    expect(den).toHaveBeenLastCalledWith('/');
+    cleanup();
+    mo();
+    await screen.findByRole('button', { name: nut1 });
+    fireEvent.click(screen.getByRole('button', { name: 'Quay lại' }));
+    expect(den).toHaveBeenLastCalledWith('/thong-bao');
   });
 
   it('YC9.2 bước 3 "Xem đặt phòng" ở CN9-02 mở chi tiết đặt phòng vừa tạo (YC5.5)', async () => {

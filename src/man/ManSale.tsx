@@ -168,9 +168,11 @@ function ManSaleTrong(props: {
   const dvCan = props.dichVuCan ?? undefined;
   const [viecCan, datViecCan] = useState<Viec | null>(null);
   const moViec = useCallback((v: Viec) => { if (dvCan) datViecCan(v); else hienToast(CAU_SE_CO); }, [dvCan, hienToast]);
+  // lanDoc đổi thì S6-07, S6-03 đọc lại (sau khi sửa căn hay ghi đặt phòng).
+  const [lanDoc, datLanDoc] = useState(0);
   // YC10.1 bước 7, YC10.1-NT5: S6-07 thật cho căn của tôi.
   const veCanCuaToi = useCallback((m: { canId: string; ten: string; onQuayLai: () => void }) => dvTab ? (
-    <S607CanCuaToi canId={m.canId} tenTam={m.ten} dv={dvTab} homNay={homNay()} onQuayLai={m.onQuayLai}
+    <S607CanCuaToi key={`${m.canId}|${lanDoc}`} canId={m.canId} tenTam={m.ten} dv={dvTab} homNay={homNay()} onQuayLai={m.onQuayLai}
                    dvDatPhong={dvCan?.datPhong} onMoDatPhong={(id) => moViec({ viec: 'xem-dat-phong', canId: m.canId, ten: m.ten, id })}
                    onDatPhong={(c) => moViec({ viec: 'dat-phong', canId: c.canId, ten: m.ten })}
                    onSuaCan={(c) => moViec({ viec: 'thong-tin', canId: c.canId, ten: m.ten })}
@@ -179,11 +181,10 @@ function ManSaleTrong(props: {
                      if (moGuiKhach) moGuiKhach({ canIds: [c.canId], tu: nay, den: congNgay(nay, 1) });
                      else hienToast(CAU_SE_CO);
                    }} />
-  ) : null, [dvTab, dvCan, moViec, hienToast, moGuiKhach]);
-  // YC10.3: S6-02 thêm (them) hay sửa (sua, điền sẵn); lanDoc đổi thì S6-03 đọc lại sau khi sửa.
+  ) : null, [dvTab, dvCan, moViec, hienToast, moGuiKhach, lanDoc]);
+  // YC10.3: S6-02 thêm (them) hay sửa (sua, điền sẵn).
   const dvTuNhap = props.dvLich?.canTuNhap;
   const [moTuNhap, datMoTuNhap] = useState<{ them: true } | { sua: ChiTietCanTuNhap } | null>(null);
-  const [lanDoc, datLanDoc] = useState(0);
   const veCanTuNhap = useCallback((m: { canId: string; ten: string; onQuayLai: () => void }) => dvTuNhap ? (
     <S603CanTuNhap key={`${m.canId}|${lanDoc}`} canId={m.canId} tenTam={m.ten} dv={dvTuNhap} homNay={homNay()} onQuayLai={m.onQuayLai}
                    onDaXoa={m.onQuayLai} onSua={(c) => datMoTuNhap({ sua: c })} onDatPhong={() => hienToast(CAU_SE_CO)}
@@ -307,20 +308,22 @@ function ManSaleTrong(props: {
     const dong = () => { datMoP11(false); datTab('ca-nhan'); };
     return <P11MauTin dv={props.dvMauTin ?? props.dvLich?.mauTin} tenSale={props.ten} onQuayLai={dong} onDaLuu={dong} />;
   }
+  // Việc với căn của tôi, căn tự nhập. Mở từ kết quả tìm (moTim) thì phủ lên, S2 giữ mở phía sau để quay lại đúng chỗ (BG26).
+  let phuCan: ReactNode = null;
   if (moTuNhap) {
     const sua = 'sua' in moTuNhap ? moTuNhap.sua : undefined;
-    return (
+    phuCan = (
       <S602ThemCanTuNhap dv={dvTuNhap} dau={sua} onQuayLai={() => datMoTuNhap(null)}
                          onXong={() => { datMoTuNhap(null); if (sua) datLanDoc((n) => n + 1); else { datMoCan(null); datTab('can'); } }} />
     );
-  }
-  if (viecCan && dvCan) {
-    return (
-      <ViecCanCuaToi viec={viecCan} dv={dvCan} onDoi={datViecCan} onDong={() => datViecCan(null)}
-                     onVeTabCan={() => { datViecCan(null); datMoCan(null); datTab('can'); }}
+  } else if (viecCan && dvCan) {
+    phuCan = (
+      <ViecCanCuaToi viec={viecCan} dv={dvCan} onDoi={datViecCan} onDong={() => { datViecCan(null); datLanDoc((n) => n + 1); }}
+                     onVeTabCan={() => { datViecCan(null); datMoCan(null); datMoTim(false); datTab('can'); }}
                      onVeLich={() => { datViecCan(null); veLich(); }} />
     );
   }
+  if (phuCan && !(moTim && dvTim)) return phuCan;
   if (moCan && 's6' in moCan) {
     return (
       <KhungCanCuaToi.Provider value={dvTab ? veCanCuaToi : undefined}>
@@ -344,7 +347,15 @@ function ManSaleTrong(props: {
     return (
       <VeLichSale.Provider value={veLich}>
         <MoCanTuongTu.Provider value={dvCt ? moCanTuongTu : undefined}>
-          <ManTimPhong dv={dvTim} homNay={homNay()} onQuayLai={() => datMoTim(false)} />
+          {/* YC7.3 bước 6, YC7.3-NT6: chạm căn của tôi, căn tự nhập ở S2, S4 mở S6-07, S6-03 thật. */}
+          <KhungCanCuaToi.Provider value={dvTab ? veCanCuaToi : undefined}>
+            <KhungCanTuNhap.Provider value={dvTuNhap ? veCanTuNhap : undefined}>
+              <div style={{ display: phuCan ? 'none' : 'contents' }}>
+                <ManTimPhong dv={dvTim} homNay={homNay()} onQuayLai={() => datMoTim(false)} />
+              </div>
+              {phuCan}
+            </KhungCanTuNhap.Provider>
+          </KhungCanCuaToi.Provider>
         </MoCanTuongTu.Provider>
       </VeLichSale.Provider>
     );

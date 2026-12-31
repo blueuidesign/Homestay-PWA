@@ -2,11 +2,15 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ToastProvider } from '../chung/Toast';
+import type { DichVuCan } from '../lib/dichVuCan';
+import type { ChiTietCanTuNhap } from '../lib/dichVuCanTuNhap';
 import type { DichVuLichSale } from '../lib/dichVuLichSale';
 import type { DichVuTabCanSale } from '../lib/dichVuTabCanSale';
 import type { DichVuXinLich } from '../lib/dichVuXinLich';
+import { bayNgay } from '../lib/lichSale';
 import { homNay } from '../lib/ngay';
 import { chiaTabCan, type DongTabCan, type TabCan } from '../lib/tabCanSale';
+import type { CanTim } from '../lib/timPhong';
 import { ManSale } from './ManSale';
 import { S6TabCan } from './S6TabCan';
 
@@ -235,5 +239,63 @@ describe('YC10.1 · tab Căn trong khung của sale', () => {
     veSale(dvTab([]));
     fireEvent.click(await screen.findByRole('button', { name: 'Gửi tin nhắn xin lịch cho chủ nhà' }));
     expect(await screen.findByText(/Gửi tin này cho chủ nhà qua Zalo/)).toBeInTheDocument();
+  });
+});
+
+describe('BG26 · chạm căn ở kết quả tìm phòng trong khung của sale', () => {
+  const canTim = (canId: string, nhom: 'cua_toi' | 'tu_nhap', maCan: string, tenToa: string | null): CanTim => ({
+    canId, nhom, maCan, tenToa, tenChu: null, soPhongNgu: 2, loaiView: 'bien', lichDoiLuc: null, tongGiaChu: null, tongGiaBan: null,
+    khongCoLich: nhom === 'tu_nhap',
+  });
+  const villa: ChiTietCanTuNhap = {
+    canId: 'villa', maCan: 'Villa Tuần Châu', toaNhaId: null, tenToa: null, soPhongNgu: 3, nguoiLon: null, treEm: null, loaiView: null,
+    tenChu: 'Chú Bình', soDienThoai: '0900000003', giaThuong: null, giaCuoiTuan: null, anh: [], datPhong: [],
+  };
+
+  async function moKetQua() {
+    const timPhong = {
+      tim: vi.fn(async () => ({ soCanTrong: 1, goiY: [], can: [canTim('g0812', 'cua_toi', '0812', 'Green Bay'), canTim('villa', 'tu_nhap', 'Villa Tuần Châu', null)] })),
+      docGanDay: vi.fn(async () => []), docToa: vi.fn(async () => []), docLich: vi.fn(async () => []),
+    };
+    const canTuNhap = { doc: vi.fn(async () => villa) };
+    const tab = dvTab();
+    const dichVuCan = { layCanCuaToi: vi.fn(async () => []), layCan: vi.fn(() => new Promise(() => {})), suaCan: vi.fn() } as unknown as DichVuCan;
+    const doc = vi.fn(async () => bayNgay(homNay()).map((dem) => ({
+      canId: 'g0812', nhom: 'cua_toi' as const, maCan: '0812', tenToa: 'Green Bay', tenChu: null, soPhongNgu: 2, loaiView: null,
+      lichDoiLuc: null, soBan: 0, dem, o: 'trong' as const, giaBan: 750_000,
+    })));
+    render(
+      <ToastProvider>
+        <ManSale ten="Sale Hùng" dv={dvXin} dvLich={{ doc, tabCan: tab, timPhong, canTuNhap } as unknown as DichVuLichSale}
+                 dichVuCan={dichVuCan} onDangXuat={vi.fn()} />
+      </ToastProvider>,
+    );
+    fireEvent.click(await screen.findByRole('button', { name: /Tìm phòng trống theo ngày/ }));
+    fireEvent.change(await screen.findByLabelText('Ngày nhận'), { target: { value: homNay() } });
+    fireEvent.click(screen.getByRole('button', { name: /^Tìm phòng trống/ }));
+    await screen.findByText('1 căn trống');
+    return { tab, canTuNhap, timPhong };
+  }
+
+  it('YC7.3-NT6 chạm căn của tôi mở S6-07 thật; vào Sửa căn rồi quay lại thì kết quả tìm còn nguyên', async () => {
+    const { tab, timPhong } = await moKetQua();
+    fireEvent.click(screen.getByRole('button', { name: 'Green Bay 0812' }));
+    expect(await screen.findByRole('list', { name: 'Việc với căn này' })).toBeInTheDocument();
+    expect(screen.queryByText('Sẽ có ở bản sau')).toBeNull();
+    expect(tab.docCanCuaToi).toHaveBeenCalledWith('g0812', homNay());
+    fireEvent.click(screen.getByRole('button', { name: /Sửa căn và giá/ }));
+    expect(document.querySelector('[data-man="S6-07"]')).not.toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Quay lại' }));
+    await waitFor(() => expect(tab.docCanCuaToi).toHaveBeenCalledTimes(2)); // đọc lại sau khi sửa
+    fireEvent.click(screen.getByRole('button', { name: 'Quay lại' }));
+    expect(await screen.findByText('1 căn trống')).toBeVisible();
+    expect(timPhong.tim).toHaveBeenCalledTimes(1);
+  });
+
+  it('YC7.3-NT6 chạm căn tự nhập mở S6-03 thật', async () => {
+    const { canTuNhap } = await moKetQua();
+    fireEvent.click(screen.getByRole('button', { name: 'Villa Tuần Châu' }));
+    await waitFor(() => expect(canTuNhap.doc.mock.calls[0]).toContain('villa'));
+    expect(screen.queryByText('Sẽ có ở bản sau')).toBeNull();
   });
 });

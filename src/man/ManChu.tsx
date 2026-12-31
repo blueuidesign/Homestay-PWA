@@ -192,14 +192,12 @@ export function ManChu(props: {
 
   if (yeuCauMo) {
     // YC9.2 bước 2 đến 5: CN9, CN9-02, CN9-03. Trả lời xong thì lịch tháng đọc lại (đặt phòng mới vào lịch).
-    const veLich = () => {
-      boNhoLich.current.clear(); datYeuCauMo(null); yeuCau.taiLai();
-      if (cn9TuThongBao) { datCn9TuThongBao(false); props.den('/thong-bao'); } else props.den('/');
-    };
+    // Nút "Về lịch" luôn mở Lịch (bước 3, 5); nút quay lại (‹) thì về P13 nếu mở từ đó (YC12.2 bước 3).
+    const dongCn9 = (ve: string) => { boNhoLich.current.clear(); datYeuCauMo(null); yeuCau.taiLai(); datCn9TuThongBao(false); props.den(ve); };
     return (
       <CN9TraLoiYeuCau key={yeuCauMo} id={yeuCauMo} dv={props.dichVuCan?.traLoiYeuCau}
-                       onQuayLai={veLich} onVeLich={veLich}
-                       onXemDatPhong={(id) => { boNhoLich.current.clear(); datYeuCauMo(null); props.den(duongDanDatPhong(id)); }} />
+                       onQuayLai={() => dongCn9(cn9TuThongBao ? '/thong-bao' : '/')} onVeLich={() => dongCn9('/')}
+                       onXemDatPhong={(id) => { boNhoLich.current.clear(); datYeuCauMo(null); datCn9TuThongBao(false); props.den(duongDanDatPhong(id)); }} />
     );
   }
 
