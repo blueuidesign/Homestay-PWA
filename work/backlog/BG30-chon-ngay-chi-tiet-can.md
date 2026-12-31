@@ -2,7 +2,7 @@
 id: BG30
 tieu_de: "Mở căn từ Lịch phòng của sale thì không đổi được ngày"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC7.4@1, YC8.1@2]
 truoc: []
 lien_quan: [US46, US48, US50]
@@ -44,3 +44,4 @@ Không có.
 ## Nhật ký
 - 2026-12-31 · Claude (Tùng giao) · thêm ô ngày và chạm ô lịch để chọn ngày nhận; ngày chọn sẵn vẫn theo YC7-H6
 - 2026-12-31 · Claude (Tùng: "sửa đi") · thêm ô ngày ở Gửi cho khách khi mở từ căn của sale và căn tự nhập; chung PR #120 vì cùng lỗi
+- 2026-12-31 · Claude · gộp PR #120 (Tùng: "gộp") · cho-test
