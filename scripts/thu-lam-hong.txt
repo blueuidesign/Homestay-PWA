@@ -562,3 +562,9 @@ YC3.2-NT8 51 trẻ em | create or replace function public.kiem_so_khach(p_nguoi_
 
 # US71 · Sửa, xóa giá dịp: chỉ người giữ căn, bị từ chối thì dải cũ còn nguyên (YC4.3)
 YC4.3-NT12 PQ5.SALE sale Hùng | create or replace function public.fn_xoa_gia_dip(p_id uuid) returns void language sql volatile security definer set search_path = '' as $$ delete from public.gia_dip where id = p_id $$
+
+# US68, US69 · Đội nhóm sale (YC14, QD30)
+QD30 YC14-H2 chủ nhà chưa đồng ý | alter table public.nhom_nguon alter column trang_thai set default 'dong_y'; create or replace function public.tg_hong() returns trigger language plpgsql as $$ begin new.trang_thai := 'dong_y'; return new; end $$; create trigger hong before insert on public.nhom_nguon for each row execute function public.tg_hong()
+PQ22.LINK khách chưa đăng nhập | grant execute on function public.fn_xem_link_nhom(text) to anon
+PQ22 hàm nội bộ của nhóm | grant execute on function public.so_lieu_thanh_vien(uuid, uuid, date) to authenticated
+YC14 PQ17.CHU chủ ngừng trưởng nhóm | alter table public.ket_noi disable trigger ket_noi_dong_nhom; create or replace function public.can_truc_tiep(p_sale uuid) returns table (can_id uuid, chu_id uuid) language sql stable security definer set search_path = '' as $$ select c.id, c.nguoi_giu from public.ket_noi k join public.can c on c.nguoi_giu = k.chu_id where k.sale_id = p_sale $$

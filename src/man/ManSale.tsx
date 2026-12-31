@@ -56,6 +56,7 @@ import { S602ThemCanTuNhap } from './S602ThemCanTuNhap';
 import { S603CanTuNhap } from './S603CanTuNhap';
 import { S604ChiTietChuNha } from './S604ChiTietChuNha';
 import { ManTimPhong } from './S102TimPhong';
+import { S8DoiNhom } from './S8DoiNhom';
 import { S7ThongKe } from './S7ThongKe';
 import { S310DatPhongSale } from './S310DatPhongSale';
 import { S703DanhSach } from './S703DanhSach';
@@ -200,6 +201,7 @@ function ManSaleTrong(props: {
   const [moP2, datMoP2] = useState(false);
   const [moP9, datMoP9] = useState(false);
   const [moP12, datMoP12] = useState(false);
+  const [moNhom, datMoNhom] = useState(false); // YC14: S8
   const [moP13, datMoP13] = useState(false);
   // YC5.9, YC12 "Chạm mở": chi tiết đặt phòng phía sale mở từ P13 (quay lại về P13).
   const [dpThongBao, datDpThongBao] = useState<string | null>(null);
@@ -210,6 +212,7 @@ function ManSaleTrong(props: {
   const moTuThongBao = useCallback((tb: ThongBao) => {
     const d = diemMoTuThongBao(tb, 'sale');
     if (!d) return;
+    datMoNhom(false);
     switch (d.kieu) {
       case 's3-ket-qua': datKetQuaMo(d.yeuCauId); break;
       case 's3-dat-phong': datDpThongBao(d.id); break;
@@ -221,6 +224,7 @@ function ManSaleTrong(props: {
       }
       case 's7-03': datMoP13(false); datTab('thong-ke'); datMoDs(true); break;
       case 'lich': datMoP13(false); veLich(); break;
+      case 'nhom': datMoP13(false); datMoNhom(true); break; // YC14
       case 'can': datMoP13(false); datTab('can'); break;
       default: break;
     }
@@ -288,6 +292,9 @@ function ManSaleTrong(props: {
     // YC12.2: P13 mở từ Cá nhân > Thông báo hay từ popup; thoát về tab Cá nhân.
     return <P13ThongBao dv={props.dvThongBao} onQuayLai={() => { datMoP13(false); datTab('ca-nhan'); }} onCham={moTuThongBao} />;
   }
+  if (moNhom && !moCan && !moTim) {
+    return <S8DoiNhom dv={dvCan?.nhom} onQuayLai={() => { datMoNhom(false); datTab('ca-nhan'); }} />;
+  }
   if (moP10) {
     const dong = () => { datMoP10(false); datTab('ca-nhan'); };
     return <P10MucCong dv={props.dvMucCong ?? props.dvLich?.mucCong} onQuayLai={dong} onDaLuu={dong} />;
@@ -333,7 +340,7 @@ function ManSaleTrong(props: {
       </KhungCanCuaToi.Provider>
     );
   }
-  if (moChuNha) {
+  if (moChuNha && moChuNha.ketNoiId !== null) {
     return (
       <S604ChiTietChuNha key={moChuNha.ketNoiId} ketNoiId={moChuNha.ketNoiId} tenTam={moChuNha.ten} dv={dvTab?.chiTietChuNha}
                          onQuayLai={() => datMoChuNha(null)} onDaBo={() => datMoChuNha(null)}
@@ -396,6 +403,7 @@ function ManSaleTrong(props: {
       else if (khoa === 'ho-so') datMoP2(true); // YC1.4
       else if (khoa === 'muc-cong') datMoP10(true); // YC7.5
       else if (khoa === 'mau-tin') datMoP11(true); // YC8.2
+      else if (khoa === 'doi-nhom') datMoNhom(true); // YC14.1 bước 1: S8
       else if (khoa === 'link-xin-lich') (props.dv ? datMoXinLich(true) : hienToast(CAU_SE_CO)); // YC6.4: A6
       else if (khoa === 'cai-dat-thong-bao') datMoP12(true); // YC12.4: P12
       else if (khoa === 'huong-dan') datMoP9(true); // YC1.7: P9

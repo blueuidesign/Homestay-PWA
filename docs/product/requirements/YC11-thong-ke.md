@@ -28,7 +28,7 @@ Không thuộc YC này (dễ tưởng là có):
 - Doanh thu tháng trên lịch chủ nhà: YC2.3. Đánh dấu đã thu đủ: YC5.5.
 - Màn kết quả từng yêu cầu (S3-03 đến S3-09): YC9.
 - Đặt phòng với chủ nhà đã xóa tài khoản (S3-11, S7-03-01): YC1.
-- Thống kê đội nhóm: YC14 (bản sau). Xuất file: YC1.
+- Thống kê đội nhóm: YC14. Xuất file: YC1.
 
 ## Quy tắc của nhóm
 

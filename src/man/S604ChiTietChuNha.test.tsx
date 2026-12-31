@@ -154,8 +154,8 @@ const DONG_NGUNG: DongTabCan[] = [...DONG.filter((d) => d.chuId !== 'hoa'), { ..
 function dvTab(dong: DongTabCan[], ngung: string[] = []) {
   const tab = chiaTabCan(dong);
   for (const n of tab.chuNha) {
-    n.soDienThoai = ngung.includes(n.ketNoiId) ? null : '0904118772';
-    if (ngung.includes(n.ketNoiId)) (n as NhomChuNha & CoChuNgung).chuNgung = true;
+    n.soDienThoai = ngung.includes(n.ketNoiId!) ? null : '0904118772';
+    if (ngung.includes(n.ketNoiId!)) (n as NhomChuNha & CoChuNgung).chuNgung = true;
   }
   return {
     doc: vi.fn(async () => structuredClone(tab)),

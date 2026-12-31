@@ -86,7 +86,7 @@ export function taoDichVuTabCanSaleSupabase(sb: SupabaseClient): DichVuTabCanSal
       const url = await kyAnh(sb, [...anh.values()]);
       for (const d of dong) if (d.canId && anh.has(d.canId)) d.anh = url.get(anh.get(d.canId)!) ?? null;
       const tab = chiaTabCan(dong);
-      for (const n of tab.chuNha) if (ngung.has(n.ketNoiId)) (n as typeof n & CoChuNgung).chuNgung = true;
+      for (const n of tab.chuNha) if (n.ketNoiId !== null && ngung.has(n.ketNoiId)) (n as typeof n & CoChuNgung).chuNgung = true;
       try {
         const { data: so } = await sb.from('v_nguoi_ket_noi').select('id, so_dien_thoai');
         const sdt = new Map(((so ?? []) as { id: string; so_dien_thoai: string | null }[]).map((r) => [r.id, r.so_dien_thoai]));

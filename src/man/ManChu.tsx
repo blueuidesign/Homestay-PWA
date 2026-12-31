@@ -179,6 +179,7 @@ export function ManChu(props: {
     else if (d.kieu === 'dat-phong-chu') props.den(duongDanDatPhong(d.id));
     else if (d.kieu === 'can') props.den('/can');
     else if (d.kieu === 'lich') props.den('/');
+    else if (d.kieu === 'nhom') props.den('/sale'); // YC14.3
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.den]);
   const lanTb = props.tuThongBao?.lan;
@@ -348,7 +349,7 @@ export function ManChu(props: {
     // YC6.2 bước 1: CN7 (CN7-00 khi chưa có sale); thanh tab chỉ hiện ở danh sách.
     const dvSale = props.dichVuSale !== undefined ? props.dichVuSale
       : (props.dichVuCan as (DichVuCan & { sale?: DichVuSale }) | null)?.sale;
-    return <CN7DanhSachSale dv={dvSale} thanhTab={<ThanhTabChu dangMo="sale" onChon={chonTab} />} />;
+    return <CN7DanhSachSale dv={dvSale} dvNhom={props.dichVuCan?.nhom} thanhTab={<ThanhTabChu dangMo="sale" onChon={chonTab} />} />;
   }
 
   const dvSaleChung = props.dichVuSale !== undefined ? props.dichVuSale

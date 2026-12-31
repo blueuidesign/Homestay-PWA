@@ -102,6 +102,24 @@ export function chuCuaThongBao(tb: Pick<ThongBao, 'loai' | 'noiDung'>): ChuThong
       return { chinh: `${chu(nd['ten_nguoi_tra_loi']) || 'Bên kia'} ${nd['dong_y'] === true ? 'đã đồng ý hủy' : 'không đồng ý hủy'}`, phu: `${canText(nd)} · ${khoangNgay(nd)}` };
     case 'loi_app_hang_ngay': // YC15.3-NT1: chỉ quản trị viên nhận
       return { chinh: `App có ${so(nd['so_loi']) ?? 0} lỗi trong 24 giờ qua`, phu: `${so(nd['so_nguoi']) ?? 0} người gặp · hay gặp: ${chu(nd['hay_gap'])}` };
+    // YC14, QD30: thông báo của đội nhóm. Không có tiền, khách, số điện thoại.
+    case 'nhom_xin_chia':
+      return { chinh: `${chu(nd['ten_truong']) || 'Sale'} muốn cho nhóm xem căn của bạn`, phu: `Nhóm ${chu(nd['ten_nhom'])} · ${so(nd['so_can']) ?? 0} căn · cần bạn đồng ý` };
+    case 'nhom_chu_tra_loi': {
+      const t = nd['tra_loi'];
+      return {
+        chinh: `${chuNha} ${t === 'dong_y' ? 'đồng ý cho nhóm xem căn' : t === 'tat' ? 'đã tắt chia sẻ cho nhóm' : 'không đồng ý cho nhóm xem căn'}`,
+        phu: `Nhóm ${chu(nd['ten_nhom'])}`,
+      };
+    }
+    case 'nhom_co_nguoi_vao':
+      return { chinh: `${chu(nd['ten_sale']) || 'Sale'} đã vào nhóm`, phu: `Nhóm ${chu(nd['ten_nhom'])}` };
+    case 'nhom_co_nguoi_roi':
+      return { chinh: `${chu(nd['ten_sale']) || 'Sale'} đã rời nhóm`, phu: `Nhóm ${chu(nd['ten_nhom'])}` };
+    case 'nhom_bi_xoa':
+      return { chinh: `Bạn không còn trong nhóm ${chu(nd['ten_nhom'])}`, phu: 'Nguồn phòng riêng và đặt phòng đã chốt vẫn giữ' };
+    case 'nhom_giai_tan':
+      return { chinh: `Nhóm ${chu(nd['ten_nhom'])} đã giải tán`, phu: 'Nguồn phòng riêng và đặt phòng đã chốt vẫn giữ' };
     default:
       return { chinh: 'Thông báo mới', phu: '' };
   }
@@ -112,7 +130,7 @@ export function mauChamThongBao(loai: string): 'xanh' | 'do' | 'cam' | 'xam' {
   if (['chu_dong_y_ket_noi', 'yeu_cau_da_chot', 'chu_ghi_dat_phong_cho_sale', 'chu_them_can'].includes(loai)) return 'xanh';
   if (['yeu_cau_bi_tu_choi', 'yeu_cau_het_han', 'xin_huy'].includes(loai)) return 'do';
   if (loai === 'chu_xin_doi_ngay') return 'cam';
-  if (['dat_phong_chua_coc', 'chu_sua_dat_phong', 'can_da_gui_co_nguoi_dat', 'yeu_cau_moi'].includes(loai)) return 'cam';
+  if (['dat_phong_chua_coc', 'chu_sua_dat_phong', 'can_da_gui_co_nguoi_dat', 'yeu_cau_moi', 'nhom_xin_chia'].includes(loai)) return 'cam';
   return 'xam';
 }
 
@@ -152,7 +170,8 @@ export type DiemMo =
   | { kieu: 's3-can'; canId: string; tenTam: string; tu: string | null; den: string | null }
   | { kieu: 's7-03' }
   | { kieu: 'lich' }
-  | { kieu: 'can' };
+  | { kieu: 'can' }
+  | { kieu: 'nhom' };
 
 export function diemMoTuThongBao(tb: Pick<ThongBao, 'loai' | 'noiDung' | 'doiTuongId'>, vai: Vai): DiemMo | null {
   const id = tb.doiTuongId;
@@ -174,6 +193,9 @@ export function diemMoTuThongBao(tb: Pick<ThongBao, 'loai' | 'noiDung' | 'doiTuo
     case 'chu_ngung_cho_xem': return { kieu: 's7-03' };
     case 'chu_dong_y_ket_noi': return { kieu: 'lich' };
     case 'chu_xoa_tai_khoan': return { kieu: 'can' };
+    // YC14: chủ nhà mở tab Sale (khu "Nhóm sale"), sale mở Đội nhóm.
+    case 'nhom_xin_chia': case 'nhom_chu_tra_loi': case 'nhom_co_nguoi_vao': case 'nhom_co_nguoi_roi': case 'nhom_bi_xoa': case 'nhom_giai_tan':
+      return { kieu: 'nhom' };
     default: return null;
   }
 }

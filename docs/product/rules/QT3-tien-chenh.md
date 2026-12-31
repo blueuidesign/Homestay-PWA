@@ -7,7 +7,7 @@ rev: 2
 ---
 # QT3 · Tiền chênh của sale
 
-Chỉ sale đó thấy (PQ15.SALE).
+Chỉ sale đó và trưởng nhóm của họ thấy (PQ15.SALE, QD30).
 
 ## QT3.1 · Tính tiền chênh
 Rủi ro: cao

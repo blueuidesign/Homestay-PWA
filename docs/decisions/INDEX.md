@@ -32,3 +32,4 @@ Mỗi quyết định một file theo `docs/process/templates/qd.md`. Mới thê
 | QD27 | Tiêu chí của hành vi chung gắn màn cụ thể thì kiểm ở US làm màn đó | da-chot | [QD27-nt-hanh-vi-chung-kiem-o-us.md](QD27-nt-hanh-vi-chung-kiem-o-us.md) |
 | QD28 | Vercel chỉ tự deploy nhánh main, bỏ bản Preview của nhánh PR (Claude tự quyết) | da-chot | [QD28-chi-deploy-nhanh-main.md](QD28-chi-deploy-nhanh-main.md) |
 | QD29 | Báo lỗi app bằng bảng riêng trong database, tóm tắt mỗi sáng vào thông báo của quản trị (Claude tự quyết) | da-chot | [QD29-bao-loi-bang-bang-rieng.md](QD29-bao-loi-bang-bang-rieng.md) |
+| QD30 | Đội nhóm sale, chủ nhà đồng ý trước, trưởng nhóm thấy số đơn và tiền chênh | da-chot | [QD30-doi-nhom-sale.md](QD30-doi-nhom-sale.md) |

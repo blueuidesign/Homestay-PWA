@@ -6,6 +6,7 @@
 // Xóa căn (ẩn căn) qua fn_xoa_can (YC3.6 bước 42 đến 44, PQ3.CHU, QT5.5).
 import { taoDichVuSaleSupabase, type DichVuSale } from './dichVuSale';
 import { taoDichVuLinkMoiSupabase, type DichVuLinkMoi } from './dichVuLinkMoi';
+import { taoDichVuNhomSupabase, type DichVuNhom } from './dichVuNhom';
 import { taoDichVuXinLichSupabase, type DichVuXinLich } from './dichVuXinLich';
 import { taoDichVuThongBaoSupabase, type DichVuThongBao } from './dichVuThongBao';
 import { taoDichVuCaNhanSupabase, type DichVuCaNhan } from './dichVuCaNhan';
@@ -119,6 +120,8 @@ export interface DichVuCan {
   linkMoi?: DichVuLinkMoi;
   /** YC6.4: link xin lịch và số đếm của sale (src/lib/dichVuXinLich.ts). Thiếu thì tab Lịch của sale là bản tạm. */
   xinLich?: DichVuXinLich;
+  /** YC14: đội nhóm sale (src/lib/dichVuNhom.ts); chủ nhà dùng nhomXinChia, traLoi ở tab Sale. */
+  nhom?: DichVuNhom;
   /** YC6.8: thông báo "chủ đồng ý kết nối" của sale cho toast A9 (src/lib/dichVuThongBao.ts). Thiếu thì không có toast. */
   thongBao?: DichVuThongBao;
   /** YC1.3: tab Cá nhân P1, P4 (src/lib/dichVuCaNhan.ts). Thiếu thì tab báo chưa tải được, vẫn đăng xuất được. */
@@ -193,6 +196,7 @@ export function taoDichVuCanSupabase(sb: SupabaseClient): DichVuCan {
     // YC6.3: ảnh xem trước xin từ kho bằng khóa anon (công khai) kèm mã link.
     linkMoi: taoDichVuLinkMoiSupabase(sb, { url: import.meta.env.VITE_SUPABASE_URL, khoa: import.meta.env.VITE_SUPABASE_ANON_KEY }),
     xinLich: taoDichVuXinLichSupabase(sb), // YC6.4
+    nhom: taoDichVuNhomSupabase(sb), // YC14: S8, khu Nhóm sale ở CN7
     thongBao: taoDichVuThongBaoSupabase(sb), // YC6.8
     caNhan: taoDichVuCaNhanSupabase(sb), // YC1.3: P1, P4
     hoSo: taoDichVuHoSoSupabase(sb), // YC1.4: P2
