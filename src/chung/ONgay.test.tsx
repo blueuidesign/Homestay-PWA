@@ -20,14 +20,14 @@ const o = (ten: string | RegExp) => screen.getByRole('button', { name: ten });
 describe('BG28 · ô chọn ngày của app', () => {
   it('YC5.1 bước 3b BG28 ô ghi ngày kiểu Việt Nam; chạm thì mở lịch tháng, chọn ngày thì đổi ngày và đóng lịch', () => {
     const { onDoi, nut } = ve();
-    expect(nut).toHaveTextContent('T4 07/10/2026');
+    expect(nut).toHaveTextContent('T4 07/10/26');
     fireEvent.click(nut);
     expect(screen.getByRole('dialog', { name: 'Ngày nhận phòng' })).toHaveTextContent('Tháng 10/2026');
     expect(o(/hôm nay/)).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(o('T3 20/10/2026'));
     expect(onDoi).toHaveBeenCalledWith('2026-10-20');
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(nut).toHaveTextContent('T3 20/10/2026');
+    expect(nut).toHaveTextContent('T3 20/10/26');
   });
 
   it('BG28 chuyển tháng qua năm mới, bấm "Hôm nay" thì về hôm nay', () => {

@@ -43,3 +43,4 @@ Không có.
 
 ## Nhật ký
 - 2026-12-31 · Claude (Tùng giao) · thay ô ngày của trình duyệt ở cả sáu màn; vẫn gõ được ngày bằng bàn phím; chữ "2 đêm", "Tùy chọn" không còn xuống dòng ở máy hẹp
+- 2026-12-31 · Claude · chữ trên ô rút còn "T5 31/12/26" để không bị cắt ở Tìm phòng máy 360 px, biểu tượng cách viền 12 px

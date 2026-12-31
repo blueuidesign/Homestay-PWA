@@ -17,6 +17,8 @@ const TEN_THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 
 /** "T5 31/12/2026". */
 export const chuNgayDu = (n: Ngay) => `${TEN_THU[thuTrongTuan(n)]} ${n.slice(8, 10)}/${n.slice(5, 7)}/${n.slice(0, 4)}`;
+/** "T5 31/12/26": chữ trên ô, năm hai số để vừa hai ô cạnh nhau ở máy rộng 360 px. */
+const chuNgayGon = (n: Ngay) => chuNgayDu(n).replace(/\d\d(\d\d)$/, '$1');
 
 function LichChon(props: { tieuDe: string; giaTri: string; min?: Ngay; tuNgay?: Ngay; homNay: Ngay; onChon: (n: Ngay) => void; onDong: () => void }) {
   const { giaTri, min, homNay } = props;
@@ -98,7 +100,7 @@ export function ONgay(props: {
                onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); moLich(); } }} />
         <button ref={nut} type="button" className="hh-input o-ngay__nut" tabIndex={-1} aria-hidden="true" disabled={props.disabled} onClick={moLich}>
           <span className={'o-ngay__chu' + (laNgay(props.giaTri) ? '' : ' o-ngay__chu--trong')}>
-            {laNgay(props.giaTri) ? chuNgayDu(props.giaTri) : props.trong ?? 'Chọn ngày'}
+            {laNgay(props.giaTri) ? chuNgayGon(props.giaTri) : props.trong ?? 'Chọn ngày'}
           </span>
           <Icon co={18}>{ICON_LICH}</Icon>
         </button>
