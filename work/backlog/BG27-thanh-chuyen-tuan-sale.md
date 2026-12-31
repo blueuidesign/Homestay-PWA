@@ -2,7 +2,7 @@
 id: BG27
 tieu_de: "Nút chuyển tuần ở lịch của sale nhìn rời rạc, khó hiểu"
 loai: BG
-trang_thai: dang-lam
+trang_thai: cho-test
 thuc_hien: [YC7.1@1]
 truoc: []
 lien_quan: [US43, US45]
@@ -43,3 +43,4 @@ Không có.
 
 ## Nhật ký
 - 2026-12-31 · Claude (Tùng giao) · một thành phần ChuyenTuan dùng chung cho S1 Lịch phòng và S4 Lịch tuần kết quả tìm
+- 2026-12-31 · Claude · gộp PR #118 (Tùng: "gộp 118") · cho-test
