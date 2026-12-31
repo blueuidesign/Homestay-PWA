@@ -598,15 +598,15 @@
    "id": "BG19",
    "loai": "BG",
    "tieu_de": "\"Mở yêu cầu từ thông báo, trả lời xong bấm Về lịch lại về Thông báo\"",
-   "trang_thai": "san-sang",
+   "trang_thai": "dang-lam",
    "nguoi": "Tùng",
    "cha": "",
    "truoc": [],
    "file": "work/backlog/BG19-ve-lich-tu-thong-bao.md",
-   "pr": "[]",
+   "pr": "[115]",
    "task": {
     "Code": {
-     "xong": 0,
+     "xong": 1,
      "tong": 1
     },
     "Test tay": {
@@ -624,7 +624,7 @@
    },
    "co_code": true,
    "nghiem_thu": "",
-   "dang_cho": "–"
+   "dang_cho": "Code đã xong, chưa đổi trạng thái (CL2.9)"
   },
   {
    "id": "BG20",
@@ -817,6 +817,38 @@
    "co_code": true,
    "nghiem_thu": "",
    "dang_cho": "Đức test tay"
+  },
+  {
+   "id": "BG26",
+   "loai": "BG",
+   "tieu_de": "\"Chạm căn của tôi, căn tự nhập ở kết quả tìm phòng ra màn Sẽ có ở bản sau\"",
+   "trang_thai": "dang-lam",
+   "nguoi": "Tùng",
+   "cha": "",
+   "truoc": [],
+   "file": "work/backlog/BG26-cham-can-o-ket-qua-tim.md",
+   "pr": "[115]",
+   "task": {
+    "Code": {
+     "xong": 1,
+     "tong": 1
+    },
+    "Test tay": {
+     "xong": 0,
+     "tong": 0
+    },
+    "Nghiệm thu": {
+     "xong": 0,
+     "tong": 0
+    },
+    "khác": {
+     "xong": 0,
+     "tong": 0
+    }
+   },
+   "co_code": true,
+   "nghiem_thu": "",
+   "dang_cho": "Code đã xong, chưa đổi trạng thái (CL2.9)"
   },
   {
    "id": "EN1",

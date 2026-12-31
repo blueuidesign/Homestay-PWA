@@ -2,7 +2,7 @@
 id: BG19
 tieu_de: "Mở yêu cầu từ thông báo, trả lời xong bấm Về lịch lại về Thông báo"
 loai: BG
-trang_thai: san-sang
+trang_thai: dang-lam
 thuc_hien: [YC9.2@4]
 truoc: []
 lien_quan: [US51]
@@ -14,7 +14,7 @@ uoc_luong: 1 giờ
 thuc_te:
 can_duyet: [gộp PR]
 based_on: f1cd3e3
-pr: []
+pr: [115]
 ngay_tao: 2026-12-30
 ---
 ## Mục tiêu
@@ -44,7 +44,8 @@ Chạy trên Chromium cỡ điện thoại, Supabase máy. Mở từ khối yêu
 Nguyên nhân: ManChu dùng chung hàm `veLich` cho nút quay lại và nút "Về lịch"; hàm này về /thong-bao khi CN9 mở từ thông báo.
 
 ## Task
-- [ ] BG19-TA1 Code
+- [x] BG19-TA1 Code · PR #115
 
 ## Nhật ký
 - 2026-12-30 · Claude · Ghi lỗi, chưa sửa
+- 2026-12-31 · Claude · tách nút "Về lịch" (về Lịch) khỏi nút quay lại (về Thông báo); test đỏ với code cũ, đạt sau khi sửa (Tùng: "sửa 1 nhỏ đi")

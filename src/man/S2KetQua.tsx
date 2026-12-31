@@ -191,7 +191,7 @@ export function ManKetQua(props: {
   const [cheDo, datCheDo] = useState<CheDoKetQua>('danh-sach');
   const [cach, datCach] = useState<CachXep>('ten');
   const [daChon, datDaChon] = useState<ReadonlySet<string>>(() => new Set());
-  const [mo, datMo] = useState<{ man: 'S6-07' | 'S6-03'; ten: string } | null>(null);
+  const [mo, datMo] = useState<{ man: 'S6-07' | 'S6-03'; canId: string; ten: string } | null>(null);
   const [moS3, datMoS3] = useState<MoS3 | null>(null);
   const [tu, datTu] = useState<Ngay>(() => ngayDauTuan(dieuKien) ?? props.homNay);
   const [dong, datDong] = useState<DongLichSale[] | undefined>(undefined);
@@ -242,7 +242,7 @@ export function ManKetQua(props: {
       }
       return;
     }
-    datMo({ man, ten: tenHang(c) });
+    datMo({ man, canId: c.canId, ten: tenHang(c) });
   };
   // YC8.1 bước 1, YC8.1-NT3: S5 nhận căn đã chọn theo thứ tự trên màn (nhóm rồi cách sắp xếp đang dùng).
   const moGui = useContext(MoGuiKhach);
@@ -254,7 +254,7 @@ export function ManKetQua(props: {
   if (moS3 && dv.chiTietCan) {
     return <S3ChiTietCan {...moS3} dv={dv.chiTietCan} homNay={props.homNay} onQuayLai={() => datMoS3(null)} />;
   }
-  if (mo) return <S6Tam man={mo.man} tenCan={mo.ten} onQuayLai={() => datMo(null)} />;
+  if (mo) return <S6Tam man={mo.man} tenCan={mo.ten} canId={mo.canId} onQuayLai={() => datMo(null)} />;
   if (cheDo === 'lich-tuan') {
     return (
       <S4LichTuanKetQua dieuKien={dieuKien} kq={kq} nhom={nhom} tu={tu} homNay={props.homNay} dong={dong ?? []}
