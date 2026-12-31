@@ -364,6 +364,7 @@ Trả lời (Claude tự chốt, 19/11/2026, theo lời Tùng giao tự quyết:
 Chủ nhà có xem lại và xóa được dòng kết nối đã dừng (sale thêm tay chưa kết nối, sale đã bị ngừng) không?
 Gắn ở: YC6.2.
 Trả lời (Claude tự chốt, 19/11/2026, theo lời Tùng giao tự quyết: "Theo tôi những phần có thể suy luận bằng logic này thì bạn cứ tự làm nhé, tự nghiên cứu, tự quyết."): Có xem, xóa có điều kiện. Dòng sale thêm tay (chưa kết nối) mở được và có nút "Xóa sale này" (hỏi lại một lần); xóa thì dòng biến mất. Dòng sale đã bị ngừng nằm ở nhóm "Đã ngừng" cuối CN7, mở được để xem đặt phòng cũ, không xóa được (giữ lịch sử đặt phòng). Bản 1 không có nút "Cho xem lại"; muốn cho xem lại thì gửi link mời, sale nhận link thì kết nối trở lại (YC6.3). Ghi vào YC6.2 r5.
+Đổi (Tùng chốt, 31/12/2026: "làm cho xem lại. chạy đi"): có nút "Cho xem lại", link mời không mở lại được. Ghi vào QD31, YC6.2 r12.
 
 ## YC7
 

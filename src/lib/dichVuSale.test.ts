@@ -16,12 +16,23 @@ describe('YC6.2 · dịch vụ danh sách sale', () => {
     const rpc = vi.fn(async () => ({
       data: [{ id: 'k1', loai: 'ket_noi', sale_id: 's1', ten: 'Sale Hùng', so_dien_thoai: '0900000003', nhom: 'da_ket_noi',
                da_xoa_tai_khoan: false, xem_coc: true, so_dat_phong: 2, tong_tien_phong: 4000000,
-               ket_noi_luc: '2026-08-02T03:00:00Z', ngung_luc: null }],
+               ket_noi_luc: '2026-08-02T03:00:00Z', ngung_luc: null, cho_xem_lai: false }],
       error: null,
     }));
     const ds = await taoDichVuSaleSupabase({ rpc } as unknown as SupabaseClient).layDanhSach();
     expect(rpc).toHaveBeenCalledWith('fn_ds_sale_cua_toi');
-    expect(ds).toEqual([dong({ id: 'k1', saleId: 's1', ten: 'Sale Hùng', soDienThoai: '0900000003', soDatPhong: 2, tongTienPhong: 4000000 })]);
+    expect(ds).toEqual([dong({ id: 'k1', saleId: 's1', ten: 'Sale Hùng', soDienThoai: '0900000003', soDatPhong: 2, tongTienPhong: 4000000, choXemLai: false })]);
+  });
+
+  it('YC6.2-NT10 cột cho_xem_lai thành choXemLai; lệnh cho xem lại gọi fn_cho_xem_lai', async () => {
+    const rpc = vi.fn(async (ten: string) => ({
+      data: ten === 'fn_ds_sale_cua_toi' ? [{ id: 'k1', loai: 'ket_noi', sale_id: 's1', ten: 'Sale Hùng', nhom: 'da_ngung', tong_tien_phong: 0, cho_xem_lai: true }] : 'da_ket_noi',
+      error: null,
+    }));
+    const dv = taoDichVuSaleSupabase({ rpc } as unknown as SupabaseClient);
+    expect((await dv.layDanhSach())[0]!.choXemLai).toBe(true);
+    await dv.choXemLai!('k1');
+    expect(rpc).toHaveBeenLastCalledWith('fn_cho_xem_lai', { p_ket_noi_id: 'k1' });
   });
 
   it('YC6.2-NT3 thêm sale tay gửi tên, số; P0001 thì LoiNguoiDung kèm câu', async () => {

@@ -71,5 +71,5 @@ test('YC10.2-NT1 YC10.2-NT2 YC10.2-NT3 YC10.2-NT4 YC10.2-NT6 YC10.2-NT7 sale m�
   await expect(tuan).not.toContainText('1103');
   await tuan.getByRole('button', { name: 'Bỏ khỏi danh sách' }).click();
   await expect(page.getByRole('region', { name: 'Anh Tuấn' })).toHaveCount(0);
-  await expect.poll(() => sql(`select trang_thai from public.ket_noi where chu_id = '${tuanId}' and sale_id = '${hungId}'`)).toBe('sale_bo');
+  await expect.poll(() => sql(`select trang_thai || '|' || sale_an from public.ket_noi where chu_id = '${tuanId}' and sale_id = '${hungId}'`)).toBe('chu_ngung|true');
 });

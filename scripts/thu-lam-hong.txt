@@ -374,7 +374,7 @@ YC10.2-NT7 YC10-H6 PQ2.SALE PQ3.SALE dữ liệu trả về không có căn | do
 YC10.2-NT4 Chị Hoa biến khỏi nguồn phòng của Hùng | do $h$ begin execute replace(pg_get_functiondef('public.fn_sale_bo_nguon(uuid)'::regprocedure), 'set trang_thai = ''sale_bo'', ngung_luc = now(),', 'set ngung_luc = now(),'); end $h$
 YC10.2-NT8 YC10-H8 yêu cầu chờ của Hùng tới 1509 | do $h$ begin execute replace(pg_get_functiondef('public.fn_sale_bo_nguon(uuid)'::regprocedure), 'and y.trang_thai = ''cho''', 'and false'); end $h$
 YC10.2-NT8 YC10-H8 Chị Hoa không có thông báo mới | do $h$ begin execute replace(pg_get_functiondef('public.fn_sale_bo_nguon(uuid)'::regprocedure), 'where id = v_k.id;', 'where id = v_k.id; insert into public.thong_bao (nguoi_nhan, loai) values (v_k.chu_id, ''sale_bo_nguon'');'); end $h$
-YC10.2-NT6 YC10-H1 Chị Hoa còn đúng một dòng | do $h$ begin execute replace(pg_get_functiondef('public.fn_tab_can_sale()'::regprocedure), 'k.trang_thai = ''chu_ngung'' or (', 'false or ('); end $h$
+YC10.2-NT6 YC10-H1 Chị Hoa còn đúng một dòng | do $h$ begin execute replace(pg_get_functiondef('public.fn_tab_can_sale()'::regprocedure), '(k.trang_thai = ''chu_ngung'' and not k.sale_an) or (', 'false or ('); end $h$
 YC10.2-NT6 dòng Chị Hoa mang cờ | do $h$ begin execute replace(pg_get_functiondef('public.fn_tab_can_sale()'::regprocedure), '(k.trang_thai = ''chu_ngung'')', 'false'); end $h$
 YC10.3-NT1 thiếu tên chủ nhà | do $h$ begin execute replace(pg_get_functiondef('public.kiem_can_tu_nhap(uuid, uuid, text, text, text, int, uuid, text, int, bigint, bigint, text[])'::regprocedure), 'if ''chu_can_ten'' = any (p_bat_buoc) and', 'if false and'); end $h$
 YC10.3-NT1 thiếu số điện thoại | do $h$ begin execute replace(pg_get_functiondef('public.kiem_can_tu_nhap(uuid, uuid, text, text, text, int, uuid, text, int, bigint, bigint, text[])'::regprocedure), 'if ''chu_can_sdt'' = any (p_bat_buoc) and', 'if false and'); end $h$
@@ -568,3 +568,9 @@ QD30 YC14-H2 chủ nhà chưa đồng ý | alter table public.nhom_nguon alter c
 PQ22.LINK khách chưa đăng nhập | grant execute on function public.fn_xem_link_nhom(text) to anon
 PQ22 hàm nội bộ của nhóm | grant execute on function public.so_lieu_thanh_vien(uuid, uuid, date) to authenticated
 YC14 PQ17.CHU chủ ngừng trưởng nhóm | alter table public.ket_noi disable trigger ket_noi_dong_nhom; create or replace function public.can_truc_tiep(p_sale uuid) returns table (can_id uuid, chu_id uuid) language sql stable security definer set search_path = '' as $$ select c.id, c.nguoi_giu from public.ket_noi k join public.can c on c.nguoi_giu = k.chu_id where k.sale_id = p_sale $$
+
+# US75 · Cho xem lại (YC6.2 bước 8, QD31)
+YC6.2-NT11 QD31 Lan bị ngừng | do $h$ begin execute replace(pg_get_functiondef('public.fn_sale_bo_dong_chu(uuid)'::regprocedure), 'set sale_an = true,', 'set trang_thai = ''sale_bo'','); end $h$
+YC6.2-NT12 PQ17.CHU Anh Tuấn | do $h$ begin execute replace(pg_get_functiondef('public.fn_cho_xem_lai(uuid)'::regprocedure), 'and chu_id = v_nguoi', ''); end $h$
+YC6.2-NT12 QD31 sale tự bỏ | do $h$ begin execute replace(pg_get_functiondef('public.fn_cho_xem_lai(uuid)'::regprocedure), 'v_k.trang_thai <> ''chu_ngung''', 'false'); end $h$
+YC10.2-NT6 dòng Chị Hoa biến | do $h$ begin execute replace(pg_get_functiondef('public.fn_tab_can_sale()'::regprocedure), 'and not k.sale_an', ''); end $h$

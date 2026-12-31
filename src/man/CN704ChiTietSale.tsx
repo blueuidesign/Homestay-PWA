@@ -1,6 +1,7 @@
 // CN7-04 · Chi tiết một sale (YC6.2 bước 5, 6, YC6-H4, YC6-H16, PQ2.CHU, PQ7.CHU, PQ8.CHU, PQ17.CHU, QD7).
 // Đã kết nối: tên, số (nếu sale đã cho), ngày kết nối, "Gọi" (tel:), đặt phòng của sale với chủ nhà này, công tắc "Tình trạng cọc",
-// nút "Ngừng cho xem lịch" (hỏi lại). Đã ngừng: số, ngày ngừng, đặt phòng cũ; không công tắc, không ngừng, không xóa.
+// nút "Ngừng cho xem lịch" (hỏi lại). Đã ngừng: số, ngày ngừng, đặt phòng cũ, nút "Cho xem lại"
+// (hỏi lại; YC6.2 bước 8, QD31); không công tắc, không ngừng, không xóa. Sale tự bỏ lịch thì không có nút, chỉ có câu nhắc.
 // Thêm tay (chưa kết nối): tên, số chủ nhà nhập, "Gọi", "Xóa sale này" (hỏi lại một lần).
 // Trạng thái: HV1 khung xám, HV2 Thử lại, HV3 quay lại từ nền đọc lại, HV5 mất quyền giữa chừng thì về danh sách, HV8 toast.
 import { useCallback, useEffect, useState } from 'react';
@@ -10,7 +11,7 @@ import { useQuayLaiTuNen } from '../chung/nhap';
 import { useToast } from '../chung/Toast';
 import { ngayThang } from '../lib/can';
 import { nhanTrangThaiTien } from '../lib/datPhong';
-import { cauHoiNgung, dongPhuSale, ngayVN, type DatPhongCuaSale, type DichVuSale, type DongSale } from '../lib/dichVuSale';
+import { CAU_SALE_TU_BO, cauHoiChoXemLai, cauHoiNgung, dongPhuSale, ngayVN, type DatPhongCuaSale, type DichVuSale, type DongSale } from '../lib/dichVuSale';
 import { vietSoDienThoai } from '../lib/lich';
 import { vietTien } from '../lib/tien';
 import { Icon } from './TabChu';
@@ -28,7 +29,7 @@ export function chuDau(ten: string): string {
 }
 
 /** YC6.2 bước 6, YC6-H4: hộp hỏi lại với nút "Không" và nút làm. */
-export function HoiLai(props: { cau: string; chuLam: string; chuDangLam: string; nhan: string; onLam: () => Promise<unknown>; onKhong: () => void }) {
+export function HoiLai(props: { cau: string; chuLam: string; chuDangLam: string; nhan: string; nguy?: boolean; onLam: () => Promise<unknown>; onKhong: () => void }) {
   return (
     <>
       <div className="cn7-man-toi" onClick={props.onKhong} aria-hidden="true" />
@@ -36,7 +37,7 @@ export function HoiLai(props: { cau: string; chuLam: string; chuDangLam: string;
         <p className="cn7-hoi-cau">{props.cau}</p>
         <div className="cn7-hoi-nut">
           <button type="button" className="hh-btn hh-btn--secondary hh-btn--block" onClick={props.onKhong}>Không</button>
-          <NutGhi chu={props.chuLam} chuDangGhi={props.chuDangLam} lop="hh-btn hh-btn--primary hh-btn--block cn7-nut-nguy" onGhi={props.onLam} />
+          <NutGhi chu={props.chuLam} chuDangGhi={props.chuDangLam} lop={'hh-btn hh-btn--primary hh-btn--block' + (props.nguy === false ? '' : ' cn7-nut-nguy')} onGhi={props.onLam} />
         </div>
       </div>
     </>
@@ -66,7 +67,7 @@ export function CN704ChiTietSale(props: {
   const [ds, datDs] = useState<DatPhongCuaSale[] | undefined>(undefined);
   const [loiTai, datLoiTai] = useState(false);
   const [xemCoc, datXemCoc] = useState(d.xemCoc);
-  const [hoi, datHoi] = useState<'ngung' | 'xoa' | null>(null);
+  const [hoi, datHoi] = useState<'ngung' | 'xoa' | 'xem-lai' | null>(null);
   const { dv, onDaDoi } = props;
 
   const tai = useCallback(async () => {
@@ -102,6 +103,20 @@ export function CN704ChiTietSale(props: {
     try {
       await dv.ngungChoXem(d.id);
       hienToast(`Đã ngừng cho ${d.ten} xem lịch`);
+      onDaDoi();
+    } catch (e) {
+      datHoi(null);
+      if (laMatQuyen(e)) matQuyen();
+      else hienToast(cauBaoLoi(e), 'loi');
+    }
+  };
+
+  // YC6.2 bước 8 (US75, QD31): chỉ chủ nhà mở lại được kết nối mình đã ngừng.
+  const choXemLai = async () => {
+    if (!dv?.choXemLai) return;
+    try {
+      await dv.choXemLai(d.id);
+      hienToast(`Đã cho ${d.ten} xem lại lịch`);
       onDaDoi();
     } catch (e) {
       datHoi(null);
@@ -191,6 +206,10 @@ export function CN704ChiTietSale(props: {
         {d.nhom === 'da_ket_noi' && (
           <button type="button" className="hh-btn hh-btn--text cn7-nut-phu cn7-nut-phu--nguy" onClick={() => datHoi('ngung')}>Ngừng cho xem lịch</button>
         )}
+        {d.nhom === 'da_ngung' && d.choXemLai && dv?.choXemLai && (
+          <button type="button" className="hh-btn hh-btn--primary hh-btn--block" onClick={() => datHoi('xem-lai')}>Cho xem lại</button>
+        )}
+        {d.nhom === 'da_ngung' && d.choXemLai === false && !d.daXoaTaiKhoan && <p className="cn7-phu-chu">{CAU_SALE_TU_BO}</p>}
         {d.loai === 'them_tay' && (
           <button type="button" className="hh-btn hh-btn--text cn7-nut-phu cn7-nut-phu--nguy" onClick={() => datHoi('xoa')}>Xóa sale này</button>
         )}
@@ -198,6 +217,10 @@ export function CN704ChiTietSale(props: {
       {hoi === 'ngung' && (
         <HoiLai cau={cauHoiNgung(d.ten)} chuLam="Ngừng cho xem" chuDangLam="Đang ngừng…" nhan="Xác nhận ngừng cho xem lịch"
                 onLam={ngung} onKhong={() => datHoi(null)} />
+      )}
+      {hoi === 'xem-lai' && (
+        <HoiLai cau={cauHoiChoXemLai(d.ten)} chuLam="Cho xem lại" chuDangLam="Đang mở lại…" nhan="Xác nhận cho xem lại lịch" nguy={false}
+                onLam={choXemLai} onKhong={() => datHoi(null)} />
       )}
       {hoi === 'xoa' && (
         <HoiLai cau={`Xóa ${d.ten} khỏi danh sách sale?`} chuLam="Xóa" chuDangLam="Đang xóa…" nhan="Xác nhận xóa sale"

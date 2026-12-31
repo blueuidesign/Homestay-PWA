@@ -3,8 +3,8 @@ id: YC6
 tieu_de: Kết nối chủ nhà và sale
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 11
-ban: 2
+rev: 12
+ban: 3
 ---
 # YC6 · Kết nối chủ nhà và sale
 
@@ -50,6 +50,7 @@ Không thuộc YC này (dễ tưởng là có):
 | Phạm vi căn | Kết nối "tất cả căn" thì căn mới của chủ nhà tự vào phạm vi. Kết nối "chỉ vài căn" (từ link gửi lịch) chỉ gồm các căn đã chọn | 6 căn thành 7 căn; 2 căn vẫn 2 căn |
 | Nhóm kết nối | Sale ở nhóm "Đã kết nối" khi đã bấm "Thêm lịch" hay khi chủ nhà đồng ý lời xin. Sale chủ nhà thêm tay ở nhóm "Chưa kết nối" | "Chưa kết nối · 1" |
 | Ngừng cho xem | Ngừng thì sale mất quyền xem lịch, căn, giá của chủ nhà đó; đặt phòng cũ vẫn giữ, sale vẫn xem lại được đặt phòng của mình; sale được báo (QD7) | Không |
+| Cho xem lại | `[r12 · thêm]` Chỉ chủ nhà mở lại được cho sale mình đã ngừng. Mở lại thì sale thấy đúng các căn và quyền xem cọc như trước lúc ngừng. Link mời, link gửi lịch, link xin lịch hay vào nhóm đều không mở lại được. Sale tự bỏ lịch thì ngược lại: chủ nhà không tự nối lại được, phải gửi link mời (QD31) | Không |
 | Gom thông báo kết nối | Nhiều chủ nhà đồng ý trong 10 phút thì gom một toast và một dòng thông báo (giả định GD15) | "3 chủ nhà … 7 căn mới" |
 
 Quy tắc dùng chung: Quyền sale được xem (QD7, PQ17); cách chia sẻ, link, gọi, nhắn trên PWA ở `docs/external/pwa.md` mục P3, P4, P5.
@@ -95,8 +96,9 @@ Bản 1 · rủi ro: cao · Màn: CN7, CN7-00, CN7-04, CN7-05
 | 5 | Chạm một sale đã kết nối | CN7-04: tên, số điện thoại (nếu sale đã cho), ngày kết nối, nút "Gọi" (`tel:`), danh sách đặt phòng của sale với chủ nhà này (trạng thái, tiền phòng), công tắc "Tình trạng cọc", nút "Ngừng cho xem lịch" | Đọc kết nối, đặt phòng của sale với chủ nhà |
 | 6 | Bấm "Ngừng cho xem lịch" | Hỏi "Xác nhận ngừng cho Sale Hùng xem? Đặt phòng cũ vẫn giữ. Sale không thấy lịch của bạn nữa." Đồng ý thì dòng rời nhóm "Đã kết nối" | Đổi trạng thái kết nối thành chủ ngừng; sale mất quyền xem; thông báo cho sale. Bấm lần hai không ghi lần hai |
 | 7 | Một sale đã kết nối xóa tài khoản | Dòng giữ tên cũ kèm chữ đỏ nhỏ "Đã xoá tài khoản", không số, không nút "Gọi", không mở được; chủ nhà bỏ dòng này được. Đặt phòng đã nhận từ sale đó vẫn ở lịch, vẫn chặn trùng (QD13) | Không trả số của người đã xóa tài khoản |
+| 8 | `[r12 · thêm]` Mở một sale đã ngừng, bấm "Cho xem lại" | Hỏi "Cho Sale Hùng xem lại lịch? Sale sẽ thấy lịch trống và giá của các căn như trước khi ngừng." Đồng ý thì dòng về nhóm "Đã kết nối", toast "Đã cho Sale Hùng xem lại lịch". Sale tự bỏ lịch thì không có nút, chỉ có câu "Sale này đã tự bỏ lịch của bạn. Muốn kết nối lại, gửi link mời cho sale." | Kết nối thành đã kết nối, giữ phạm vi căn và quyền xem cọc; báo sale như khi chủ nhà đồng ý (YC6.8). Bấm lần hai không báo lần hai |
 
-[r5 · sửa] Các câu sau Claude tự chốt (QD25). Dòng đã ngừng nằm ở nhóm "Đã ngừng" cuối CN7; bản 1 không có nút "Cho xem lại", muốn cho xem lại thì gửi link mời, sale nhận link thì kết nối trở lại (YC6-H16). Sale đã xóa tài khoản không cần ngừng, dòng chỉ có "Bỏ dòng" (YC6-H1). Mở dòng chưa kết nối (thêm tay): tên, số chủ nhà đã nhập, nút "Gọi", nút "Xóa sale này" (hỏi lại một lần, xóa thì dòng biến mất); mở dòng đã ngừng: tên, số nếu sale đã cho, ngày ngừng, đặt phòng cũ, không xóa được; cả hai không có công tắc "Tình trạng cọc" và nút "Ngừng cho xem lịch" (YC6-H4, YC6-H16).
+[r12 · sửa] Các câu sau Claude tự chốt (QD25), riêng cho xem lại do Tùng chốt (QD31). Dòng đã ngừng nằm ở nhóm "Đã ngừng" cuối CN7, có nút "Cho xem lại" (bước 8). Sale đã xóa tài khoản không cần ngừng, dòng chỉ có "Bỏ dòng" (YC6-H1). Mở dòng chưa kết nối (thêm tay): tên, số chủ nhà đã nhập, nút "Gọi", nút "Xóa sale này" (hỏi lại một lần, xóa thì dòng biến mất); mở dòng đã ngừng: tên, số nếu sale đã cho, ngày ngừng, đặt phòng cũ, không xóa được; cả hai không có công tắc "Tình trạng cọc" và nút "Ngừng cho xem lịch" (YC6-H4, YC6-H16).
 
 Luật kiểm (thêm sale tay):
 
@@ -115,6 +117,9 @@ Tiêu chí:
 - **YC6.2-NT7** Khi Sale Hùng đã xóa tài khoản, thì dòng của Hùng ở CN7 ghi "Đã xoá tài khoản", không có số và nút "Gọi"; B1 vẫn ở lịch của Chị Hoa. · unit, database
 - **YC6.2-NT8** [r5 · thêm] Khi Chị Hoa mở dòng "Sale Phương" (thêm tay, chưa kết nối) và xác nhận "Xóa sale này", thì dòng biến mất; Anh Tuấn gửi lệnh xóa dòng đó thì database từ chối. · unit, database
 - **YC6.2-NT9** [r5 · thêm] Khi Chị Hoa đã ngừng Sale Hùng, thì Hùng ở nhóm "Đã ngừng"; mở dòng thấy B1, B3, không có công tắc "Tình trạng cọc", không có nút "Ngừng cho xem lịch" và không xóa được. · unit, database
+- **YC6.2-NT10** [r12 · thêm] Khi Chị Hoa đã ngừng Sale Lan (chỉ xem 1509, tắt cọc) rồi bấm "Cho xem lại" và đồng ý, thì Lan thấy lại đúng 1509 và giá, cọc vẫn tắt, có một thông báo; bấm "Không" thì không đổi gì. · unit, database, e2e
+- **YC6.2-NT11** [r12 · thêm] Khi Lan bị ngừng, bấm "Bỏ khỏi danh sách" rồi mở link mời còn hạn hay vào nhóm có nguồn của Chị Hoa, thì Lan vẫn không thấy căn nào của Chị Hoa. · database
+- **YC6.2-NT12** [r12 · thêm] Khi Anh Tuấn hay chính Lan gửi lệnh cho xem lại kết nối giữa Chị Hoa và Lan, thì database từ chối; sale tự bỏ lịch hay đã xóa tài khoản thì không mở lại được và không có nút. · unit, database
 
 ## YC6.3 · Link mời của chủ nhà và sale thêm lịch
 `[r3 · sửa]`
@@ -288,3 +293,4 @@ Xem hình: `python3 scripts/trich-man.py <mã>`. Chữ và số trên hình lệ
 | r9 | 2026-11-19 | Claude | US40 chuẩn bị | Trả lời YC6-H7, H8, H9 (Claude tự chốt, QD25); thêm YC6.6-NT5 đến NT7 | YC6.6 |
 | r10 | 2026-11-19 | Claude | US39 | Chữ A8-01 bỏ "đã hết hạn" cho khớp PQ18-H1 (Claude tự chốt, QD25) | YC6.5 |
 | r11 | 2026-11-19 | Claude | US42 chuẩn bị | Trả lời YC6-H19, H20 (Claude tự chốt, QD25); thêm YC6.8-NT3, NT4 | YC6.8 |
+| r12 | 2026-12-31 | Claude (Tùng chốt) | QD31, US75 | Chủ nhà cho sale đã ngừng xem lại; bị ngừng rồi bỏ dòng thì link mời không nối lại được | YC6.2 sửa, YC6.2-NT10 đến NT12 thêm, Quy tắc của nhóm |

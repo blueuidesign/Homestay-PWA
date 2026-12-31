@@ -85,7 +85,17 @@ test('YC6.2-NT1 NT3 NT8 NT9 NT7 danh sách, thêm, xóa sale tay, ngừng cho xe
   await expect(page.getByRole('switch', { name: 'Tình trạng cọc' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Ngừng cho xem lịch' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Xóa/ })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Quay lại' }).click();
+
+  // YC6.2 bước 8, YC6.2-NT10 (US75): cho xem lại, rồi ngừng lại cho phần sau.
+  if (process.env.ANH_NHOM) await page.screenshot({ path: `${process.env.ANH_NHOM}/da-ngung.png` });
+  await page.getByRole('button', { name: 'Cho xem lại' }).click();
+  await expect(page.getByRole('alertdialog')).toContainText('Cho Sale Hùng xem lại lịch?');
+  if (process.env.ANH_NHOM) await page.screenshot({ path: `${process.env.ANH_NHOM}/hoi-lai.png` });
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Cho xem lại' }).click();
+  await expect(page.getByRole('region', { name: 'Đã kết nối · 4' })).toBeVisible();
+  expect(sql(`select trang_thai from public.ket_noi where chu_id = '${chuId}' and sale_id = '${hung.id}'`)).toBe('da_ket_noi');
+  expect(sql(`select count(*) from public.thong_bao where nguoi_nhan = '${hung.id}' and loai = 'chu_dong_y_ket_noi'`)).toBe('1');
+  sql(`update public.ket_noi set trang_thai = 'chu_ngung', ngung_luc = now() where chu_id = '${chuId}' and sale_id = '${hung.id}'`);
 
   // YC6.2-NT7: Sale Minh xóa tài khoản (QD13).
   sql(`update public.profiles set so_dien_thoai = null, da_xoa_luc = now() where id = '${minh.id}'`);

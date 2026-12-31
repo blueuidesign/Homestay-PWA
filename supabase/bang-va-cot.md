@@ -339,6 +339,7 @@ RLS: bật
 | tao_luc | timestamp with time zone | không | now() |
 | sua_luc | timestamp with time zone | không | now() |
 | ngung_luc | timestamp with time zone | có |  |
+| sale_an | boolean | không | false |
 
 Ràng buộc:
 - ket_noi_chu_id_fkey: FOREIGN KEY (chu_id) REFERENCES profiles(id)
@@ -830,6 +831,7 @@ Policy:
 - fn_chi_tiet_chu_nha(p_ket_noi_id uuid, p_ngay date) → jsonb · security definer · gọi được: authenticated
 - fn_chi_tiet_dat_phong(p_booking_id uuid) → TABLE(id uuid, can_id uuid, ma_can text, ngay_nhan date, ngay_tra date, gio_nhan time without time zone, gio_tra time without time zone, tien_phong bigint, tien_coc bigint, trang_thai_tien text, co_hoan_tac boolean, trang_thai text, nguon text, ghi_chu text, sale_id uuid, ten_sale text, sdt_sale text, sale_da_xoa boolean, ten_khach text, sdt_khach text, so_khach integer, sua_luc timestamp with time zone, da_thu bigint) · security definer · gọi được: authenticated
 - fn_chi_tiet_thanh_vien(p_sale_id uuid, p_thang date) → jsonb · security definer · gọi được: authenticated
+- fn_cho_xem_lai(p_ket_noi_id uuid) → text · security definer · gọi được: authenticated
 - fn_chon_vai(p_vai text) → void · security definer · gọi được: authenticated
 - fn_chu_xem_yeu_cau(p_yeu_cau_id uuid) → jsonb · security definer · gọi được: authenticated
 - fn_da_thu_du(p_booking_id uuid) → text · security definer · gọi được: authenticated
@@ -855,7 +857,7 @@ Policy:
 - fn_doi_quan_tri() → boolean · security definer
 - fn_don_anh_tam() → SETOF text · security definer
 - fn_dong_y_xin_lich(p_ma text, p_xem_coc boolean) → jsonb · security definer · gọi được: authenticated
-- fn_ds_sale_cua_toi() → TABLE(id uuid, loai text, sale_id uuid, ten text, so_dien_thoai text, nhom text, da_xoa_tai_khoan boolean, xem_coc boolean, so_dat_phong integer, tong_tien_phong bigint, ket_noi_luc timestamp with time zone, ngung_luc timestamp with time zone) · security definer · gọi được: authenticated
+- fn_ds_sale_cua_toi() → TABLE(id uuid, loai text, sale_id uuid, ten text, so_dien_thoai text, nhom text, da_xoa_tai_khoan boolean, xem_coc boolean, so_dat_phong integer, tong_tien_phong bigint, ket_noi_luc timestamp with time zone, ngung_luc timestamp with time zone, cho_xem_lai boolean) · security definer · gọi được: authenticated
 - fn_ds_thong_bao(p_truoc_luc timestamp with time zone, p_truoc_id uuid) → jsonb · security definer · gọi được: authenticated
 - fn_email_nguoi_goi() → text · security definer
 - fn_file_cho_xoa(p_so integer) → SETOF text · security definer

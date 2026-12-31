@@ -3,7 +3,7 @@ id: PQ
 tieu_de: Ma trận quyền
 trang_thai: de-xuat
 nguoi_chu: tung
-rev: 7
+rev: 8
 ---
 > Luật chung, sống. Ma trận quyền: nguồn duy nhất cho câu hỏi "ai được thấy, được sửa gì". YC ghi mã ô (PQ5.SALE) ở mục Quyền. Đổi một ô là đổi phân quyền: cần Tùng duyệt và một QD.
 
@@ -173,8 +173,8 @@ Căn tự nhập, tên và số điện thoại chủ căn tự nhập, đặt p
 
 ## PQ17 · Kết nối và quyền xem
 Danh sách sale của chủ nhà, phạm vi chia sẻ (tất cả căn hoặc chọn căn), quyền "Tình trạng cọc", ngừng cho xem.
-- PQ17.CHU: xem danh sách sale của mình và đặt phòng của từng sale; thêm sale bằng tay; bật tắt hai quyền cho từng sale; ngừng cho xem (YC6.5, YC6.2). Sale vào qua link mời hay CN10 nhận mặc định: giá bật, cọc bật (QD7). Không xem, không đổi, không ngừng sale của chủ nhà khác.
-- PQ17.SALE: xem danh sách chủ nhà đã kết nối ở Nguồn phòng, bỏ nguồn (YC10.2). Không thấy các sale khác của chủ nhà (YC6). Không tự đổi quyền của mình. Bị ngừng: nhận thông báo (YC12.4); chủ nhà vẫn hiện ở Nguồn phòng với nhãn "đã ngừng cho bạn xem lịch", không căn, giá, số, sale bỏ dòng được (PQ17-H1) [r4 · sửa].
+- PQ17.CHU: xem danh sách sale của mình và đặt phòng của từng sale; thêm sale bằng tay; bật tắt hai quyền cho từng sale; ngừng cho xem, cho sale mình đã ngừng xem lại (YC6.5, YC6.2, QD31) [r8 · sửa]. Sale vào qua link mời hay CN10 nhận mặc định: giá bật, cọc bật (QD7). Không xem, không đổi, không ngừng sale của chủ nhà khác.
+- PQ17.SALE: xem danh sách chủ nhà đã kết nối ở Nguồn phòng, bỏ nguồn (YC10.2). Không thấy các sale khác của chủ nhà (YC6). Không tự đổi quyền của mình. Bị ngừng: nhận thông báo (YC12.4); chủ nhà vẫn hiện ở Nguồn phòng với nhãn "đã ngừng cho bạn xem lịch", không căn, giá, số, sale bỏ dòng được (PQ17-H1). Bị ngừng thì không tự nối lại được bằng link hay nhóm, kể cả sau khi bỏ dòng (QD31) [r8 · sửa].
 - PQ17.LINK: bấm Thêm lịch ở A10 thì thành SALE (QD8). Đã thêm rồi mà mở lại link thì thấy A10-01, không thêm lần nữa (QD8).
 - PQ17.CTV: không áp dụng ở bản đầu (YC14).
 - PQ17.KHACH: không.
@@ -242,3 +242,4 @@ Người dùng xóa tài khoản, server xóa số điện thoại và đánh d�
 | 5 | 2026-11-21 | Claude (QD25) | PQ21.SALE: trả lời PQ21-H1, sale không có quyền ở trang quản trị. |
 | 6 | 2026-12-30 | Claude (Tùng chốt) | PQ3: số khách tối đa thay số giường (US70). |
 | 7 | 2026-12-31 | Claude (Tùng chốt, QD30) | PQ22, PQ10.SALE, PQ15.SALE: đội nhóm sale. |
+| 8 | 2026-12-31 | Claude (Tùng chốt, QD31) | PQ17.CHU, PQ17.SALE: chủ nhà cho sale đã ngừng xem lại, sale không tự nối lại. |
