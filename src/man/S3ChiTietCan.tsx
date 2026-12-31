@@ -6,20 +6,21 @@
 // "Gửi cho khách" mở S5 (YC8.1, US48). HV1 khung xám, HV2 Thử lại, HV3 đọc lại khi quay lại, HV5 không còn quyền, HV8 toast.
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { KhungXam, DongDangCapNhat } from '../chung/dangTai';
+import { HaiNgay } from '../chung/HaiNgay';
 import { cauBaoLoi, DaiMatKetNoi, LoiNguoiDung, ManChuaTai } from '../chung/matKetNoi';
 import { useQuayLaiTuNen } from '../chung/nhap';
-import { chuNgayDu, ONgay } from '../chung/ONgay';
+import { chuNgayDu } from '../chung/ONgay';
 import { KhongConQuyen } from '../chung/quyen';
 import { useToast } from '../chung/Toast';
 import {
-  CAU_CHI_BAN_THAY, CAU_TOI_DA_DEM, cauDemKin, chonHienTai, chuChuNha, chuGio, chuKhoang, demKinTrongKhoang, doiNgayNhan, doiNgayTra,
-  dongThongTinCan, duongDanGoi, giaBanTheoChon, hangChip, oHaiTuan, THU_LUOI, thuHaiCua, tieuDeCan, TOI_DA_DEM,
+  CAU_CHI_BAN_THAY, cauDemKin, chonHienTai, chuChuNha, chuGio, chuKhoang, demKinTrongKhoang, doiNgayNhan,
+  dongThongTinCan, duongDanGoi, giaBanTheoChon, hangChip, oHaiTuan, THU_LUOI, thuHaiCua, tieuDeCan,
   type ChiTietCanSale, type ChonMuc, type KetQuaChiTiet, type KhoangO,
 } from '../lib/chiTietCanSale';
 import type { DichVuChiTietCanSale } from '../lib/dichVuChiTietCanSale';
 import type { DichVuYeuCau } from '../lib/dichVuYeuCau';
 import { CAU_GUI_KHACH_SE_CO, chuDoTuoi } from '../lib/ketQuaTim';
-import { congNgay, soDem, type Ngay } from '../lib/ngay';
+import { congNgay, type Ngay } from '../lib/ngay';
 import { docSoTienGo, vietSo, vietTien } from '../lib/tien';
 import { ICON_QUAY_LAI } from './CN704ChiTietSale';
 import { NutGuiKhach } from './S5GuiKhach';
@@ -149,11 +150,6 @@ function ThanS3(props: {
   const khop = ct.tu === khoang.tu && ct.den === khoang.den;
   const giaBan = giaBanTheoChon(ct, chon);
   const kin = khop ? demKinTrongKhoang(ct.lich, khoang) : [];
-  const doiKhoang = (k: KhoangO) => {
-    if (soDem(k.tu, k.den) > TOI_DA_DEM) { hienToast(CAU_TOI_DA_DEM, 'loi'); return; }
-    props.onDoiKhoang(k);
-  };
-  const doiNhan = (n: string) => doiKhoang(doiNgayNhan(khoang, n, homNay));
   const goi = duongDanGoi(ct.chu.soDienThoai);
   const doTuoi = chuDoTuoi(ct.lichDoiLuc);
 
@@ -200,11 +196,7 @@ function ThanS3(props: {
           </section>
 
           <section className="s3-the" aria-label="Giá">
-            <div className="s3-hai-ngay">
-              <ONgay nhan="Ngày nhận" giaTri={khoang.tu} min={homNay} homNay={homNay} onDoi={doiNhan} />
-              <ONgay nhan="Ngày trả" giaTri={khoang.den} min={congNgay(khoang.tu, 1)} tuNgay={khoang.tu} homNay={homNay}
-                     onDoi={(n) => doiKhoang(doiNgayTra(khoang, n))} />
-            </div>
+            <HaiNgay khoang={khoang} homNay={homNay} onDoi={props.onDoiKhoang} />
             <div className="s3-hang">
               <span className="s3-khoang" data-testid="khoang">{chuKhoang(khoang.tu, khoang.den)}</span>
               <span className="s3-gia-chu" data-testid="gia-chu">
@@ -220,7 +212,8 @@ function ThanS3(props: {
             <span className="s3-ghi">{CAU_CHI_BAN_THAY}</span>
           </section>
 
-          <LichHaiTuan ct={ct} homNay={homNay} dauLich={props.dauLich} khoang={khoang} khachHoi={props.khachHoi} onChonNhan={doiNhan} />
+          <LichHaiTuan ct={ct} homNay={homNay} dauLich={props.dauLich} khoang={khoang} khachHoi={props.khachHoi}
+                        onChonNhan={(n) => props.onDoiKhoang(doiNgayNhan(khoang, n, homNay))} />
 
           <section className="s3-the">
             <span className="s3-gio">{chuGio(ct.gioNhan, ct.gioTra)}</span>

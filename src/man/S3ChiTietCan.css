@@ -22,7 +22,6 @@
 .s3-goi { flex: 0 0 auto; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; text-decoration: none; padding: 0 16px; }
 .s3-hang { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .s3-khoang { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ink); }
-.s3-hai-ngay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .s3-kin { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--danger-text); }
 .s3-gia-chu { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
 .s3-nhan { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; }

@@ -2,10 +2,12 @@
 // YC8-H1, H3, H6, PQ11.SALE, PQ12.SALE, HV1, HV2, HV3, HV6, HV8. Mỗi căn một khối: số thứ tự, tên, số ảnh, chữ do database soạn
 // (fn_soan_tin_gui_khach), "Chia sẻ chữ", "Gửi N ảnh", "Sao chép chữ"; đáy "Sao chép chữ cả N căn" theo mẫu tin của sale.
 // Mỗi lần bấm gửi ghi lần gửi (fn_ghi_lan_gui). Quay lại từ bảng chia sẻ: màn giữ nguyên (HV3), không đọc lại.
+// Mở từ S6-07, S6-03 (chưa chọn ngày ở đâu) thì có hai ô ngày để đổi (YC8.1 bước 2a, BG30).
 // KhungGuiKhach (đặt ở ManSale) mở S5 phủ lên màn đang xem và giữ màn dưới (S2 giữ căn đã chọn), S2, S3 gọi qua MoGuiKhach.
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { guiAnh, guiChu, saoChepChu } from '../chung/chiaSe';
 import { KhungXam } from '../chung/dangTai';
+import { HaiNgay } from '../chung/HaiNgay';
 import { cauBaoLoi, DaiMatKetNoi, LoiNguoiDung, ManChuaTai } from '../chung/matKetNoi';
 import { useToast } from '../chung/Toast';
 import { tieuDeCan } from '../lib/chiTietCanSale';
@@ -20,7 +22,11 @@ import { Icon } from './TabChu';
 import './S5GuiKhach.css';
 
 /** Căn (theo thứ tự trên màn mở S5) và khoảng ngày gửi. */
-export type MoS5 = { canIds: string[]; tu: Ngay; den: Ngay };
+export type MoS5 = {
+  canIds: string[]; tu: Ngay; den: Ngay;
+  /** YC8.1 bước 2a: hôm nay, khi màn mở S5 chưa cho chọn ngày; có thì S5 hiện hai ô ngày. */
+  chonNgayTu?: Ngay;
+};
 
 /** YC8.1 bước 1: S2, S3 mở S5 qua hàm này; không có (chưa nối dịch vụ) thì nút giữ báo tạm. */
 export const MoGuiKhach = createContext<((m: MoS5) => void) | undefined>(undefined);
@@ -68,9 +74,13 @@ function KhoiCan(props: { so: number; c: CanGuiKhach; onChiaSe: () => void; onAn
 
 /** YC8.1 bước 1 đến 7, YC8.1-NT1 đến NT5, NT12 đến NT15, HV6-NT2. */
 export function S5GuiKhach(props: MoS5 & { dv: DichVuGuiKhach; onQuayLai: () => void }) {
-  const { dv, canIds, tu, den } = props;
+  const { dv, canIds } = props;
+  const [khoang, datKhoang] = useState({ tu: props.tu, den: props.den });
+  const { tu, den } = khoang;
   const hienToast = useToast();
-  const [tin, datTin] = useState<TinGuiKhach | undefined>(undefined);
+  const [tinDoc, datTin] = useState<{ tin: TinGuiKhach; tu: Ngay; den: Ngay } | undefined>(undefined);
+  // YC8.1-NT17: tin của ngày cũ không hiện khi ngày đã đổi, để không gửi nhầm.
+  const tin = tinDoc && tinDoc.tu === tu && tinDoc.den === den ? tinDoc.tin : undefined;
   const [loi, datLoi] = useState<unknown>(null);
   const [dangGuiAnh, datDangGuiAnh] = useState<string | null>(null);
   const lan = useRef(0);
@@ -81,7 +91,7 @@ export function S5GuiKhach(props: MoS5 & { dv: DichVuGuiKhach; onQuayLai: () => 
     datLoi(null);
     try {
       const t = await dv.soan(khoa ? khoa.split(',') : [], tu, den);
-      if (so === lan.current) datTin(t);
+      if (so === lan.current) datTin({ tin: t, tu, den });
     } catch (e) {
       if (so === lan.current) datLoi(e ?? new Error('lỗi'));
     }
@@ -144,7 +154,12 @@ export function S5GuiKhach(props: MoS5 & { dv: DichVuGuiKhach; onQuayLai: () => 
         </button>
         <h1 className="chu-tieu-de">Gửi cho khách</h1>
       </header>
-      <div className="chu-than s5-than">{than}</div>
+      <div className="chu-than s5-than">
+        {props.chonNgayTu && (
+          <section className="s5-khoi" aria-label="Ngày ở"><HaiNgay khoang={khoang} homNay={props.chonNgayTu} onDoi={datKhoang} /></section>
+        )}
+        {than}
+      </div>
       {tin && tin.can.length > 0 && (
         <div className="s5-day">
           <span className="s5-phu">{CAU_HOAC_SAO_CHEP}</span>

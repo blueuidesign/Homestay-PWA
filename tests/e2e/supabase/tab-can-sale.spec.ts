@@ -4,13 +4,15 @@ import { expect, test } from '@playwright/test';
 import { dangNhapBangMa, idCua, sql, taoCanCoAnh, taoTaiKhoan } from './hoTro';
 
 const homNay = () => new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
+const cong = (n: string, d: number) => new Date(Date.parse(n + 'T00:00:00Z') + d * 86_400_000).toISOString().slice(0, 10);
+const dm = (n: string) => `${n.slice(8, 10)}/${n.slice(5, 7)}`;
 const dauThang = (n: string, them = 0) => {
   const d = new Date(Date.parse(n.slice(0, 8) + '01T00:00:00Z'));
   d.setUTCMonth(d.getUTCMonth() + them);
   return d.toISOString().slice(0, 10);
 };
 
-test('YC10.1-NT1 YC10.1-NT4 YC10.1-NT5 YC10.1-NT7 YC10.1-NT8 Sale Hùng mở tab Căn thấy ba nhóm, chạm căn của tôi mở S6-07', async ({ page }) => {
+test('YC10.1-NT1 YC10.1-NT4 YC10.1-NT5 YC10.1-NT7 YC10.1-NT8 YC8.1-NT17 Sale Hùng mở tab Căn thấy ba nhóm, chạm căn của tôi mở S6-07', async ({ page }) => {
   const hung = taoTaiKhoan('sale', 'Sale Hùng');
   const hungId = idCua(hung.email);
   const hoaId = idCua(taoTaiKhoan('chu_nha', 'Chị Hoa').email);
@@ -58,6 +60,15 @@ test('YC10.1-NT1 YC10.1-NT4 YC10.1-NT5 YC10.1-NT7 YC10.1-NT8 Sale Hùng mở tab
   await expect(s607.getByTestId('o-ngay')).toHaveCount(7);
   await expect(s607.getByTestId('o-ngay').first()).toContainText('Nay');
   for (const v of ['Đặt phòng', 'Sửa căn và giá', 'Gửi cho khách']) await expect(s607.getByRole('button', { name: new RegExp(`^${v}`) })).toBeVisible();
+
+  // YC8.1-NT17: "Gửi cho khách" từ căn của tôi chọn sẵn hôm nay, 1 đêm; đổi ngày thì tin theo ngày mới.
+  await s607.getByRole('button', { name: /^Gửi cho khách/ }).click();
+  const s5 = page.locator('[data-man="S5"]');
+  await expect(s5.getByTestId('chu-can')).toContainText(`${dm(homNay())} → ${dm(cong(homNay(), 1))} (1 đêm)`);
+  await s5.getByLabel('Ngày nhận').fill(cong(homNay(), 3));
+  await s5.getByLabel('Ngày trả').fill(cong(homNay(), 5));
+  await expect(s5.getByTestId('chu-can')).toContainText(`${dm(cong(homNay(), 3))} → ${dm(cong(homNay(), 5))} (2 đêm): `);
+  await s5.getByRole('button', { name: 'Quay lại' }).click();
   await s607.getByRole('button', { name: 'Quay lại' }).click();
 
   // YC10.1-NT7, NT8: Chị Hoa xóa tài khoản; dòng S6-08 không có căn; bỏ khỏi danh sách thì biến, đọc lại vẫn không còn.

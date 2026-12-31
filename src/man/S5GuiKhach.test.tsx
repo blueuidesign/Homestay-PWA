@@ -196,6 +196,30 @@ describe('S5 · Gửi cho khách', () => {
   });
 });
 
+describe('YC8.1 bước 2a · đổi ngày trong S5 (BG30)', () => {
+  const veChonNgay = (d: ReturnType<typeof taoDv>) => render(
+    <ToastProvider><S5GuiKhach dv={d} canIds={['c1509']} tu="2026-10-07" den="2026-10-08" chonNgayTu="2026-10-07" onQuayLai={vi.fn()} /></ToastProvider>);
+
+  it('YC8.1-NT17 mở từ căn của sale: đổi ngày thì soạn lại tin, tin cũ không còn, lần gửi ghi theo ngày mới', async () => {
+    datNav({ clipboard: { writeText: async () => undefined } });
+    const d = taoDv(async (_c, tu, den) => ({ ...TIN, tu, den, can: [{ ...CAN[0]!, chu: `1509 ${tu} ${den}` }] }));
+    veChonNgay(d);
+    expect(await screen.findByTestId('chu-can')).toHaveTextContent('1509 2026-10-07 2026-10-08');
+    fireEvent.change(screen.getByLabelText('Ngày nhận'), { target: { value: '2026-10-10' } });
+    expect(screen.queryByTestId('chu-can')).toBeNull();
+    expect(await screen.findByTestId('chu-can')).toHaveTextContent('1509 2026-10-10 2026-10-11');
+    fireEvent.change(screen.getByLabelText('Ngày trả'), { target: { value: '2026-10-13' } });
+    expect(await screen.findByTestId('chu-can')).toHaveTextContent('1509 2026-10-10 2026-10-13');
+    fireEvent.click(screen.getByRole('button', { name: 'Sao chép chữ' }));
+    await waitFor(() => expect(d.ghiLanGui).toHaveBeenCalledWith(['c1509'], '2026-10-10', '2026-10-13'));
+  });
+
+  it('YC8.1-NT17 mở từ kết quả tìm hay Chi tiết căn (đã chọn ngày trước đó) thì không có ô ngày', async () => {
+    await ve();
+    expect(screen.queryByLabelText('Ngày nhận')).toBeNull();
+  });
+});
+
 describe('YC8.1 bước 1 · nút "Gửi cho khách" ở S2, S3 mở S5', () => {
   const canTim = (x: Partial<CanTim> & Pick<CanTim, 'canId' | 'nhom' | 'maCan'>): CanTim => ({
     tenToa: null, tenChu: null, soPhongNgu: null, loaiView: null, lichDoiLuc: null, tongGiaChu: null, tongGiaBan: null,

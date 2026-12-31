@@ -26,3 +26,6 @@
 .lich-chon__o--chon { background: var(--action); color: var(--on-action); box-shadow: none; }
 .lich-chon__o:focus-visible, .lich-chon__chuyen:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 @media (hover: hover) { .lich-chon__o:not(:disabled):not(.lich-chon__o--chon):hover { background: var(--action-soft); } }
+
+/* Hai ô Ngày nhận, Ngày trả cạnh nhau (HaiNgay). */
+.hai-ngay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
