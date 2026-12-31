@@ -1,0 +1,45 @@
+---
+id: BG30
+tieu_de: "Mở căn từ Lịch phòng của sale thì không đổi được ngày"
+loai: BG
+trang_thai: dang-lam
+thuc_hien: [YC7.4@1]
+truoc: []
+lien_quan: [US46, US48, US50]
+nguon: "Tùng 31/12/2026: ở lịch phòng, ấn vào 1 phòng, thì bên trong không thể chọn ngày, nó cứ mặc định 1 ngày duy nhất"
+nguoi: tung
+rui_ro: thap
+muc_do: trung
+uoc_luong: 1 giờ
+thuc_te:
+can_duyet: [gộp PR]
+based_on: e007c40
+pr: []
+ngay_tao: 2026-12-31
+---
+## Mục tiêu
+Sale đổi được ngày nhận, ngày trả ngay trong Chi tiết căn, rồi gửi yêu cầu hay gửi khách theo đúng ngày đó.
+
+## Làm tiêu chí nào
+YC7.4-NT9, YC7.4-NT10
+
+## Đọc
+YC7.4
+
+## Phạm vi
+src/man/S3ChiTietCan.tsx, S3ChiTietCan.css, src/lib/chiTietCanSale.ts.
+
+## Không được
+Đổi database, cách tính giá, cách chặn trùng.
+
+## Dừng và hỏi nếu
+Không có.
+
+## Task
+- [ ] BG30-TA1 Code
+
+## Bằng chứng
+- `src/man/S3ChiTietCan.test.tsx`, `tests/e2e/supabase/chi-tiet-can-sale.spec.ts`; chụp ở 360 và 390 px.
+
+## Nhật ký
+- 2026-12-31 · Claude (Tùng giao) · thêm ô ngày và chạm ô lịch để chọn ngày nhận; ngày chọn sẵn vẫn theo YC7-H6

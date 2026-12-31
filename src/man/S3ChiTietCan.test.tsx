@@ -150,6 +150,88 @@ describe('YC7.4 · S3 chi tiết căn', () => {
     expect(document.querySelector('[data-man="S3"]')).not.toBeNull();
   });
 
+  /** Database giả: mỗi đêm giá chủ 1.000.000đ, lịch 14 ngày từ thứ Hai của tuần có ngày nhận; 13/10 và 14/10 kín. */
+  const dvTheoNgay = () => {
+    const d = dv();
+    const c = (n: string, i: number) => new Date(Date.parse(n + 'T00:00:00Z') + i * 86_400_000).toISOString().slice(0, 10);
+    d.doc.mockImplementation((async (_id: string, tu: string, den: string) => {
+      const n = Math.round((Date.parse(den) - Date.parse(tu)) / 86_400_000);
+      const dau = c(tu, -((new Date(tu + 'T00:00:00Z').getUTCDay() + 6) % 7));
+      return {
+        khongConQuyen: false, ...CT, tu, den, tongGiaChu: n * 1_000_000,
+        dem: Array.from({ length: n }, (_, i) => ({ ngay: c(tu, i), giaChu: 1_000_000, giaBan: 1_400_000 })),
+        lich: Array.from({ length: 14 }, (_, i) => ({ ngay: c(dau, i), o: ['2026-10-13', '2026-10-14'].includes(c(dau, i)) ? 'kin' : 'trong' })),
+      };
+    }) as unknown as () => Promise<KetQuaChiTiet>);
+    return d;
+  };
+  const nutYeuCau = () => screen.getByRole('button', { name: 'Gửi yêu cầu đặt phòng' });
+  const oDangChon = () => screen.getAllByRole('gridcell').filter((x) => x.hasAttribute('data-dang-chon')).map((x) => x.getAttribute('data-ngay'));
+
+  it('YC7.4-NT9 đổi ngày nhận giữ số đêm, đổi ngày trả; giá và S3-02 theo ngày mới, chưa đọc xong thì không hiện giá cũ', async () => {
+    const d = dvTheoNgay();
+    ve(d);
+    expect(await screen.findByTestId('gia-ban')).toHaveTextContent('2.800.000đ');
+    fireEvent.change(screen.getByLabelText('Ngày nhận'), { target: { value: '2026-10-15' } });
+    expect(screen.getByTestId('khoang')).toHaveTextContent('15/10 → 17/10 (2 đêm)');
+    expect(giaBan()).toBe('–');
+    expect(nutYeuCau()).toBeDisabled();
+    await waitFor(() => expect(giaBan()).toBe('2.800.000đ'));
+    fireEvent.change(screen.getByLabelText('Ngày trả'), { target: { value: '2026-10-18' } });
+    await waitFor(() => expect(giaBan()).toBe('4.200.000đ'));
+    expect(screen.getByTestId('gia-chu')).toHaveTextContent('Giá chủ nhà 3.000.000đ');
+    // Không còn là ngày khách hỏi; lịch giữ tuần đang thấy và tô ngày đang chọn.
+    expect(screen.queryByText('Ngày khách hỏi')).toBeNull();
+    expect(screen.getAllByRole('gridcell')[0]).toHaveAttribute('data-ngay', '2026-10-05');
+    expect(oDangChon()).toEqual(['2026-10-15', '2026-10-16', '2026-10-17']);
+    fireEvent.click(nutYeuCau());
+    const m = document.querySelector('[data-man="S3-02"]')!;
+    expect(m).toHaveAttribute('data-tu', '2026-10-15');
+    expect(m).toHaveAttribute('data-den', '2026-10-18');
+  });
+
+  it('YC7.4-NT9 chạm ô "Trống" thì lấy làm ngày nhận; ô kín và ngày đã qua không chạm được', async () => {
+    ve(dvTheoNgay(), { khachHoi: false });
+    fireEvent.click(await screen.findByRole('button', { name: 'Nhận phòng T5 08/10/2026' }));
+    await waitFor(() => expect(giaBan()).toBe('2.800.000đ'));
+    expect(screen.getByTestId('khoang')).toHaveTextContent('08/10 → 10/10 (2 đêm)');
+    expect(screen.getByText('Ngày đang chọn')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Nhận phòng T3 13/10/2026' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Nhận phòng T3 06/10/2026' })).toBeNull();
+  });
+
+  it('YC7.4-NT9 chọn ngày ngoài 14 ô đang thấy thì lịch dời tới tuần đó; quá 31 đêm thì báo và giữ ngày cũ', async () => {
+    const d = dvTheoNgay();
+    ve(d);
+    await screen.findByTestId('gia-ban');
+    fireEvent.change(screen.getByLabelText('Ngày nhận'), { target: { value: '2026-11-04' } });
+    await waitFor(() => expect(screen.getAllByRole('gridcell')[0]).toHaveAttribute('data-ngay', '2026-11-02'));
+    fireEvent.change(screen.getByLabelText('Ngày trả'), { target: { value: '2026-12-25' } });
+    expect(screen.getByText('Mỗi lần xem tối đa 31 đêm')).toBeInTheDocument();
+    expect(screen.getByTestId('khoang')).toHaveTextContent('04/11 → 06/11 (2 đêm)');
+  });
+
+  it('YC7.4-NT10 khoảng chọn có đêm kín thì nói rõ đêm nào và không gửi yêu cầu được', async () => {
+    ve(dvTheoNgay());
+    await screen.findByTestId('gia-ban');
+    fireEvent.change(screen.getByLabelText('Ngày trả'), { target: { value: '2026-10-15' } });
+    expect(await screen.findByText('Đêm 13/10 và 14/10 đã kín. Đổi ngày để gửi yêu cầu.')).toBeInTheDocument();
+    expect(nutYeuCau()).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Ngày trả'), { target: { value: '2026-10-13' } });
+    await waitFor(() => expect(nutYeuCau()).toBeEnabled());
+    expect(screen.queryByText(/đã kín/)).toBeNull();
+  });
+
+  it('YC7.4-NT9 đổi ngày mà mất mạng thì báo và về ngày trước đó', async () => {
+    const d = dvTheoNgay();
+    ve(d);
+    await screen.findByTestId('gia-ban');
+    d.doc.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await act(async () => { fireEvent.change(screen.getByLabelText('Ngày trả'), { target: { value: '2026-10-11' } }); });
+    await waitFor(() => expect(screen.getByTestId('khoang')).toHaveTextContent('10/10 → 12/10 (2 đêm)'));
+    expect(giaBan()).toBe('2.800.000đ');
+  });
+
   it('YC7.4 bước 8 "Gửi cho khách" báo sẽ có ở bản sau', async () => {
     ve();
     fireEvent.click(await screen.findByRole('button', { name: 'Gửi cho khách' }));

@@ -13,7 +13,7 @@ const dauThang = (n: string, them = 0) => {
 };
 const dm = (n: string) => `${n.slice(8, 10)}/${n.slice(5, 7)}`;
 
-test('YC7.4-NT1 YC7.4-NT2 YC7.4-NT3 YC7.4-NT4 Sale Hùng mở 1509 từ kết quả tìm, chọn mức cộng, gửi yêu cầu', async ({ page }) => {
+test('YC7.4-NT1 YC7.4-NT2 YC7.4-NT3 YC7.4-NT4 YC7.4-NT9 YC7.4-NT10 Sale Hùng mở 1509 từ kết quả tìm, chọn mức cộng, gửi yêu cầu', async ({ page }) => {
   const hung = taoTaiKhoan('sale', 'Sale Hùng');
   const hungId = idCua(hung.email);
   const hoaId = idCua(taoTaiKhoan('chu_nha', 'Chị Hoa').email);
@@ -75,6 +75,22 @@ test('YC7.4-NT1 YC7.4-NT2 YC7.4-NT3 YC7.4-NT4 Sale Hùng mở 1509 từ kết qu
   await expect(s302).toHaveAttribute('data-tu', nhan);
   await expect(s302).toHaveAttribute('data-den', tra);
   await expect(page.getByTestId('s302-khoang')).toHaveText(`${dm(nhan)} → ${dm(tra)} (2 đêm)`);
+  await page.getByRole('button', { name: 'Quay lại' }).click();
+
+  // YC7.4-NT9: đổi ngày trả thành 3 đêm ngay trong S3 thì giá và S3-02 theo ngày mới.
+  await s3.getByLabel('Ngày trả').fill(cong(nhan, 3));
+  await expect(page.getByTestId('gia-chu')).toHaveText('Giá chủ nhà 3.300.000đ');
+  await expect(page.getByTestId('gia-ban')).toHaveText('4.500.000đ');
+  // YC7.4-NT10: chọn vào đêm đã có khách thì ghi rõ đêm kín, không gửi được.
+  sql(`with b as (insert into public.booking (can_id, ngay_nhan, ngay_tra, nguon, tao_boi, tien_phong)
+         values ('${c1509}', '${cong(nhan, 3)}', '${cong(nhan, 4)}', 'chu_ghi', '${hoaId}', 1100000) returning id)
+       insert into public.booking_dem (booking_id, dem, tien) select id, '${cong(nhan, 3)}', 1100000 from b`);
+  await s3.getByLabel('Ngày trả').fill(cong(nhan, 4));
+  await expect(s3.getByText(`Đêm ${dm(cong(nhan, 3))} đã kín. Đổi ngày để gửi yêu cầu.`)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Gửi yêu cầu đặt phòng' })).toBeDisabled();
+  await s3.getByLabel('Ngày trả').fill(cong(nhan, 3));
+  await page.getByRole('button', { name: 'Gửi yêu cầu đặt phòng' }).click();
+  await expect(s302).toHaveAttribute('data-den', cong(nhan, 3));
   await page.getByRole('button', { name: 'Quay lại' }).click();
   await page.getByRole('button', { name: 'Quay lại' }).first().click();
 
