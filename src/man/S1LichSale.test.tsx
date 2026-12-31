@@ -61,6 +61,17 @@ describe('YC7.1 · S1 Lịch phòng của sale', () => {
       .toEqual(['Căn', 'Nay07', 'T508', 'T609', 'T710', 'CN11', 'T212', 'T313']);
   });
 
+  it('YC7.1 bước 6 BG27 nút chuyển tuần có chữ "Trước", "Sau"; bấm thì lùi, tiến 7 ngày', () => {
+    const { onDoiNgay } = veS1();
+    const truoc = screen.getByRole('button', { name: '7 ngày trước' });
+    const sau = screen.getByRole('button', { name: '7 ngày sau' });
+    expect(truoc).toHaveTextContent('Trước');
+    expect(sau).toHaveTextContent('Sau');
+    fireEvent.click(truoc);
+    fireEvent.click(sau);
+    expect(onDoiNgay.mock.calls).toEqual([[-7], [7]]);
+  });
+
   it('YC7.1-NT2 Sale Hùng mở tab Lịch: nhóm "Căn của tôi · 2" ở trên nhóm "Nguồn phòng · 5"', () => {
     veS1();
     expect(nhom()).toEqual(['Căn của tôi · 2', 'Nguồn phòng · 5']);
